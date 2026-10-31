@@ -4,6 +4,8 @@ Updated: 2026-10-31 22:59 UTC CPU evidence milestone; subsequent CPU milestones 
 
 ## Current position
 
+The read-only formal-control readiness audit is now committed as `6fa6c4c`. It validates both QO/PT v3 packs as PASS and reports the remaining prerequisites separately: fresh K0 report, real restart source exit, CPU reconstruction, and independent exact-plan Astra review. It creates no approval and does not read test data.
+
 A reproducible control-evidence pack builder is now committed as `be3f510`. It rebuilds QO/PT packs from retained CPU artifacts and invokes the formal validator before writing. QO v3 (`fde36197217c41b2f5720f1fd3d0d3b9a62ded0a1f16ff428752d790af68c209`) and PT v3 (`08a3a24808344a9e45efcbf36efb52a0b6fecd956e40ec3ae52d4affb287e712`) both pass. Fresh K0 prechecks and control source releases remain pending; no formal control training or test read has started.
 
 
