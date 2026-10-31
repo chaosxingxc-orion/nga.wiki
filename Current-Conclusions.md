@@ -8,6 +8,8 @@ Commit `5d93622` further requires a real bounded reconstruction report with nume
 
 An adversarial review hardened the readiness audit in commit `3556bbc`: only a real `K0_PRECHECKS.json`, an exit-0 source `TRAIN_EXIT.json`, a successful CPU reconstruction, and a complete exact-plan Astra identity can establish readiness. Two negative tests cover false PASS cases; the current audit remains WAITING.
 
+At the next directed event check, engineering QO seed2 reached 94/3116 steps and PT seed2 reached 35/3116, with no engineering issues; PT seed3 remains queued. Mature throughput is 614.49 and 897.58 trainer tokens/s/chip respectively. These are progress measurements only, not formal eligibility or task/test results.
+
 A directed event check at 23:25 UTC confirmed the engineering K1-QO seed2 training container is running on chip0 with the frozen image and command (56/3116 steps, 603.45 trainer tokens/s/chip mature window). Its post-train queue correctly waits for exit. This is an engineering generation only; it is not formal eligibility, a scientific gain, or a test result.
 
 The read-only formal-control readiness audit is now committed as `6fa6c4c`. It validates both QO/PT v3 packs as PASS and reports the remaining prerequisites separately: fresh K0 report, real restart source exit, CPU reconstruction, and independent exact-plan Astra review. It creates no approval and does not read test data.
