@@ -396,3 +396,10 @@ Six container-contract tests, three supervisor observation/identity tests, nine 
 Commit `cf74bed` adds five full supervisor-flow tests using simulated Docker/admission and the real temporary resource ledger. Claim, retained exit reconciliation, release, supervisor recovery, launch timeout and missing-container cases pass without duplicate launch or premature release.
 
 An actual retained CPU container on host 175 exposed root-owned atomic evidence files with mode 0600, unreadable by host analysis. Driver and transaction evidence writers now set mode 0644. A second fixed-image CPU container, with no devices/model/test data, failed as intended on an invalid synthetic plan and retained a host-readable terminal marker and heartbeat. This validates real startup-failure evidence, not real evaluation. Original failed evidence remains preserved. Closure generation 6 contains the permission fixes; actual full-supervisor/NPU recovery validation and independent acceptance remain pending.
+
+
+### Frozen scoring-store process-death checks
+
+Commit `3b2ba35` exercises the original frozen scorer storage and provenance code with real SIGKILL and 70 synthetic scored records. Four CPU tests pass: committed records are reused without rescoring; an uncommitted tail is recomputed and matches an uninterrupted run; corruption of committed bytes is refused; and a truncated tail is discarded while preserving committed bytes. This establishes storage recovery behavior, not NPU scoring equivalence.
+
+A dev-only real-scorer recovery experiment is being prepared using the completed 0.8B K1 seed-2 unmerged adapter, independently bound full base/adapter bytes, and eight fixed development records. It has not launched or established a result. Actual independent Astra review remains absent; another acknowledgment-only response is not acceptance. At the 21:03 UTC bounded inspection, three training and five inference jobs remained active, with no failed/stalled run in the digest. Fresh 0.8B K0 had recorded 25,088/148,542 scoring records; no paired training gain or new candidate test result is established.
