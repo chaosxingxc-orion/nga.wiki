@@ -4,6 +4,9 @@ Updated: 2026-10-31 22:59 UTC CPU evidence milestone; subsequent CPU milestones 
 
 ## Current position
 
+CPU evidence milestone (23:04 UTC): independently bound QO and PT v2 training-evidence packs now pass the formal validator. QO binds Base/drop-input and the real input-removal contract; PT binds Instruct/full-input and the fixed-image CPU LoRA construction. SHA256 pins are recorded in the local status report. Fresh K0 prechecks remain `waiting_reports`, so no formal control plan has been launched and no test result or gain is claimed.
+
+
 D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. Both 0.8B K1 engineering seeds completed all 3,116 steps, development/calibration inference and source-rebuilt CPU reports. Their development seed means are 82.911% on decision-v7 (n=1,264) and 64.101% on transfer-v4 (n=656). Fresh same-base K0 comparison remains pending; these are not candidate test gains.
 
 At 22:15 UTC host 175 had three training and five inference containers. The bounded digest reported no failed or stalled jobs. Row-K2 seeds were at 944/887 of 3,116 steps and 4B K1 seed 2 at 1,600 steps. 2B K1 and shared-K2 seeds completed training and continue inference. Device residency does not establish continuous saturation. Queued successors, controls, K0/R0 scoring and CPU analysis remain independent of model inspection, which shares a minimum 600-second interval across agents.
