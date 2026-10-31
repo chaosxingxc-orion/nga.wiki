@@ -1,12 +1,12 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 13:23 UTC status snapshot; utilization sampled at 13:23:40 UTC. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
+Updated: 2026-10-31 13:48 UTC completion/handoff milestone; other training and utilization rows retain their explicitly older 13:23 snapshot. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
 
 ## Current position
 
-D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. Eight engineering training runs are active on host 175, covering three distinct 0.8B recipes and 2B K1, each with seeds 2/3. None has completed full training. No new candidate test score or training-quality gain is established.
+D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. The two 0.8B K1 engineering runs completed all 3,116 steps with exit 0; their real-model development/calibration inference containers have started. Six other full training runs remain active on host 175. No new candidate test score or training-quality gain is established.
 
-Post-training inference, fresh model-only K0 rescoring and independent CPU reporting queues are deployed and their actual PID/command identities have been checked. All are currently waiting for their predecessors. Finite training handoffs have executed; the first complete training→real scoring→comparison chain remains unobserved. Candidate test stays locked. Valid independent Astra acceptance is still absent.
+Post-training inference, fresh model-only K0 rescoring and independent CPU reporting queues are deployed and their actual PID/command identities have been checked. The 0.8B K1 jobs have advanced to real scoring; K0 and CPU comparisons still wait for their dependencies. The full training→completed scoring→comparison chain remains unobserved. Candidate test stays locked. Valid independent Astra acceptance is still absent.
 
 ## Dimension 1 — how Jev-class gains are obtained
 
@@ -131,18 +131,18 @@ Every RL result uses the same test split, decision-level paired protocol and cos
 
 ## Current engineering results and limitations
 
-All eight full training containers were verified running. Every training terminal is still absent; no full run or subsequent real-model inference has completed. The closest pair, 0.8B K1, is 84.5% / 86.5% complete. These are progress measurements, not task-quality results.
+Both 0.8B K1 training terminals are exit 0 with exactly 3,116 steps. Both subsequent real-model inference containers were verified running. No completed inference/report exists yet. Other rows below retain the 13:23 snapshot; these are progress measurements, not task-quality results.
 
 | Training recipe | Chips, seeds 2 / 3 | Completed / 3,116 steps, seeds 2 / 3 | Questions/s/chip, seeds 2 / 3 |
 | --- | --- | --- | --- |
-| Qwen3.5-0.8B K1 LoRA | 1 / 4 | 2,634 / 2,695 | 3.381 / 3.460 |
+| Qwen3.5-0.8B K1 LoRA | 1 / 4 | 3,116 / 3,116 (completed) | 3.381 / 3.460 (13:23 historical window) |
 | Qwen3.5-2B K1 LoRA | 3 / 5 | 1,361 / 1,087 | 3.179 / 3.170 |
 | Qwen3.5-0.8B K2 shared prompt | 0 / 2 | 831 / 817 | 1.481 / 1.509 |
 | Qwen3.5-0.8B K2 rows | 6 / 7 | 158 / 140 | 0.240 / 0.225 |
 
 Rates are total recorded work divided by summed step time after excluding five warmup steps, one chip per run; startup/checkpoint overhead is excluded. Structured checks found contiguous steps and finite loss/gradient measurements. Shared-K2 logical tokens repeat prompt work per option and cannot be compared as physical forwarded tokens. Shared/row K2 are distinct recipes, not interchangeable seeds.
 
-Eight resident NPU processes meet current occupancy coverage, but sustained compute saturation remains unmet. The 60-minute watchdog window (48 samples/chip) reports AICore means of 36.1%–66.3%. This is sampled activity, not profiler-integrated utilization or a controlled recipe comparison. Rough remaining step-time estimates are 20–24 minutes for 0.8B K1, 1.5–1.8 hours for 2B K1, 4.2–4.3 hours for shared K2 and 34–37 hours for row K2; loading, checkpoints and inference are additional.
+Eight resident NPU processes meet current occupancy coverage, but sustained compute saturation remains unmet. The 60-minute watchdog window (48 samples/chip) reports AICore means of 36.1%–66.3%. This is sampled activity, not profiler-integrated utilization or a controlled recipe comparison. At the older 13:23 snapshot, rough remaining step-time estimates were 20–24 minutes for 0.8B K1 (now completed), 1.5–1.8 hours for 2B K1, 4.2–4.3 hours for shared K2 and 34–37 hours for row K2; loading, checkpoints and inference are additional.
 
 ### Cumulative completed engineering evidence
 
@@ -156,9 +156,9 @@ Eight resident NPU processes meet current occupancy coverage, but sustained comp
 
 ### Asynchronous execution: deployed versus demonstrated
 
-The first-wave queue has eight candidate Track K/T scoring jobs waiting for training. Fresh 0.8B/2B K0 scoring waits for the corresponding seed-2 inference to exit and release its chip. Full 4B dual-seed training, its inference, fresh 4B K0 and CPU comparison are queued but not started. 9B has completed its 100-step probe only.
+The first-wave queue has two running 0.8B K1 candidate Track K/T scoring jobs and six waiting for training. Fresh 0.8B/2B K0 scoring waits for the corresponding seed-2 inference to exit and release its chip. Full 4B dual-seed training, its inference, fresh 4B K0 and CPU comparison are queued but not started. 9B has completed its 100-step probe only.
 
-The current CPU queue has thirteen reports and five recipe comparisons in one serial lane, skipping unready work. Its live process identity and all NPU successor identities were checked. NPU successors do not wait for unrelated CPU analysis. Some probe-to-training handoffs have executed; the complete full-training→real-inference→CPU-comparison chain remains unobserved.
+The current CPU queue has thirteen reports and five recipe comparisons in one serial lane, skipping unready work. Its live process identity and all NPU successor identities were checked. NPU successors do not wait for unrelated CPU analysis. Probe-to-training and full-training-to-inference handoffs have executed; completed real-inference→CPU-comparison remains unobserved.
 
 Interface checks cover 11 Track K groups, 1,920 dev questions and 46,342 Track T records per role with synthetic scores. They passed without candidate-test reads or report-half metric output, but mocked provenance does not establish model results. Fixes for retry-terminal handling, selection-half aggregation, frozen-code bytecode contamination and size-specific K-align applicability passed targeted checks. Historical measurements retain their original definitions: builder hashes exclude JSON-line LF; closure hashes cover raw bytes. No baseline provenance was backfilled.
 
@@ -194,3 +194,11 @@ This page consolidates the current state and cumulative validated conclusions. D
 Restart contract generation 2 now rejects nonfinite/negative distances, overflowed tolerances and missing registered corruption controls, and verifies configuration fields against its fixed implementation. Three CPU tests pass; thresholds and the 20-step experiment design are unchanged. Its replacement successor and watchdog were verified live after the old waiting controller was stopped with exact process identity and no worker/start-intent evidence. No NPU restart result exists. Code: `ee4bedc`.
 
 The fresh R0 preparation pins the instruct model, seven task files and the original full R0 population/split; five CPU preparation tests pass. It remains explicitly not ready to launch. The legacy worker releases allocation from inside a still-running container, so that launch path will not be reused. Scoring and CPU final verification are being separated. Direct Astra attempts again returned guideline acknowledgements only; independent acceptance is still absent.
+
+### First full-training handoff — 2026-10-31 13:48 UTC
+
+Both 0.8B K1 seeds completed 3,116 steps with exit 0 (terminal timestamps seed 3: 13:43:49 UTC; seed 2: 13:47:03 UTC). Both real-model inference containers are running. The first handoff exposed root-only safetensors export permissions; read access was repaired with identical before/after content hashes. A retained CPU-only repair service covers the ten explicitly queued full-training runs, and future driver exports set read permissions. Frozen running trainers were not edited.
+
+Full R0 scoring is now bound to the guarded execution adapter and queued after the generation-2 restart check on chip 1. Target-image CPU imports and code-record checks exited 0; seventeen launcher tests and nine successor tests pass. It scores one full shard under CONFIG_R0 and leaves report/verification to CPU. No R0 scores or adoption evidence exist yet; its CPU report integration remains in progress. Code: `49f58cf`.
+
+The full R0 CPU report consumer is implemented and frozen with seven targeted tests passing, including missing/duplicate populations, provenance, execution release, and code-record coverage. It has not consumed real R0 scores or been attached to the serial CPU queue yet. Code: `163362e`. Seed-3 inference has begun writing nonempty raw readout data; this is progress, not a completed metric report.
