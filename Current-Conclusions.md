@@ -1,12 +1,12 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 19:48 UTC, both completed 0.8B K1 reports rebuilt from their source data by the main session’s CPU verification process and development decision lines evaluated; routine runtime snapshot at 19:39 UTC. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
+Updated: 2026-10-31 20:21 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:20 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
 D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. The two 0.8B K1 engineering runs completed all 3,116 steps with exit 0; their real-model development/calibration inference and CPU reports have completed. Both 2B K1 seeds have also completed and entered inference; both shared-K2 seeds have now also completed 3,116 steps with exit 0 and entered inference. Two row-K2 training runs remain active on host 175. No new candidate test score or training-quality gain is established.
 
-Both 0.8B K1 seeds now have full training→completed scoring→CPU reports. Fresh same-base 0.8B K0 automatically started on chip 1 after seed-2 inference; 4B seed-2 training started on chip 4 after seed-3 inference. CPU comparisons await fresh K0. At 19:39 UTC Docker confirmed three training and five inference jobs. Candidate test stays locked. Valid independent Astra acceptance is still absent.
+Both 0.8B K1 seeds now have full training→completed scoring→CPU reports. Fresh same-base 0.8B K0 automatically started on chip 1 after seed-2 inference; 4B seed-2 training started on chip 4 after seed-3 inference. CPU comparisons await fresh K0. At 20:20 UTC Docker confirmed three training and five inference jobs; the bounded watchdog reported no failed or stalled runs. Device residency does not establish continuous saturation. Candidate test stays locked. Valid independent Astra acceptance is still absent.
 
 ## Dimension 1 — how Jev-class gains are obtained
 
@@ -328,3 +328,11 @@ This component is not yet integrated into the final evaluator. End-to-end final 
 Commit `9d1af68` connects the durable reservations to a two-suite publication transaction. Both locks precede admission/scoring; all source-verified results are staged before completion logs are committed. Recovery checks the same execution/FINAL/output identity and reconciles committed suites without invoking scoring again. Fifteen CPU tests passed, including killing a real child process after its first durable completion entry: recovery commits the second suite with only one total synthetic scoring invocation.
 
 The score/provenance/log adapters in these tests are synthetic. The frozen evaluator currently obtains both tickets and writes completion logs before saving its full report, so actual integration still requires a changed final entry and real producer/legacy-log adapters. This component is not deployed for test scoring and does not authorize FINAL, test reads or scientific acceptance.
+
+### Test completion-log compatibility and remaining integration
+
+Commit `beb0eee` adds the original seven-column TEST-READS.log format to the recovery transaction, with a durable append intent bound to the full result hash. Twenty-two CPU tests passed, including actual SIGKILL after the first log entry: recovery completed the second entry with one total synthetic scoring call. The frozen legacy log parser also read the generated format successfully. Six-decimal log values do not replace full-precision result evidence.
+
+Real scoring integration remains incomplete. The final entry must retain calibration fitting and operator secondary metrics; a test-only shortcut would omit them. Recovery also needs an explicitly verified same-owner evidence-validation path after a suite has already been logged, because ordinary test authorization then refuses another ticket. No candidate test scoring, FINAL issuance or independent review acceptance is implied by these component tests.
+
+Model-side routine inspection is limited to one shared check per approximately ten minutes across agents, with targeted checks for explicit completion/failure/idle events. Background dispatch and CPU analysis remain independent of model polling; unchanged progress is not repeatedly reported.
