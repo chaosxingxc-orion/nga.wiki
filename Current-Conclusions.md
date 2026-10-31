@@ -8,6 +8,8 @@ Commit `5d93622` further requires a real bounded reconstruction report with nume
 
 An adversarial review hardened the readiness audit in commit `3556bbc`: only a real `K0_PRECHECKS.json`, an exit-0 source `TRAIN_EXIT.json`, a successful CPU reconstruction, and a complete exact-plan Astra identity can establish readiness. Two negative tests cover false PASS cases; the current audit remains WAITING.
 
+Commit `4451563` hardens the K0 readiness check to invoke the frozen bundle validator and verify all six checks and dependency hashes; a top-level PASS field alone cannot establish readiness. The current K0 worker remains waiting.
+
 A CPU-only plan-input audit at 23:30 UTC confirmed the QO/PT v3 evidence packs match the registered formal control roles and are accepted by the formal validator. K0 and real restart evidence are still absent, so formal preparation remains fail-closed and no formal plan was launched.
 
 At 23:29 UTC the bounded digest showed six training and two inference jobs with no failed/stalled flags. Engineering QO seed2 reached 127/3116 steps (612.24 trainer tokens/s/chip) and PT seed2 64/3116 (894.41 tokens/s/chip); PT seed3 remains queued. Formal readiness remains WAITING for K0, real restart, reconstruction and Astra evidence.
