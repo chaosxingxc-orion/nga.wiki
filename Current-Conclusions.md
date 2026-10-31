@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:35 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:31 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 20:39 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:31 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
@@ -366,3 +366,9 @@ This is a separate reconstruction path sharing the frozen metric formulas, not a
 Commit `0200faf` makes full Track K reconstruction mandatory after source verification on both initial publication and recovery. Three additional integration tests combine reports from the original Track K producer function, original source verification, full reconstruction and the real transaction/log code, all with temporary synthetic data. A wrong second-suite secondary metric prevents either completion entry; a self-consistently rehashed but wrong calibration report is still rejected on recovery. Valid partial-publication recovery scores once. All 46 relevant CPU tests passed.
 
 Prepared generation 3 remains non-deployable pending the complete pinned code closure, an exact-plan launcher that hashes full base weights, real-scorer interruption/resume checks, formal eligibility and actual independent review. No new candidate test results or training-gain claims are established.
+
+### Complete code closure and base checkpoint inventory prepared
+
+Commit `456f4c4` builds a separate 34-file final-evaluator closure from the verified source manifest. Legacy public R0 imports now resolve to the sibling frozen R0 directory. Actual subprocess imports passed origin checks; tests reject changed/missing/extra files and preloaded modules from outside the closure. The source and running experiment closures were not modified.
+
+A separate uncached inventory binds every base-checkpoint file, including weights, configuration and tokenizer files. The actual Qwen3.5-0.8B-Base snapshot contains 13 files totaling 1,769,913,810 bytes. Four inventory tests include same-size weight changes with restored modification times; three closure tests also passed. Final closure generation 2 remains non-deployable until an exact-plan launcher consumes these external pins, real-scorer recovery is validated, and formal eligibility plus independent review are established. No candidate test result or gain is implied.
