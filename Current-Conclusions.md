@@ -1,12 +1,12 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:39 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:31 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 20:42 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:41 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
 D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. The two 0.8B K1 engineering runs completed all 3,116 steps with exit 0; their real-model development/calibration inference and CPU reports have completed. Both 2B K1 seeds have also completed and entered inference; both shared-K2 seeds have now also completed 3,116 steps with exit 0 and entered inference. Two row-K2 training runs remain active on host 175. No new candidate test score or training-quality gain is established.
 
-Both 0.8B K1 seeds now have full training→completed scoring→CPU reports. Fresh same-base 0.8B K0 automatically started on chip 1 after seed-2 inference; 4B seed-2 training started on chip 4 after seed-3 inference. CPU comparisons await fresh K0. At 20:31 UTC Docker confirmed three training and five inference jobs; the bounded watchdog reported no failed or stalled runs. Device residency does not establish continuous saturation. Candidate test stays locked. Valid independent Astra acceptance is still absent.
+Both 0.8B K1 seeds now have full training→completed scoring→CPU reports. Fresh same-base 0.8B K0 automatically started on chip 1 after seed-2 inference; 4B seed-2 training started on chip 4 after seed-3 inference. CPU comparisons await fresh K0. At 20:41 UTC Docker confirmed three training and five inference jobs; the bounded watchdog reported no failed or stalled runs. Device residency does not establish continuous saturation. Candidate test stays locked. Valid independent Astra acceptance is still absent.
 
 ## Dimension 1 — how Jev-class gains are obtained
 
@@ -372,3 +372,9 @@ Prepared generation 3 remains non-deployable pending the complete pinned code cl
 Commit `456f4c4` builds a separate 34-file final-evaluator closure from the verified source manifest. Legacy public R0 imports now resolve to the sibling frozen R0 directory. Actual subprocess imports passed origin checks; tests reject changed/missing/extra files and preloaded modules from outside the closure. The source and running experiment closures were not modified.
 
 A separate uncached inventory binds every base-checkpoint file, including weights, configuration and tokenizer files. The actual Qwen3.5-0.8B-Base snapshot contains 13 files totaling 1,769,913,810 bytes. Four inventory tests include same-size weight changes with restored modification times; three closure tests also passed. Final closure generation 2 remains non-deployable until an exact-plan launcher consumes these external pins, real-scorer recovery is validated, and formal eligibility plus independent review are established. No candidate test result or gain is implied.
+
+### Exact-plan binding preflight prepared
+
+Commit `ffea90b` verifies final-plan bindings to the image, host/chip, fixed scoring configuration, externally pinned review, eligibility decision, selection/R0/recovery/training evidence, FINAL, code closure and full base/adapter byte inventories. Five synthetic CPU tests and three closure regressions passed. Prepared closure generation 3 contains 35 files and passed actual runtime import checks.
+
+This is artifact-binding preflight, not a complete final launcher or proof of scientific eligibility. Review authorship and the semantics of eligibility evidence still require actual independent assessment; a JSON PASS is insufficient. Container supervision/resource handling and real-scorer recovery validation remain outstanding. No real FINAL or approval was generated. The 20:41 UTC routine check still found three training and five inference jobs with no failures/stalls in the bounded digest; fresh K0 remains in progress and no new paired gain is established.
