@@ -130,6 +130,12 @@ RL is conditional. First establish SFT/LoRA, proper scoring, calibration and gap
 
 Every RL result uses the same test split, decision-level paired protocol and cost definition as its baseline. A higher reward is not a business benefit claim.
 
+## Engineering-base milestone (2026-10-31)
+
+R3 engineering acceptance is complete on the target NPU host. The Qwen3.5-0.8B K1 LoRA reference path (seed 2) ran 45 steps on one chip with five warmup and 40 measured steps. The measured post-warmup window was 134.825 s at 865.703 tokens/s/chip and 3.3306 questions/s/chip; peak reserved memory was 6.7 GiB. The retained container exited with rc=0 and chip ownership was released through the guarded adapter. This is an engineering result only: scientific acceptance is false and the test split was not read.
+
+The run also closed several launch issues: malformed Docker environment propagation, target-host interpreter selection, executable/shebang assumptions, and a verifier parser mismatch for the recorded `reserved_gib 6.7` form. These are recorded in the local milestone report; the remote wiki keeps only this conclusion.
+
 ## Coordination status and next milestone
 
 - **Done:** D1 reference matrix and latest cumulative report; E39 legacy Kev CPU re-audit; bounded E40/E41 Open-Jev engineering diagnostics and guarded release; Q-host CPU contract; R3 three-step training preflight; asynchronous queue CPU regression tests.
