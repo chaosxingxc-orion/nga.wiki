@@ -140,13 +140,21 @@ Engineering generation `engineering_k1_08b_20261031_v2` runs seeds 2/3 on chips 
 
 The first launch generation failed before claiming a chip because Docker's lowercase “no such object” response was misclassified. The next generation fixes this and has six passing launcher tests. Existing resource-adapter tests number six. CPU data/augmentation/dev checks remain passing. Actual Astra artifact review is still missing: direct reviewer agents returned acknowledgements without a verdict. Engineering execution proceeds under the user's explicit instruction; it is not labeled independent acceptance and does not promote results to a formal baseline.
 
-Continuous whole-host saturation is **not achieved**. Two chips are executing; chips 0/2/3/5/6/7 are still assigned in the ownership ledger but were sampled without resident NPU processes. Reclaim requires actual retained-container exit and guarded ownership transition. The general FIFO controller is tested but its production adapters/ready manifest are still pending. No test metrics or training gains are claimed for these new runs.
+Continuous whole-host saturation is **not achieved**. Four chips now execute engineering work: 1/4 run the two 0.8B seeds and 6/7 run bounded 2B/4B probes. Chips 0/2/3/5 remain assigned to historical work. Reclaim requires actual retained-container exit and guarded ownership transition. The general FIFO controller is tested but its production adapters/ready manifest are still pending. No test metrics or training gains are claimed for these new runs.
 
 ### Evaluation preparation and next-generation fixes (2026-10-31)
 
 The modern installed evaluator is now frozen as a 26-module Python closure with seven train/dev/calibration data-file hashes. Its entry point loaded in the pinned target image; a retained CPU container completed a three-partition × four-row mock scoring contract with exit 0, durable terminal evidence and readout receipts. This proves import/data/receipt plumbing only, not real-model scoring or scientific correctness. Planned scoring uses rightpad, float32, HF32 disabled and token budget 16,384. Completed adapter identity, exact launch plan, independent review and full selection reporting remain pending. No candidate test file was mounted.
 
 A next-generation resource-adapter fix now refuses Docker daemon failures and disappearing inventory entries instead of treating them as absent devices; eight adapter tests pass. Running frozen generations retain their original code. Resource reconciliation confirmed that chips 3 and 5 have legacy containers in `created` state, so zero observed utilization is insufficient for release. The ownership ledger has not been rewritten from those samples.
+
+### Checkpoint and model-ladder milestone (2026-10-31)
+
+Both 0.8B seeds wrote step-200 checkpoints. A CPU check loaded each with `weights_only=True`, verified step 200, 372 finite LoRA tensors and 372 optimizer states plus scheduler state. This establishes readable checkpoint contents, not resume-trajectory equivalence. The first CPU check failed because the image auto-loaded the NPU backend without the driver; a separate retry with backend auto-loading disabled passed.
+
+Chips 6/7 were reclaimed through an evidence-pinned legacy adapter after verifying successful durable terminal markers, exact retained exited containers, device bindings, unchanged ownership entries and absence of other nonterminal device holders. No historical claim receipt was fabricated. Nine resource-adapter tests and six launcher tests pass.
+
+Qwen3.5-2B (seed 2, chip 6) and 4B (seed 3, chip 7) engineering probes are running, each bounded to **100 optimizer steps on the 3,116-step learning-rate schedule**. Watchdog progress still shows the schedule denominator 3,116; it is not the probe's stopping bound. Both have emitted training steps. Measured LoRA pair counts are 186 for 2B and 248 for 4B. Their purpose is memory/throughput/checkpoint characterization, not a task-quality gain claim. Running code snapshots remain frozen; follow-up jobs and production FIFO integration are still pending.
 
 ## Coordination status and next milestone
 
