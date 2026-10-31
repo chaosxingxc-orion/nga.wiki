@@ -483,3 +483,10 @@ Commit `8bd7d30` connects the independently reconstructed restart artifact to ne
 The formal-control audit confirms that QO's dropped-input recipe and PT's instruct base require their own matching evidence; Base/full-input restart evidence cannot be reused. Existing engineering controls remain queued, and preparers for their separate restart checks are under construction. A new whole-campaign development source tool is also under repair after review reproduced a cross-member snapshot race; it is not yet accepted as a complete source result.
 
 The newly requested Astra v9 agent returned only an acknowledgement of repository rules, without an artifact review. Its status is **NOT_REVIEWED**, not PASS. No final candidate test read or same-test gain is reported.
+
+
+### Campaign source snapshot repair and control restart preparation — 2026-10-31
+
+The cross-member race identified above is repaired: each member's consumed files, directory membership and full model inventories are recorded, and all seven source snapshots are rechecked after reconstruction. Ten tests pass, including changes to the first member while the seventh is processed and raw-file additions/removals. This remains a replayable engineering snapshot, not an atomic filesystem snapshot or proof that all seven real reports are available. Frozen inputs and later pin validation remain required.
+
+A QO/PT seed-2 restart preparer now binds the exact input mode/base/recipe and checkpoint identity while preserving the existing 20-step, 10+10, three-replica and corruption-control contract. Four tests pass. It deliberately emits a nondeployable draft: the general launcher still lacks control-recovery admission. No control recovery has been launched or added to a queue by this milestone; launcher integration and actual source checkpoints remain next.
