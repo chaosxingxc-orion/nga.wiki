@@ -180,6 +180,14 @@ Shared K2 generation v2 has passed 27 optimizer steps without a finite-value iss
 
 A fresh direct Astra conceptual-review request also returned only repository-guideline acknowledgement. No actual findings or exact-artifact verdict were produced; formal acceptance remains unproven.
 
+### Shared K2 completed measurement and current-code validation (2026-10-31)
+
+Shared K2 generation v2 completed 45 optimizer steps with exit 0, contiguous records and finite loss/gradient measurements. Its 40 post-warmup steps took 278.910 s: **1.43415 questions/s/chip** on one chip. Logical token rate is 11,500.500/s/chip (repeated prompt tokens per candidate counted; not physical forward work). A matched seed-2 window covering steps 6–16 contains 110 base questions in both implementations: reference 477.011 s versus shared 69.841 s, a **6.830× timing ratio**. Different grouping/dropout correlations and trainer versions prevent treating that ratio as evidence of trajectory equivalence or task-quality improvement.
+
+After guarded release, a separate NPU job now runs the four existing reference-kernel shared-K2 contract tests: fp32 score/loss/gradient comparison, wrong-state discrimination, bf16 error bounds and dropout-mask semantics. The trainer, data builder, augmentation, kernel, shared-path and prompt files match the successful probe byte-for-byte. Test thresholds remain unchanged. Completion and findings are pending; independent Astra review is separate and still absent.
+
+The first test-job preparation was correctly blocked from launch by an overly broad path guard that matched Python `test_*.py` filenames. A new generation distinguishes unit-test source files from test datasets while preserving data isolation. It has an observed running retained container; historical blocked artifacts remain local.
+
 ## Coordination status and next milestone
 
 - **Done:** D1 reference matrix and latest cumulative report; E39 legacy Kev CPU re-audit; bounded E40/E41 Open-Jev engineering diagnostics and guarded release; Q-host CPU contract; R3 three-step training preflight; asynchronous queue CPU regression tests.
