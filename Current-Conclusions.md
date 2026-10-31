@@ -8,6 +8,8 @@ Commit `5d93622` further requires a real bounded reconstruction report with nume
 
 An adversarial review hardened the readiness audit in commit `3556bbc`: only a real `K0_PRECHECKS.json`, an exit-0 source `TRAIN_EXIT.json`, a successful CPU reconstruction, and a complete exact-plan Astra identity can establish readiness. Two negative tests cover false PASS cases; the current audit remains WAITING.
 
+A 23:42 UTC CPU-only queue audit confirmed all three control post-train jobs (QO seed2, PT seeds2/3) have matching training-plan hashes and one-to-one report output mappings, with test reads disabled. They remain correctly waiting for training exits and need no manual queue repair.
+
 The 23:40 UTC CPU regression covered readiness, K0 bundle, restart receipts, reconstruction, training evidence and formal launcher (40 tests, all passing). The bounded NPU digest still showed six training and two inference jobs with no failures/stalls; formal readiness remains WAITING.
 
 Commit `7047dcd` adds negative tests for forged K0 PASS and bare exit-0 restart hand-offs; both remain blocked by the readiness audit. The full control/formal regression count is now 19, with no formal launch.
