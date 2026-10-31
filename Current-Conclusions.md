@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:24 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:20 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 20:27 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:20 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
@@ -341,4 +341,10 @@ Model-side routine inspection is limited to one shared check per approximately t
 
 Commit `6bac4c8` prepares a separate evaluator from the exact frozen source. The numerical Track K functions remain unchanged, including calibration fitting and operator secondary metrics. Ordinary test execution is refused; the explicit entry requires both live reservations and matching output, FINAL and model identities, then obtains tickets through the existing authorizer. It returns the full unpublished report for transaction handling instead of writing completion logs early. Six CPU checks passed using generated control-flow code and synthetic producer/model dependencies.
 
-The prepared source is explicitly not deployable yet: live-lease transaction wiring, recovery-only evidence verification, the full pinned closure and final launcher, and independent review remain outstanding. Existing experiments were not changed; no real candidate test access occurred.
+The prepared source remains explicitly not deployable. The update below adds transaction wiring and a recovery-verification interface; full closure/launcher integration, real provenance and independent metric verification, and independent review remain outstanding. Existing experiments were not changed; no real candidate test access occurred.
+
+### Deferred entry connected to publication recovery
+
+Commit `0503b13` connects live transaction reservations to the generated guarded evaluator, persists the full producer report and binds its hash to both staged suite results. The new testlock recovery method checks same-owner reservations, staged results, log intents, FINAL and model identity before invoking the original source-verification function. Its internal verification ticket never escapes to a scorer; ordinary authorization is unchanged.
+
+Four new integration tests execute the generated guard/recovery control flow with synthetic producer, model and source-verification dependencies. Recovery after the first completion line does not reauthorize or rescore; changed FINAL/report or failed source verification is refused. All 32 relevant CPU tests passed. These checks do not establish real producer verification, secondary-metric reconstruction, scientific acceptance or candidate test performance. Full pinned final-launch integration and actual independent review remain required.
