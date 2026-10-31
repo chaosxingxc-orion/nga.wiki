@@ -430,3 +430,14 @@ Commit `cfafc1d` implements explicit K1-QO and K1-PT identities through training
 Actual fixed-image CPU construction of PT exited zero with no NPU devices: 186 LoRA pairs, 372 trainable fp32 tensors and 10,822,656 trainable parameters; other parameters remain frozen. The QO data contract checks twenty training rows across two epochs (26/24 augmented examples), deterministic construction and removal of only the input section. These are engineering checks, not training quality results.
 
 Detached training-successor, posttrain-inference and ordered control-report services are active, with actual command identities verified. Chip 0 follows shared-K2 inference with QO training/inference, then PT seed 3; chip 2 follows shared-K2 inference with PT seed 2. The controls have not started training and no running job was interrupted. Their formal eligibility, independent review and final-test admission remain incomplete. PT's B-4 comparison against R0 still requires separate R0-configuration scoring; the ordinary development report does not provide it.
+
+
+### PT R0-configuration scoring queued; final membership checks added
+
+Commit `f253c35` adds a separate K1-PT R0-configuration scoring profile for instruct seeds 2/3. A 28-file closure was copied and byte-verified from the pinned current R0 scoring plan. Its detached successor queue is active on host175; both jobs wait for their own training and ordinary development evaluation to finish and release the retained container. Actual process identity was verified at activation. This is queued engineering scoring, not a completed B-4 result.
+
+The new CPU B-4 reconstruction library checks complete source populations, training identity and the full base-file inventory against both producer specifications. It preserves each model's reported denominator and the original B-1 admissibility rule. A guarded CPU execution consumer and independent verification of the completed R0 baseline still need integration before these diagnostics can become a result of record. Fourteen PT preparation/report tests, thirty-five posttrain tests, sixteen control tests and six campaign-structure tests pass.
+
+The six-member 0.8B campaign validator requires the selected candidate seeds 2/3, one same-base K0, QO seed 2 and PT seeds 2/3. It checks caller-supplied identity structure only; it is not yet wired into final admission and grants no eligibility or test authorization. The latest Astra request again returned only a rules acknowledgment, so independent review remains **NOT_REVIEWED**. No candidate test metrics or confirmed same-base gains are added by this milestone.
+
+PT's fixed-image CPU LoRA construction was also followed by a fresh full-byte comparison: all fourteen base-model files match the pre-run inventory. Model-side NPU inspection remains globally limited to approximately once per ten minutes; background dispatch is independent.
