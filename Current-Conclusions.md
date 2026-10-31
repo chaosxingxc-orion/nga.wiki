@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 19:44 UTC, both 0.8B K1 inference/CPU reports completed and fresh K0 automatically started; routine runtime snapshot at 19:39 UTC. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
+Updated: 2026-10-31 19:48 UTC, both completed 0.8B K1 reports rebuilt from their source data by the main session’s CPU verification process and development decision lines evaluated; routine runtime snapshot at 19:39 UTC. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
 
 ## Current position
 
@@ -285,3 +285,22 @@ A bounded CPU recomputation of seed-3 openjev-synth ordinal primary distinguishe
 All rows use frozen tau=0.95. Three version fits choose the larger tau on a zero-utility plateau; the question-level fallback instead has a uniquely best, still negative utility of −10. Utility is +1 correct, −1 wrong, 0 abstain. T1 argmax paired flip is 76.698%; thresholded flip is 0.741%, heavily affected by abstention and not evidence of useful stability. No threshold was changed.
 
 Checks bound frozen code inventory, data/readout hashes and exact populations, independently recompute ordinal decisions, and reproduce the cell denominators and utility-grid choices. This is a limited selection-cell diagnosis, not whole-report independent reproduction, a test result or a training-gain claim. Latest direct Astra review again produced only a guideline acknowledgement and remains NOT_REVIEWED. Detailed evidence stays local.
+
+### Source-reverified development lines and stage-1 reference
+
+At 19:47:28 UTC the additional CPU verification completed with exit 0: both saved selection reports exactly equal their reconstructions after weight, row-provenance and population verification. The two-seed means are 82.911% on decision-v7/dev and 64.101% on transfer-v4/dev. These engineering results numerically clear the pre-registered K-align line (80% and 60%); our measurements are fp32, while reference stage-1 measurement precision is unknown. They also clear the numeric K-floor line: every seed exceeds both constant and question-only controls by at least 5pp on both suites; the smallest observed margin is 21.646pp. This does not establish formal eligibility, adoption, K0 gain or independent Astra acceptance.
+
+| Development accuracy, differing readout/training protocols | decision-v7 (n=1,264) | transfer-v4 (n=656) |
+| --- | ---: | ---: |
+| Our K1 seeds 2/3 mean | 82.911% | 64.101% |
+| Kev stage-1 seed 0 | 81.725% | 62.195% |
+| Kev stage-1 seed 1 | 81.962% | 63.415% |
+| Kev stage-1 seed 2 | 82.911% | 64.329% |
+
+Reference artifacts were matched byte-for-byte to committed files at Kev revision `2074cc44256200bb37540103fa4572901faa10f3`: [seed 0](https://github.com/jaredpalmer/kev/blob/2074cc44256200bb37540103fa4572901faa10f3/runs/q35-08b/00-trial-0/result.json), [seed 1](https://github.com/jaredpalmer/kev/blob/2074cc44256200bb37540103fa4572901faa10f3/runs/q35-08b/01-trial-1/result.json), [seed 2](https://github.com/jaredpalmer/kev/blob/2074cc44256200bb37540103fa4572901faa10f3/runs/q35-08b/02-trial-2/result.json). All three declare `test_evaluated=false`. Exact source values are retained locally; registered rounded constants are unchanged.
+
+Declared differences remain: label-continuation readout versus Kev pointer head, different prompt format, question rather than record training/weighting and shuffling, full-vocabulary K1 loss, and a frozen existing LM head. These development references cannot replace released-model test scores or a same-base K0 gain comparison.
+
+Seed-2 ordinal CPU diagnosis confirms the same failure pattern: original/base argmax is 392/1,080, while both operator floors entirely abstain; all T1 variants abstain on 4,319/4,320 rows, with the lone random-name decision wrong, and T2 abstains on 3,240/3,240. Thus the seed-3 observation is not isolated, but training causality and change versus K0 remain unmeasured.
+
+Dated audit correction: the first additional verification selected the inference closure and was rejected by the report-half guard; its corrected successor uses the CPU queue-pinned selection closure and completed successfully. Neither saved report was changed. This is source reconstruction by the main session’s CPU process, not independent Astra acceptance.
