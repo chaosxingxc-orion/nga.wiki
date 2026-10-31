@@ -1,12 +1,12 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 17:47 UTC, both shared-K2 seeds completed and automatically entered inference. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
+Updated: 2026-10-31 19:31 UTC, first complete real inference/CPU report and automatic 4B training handoff verified. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
 
 ## Current position
 
 D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. The two 0.8B K1 engineering runs completed all 3,116 steps with exit 0; their real-model development/calibration inference containers have started. Both 2B K1 seeds have also completed and entered inference; both shared-K2 seeds have now also completed 3,116 steps with exit 0 and entered inference. Two row-K2 training runs remain active on host 175. No new candidate test score or training-quality gain is established.
 
-Post-training inference, fresh model-only K0 rescoring and independent CPU reporting queues are deployed and their actual PID/command identities have been checked. The 0.8B K1 jobs have advanced to real scoring; K0 and CPU comparisons still wait for their dependencies. The full training→completed scoring→comparison chain remains unobserved. Candidate test stays locked. Valid independent Astra acceptance is still absent.
+Post-training inference, fresh model-only K0 rescoring and independent CPU reporting queues are deployed and their actual PID/command identities have been checked. The 0.8B K1 jobs have advanced to real scoring; K0 and CPU comparisons still wait for their dependencies. The first full training→completed scoring→CPU report chain is now observed for 0.8B K1 seed 3. Same-base comparison still awaits fresh K0 and the other seed. Candidate test stays locked. Valid independent Astra acceptance is still absent.
 
 ## Dimension 1 — how Jev-class gains are obtained
 
@@ -156,7 +156,7 @@ Eight resident NPU processes meet occupancy coverage, but sustained compute satu
 
 ### Asynchronous execution: deployed versus demonstrated
 
-The first-wave queue has six running candidate Track K/T scoring jobs (four K1 and two shared-K2) and two row-K2 jobs waiting for training. Fresh 0.8B/2B K0 scoring waits for the corresponding seed-2 inference to exit and release its chip. Full 4B dual-seed training, its inference, fresh 4B K0 and CPU comparison are queued but not started. 9B has completed its 100-step probe; its full dual-seed training→inference→K0 chain is queued behind 4B dependencies, not started.
+The first-wave queue has six running candidate Track K/T scoring jobs (four K1 and two shared-K2) and two row-K2 jobs waiting for training. Fresh 0.8B/2B K0 scoring waits for the corresponding seed-2 inference to exit and release its chip. 4B seed-2 full training has automatically started on chip 4 after 0.8B seed-3 inference; seed 3 and subsequent inference/K0/comparison remain queued. 9B has completed its 100-step probe; its full dual-seed training→inference→K0 chain is queued behind 4B dependencies, not started.
 
 The current v10 CPU queue has seventeen reports, eight comparisons and one fresh-K0 precheck task in one serial lane, skipping unready work. Its live process identity and all NPU successor identities were checked. NPU successors do not wait for unrelated CPU analysis. Probe-to-training and full-training-to-inference handoffs have executed; completed real-inference→CPU-comparison remains unobserved.
 
@@ -260,3 +260,16 @@ Dated correction (2026-10-31): an actual engineering subagent review found that 
 An actual engineering review identified a nonfinite-value admission gap: the R3 reference gradient could enlarge the tolerance without being checked for finiteness. Generation 2 rejects nonfinite values in all five gradient/loss runs and derived tolerances, handles a zero noise floor without division, and binds successful-stage reuse to the command and frozen input identity. Both numerical and throughput stages now explicitly disable HF32. Seven CPU regression tests passed (`2dcaed4`), including nonfinite/overflow and wrong-identity counterexamples. Original samples and thresholds remain unchanged; numerical dropout/chunk settings still differ from throughput settings, so this is not full trajectory equivalence.
 
 The replacement fast_ref successor and downstream prefix dependency were activated after verifying that the old controllers had not launched their experiments; current training/inference was not interrupted. The new probe remains queued after the fresh 2B K0 evaluation. No new NPU numerical result, task gain or independent Astra acceptance is claimed.
+
+### First complete real inference and CPU report (2026-10-31 19:31 UTC)
+
+Qwen3.5-0.8B K1 seed 3 completed development/calibration inference at 19:26:46 UTC with terminal and retained-container exit 0. Guarded chip-4 release was verified. CPU v10 automatically produced its selection report with exit 0, validating 32 files and 148,542 source-stamped records. The 4B seed-2 full-training successor is now an actual running container; CPU analysis and NPU succession remained asynchronous. The current wave has three training and five inference jobs.
+
+| Single-seed development observation | Questions | Kev-rule accuracy | R0-rule accuracy | Ties |
+| --- | ---: | ---: | ---: | ---: |
+| decision-v7/dev | 1,264 | 82.753% | 82.753% | 0 |
+| transfer-v4/dev | 656 | 64.939% | 64.939% | 0 |
+
+These are development observations, not candidate test scores or training gains. Fresh same-base K0, the other seed, paired comparison and independent Astra acceptance remain incomplete. Track T selection cells include fail/void states and small populations, requiring cell-level diagnosis; successful report generation does not establish gating success. Candidate tests remain locked.
+
+Measured scoring throughput was 11,680.422 padded tokens/s/chip and 7.316 scored records/s/chip on one chip, with peak reserved memory 6.3848 GiB. The 20,302.575 scoring seconds cover 148,542 records; scored records are not independent questions and this duration excludes some scheduling overhead. Full provenance and completion evidence are retained locally in `first-inference-completion-20261031.json` and the frozen run report.
