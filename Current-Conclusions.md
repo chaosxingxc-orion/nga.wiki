@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 14:18 UTC CPU verification milestone; training progress tables retain their explicitly older timestamps. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
+Updated: 2026-10-31 CPU v8 deployment milestone (NPU observation remains 14:17 UTC); training progress tables retain their explicitly older timestamps. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
 
 ## Current position
 
@@ -167,7 +167,7 @@ Interface checks cover 11 Track K groups, 1,920 dev questions and 46,342 Track T
 | Prerequisite | Current evidence | Consequence |
 | --- | --- | --- |
 | Fresh same-base K0 | Queued, no current real-model report | Historical 146,246/146,246 rows lack current stamps; diagnostic dev 58.3861% (n=1,264) / 60.5183% (n=656) remains inadmissible as current baseline |
-| Distinct R0 gating | Guarded full-population scoring is queued after restart v2 on chip 1; the separate CPU report is in queue v7 | No real R0 score/report yet; frozen verifier source resolution is being integrated into successor CPU queue v8 |
+| Distinct R0 gating | Guarded full-population scoring is queued after restart v2 on chip 1; the separate CPU report is in queue v8 | No real R0 score/report yet; CPU v8 now resolves pinned frozen sources; real R0 execution remains pending |
 | Independent exact-plan acceptance | Prior Astra attempts returned acknowledgements, not artifact reviews | No valid PASS; current engineering runs cannot be retroactively promoted to formal runs |
 | Current-config restart | Trained-state step-2,200 source frozen; generation-2 bounded 20-step continuous versus 10+10 restart with controls queued after 0.8B K0 | CPU contract checks passed; NPU trajectory evidence absent |
 | Current fast_ref optimization | Numerical loss/gradient contract then paired 45-step probes queued after 2B K0 | No current numerical or throughput result; probe config differs from full K1 |
@@ -218,3 +218,9 @@ The second CPU contract completed with exit 0 using the actual provenance and fu
 Formal preparation must regenerate the K0-dependent prechecks against the new source-verified K0 outputs. The old formal-v2 argmax checks reference historical unstamped K0 rows and establish only internal argmax consistency. Their PASS cannot establish a valid current baseline or authorize formal execution. Engineering runs keep their original scope.
 
 One batched inspection at 14:17 UTC confirmed six training and two inference containers running, with no failure/stall flag in the 14:15 watchdog digest. Inference chip 1/4 AICore window means were 90.1%/90.5%; training chip 0/2/3/5/6/7 means were 36.3%/38.9%/67.3%/66.7%/44.3%/48.1%. Active work on all chips is confirmed, sustained full utilization is not. Model inspections now prefer explicit events or an approximately ten-minute shared interval; script-only scheduling remains automatic. No new candidate test score or training gain is reported.
+
+### Frozen-verifier repair deployed — 2026-10-31
+
+CPU queue v8 is deployed and its live PID/command verified. It preserves all fourteen reports and seven comparisons. The old controller was replaced only after identity checking, stopping scheduling and confirming no workers, children or launch intents. New consumer closures bind the external R0 execution identity, verify the frozen scoring sources, and validate the in-memory report before publishing it. The actual R0 execution package passes frozen-code verification. Sixty-five targeted tests pass; source commit `df999e8`. NPU scoring code and mathematical protocols were unchanged. The queue currently waits for fourteen inference inputs and seven report dependencies.
+
+Two direct Astra review replies again contained guideline acknowledgements only, so neither code review nor formal independent acceptance is claimed. The full-population synthetic contract remains consumer evidence only. No genuine completed R0 report, candidate test result or measured training gain is added by this deployment.
