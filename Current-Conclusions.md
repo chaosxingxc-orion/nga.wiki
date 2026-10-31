@@ -5,7 +5,7 @@ Authority: this file is the current remote collaboration entry. Detailed run pro
 
 ## Current position
 
-D1 reference reporting is closed for the registered test matrix: 36 of 38 model-by-dataset combinations have results; Open-Jev-2B×JEVal and Open-Jev-9B×JEVal remain `blocked/null`. Test metrics are preserved by task formula, temperature, hard/soft target and effective denominator. Six sustained Qwen3.5-0.8B engineering training runs are executing on host 175: K1 on chips 1/4, row-based K2 on 6/7, and shared-prompt K2 on 0/2, each with seeds 2/3 and 3,116 planned steps. At the 11:55 UTC watchdog snapshot, K1 had reached 820/840 steps; row-based K2 25/16; shared-prompt K2 36/5. These are cached heartbeat observations, not synchronized throughput windows. These are user-authorized engineering runs; formal scientific acceptance and candidate test evaluation remain pending. The earlier 45-step engineering run completed; its corrected total-work throughput is 844.079 tokens/s/chip.
+D1 reference reporting is closed for the registered test matrix: 36 of 38 model-by-dataset combinations have results; Open-Jev-2B×JEVal and Open-Jev-9B×JEVal remain `blocked/null`. Test metrics are preserved by task formula, temperature, hard/soft target and effective denominator. Six sustained Qwen3.5-0.8B engineering training runs are executing on host 175: K1 on chips 1/4, row-based K2 on 6/7, and shared-prompt K2 on 0/2, each with seeds 2/3 and 3,116 planned steps. At the 12:00 UTC structured-record snapshot, K1 had reached 968/997 steps; row-based K2 35/25; shared-prompt K2 100/61. All six checks found contiguous steps and finite measured losses/gradient norms. These are progress observations, not task-quality evidence or synchronized throughput comparisons. These are user-authorized engineering runs; formal scientific acceptance and candidate test evaluation remain pending. The earlier 45-step engineering run completed; its corrected total-work throughput is 844.079 tokens/s/chip.
 
 The engineering constraints are fixed: NPU work consumes a per-chip FIFO queue; CPU scoring, independent checks, baseline locking, Astra review and report refresh run asynchronously in an ordered lane. The controller has regression tests, but a production queue and ready manifest are not deployed, so current continuous NPU saturation must not be claimed.
 
@@ -197,6 +197,16 @@ All four current-code reference-kernel shared-K2 tests completed with exit 0. On
 Fresh 3,116-step shared-K2 engineering candidates, seeds 2 and 3, now run on chips 0 and 2 with code matching those tests. It is a distinct training variant from the row-based K2 runs; probe weights were not reused. The full shared candidate pins the numerical-contract evidence. The second shared seed has started and emitted progress. Neither seed has completed; formal two-seed eligibility remains pending. Chip 2 was reclaimed only after evidence-pinned validation of the successful exited legacy container and guarded ownership transition.
 
 Evaluation preparation now includes all 11 Track K dev/calibration readout groups: clean, applicable option variants, question-only and empty-input. A new target-image CPU mock contract produced all 11 groups with exit 0. Detached preparation watchers cover all six full training runs and stamp implementation identity; row/shared outputs must never be pooled as seeds of one candidate. Track T selection-half/report-half handling remains a separate open evaluation task, and only the selection half may inform choices.
+
+### Current execution gaps and next decisions (2026-10-31 12:00 UTC)
+
+A new engineering post-training launcher has six passing contract tests; the preparation service has two. It fixes Track K scoring to 11 dev/calibration groups, freezes dependencies and uses guarded claim/release with retained containers. It is **not deployed** and the preparation watchers do not yet call it automatically; actual NPU scoring remains unverified. Track T and full selection reporting are separate remaining work.
+
+The selection consumer now distinguishes seed-independent training recipes and rejects mixed row/shared K2 seed pairs. Its 29 evidence tests pass; actual K1 and shared-K2 seed-2/3 manifests each produce matching within-variant identities. This source change has not yet replaced the deployed frozen evaluator.
+
+Chips 3/5 remain historically allocated. Read-only reconciliation found successful exited inference containers and two never-started `created` duplicates blocking resource reclamation. Evidence archival, precise duplicate cleanup and guarded reclaim remain pending; no chip is considered available from utilization alone.
+
+Row-based K2 currently processes approximately 0.20 questions/s/chip; a full run could require about 40 more hours. Shared K2 is approximately 1.3–1.5 questions/s/chip, but complete training-trajectory equivalence is unproven. A user preference is pending on retaining full row-based dual-seed runs versus pausing at recoverable checkpoints to increase experiment coverage. Until answered, all six runs continue.
 
 ## Coordination status and next milestone
 
