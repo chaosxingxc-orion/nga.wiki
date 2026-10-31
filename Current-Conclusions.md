@@ -188,6 +188,14 @@ After guarded release, a separate NPU job now runs the four existing reference-k
 
 The first test-job preparation was correctly blocked from launch by an overly broad path guard that matched Python `test_*.py` filenames. A new generation distinguishes unit-test source files from test datasets while preserving data isolation. It has an observed running retained container; historical blocked artifacts remain local.
 
+### Shared K2 numerical contract and full engineering candidate (2026-10-31)
+
+All four current-code reference-kernel shared-K2 tests completed with exit 0. On 15 real questions, fp32 per-option score error was at most 3.8e-5 nats; on the 14 gradient-test questions, loss difference was 3.7e-7, worst per-LoRA gradient relative L2 1.7e-5 and minimum cosine 0.9999998. Wrong-state discrimination differed by 35.57 nats. bf16 loss RMS against fp32 was 0.0585 for shared versus 0.0586 for rows, within the existing tolerance. The dropout test confirmed one prompt mask per question, stable for a fixed seed/step and changing across steps. These bounded tests do not establish equal dropout-on training trajectories, task gains or independent Astra acceptance.
+
+A fresh 3,116-step shared-K2 engineering candidate, seed 2, now runs on chip 0 with code matching those tests. It is a distinct training variant from the row-based K2 runs; probe weights were not reused. The full shared candidate pins the numerical-contract evidence. A second shared seed remains pending, so it is not eligible for the registered two-seed formal comparison.
+
+Evaluation preparation now includes all 11 Track K dev/calibration readout groups: clean, applicable option variants, question-only and empty-input. A new target-image CPU mock contract produced all 11 groups with exit 0. The detached preparation watcher covers five full training runs and stamps implementation identity; row/shared outputs must never be pooled as seeds of one candidate. Track T selection-half/report-half handling remains a separate open evaluation task, and only the selection half may inform choices.
+
 ## Coordination status and next milestone
 
 - **Done:** D1 reference matrix and latest cumulative report; E39 legacy Kev CPU re-audit; bounded E40/E41 Open-Jev engineering diagnostics and guarded release; Q-host CPU contract; R3 three-step training preflight; asynchronous queue CPU regression tests.
