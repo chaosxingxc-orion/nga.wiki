@@ -172,6 +172,14 @@ The reference K2 path repeatedly forwards the prompt for each option and is subs
 
 Chip 0 was reclaimed from the successfully exited legacy Kev-0.8B inference container using pinned terminal/ownership evidence. Shared K2 generation v1 exhausted memory before one complete optimizer step with micro-token budget 12,000 and 96 candidate rows; its container exited and chip was released. Generation v2 is running with the historically measured reference-kernel grouping of 3,000 micro-tokens and 48 candidate rows, bounded to 45 steps. No speedup or numerical-equivalence claim is yet made. Current live engineering slots are 0/1/4/6/7; chips 2/3/5 remain under historical ownership.
 
+### Asynchronous evaluation preparation (2026-10-31)
+
+A detached CPU watcher now waits on the four full K1/K2 engineering training outputs. After a successful terminal and a 3,116-step final manifest, it verifies the adapter files, base-weight hashes, frozen evaluator and non-test data, then writes a dev/calibration evaluation specification. It rejects bounded probes as completed training and refuses changed base weights. Two positive/negative contract tests pass. It does not yet launch inference: resource assignment and execution review remain pending, and full variants/Track T reporting is still required for selection. Candidate test data stays locked.
+
+Shared K2 generation v2 has passed 27 optimizer steps without a finite-value issue. Its first mature engineering window (22 post-warmup steps, 161.551 s) yielded 1.36180 questions/s/chip. The reference path was about 0.25362 questions/s/chip in an eight-step window; these unequal windows are preliminary, not a formal speedup comparison. Shared-path token counts are **logical prompt-plus-option tokens**, counting repeated prompts per option, and must not be described as physically forwarded tokens. The summary tool now labels this distinction and whether a window reaches ten steps/60 s.
+
+A fresh direct Astra conceptual-review request also returned only repository-guideline acknowledgement. No actual findings or exact-artifact verdict were produced; formal acceptance remains unproven.
+
 ## Coordination status and next milestone
 
 - **Done:** D1 reference matrix and latest cumulative report; E39 legacy Kev CPU re-audit; bounded E40/E41 Open-Jev engineering diagnostics and guarded release; Q-host CPU contract; R3 three-step training preflight; asynchronous queue CPU regression tests.
