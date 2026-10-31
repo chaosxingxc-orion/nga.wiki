@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 12:43 UTC status snapshot; subsequent CPU contract findings included. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
+Updated: 2026-10-31 13:23 UTC status snapshot; utilization sampled at 13:23:40 UTC. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
 
 ## Current position
 
@@ -131,18 +131,21 @@ Every RL result uses the same test split, decision-level paired protocol and cos
 
 ## Current engineering results and limitations
 
+All eight full training containers were verified running. Every training terminal is still absent; no full run or subsequent real-model inference has completed. The closest pair, 0.8B K1, is 84.5% / 86.5% complete. These are progress measurements, not task-quality results.
+
 | Training recipe | Chips, seeds 2 / 3 | Completed / 3,116 steps, seeds 2 / 3 | Questions/s/chip, seeds 2 / 3 |
 | --- | --- | --- | --- |
-| Qwen3.5-0.8B K1 LoRA | 1 / 4 | 1,800 / 1,856 | 3.361 / 3.464 |
-| Qwen3.5-0.8B K2 shared prompt | 0 / 2 | 477 / 445 | 1.502 / 1.496 |
-| Qwen3.5-0.8B K2 rows | 6 / 7 | 100 / 76 | 0.241 / 0.200 |
-| Qwen3.5-2B K1 LoRA | 3 / 5 | 597 / 313 | 3.229 / 3.141 |
+| Qwen3.5-0.8B K1 LoRA | 1 / 4 | 2,634 / 2,695 | 3.381 / 3.460 |
+| Qwen3.5-2B K1 LoRA | 3 / 5 | 1,361 / 1,087 | 3.179 / 3.170 |
+| Qwen3.5-0.8B K2 shared prompt | 0 / 2 | 831 / 817 | 1.481 / 1.509 |
+| Qwen3.5-0.8B K2 rows | 6 / 7 | 158 / 140 | 0.240 / 0.225 |
 
-Throughput is total recorded work divided by summed step time after excluding the first five steps, one chip per run; startup and checkpoint overhead are excluded. Structured checks found contiguous steps and finite loss/gradient measurements. Those checks do not establish task quality. Shared-K2 logical tokens count repeated prompt-plus-option work and are not physical forwarded tokens.
+Rates are total recorded work divided by summed step time after excluding five warmup steps, one chip per run; startup/checkpoint overhead is excluded. Structured checks found contiguous steps and finite loss/gradient measurements. Shared-K2 logical tokens repeat prompt work per option and cannot be compared as physical forwarded tokens. Shared/row K2 are distinct recipes, not interchangeable seeds.
 
-All eight chips have active work, but sustained compute saturation is not achieved. One 12:43 watchdog sampling window reports AICore means of approximately 31%/37% for shared K2, 63%/61% for 0.8B K1, 63%/64% for 2B K1, and 46%/50% for row K2. Windows are at most 60 minutes and shorter for newer jobs. These are monitoring samples, not profiler-integrated utilization. CPU waits, data preparation, synchronization and small-operator overhead still require investigation.
+Eight resident NPU processes meet current occupancy coverage, but sustained compute saturation remains unmet. The 60-minute watchdog window (48 samples/chip) reports AICore means of 36.1%–66.3%. This is sampled activity, not profiler-integrated utilization or a controlled recipe comparison. Rough remaining step-time estimates are 20–24 minutes for 0.8B K1, 1.5–1.8 hours for 2B K1, 4.2–4.3 hours for shared K2 and 34–37 hours for row K2; loading, checkpoints and inference are additional.
 
 ### Cumulative completed engineering evidence
+
 
 - The earlier 0.8B K1 45-step probe measured 844.079 tokens/s/chip and 2.96681 questions/s/chip after five warmup steps, with 6.66211 GiB reserved memory. This uses total-work/total-time, correcting the earlier arithmetic average of rates.
 - 2B, 4B and 9B 100-step probes completed with exit 0. Their 95-step post-warmup measurements are respectively 306.234 / 596.810 / 677.314 seconds, 828.098 / 446.090 / 393.069 tokens/s/chip and 3.10220 / 1.59180 / 1.40260 questions/s/chip. These are configuration-specific engineering measurements.
@@ -151,50 +154,37 @@ All eight chips have active work, but sustained compute saturation is not achiev
 - Shared K2 completed a 45-step probe; its 40 post-warmup steps took 278.910 seconds, 1.43415 questions/s/chip. Matched seed-2 steps 6–16 cover 110 questions in each implementation: rows 477.011 seconds versus shared 69.841 seconds, a 6.830× local timing ratio. Grouping, dropout correlations and trainer versions differ; this is not trajectory equivalence or task gain.
 - Four shared-K2 numerical contract tests completed: fp32 score error at most 3.8e-5 nats; loss difference 3.7e-7; worst gradient relative L2 1.7e-5 and minimum cosine 0.9999998; wrong-state discrimination 35.57 nats; bf16 loss RMS 0.0585 shared versus 0.0586 rows. Dropout-mask behavior met the bounded contract. Row/shared K2 remain distinct recipes and cannot pool seeds.
 
-### Evaluation and asynchronous execution
+### Asynchronous execution: deployed versus demonstrated
 
-The eight-job post-training queue freezes 15 data dependencies and 27 Python modules for Track K/T raw scoring, with float32/rightpad/HF32-off, no test partitions and no report-half metrics. A limited target-image mock produced all 11 Track K and 21 Track T files in one producer manifest and exited 0. It is not real-model scoring.
+The first-wave queue has eight candidate Track K/T scoring jobs waiting for training. Fresh 0.8B/2B K0 scoring waits for the corresponding seed-2 inference to exit and release its chip. Full 4B dual-seed training, its inference, fresh 4B K0 and CPU comparison are queued but not started. 9B has completed its 100-step probe only.
 
-Fresh 0.8B/2B K0 model-only rescoring follows the exact successful terminal/container/release of the corresponding K1 seed-2 inference. Historical K0 is inadmissible under the present provenance contract: all 146,246/146,246 readout rows lack the current model stamp. No stamps were backfilled. Diagnostic-only historical dev accuracy is 58.3861% on decision (n=1,264) and 60.5183% on transfer (n=656); these are not accepted baseline results.
+The current CPU queue has thirteen reports and five recipe comparisons in one serial lane, skipping unready work. Its live process identity and all NPU successor identities were checked. NPU successors do not wait for unrelated CPU analysis. Some probe-to-training handoffs have executed; the complete full-training→real-inference→CPU-comparison chain remains unobserved.
 
-The current v5 CPU analysis queue contains thirteen report jobs and five dependent comparison jobs in one serial CPU lane. It skips unready jobs, processes ready work independently of NPU successors, and verifies model/data/population identities. The controller runs in a persistent CephFS Python environment with NumPy; its actual PID/command and its waiting states were checked. Twelve queue tests pass, including dependency terminal/hash checks and shared-lane serialization. A real-data contract check completed with exit 0 using synthetic scores: 11 Track K groups, 1,920 dev questions and 46,342 Track T records per role. Real metric code executed without Kev-test reads or report-half metric output. Model provenance was mocked, so this validates interfaces only.
+Interface checks cover 11 Track K groups, 1,920 dev questions and 46,342 Track T records per role with synthetic scores. They passed without candidate-test reads or report-half metric output, but mocked provenance does not establish model results. Fixes for retry-terminal handling, selection-half aggregation, frozen-code bytecode contamination and size-specific K-align applicability passed targeted checks. Historical measurements retain their original definitions: builder hashes exclude JSON-line LF; closure hashes cover raw bytes. No baseline provenance was backfilled.
 
-A bounded review reproduced a CPU retry defect: an old failed inference terminal can be treated as final while a newer supervisor attempt is active, causing premature CPU queue completion. The correction is now deployed in CPU controller generation v2 after 10 targeted tests passed. It validates prior/current attempt terminals and release identities, waits for newer attempts, and continues observing failed inference for subsequent retries. The previous controller was superseded only after verifying no report worker had started; the new PID/command identity and ten waiting jobs were checked. All inference jobs in this wave still wait for training, so the affected retry path has not occurred in this wave. A frozen development-comparison consumer is implemented with five passing tests. It rebuilds saved reports from provenance-verified readouts, rejects mixed recipes/duplicate seeds/foreign base checkpoints/changed metrics/report-half leakage, and reuses the registered paired-bootstrap and K-floor mathematics. K0 remains a single checkpoint, never a fabricated two-seed arm. Missing R0 gating or formal eligibility stays explicit; no FINAL or winner is emitted. Its frozen imports and NumPy computation were verified. Automatic comparison scheduling is deployed: separate 0.8B K1, 2B K1, shared-K2 and row-K2 comparisons wait for their own two candidate reports and same-base K0; K2 comparisons also wait for the actual K1 seed pair. They require successful CPU report terminals and unchanged output hashes. Prompt format/version, input mode, dtype and metric-reading definitions must also match. Real-model inputs remain pending.
+### Evidence still required before formal conclusions
 
-Track T builder hashes intentionally exclude each JSON line's LF; all seven task files match the builder hashes/counts. Validators now follow that definition, while execution closures retain raw-byte hashes. Threshold fitting retains its registered training view, while selection aggregation excludes report-half groups; numerical regression checks preserve fitted thresholds and selection metrics. Original data and normative manifests were not rewritten.
+| Prerequisite | Current evidence | Consequence |
+| --- | --- | --- |
+| Fresh same-base K0 | Queued, no current real-model report | Historical 146,246/146,246 rows lack current stamps; diagnostic dev 58.3861% (n=1,264) / 60.5183% (n=656) remains inadmissible as current baseline |
+| Distinct R0 gating | Existing fp32 directory has plans/rate analysis only; no full instruct readouts or successful terminal | Fresh K0 cannot discharge this requirement; a real R0 execution still needs preparation |
+| Independent exact-plan acceptance | Prior Astra attempts returned acknowledgements, not artifact reviews | No valid PASS; current engineering runs cannot be retroactively promoted to formal runs |
+| Current-config restart | Trained-state step-2,200 source frozen; bounded 20-step continuous versus 10+10 restart with controls queued after 0.8B K0 | CPU contract checks passed; NPU trajectory evidence absent |
+| Current fast_ref optimization | Numerical loss/gradient contract then paired 45-step probes queued after 2B K0 | No current numerical or throughput result; probe config differs from full K1 |
+| Three-day automatic archive | Script exists; management-host user timer list empty; crontab inspection unavailable | Continuous automation unverified; protect active dependencies before deployment |
 
-### Acceptance, decision and next milestones
+K-align applies to registered 0.8B K1 only. Larger sizes retain actual same-base development deltas without importing the 0.8B decision line. Development comparisons remain diagnostic until the applicable gates and formal eligibility are complete; no FINAL or winner exists.
 
-Direct Astra attempts have returned acknowledgements rather than artifact reviews; none counts as PASS. Formal launch requires exact-plan independent acceptance in advance. Current engineering runs cannot be silently promoted retroactively; formal eligibility and any required rerun remain to be resolved under the registered protocol. No other agent or mock test substitutes for Astra acceptance.
+### Pending user decision and next milestones
 
-The pending user preference is whether to retain both slow row-K2 full runs or pause at verified recoverable checkpoints and reassign their chips to ready baseline/scale work. At current rates, row K2 has roughly 35–42 hours of step work remaining, excluding overhead and variability. The recommendation is checkpointed pause to improve experiment throughput. Until a reply, both continue; other authorized work proceeds independently.
+The one pending experiment-scope choice is whether to continue both row-K2 runs or pause only after verified recovery and ready successors. At current rates each still needs roughly 34–37 hours. Checkpointed pause is recommended for experiment throughput, at the cost of deferring the original row-K2 dual-seed evidence. Until a decision, both continue. Shared K2 cannot substitute for that missing evidence.
 
-Next milestones: observe the first training→real inference handoff; obtain fresh K0 and valid development comparisons; resolve independent acceptance and recovery equivalence; lock the eligible candidate and then evaluate the same test sets. Fresh 4B full dual-seed training is now queued after the exact prior inference releases on chips 4/5. Its own combined post-training inference, fresh 4B K0 after seed-2 inference, CPU reports and comparison are also queued. These services have verified process identities; no 4B full training has started yet. 9B full training, business-gap datasets and RL remain later work.
+1. Keep current NPU work and ready successors active; prepare the distinct R0 execution and an effective independent review in parallel.
+2. Observe the first full-training→real-scoring→CPU-report handoff and obtain fresh same-base K0.
+3. Complete both seeds, gating and formal eligibility; freeze an eligible candidate or report failure/missing evidence. Any required formal rerun uses a separately frozen, pre-reviewed plan.
+4. Evaluate the frozen candidate and K0 on the same test sets, independently recompute paired outcomes, and publish gains or negative results.
+5. Continue ready scale/efficiency jobs asynchronously; then build frozen business-gap tasks and direct-readout baselines before learning-method and RL claims.
 
-The public-task gain criterion remains ≥+1.0 percentage point over same-base K0 on at least one primary test suite, no more than −1.0 point on the other, paired 90% bootstrap intervals on both, and all seed/provenance/independent-scoring/test-ticket acceptance conditions. It is not a business KPI. Negative results remain reportable.
+The public-task gain criterion remains ≥+1.0 percentage point over same-base K0 on at least one primary test suite, no more than −1.0 point on the other, paired 90% bootstrap intervals on both, and all seed/provenance/independent-scoring/test-ticket acceptance conditions. It is not a business KPI. Negative results remain reportable. Candidate test stays locked until selection and eligibility are complete.
 
-Remote readers should use this cumulative page. Detailed status and superseded narratives remain local; process records follow the three-day archival policy. The archive script exists, but continuous timer coverage was not verified in this status check.
-
-### Closure hygiene and queued 4B milestone
-
-A 4B K0 preparation check exposed generated Python bytecode inside frozen evaluator code directories. Strict closure inventory correctly refused the extra files. Thirty generated `.pyc` files were archived with hashes; every pinned source hash remained unchanged. CPU report imports now disable bytecode writes. Frozen-import validation produces no bytecode, six report tests pass, and the existing 0.8B/2B K0 execution specifications reverify successfully. CPU controller v4 carries this fix and the 4B dependencies; prior waiting controllers were superseded only after proving no worker had started.
-
-The 4B engineering queue pins the successful prior 100-step probe and fresh seeds 2/3, each targeting 3,116 steps. Training follows the successful-release evidence chain through retained containers and guarded allocation; CPU analysis is not a dependency. Eight successor tests pass, including canonical training-plan identity and refusal of formal plans through the engineering successor path. A detached 4B watchdog is deployed ahead of launch. Independent Astra acceptance and same-test quality gains remain absent.
-
-### Current-configuration restart check queued
-
-The running 0.8B K1 seed-2 step-2,200 checkpoint has been copied and content-hashed before normal checkpoint rotation. A new bounded restart contract retains the exact current trainer and recipe (gradient checkpointing, micro_tokens=12,000, full 3,116-step schedule). Three uninterrupted 20-step replicas establish pairwise loss/adapter floors; a 10+10-step split run must remain within 1.5× the measured floors plus fixed numerical slack. Zeroed optimizer moments and skipped optimizer updates must each be rejected by at least one bound. Deterministic counters and scheduler state are also checked. The limits and controls were frozen before execution.
-
-The detached successor waits for fresh 0.8B K0's exact retained-container exit and guarded release on chip 1; its process identity was verified and a watchdog is running. No NPU contract result exists yet. Two CPU contract tests validate the decision rule and preservation of the full schedule; they do not establish resume equivalence. Successful execution would establish only the tested 20-step restart from this trained state, not arbitrary-horizon equivalence. A further direct Astra follow-up again returned guidelines without artifact review, so independent acceptance remains missing.
-
-### Performance verification queued after 2B K0
-
-A current-code fast-reference engineering probe is queued on chip 3 after the fresh 2B K0 inference's exact exit/release. It first runs the existing real-model loss/LoRA-gradient contract against reference, rebatching noise and fp32 gold with unchanged thresholds. Only a successful contract permits the paired fresh seed-2 ref/fast_ref 45-step throughput probes (same micro_tokens=3,000, full 3,116-step schedule, no gradient checkpointing). Reports exclude five warmup steps and require at least 40 steps/60 measured seconds; finite measurements and per-chip work/time/memory are retained. This probe recipe is distinct from current full K1 and cannot establish its whole-trajectory equivalence.
-
-The successor service identity is verified and a detached watchdog is deployed. No numerical or throughput result exists yet. Two real-subprocess control tests pass: failed contracts stop the sequence, successful stages are retained, and ambiguous launch intent cannot duplicate execution. Current training snapshots remain unchanged.
-
-### Decision-line scope and remaining R0 prerequisite
-
-K-align is registered for K1 at 0.8B only. The comparison consumer now marks it not applicable for larger sizes, while retaining their actual development metrics and paired K0 deltas. Six comparison tests pass; CPU controller v5 carries the fix and was verified live before any report worker started. A central detached inference watchdog now covers candidate and K0 inference roots.
-
-The existing `r0_rescore_fp32` directory contains plans/rate analysis only: no instruct readouts, report or successful R0RESCORE_COMPLETE marker. Fresh same-base K0 does not discharge this distinct R0 gating prerequisite. Arm adoption diagnostics remain blocked without verified R0 gating. A target-image CPU subprocess confirmed that the restart contract's no-update control is compatible with the actual OneCycleLR optimizer wrapping; this is an instrumentation check, not NPU recovery evidence.
+This page consolidates the current state and cumulative validated conclusions. Detailed Chinese explanation, process evidence and superseded progress snapshots remain local/CephFS; historical values keep their timestamps and protocols. Archiving a pre-registration does not revoke it.
