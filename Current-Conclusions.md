@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:33 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:31 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 20:35 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:31 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
@@ -359,4 +359,10 @@ The producer remains synthetic, and calibration/operator plus other secondary me
 
 Commit `28e8ddb` adds a CPU consumer that reconstructs every final Track K numerical field from stored readouts, including calibration fit, ties/near-ties, degenerate controls, permutation, NOTA and operator metrics. It checks dataset hashes against both the task manifest and producer header. Four tests compare it field by field with the original producer's Track K function on synthetic populations and reject altered secondary/calibration/control fields and unverified extra metrics. All 43 related CPU tests passed.
 
-This is a separate reconstruction path sharing the frozen metric formulas, not an independently implemented formula reproduction. The new consumer still needs mandatory integration into both initial and recovery publication verification; it is not yet a complete release gate. At 20:31 UTC the bounded runtime check still found three training and five inference jobs, with no failed/stalled runs reported and fresh K0 inference ongoing. No new candidate test or paired-gain result exists.
+This is a separate reconstruction path sharing the frozen metric formulas, not an independently implemented formula reproduction. The update below makes reconstruction mandatory in both initial and recovery publication verification. The complete final-launch release gate remains unfinished. At 20:31 UTC the bounded runtime check still found three training and five inference jobs, with no failed/stalled runs reported and fresh K0 inference ongoing. No new candidate test or paired-gain result exists.
+
+### Full reconstruction required before publication
+
+Commit `0200faf` makes full Track K reconstruction mandatory after source verification on both initial publication and recovery. Three additional integration tests combine reports from the original Track K producer function, original source verification, full reconstruction and the real transaction/log code, all with temporary synthetic data. A wrong second-suite secondary metric prevents either completion entry; a self-consistently rehashed but wrong calibration report is still rejected on recovery. Valid partial-publication recovery scores once. All 46 relevant CPU tests passed.
+
+Prepared generation 3 remains non-deployable pending the complete pinned code closure, an exact-plan launcher that hashes full base weights, real-scorer interruption/resume checks, formal eligibility and actual independent review. No new candidate test results or training-gain claims are established.
