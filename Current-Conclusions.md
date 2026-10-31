@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:21 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:20 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 20:24 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:20 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
@@ -336,3 +336,9 @@ Commit `beb0eee` adds the original seven-column TEST-READS.log format to the rec
 Real scoring integration remains incomplete. The final entry must retain calibration fitting and operator secondary metrics; a test-only shortcut would omit them. Recovery also needs an explicitly verified same-owner evidence-validation path after a suite has already been logged, because ordinary test authorization then refuses another ticket. No candidate test scoring, FINAL issuance or independent review acceptance is implied by these component tests.
 
 Model-side routine inspection is limited to one shared check per approximately ten minutes across agents, with targeted checks for explicit completion/failure/idle events. Background dispatch and CPU analysis remain independent of model polling; unchanged progress is not repeatedly reported.
+
+### Deferred final-evaluator source prepared
+
+Commit `6bac4c8` prepares a separate evaluator from the exact frozen source. The numerical Track K functions remain unchanged, including calibration fitting and operator secondary metrics. Ordinary test execution is refused; the explicit entry requires both live reservations and matching output, FINAL and model identities, then obtains tickets through the existing authorizer. It returns the full unpublished report for transaction handling instead of writing completion logs early. Six CPU checks passed using generated control-flow code and synthetic producer/model dependencies.
+
+The prepared source is explicitly not deployable yet: live-lease transaction wiring, recovery-only evidence verification, the full pinned closure and final launcher, and independent review remain outstanding. Existing experiments were not changed; no real candidate test access occurred.
