@@ -140,7 +140,7 @@ Engineering generation `engineering_k1_08b_20261031_v2` runs seeds 2/3 on chips 
 
 The first launch generation failed before claiming a chip because Docker's lowercase “no such object” response was misclassified. The next generation fixes this and has six passing launcher tests. Existing resource-adapter tests number six. CPU data/augmentation/dev checks remain passing. Actual Astra artifact review is still missing: direct reviewer agents returned acknowledgements without a verdict. Engineering execution proceeds under the user's explicit instruction; it is not labeled independent acceptance and does not promote results to a formal baseline.
 
-Continuous whole-host saturation is **not achieved**. Four chips now execute engineering work: 1/4 run the two 0.8B seeds and 6/7 run bounded 2B/4B probes. Chips 0/2/3/5 remain assigned to historical work. Reclaim requires actual retained-container exit and guarded ownership transition. The general FIFO controller is tested but its production adapters/ready manifest are still pending. No test metrics or training gains are claimed for these new runs.
+Continuous whole-host saturation is **not achieved**. Four chips now execute engineering work: 1/4 run the two 0.8B seeds and 6 runs K2 seed 2 after the completed 2B probe, and 7 runs the bounded 4B probe. Chips 0/2/3/5 remain assigned to historical work. Reclaim requires actual retained-container exit and guarded ownership transition. The general FIFO controller is tested but its production adapters/ready manifest are still pending. No test metrics or training gains are claimed for these new runs.
 
 ### Evaluation preparation and next-generation fixes (2026-10-31)
 
@@ -155,6 +155,14 @@ Both 0.8B seeds wrote step-200 checkpoints. A CPU check loaded each with `weight
 Chips 6/7 were reclaimed through an evidence-pinned legacy adapter after verifying successful durable terminal markers, exact retained exited containers, device bindings, unchanged ownership entries and absence of other nonterminal device holders. No historical claim receipt was fabricated. Nine resource-adapter tests and six launcher tests pass.
 
 Qwen3.5-2B (seed 2, chip 6) and 4B (seed 3, chip 7) engineering probes are running, each bounded to **100 optimizer steps on the 3,116-step learning-rate schedule**. Watchdog progress still shows the schedule denominator 3,116; it is not the probe's stopping bound. Both have emitted training steps. Measured LoRA pair counts are 186 for 2B and 248 for 4B. Their purpose is memory/throughput/checkpoint characterization, not a task-quality gain claim. Running code snapshots remain frozen; follow-up jobs and production FIFO integration are still pending.
+
+### First automatic engineering handoff (2026-10-31)
+
+The 2B probe completed all 100 requested optimizer steps with exit 0 and guarded release. Across 95 post-warmup steps, total work divided by summed step time is **828.098 tokens/s/chip**, **3.10220 questions/s/chip**, on one chip; measured step time is 306.234 s. This excludes model loading and checkpoint I/O. The structured-record check found contiguous steps and finite losses/gradient norms; this is not a task-quality verdict.
+
+A detached, finite engineering controller now waits for each predecessor's terminal, exact retained container and release evidence before handing the chip to the next frozen plan. **The chip-6 handoff was observed end to end:** 2B exited/released, then the controller launched 0.8B K2 seed 2. The chip-7 K2 seed-3 task waits for the ongoing 4B probe. CPU analysis is outside this handoff and does not gate it. K2 uses the option-restricted loss, the same 0.8B base/data and 3,116-step schedule; formal acceptance/test remain locked.
+
+This is a deployed two-entry engineering handoff, not completion of the general ordered-CPU/FIFO scheduler. Two handoff tests, two structured-summary tests and six launcher tests pass. Unknown Docker observations are retried without declaring completion or restarting a run. Independent Astra artifact review still has no valid verdict.
 
 ## Coordination status and next milestone
 
