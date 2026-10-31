@@ -142,6 +142,12 @@ The first launch generation failed before claiming a chip because Docker's lower
 
 Continuous whole-host saturation is **not achieved**. Two chips are executing; chips 0/2/3/5/6/7 are still assigned in the ownership ledger but were sampled without resident NPU processes. Reclaim requires actual retained-container exit and guarded ownership transition. The general FIFO controller is tested but its production adapters/ready manifest are still pending. No test metrics or training gains are claimed for these new runs.
 
+### Evaluation preparation and next-generation fixes (2026-10-31)
+
+The modern installed evaluator is now frozen as a 26-module Python closure with seven train/dev/calibration data-file hashes. Its entry point loaded in the pinned target image; a retained CPU container completed a three-partition × four-row mock scoring contract with exit 0, durable terminal evidence and readout receipts. This proves import/data/receipt plumbing only, not real-model scoring or scientific correctness. Planned scoring uses rightpad, float32, HF32 disabled and token budget 16,384. Completed adapter identity, exact launch plan, independent review and full selection reporting remain pending. No candidate test file was mounted.
+
+A next-generation resource-adapter fix now refuses Docker daemon failures and disappearing inventory entries instead of treating them as absent devices; eight adapter tests pass. Running frozen generations retain their original code. Resource reconciliation confirmed that chips 3 and 5 have legacy containers in `created` state, so zero observed utilization is insufficient for release. The ownership ledger has not been rewritten from those samples.
+
 ## Coordination status and next milestone
 
 - **Done:** D1 reference matrix and latest cumulative report; E39 legacy Kev CPU re-audit; bounded E40/E41 Open-Jev engineering diagnostics and guarded release; Q-host CPU contract; R3 three-step training preflight; asynchronous queue CPU regression tests.
