@@ -322,3 +322,9 @@ A static audit of 12 explicit successor edges verified plan pins, chips and outp
 A synthetic authorization counterexample found that the existing test lock can issue two tickets for the same model/suite/partition before either execution records completion. No real test data was opened. Commit `ed9bd3f` adds a separate durable execution reservation binding model, suite, output directory, exact execution plan and FINAL identity; seven CPU counterexample tests cover competing processes, process death, same-run recovery and completed-run refusal.
 
 This component is not yet integrated into the final evaluator. End-to-end final launch must hold its lock across authorization, scoring and verified completion, and safely recover when one of the two suites is already logged without rereading that suite. These remain explicit release blockers alongside formal eligibility and actual independent review. Existing development/calibration jobs remain unchanged; no test ticket or FINAL was issued.
+
+### Two-suite publication recovery component
+
+Commit `9d1af68` connects the durable reservations to a two-suite publication transaction. Both locks precede admission/scoring; all source-verified results are staged before completion logs are committed. Recovery checks the same execution/FINAL/output identity and reconciles committed suites without invoking scoring again. Fifteen CPU tests passed, including killing a real child process after its first durable completion entry: recovery commits the second suite with only one total synthetic scoring invocation.
+
+The score/provenance/log adapters in these tests are synthetic. The frozen evaluator currently obtains both tickets and writes completion logs before saving its full report, so actual integration still requires a changed final entry and real producer/legacy-log adapters. This component is not deployed for test scoring and does not authorize FINAL, test reads or scientific acceptance.
