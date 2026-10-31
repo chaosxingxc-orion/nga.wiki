@@ -1,10 +1,10 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 archive-service and fresh-precheck preparation milestone; training/NPU observation at 14:38 UTC. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
+Updated: 2026-10-31 14:59 UTC, 2B K1 seed-2 completion and inference handoff milestone. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
 
 ## Current position
 
-D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. The two 0.8B K1 engineering runs completed all 3,116 steps with exit 0; their real-model development/calibration inference containers have started. Six other full training runs remain active on host 175. No new candidate test score or training-quality gain is established.
+D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. The two 0.8B K1 engineering runs completed all 3,116 steps with exit 0; their real-model development/calibration inference containers have started. The 2B K1 seed-2 run has also completed and entered inference; five other full training runs remain active on host 175. No new candidate test score or training-quality gain is established.
 
 Post-training inference, fresh model-only K0 rescoring and independent CPU reporting queues are deployed and their actual PID/command identities have been checked. The 0.8B K1 jobs have advanced to real scoring; K0 and CPU comparisons still wait for their dependencies. The full training→completed scoring→comparison chain remains unobserved. Candidate test stays locked. Valid independent Astra acceptance is still absent.
 
@@ -131,14 +131,14 @@ Every RL result uses the same test split, decision-level paired protocol and cos
 
 ## Current engineering results and limitations
 
-Both 0.8B K1 training terminals are exit 0 with exactly 3,116 steps. Both subsequent real-model inference containers were verified running. No completed inference/report exists yet. Other rows below use the 14:38 snapshot; these are progress measurements, not task-quality results.
+Both 0.8B K1 training terminals are exit 0 with exactly 3,116 steps. Both subsequent real-model inference containers were verified running. No completed inference/report exists yet. Other rows below use the 14:59 snapshot; these are progress measurements, not task-quality results.
 
 | Training recipe | Chips, seeds 2 / 3 | Completed / 3,116 steps, seeds 2 / 3 | Questions/s/chip, seeds 2 / 3 |
 | --- | --- | --- | --- |
 | Qwen3.5-0.8B K1 LoRA | 1 / 4 | 3,116 / 3,116 (completed) | 3.381 / 3.460 (13:23 historical window) |
-| Qwen3.5-2B K1 LoRA | 3 / 5 | 2,768 / 2,451 | 3.175 / 3.115 |
-| Qwen3.5-0.8B K2 shared prompt | 0 / 2 | 1,473 / 1,483 | 1.463 / 1.503 |
-| Qwen3.5-0.8B K2 rows | 6 / 7 | 276 / 251 | 0.251 / 0.236 |
+| Qwen3.5-2B K1 LoRA | 3 / 5 | 3,116 / 2,835 | 3.173 / 3.113 |
+| Qwen3.5-0.8B K2 shared prompt | 0 / 2 | 1,656 / 1,677 | 1.464 / 1.511 |
+| Qwen3.5-0.8B K2 rows | 6 / 7 | 307 / 274 | 0.250 / 0.230 |
 
 Rates are total recorded work divided by summed step time after excluding five warmup steps, one chip per run; startup/checkpoint overhead is excluded. Structured checks found contiguous steps and finite loss/gradient measurements. Shared-K2 logical tokens repeat prompt work per option and cannot be compared as physical forwarded tokens. Shared/row K2 are distinct recipes, not interchangeable seeds.
 
@@ -156,7 +156,7 @@ Eight resident NPU processes meet occupancy coverage, but sustained compute satu
 
 ### Asynchronous execution: deployed versus demonstrated
 
-The first-wave queue has two running 0.8B K1 candidate Track K/T scoring jobs and six waiting for training. Fresh 0.8B/2B K0 scoring waits for the corresponding seed-2 inference to exit and release its chip. Full 4B dual-seed training, its inference, fresh 4B K0 and CPU comparison are queued but not started. 9B has completed its 100-step probe only.
+The first-wave queue has three running candidate Track K/T scoring jobs (both 0.8B seeds and 2B seed 2) and five waiting for training. Fresh 0.8B/2B K0 scoring waits for the corresponding seed-2 inference to exit and release its chip. Full 4B dual-seed training, its inference, fresh 4B K0 and CPU comparison are queued but not started. 9B has completed its 100-step probe only.
 
 The current v9 CPU queue has fourteen reports, seven comparisons and one fresh-K0 precheck task in one serial lane, skipping unready work. Its live process identity and all NPU successor identities were checked. NPU successors do not wait for unrelated CPU analysis. Probe-to-training and full-training-to-inference handoffs have executed; completed real-inference→CPU-comparison remains unobserved.
 
@@ -216,3 +216,9 @@ The current frozen augmentation implementation matches Kev's original functions 
 A retained CPU-only container using the fixed training image successfully constructed Qwen3.5-0.8B Base with 186 LoRA pairs, 372 fp32 trainable tensors and 10,822,656 trainable parameters. All non-LoRA parameters, embeddings and lm_head were frozen; gradient checkpointing was enabled. Both the terminal marker and retained-container exit were 0; no NPU devices were mounted. The model was mounted read-only and its 13 file hashes were recorded after execution. Three prior environment-startup failures remain preserved. This establishes construction behavior, not NPU throughput, restart equivalence or model-quality gain.
 
 Fresh K0 evidence, the current NPU restart contract and valid independent exact-plan acceptance remain required. Another direct Astra task returned acknowledgement only, so no new review verdict is claimed.
+
+### 2B K1 first full-training handoff — 2026-10-31 14:59 UTC
+
+2B K1 seed 2 completed all 3,116 steps at 14:55:52 UTC with terminal exit 0 and no finite-value/step-continuity issues. Chip 3 was released with guarded exit evidence and the retained real-model inference container is now running. Adapter read-permission repair preserved byte hashes. The host now has five training jobs and three inference jobs; 2B seed 3 has reached 2,835 steps. CPU v9 still waits for completed inference/report dependencies. No new candidate score or training gain is claimed.
+
+Current augmentation and CPU LoRA evidence is now available as a shared CephFS package with 35 verified dependency hashes for future formal-plan binding. Fresh K0, current restart evidence and independent exact-plan acceptance remain outstanding.
