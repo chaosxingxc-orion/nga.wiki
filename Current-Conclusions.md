@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 13:48 UTC completion/handoff milestone; other training and utilization rows retain their explicitly older 13:23 snapshot. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
+Updated: 2026-10-31 14:18 UTC CPU verification milestone; training progress tables retain their explicitly older timestamps. This is the current remote collaboration authority. Process logs, receipts, historical milestone narratives and detailed reports are local/CephFS lookup only. This refresh consolidates superseded status statements without changing historical measurement definitions.
 
 ## Current position
 
@@ -167,7 +167,7 @@ Interface checks cover 11 Track K groups, 1,920 dev questions and 46,342 Track T
 | Prerequisite | Current evidence | Consequence |
 | --- | --- | --- |
 | Fresh same-base K0 | Queued, no current real-model report | Historical 146,246/146,246 rows lack current stamps; diagnostic dev 58.3861% (n=1,264) / 60.5183% (n=656) remains inadmissible as current baseline |
-| Distinct R0 gating | Legacy fp32 directory remains plan-only. A new frozen preparation covers all 102,654 records per role and three roles; scoring has not started | Fresh K0 cannot discharge this requirement; guarded scoring and separate CPU-report execution remain to be integrated |
+| Distinct R0 gating | Guarded full-population scoring is queued after restart v2 on chip 1; the separate CPU report is in queue v7 | No real R0 score/report yet; frozen verifier source resolution is being integrated into successor CPU queue v8 |
 | Independent exact-plan acceptance | Prior Astra attempts returned acknowledgements, not artifact reviews | No valid PASS; current engineering runs cannot be retroactively promoted to formal runs |
 | Current-config restart | Trained-state step-2,200 source frozen; generation-2 bounded 20-step continuous versus 10+10 restart with controls queued after 0.8B K0 | CPU contract checks passed; NPU trajectory evidence absent |
 | Current fast_ref optimization | Numerical loss/gradient contract then paired 45-step probes queued after 2B K0 | No current numerical or throughput result; probe config differs from full K1 |
@@ -210,3 +210,11 @@ CPU controller v7 is verified live with fourteen reports and seven comparisons i
 A full-population R0 CPU contract completed with exit 0: 102,654 actual records per role, three roles, real population checks, threshold fitting, constant/uniform controls and Track T mathematics; no torch import or NPU use. Scores, producer identity and provenance verification were explicitly simulated. This validates the interface at full data size, not model quality or real provenance. Both current 0.8B inference jobs continue writing nonempty readouts; no completed report or candidate test result exists yet.
 
 A subsequent read-only review found a remaining stability issue: the legacy full R0 verifier still checks live absolute r0/r1 source paths even though scoring and CPU imports use frozen copies. They currently match, but a later live-source change can refuse otherwise valid frozen output; failure after report publication requires explicit repair. The verifier and downstream gating consumer need consistent frozen source resolution. This review is not Astra acceptance.
+
+### Full-population provenance contract — 2026-10-31 14:18 UTC
+
+The second CPU contract completed with exit 0 using the actual provenance and full R0 verifiers, covering 102,654 records for each of three roles (307,962 total). Missing-row, wrong-model-stamp (even with a rehashed manifest), and wrong-report-configuration controls were refused. Scores and producer identity were explicitly synthetic. This establishes consumer/verification behavior at full population size, not genuine model provenance or model quality. Frozen-source verification has six targeted tests passing; seven report-consumer tests also pass. CPU queue v8 integration and a direct Astra code review are still in progress; neither is treated as completed acceptance.
+
+Formal preparation must regenerate the K0-dependent prechecks against the new source-verified K0 outputs. The old formal-v2 argmax checks reference historical unstamped K0 rows and establish only internal argmax consistency. Their PASS cannot establish a valid current baseline or authorize formal execution. Engineering runs keep their original scope.
+
+One batched inspection at 14:17 UTC confirmed six training and two inference containers running, with no failure/stall flag in the 14:15 watchdog digest. Inference chip 1/4 AICore window means were 90.1%/90.5%; training chip 0/2/3/5/6/7 means were 36.3%/38.9%/67.3%/66.7%/44.3%/48.1%. Active work on all chips is confirmed, sustained full utilization is not. Model inspections now prefer explicit events or an approximately ten-minute shared interval; script-only scheduling remains automatic. No new candidate test score or training gain is reported.
