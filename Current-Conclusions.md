@@ -421,3 +421,12 @@ Sixty-two final-path CPU tests and thirty scoring-recovery tests pass. Four new 
 ### Formal protocol coverage gap identified
 
 A source audit confirms R3 §8.4 also requires trained K1-QO and K1-PT controls in the 0.8B final test campaign. The current queue does not cover these controls, and final admission cannot yet represent PT's instruct base. Implementing these requirements or obtaining an explicit dated protocol amendment remains necessary; they cannot be silently omitted. Current engineering runs cannot acquire formal training provenance by changing report fields. The existing formal preparation path supports only 0.8B K1. This is an engineering audit, not independent Astra acceptance.
+
+
+### Required QO/PT engineering controls queued
+
+Commit `cfafc1d` implements explicit K1-QO and K1-PT identities through training plans, development inference and CPU reports. QO uses Base seed 2 with state removed during both training and scoring; PT uses the instruct checkpoint with seeds 2/3 and full input. All are controls, never pooled into candidate seed means. Sixteen control tests, thirty posttrain regressions and eight report tests pass.
+
+Actual fixed-image CPU construction of PT exited zero with no NPU devices: 186 LoRA pairs, 372 trainable fp32 tensors and 10,822,656 trainable parameters; other parameters remain frozen. The QO data contract checks twenty training rows across two epochs (26/24 augmented examples), deterministic construction and removal of only the input section. These are engineering checks, not training quality results.
+
+Detached training-successor, posttrain-inference and ordered control-report services are active, with actual command identities verified. Chip 0 follows shared-K2 inference with QO training/inference, then PT seed 3; chip 2 follows shared-K2 inference with PT seed 2. The controls have not started training and no running job was interrupted. Their formal eligibility, independent review and final-test admission remain incomplete. PT's B-4 comparison against R0 still requires separate R0-configuration scoring; the ordinary development report does not provide it.
