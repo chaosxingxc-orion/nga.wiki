@@ -4,6 +4,9 @@ Updated: 2026-10-31 22:59 UTC CPU evidence milestone; subsequent CPU milestones 
 
 ## Current position
 
+A reproducible control-evidence pack builder is now committed as `be3f510`. It rebuilds QO/PT packs from retained CPU artifacts and invokes the formal validator before writing. QO v3 (`fde36197217c41b2f5720f1fd3d0d3b9a62ded0a1f16ff428752d790af68c209`) and PT v3 (`08a3a24808344a9e45efcbf36efb52a0b6fecd956e40ec3ae52d4affb287e712`) both pass. Fresh K0 prechecks and control source releases remain pending; no formal control training or test read has started.
+
+
 CPU evidence milestone (23:04 UTC): independently bound QO and PT v2 training-evidence packs now pass the formal validator. QO binds Base/drop-input and the real input-removal contract; PT binds Instruct/full-input and the fixed-image CPU LoRA construction. SHA256 pins are recorded in the local status report. Fresh K0 prechecks remain `waiting_reports`, so no formal control plan has been launched and no test result or gain is claimed.
 
 
