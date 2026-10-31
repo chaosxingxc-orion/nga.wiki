@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:27 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:20 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 20:30 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:20 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
@@ -348,3 +348,9 @@ The prepared source remains explicitly not deployable. The update below adds tra
 Commit `0503b13` connects live transaction reservations to the generated guarded evaluator, persists the full producer report and binds its hash to both staged suite results. The new testlock recovery method checks same-owner reservations, staged results, log intents, FINAL and model identity before invoking the original source-verification function. Its internal verification ticket never escapes to a scorer; ordinary authorization is unchanged.
 
 Four new integration tests execute the generated guard/recovery control flow with synthetic producer, model and source-verification dependencies. Recovery after the first completion line does not reauthorize or rescore; changed FINAL/report or failed source verification is refused. All 32 relevant CPU tests passed. These checks do not establish real producer verification, secondary-metric reconstruction, scientific acceptance or candidate test performance. Full pinned final-launch integration and actual independent review remain required.
+
+### Original source verification exercised on synthetic populations
+
+Commit `766de3d` adds seven tests using the actual frozen model-identity, provenance, dataset-manifest, population and headline verification functions. Temporary synthetic populations preserve the 1200/656 denominators and include variant and degenerate-arm readouts. Partial-publication recovery succeeds without another scoring call. Wrong reported accuracy, changed dataset/weight bytes, stale producer hashes, same-count wrong question identities and stored decisions inconsistent with scores are refused. All 39 relevant CPU tests passed; no real candidate test data was accessed.
+
+The producer remains synthetic, and calibration/operator plus other secondary metrics still need independent reconstruction. Final-launch admission must also hash the complete base checkpoint: the existing LoRA identity includes adapter bytes and base revision/path, not base weight bytes. An existing manifest-file ResourceWarning was observed and recorded; the frozen source was not modified. Real-model final evaluation, eligibility and independent acceptance remain pending.
