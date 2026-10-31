@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:42 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:41 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 20:44 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:41 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
@@ -378,3 +378,9 @@ A separate uncached inventory binds every base-checkpoint file, including weight
 Commit `ffea90b` verifies final-plan bindings to the image, host/chip, fixed scoring configuration, externally pinned review, eligibility decision, selection/R0/recovery/training evidence, FINAL, code closure and full base/adapter byte inventories. Five synthetic CPU tests and three closure regressions passed. Prepared closure generation 3 contains 35 files and passed actual runtime import checks.
 
 This is artifact-binding preflight, not a complete final launcher or proof of scientific eligibility. Review authorship and the semantics of eligibility evidence still require actual independent assessment; a JSON PASS is insufficient. Container supervision/resource handling and real-scorer recovery validation remain outstanding. No real FINAL or approval was generated. The 20:41 UTC routine check still found three training and five inference jobs with no failures/stalls in the bounded digest; fresh K0 remains in progress and no new paired gain is established.
+
+### Final in-container driver and commit-time checks
+
+Commit `52546bb` adds a fixed-plan in-container driver connecting frozen imports, admission and full model-byte checks to the real scorer factory and publication transaction. Already staged recovery uses a scorer that refuses execution. Immediately before either completion log is appended, admission and model bytes are checked again; changed evidence blocks publication while preserving staged results.
+
+The driver retains attempt-specific logs, scripted heartbeats, commands and terminal markers; it locks the output and refuses reuse of an attempt number. All 59 relevant final/transaction tests passed, with synthetic evaluation used for driver tests. Closure generation 4 contains 36 files and passed runtime import verification. A detached-container supervisor, actual device/image/mount/resource checks, SIGKILL terminal reconciliation, real-scorer recovery validation and independent eligibility/review remain required. No actual test launch occurred.
