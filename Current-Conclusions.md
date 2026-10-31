@@ -1,12 +1,12 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:30 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:20 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 20:33 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:31 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
 D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. The two 0.8B K1 engineering runs completed all 3,116 steps with exit 0; their real-model development/calibration inference and CPU reports have completed. Both 2B K1 seeds have also completed and entered inference; both shared-K2 seeds have now also completed 3,116 steps with exit 0 and entered inference. Two row-K2 training runs remain active on host 175. No new candidate test score or training-quality gain is established.
 
-Both 0.8B K1 seeds now have full training→completed scoring→CPU reports. Fresh same-base 0.8B K0 automatically started on chip 1 after seed-2 inference; 4B seed-2 training started on chip 4 after seed-3 inference. CPU comparisons await fresh K0. At 20:20 UTC Docker confirmed three training and five inference jobs; the bounded watchdog reported no failed or stalled runs. Device residency does not establish continuous saturation. Candidate test stays locked. Valid independent Astra acceptance is still absent.
+Both 0.8B K1 seeds now have full training→completed scoring→CPU reports. Fresh same-base 0.8B K0 automatically started on chip 1 after seed-2 inference; 4B seed-2 training started on chip 4 after seed-3 inference. CPU comparisons await fresh K0. At 20:31 UTC Docker confirmed three training and five inference jobs; the bounded watchdog reported no failed or stalled runs. Device residency does not establish continuous saturation. Candidate test stays locked. Valid independent Astra acceptance is still absent.
 
 ## Dimension 1 — how Jev-class gains are obtained
 
@@ -354,3 +354,9 @@ Four new integration tests execute the generated guard/recovery control flow wit
 Commit `766de3d` adds seven tests using the actual frozen model-identity, provenance, dataset-manifest, population and headline verification functions. Temporary synthetic populations preserve the 1200/656 denominators and include variant and degenerate-arm readouts. Partial-publication recovery succeeds without another scoring call. Wrong reported accuracy, changed dataset/weight bytes, stale producer hashes, same-count wrong question identities and stored decisions inconsistent with scores are refused. All 39 relevant CPU tests passed; no real candidate test data was accessed.
 
 The producer remains synthetic, and calibration/operator plus other secondary metrics still need independent reconstruction. Final-launch admission must also hash the complete base checkpoint: the existing LoRA identity includes adapter bytes and base revision/path, not base weight bytes. An existing manifest-file ResourceWarning was observed and recorded; the frozen source was not modified. Real-model final evaluation, eligibility and independent acceptance remain pending.
+
+### Complete Track K reconstruction component
+
+Commit `28e8ddb` adds a CPU consumer that reconstructs every final Track K numerical field from stored readouts, including calibration fit, ties/near-ties, degenerate controls, permutation, NOTA and operator metrics. It checks dataset hashes against both the task manifest and producer header. Four tests compare it field by field with the original producer's Track K function on synthetic populations and reject altered secondary/calibration/control fields and unverified extra metrics. All 43 related CPU tests passed.
+
+This is a separate reconstruction path sharing the frozen metric formulas, not an independently implemented formula reproduction. The new consumer still needs mandatory integration into both initial and recovery publication verification; it is not yet a complete release gate. At 20:31 UTC the bounded runtime check still found three training and five inference jobs, with no failed/stalled runs reported and fresh K0 inference ongoing. No new candidate test or paired-gain result exists.
