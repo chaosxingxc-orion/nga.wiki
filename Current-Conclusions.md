@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:48 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:41 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 20:51 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:41 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
@@ -390,3 +390,9 @@ The driver retains attempt-specific logs, scripted heartbeats, commands and term
 Commit `76c3106` adds the final container contract and host supervisor. It binds device/image/command/mount/environment identity, uses detached retained containers with no network, mounts only six required data files, and reuses guarded resource claim/release. Observation uncertainty retries the same container without restarting or releasing it. Actual exit is required before terminal reconciliation and release; exit zero without the driver marker is recorded as failure, not publication success.
 
 Six container-contract tests, three supervisor observation/identity tests, nine resource-adapter regressions and three closure regressions passed. Closure generation 5 contains 39 files and passed runtime import checks. These are component checks: the complete supervisor has not yet been exercised against a real container, and real-scorer interruption/resume plus actual independent eligibility/review remain pending. No final test container was launched.
+
+### Supervisor flow checks and actual container permission fix
+
+Commit `cf74bed` adds five full supervisor-flow tests using simulated Docker/admission and the real temporary resource ledger. Claim, retained exit reconciliation, release, supervisor recovery, launch timeout and missing-container cases pass without duplicate launch or premature release.
+
+An actual retained CPU container on host 175 exposed root-owned atomic evidence files with mode 0600, unreadable by host analysis. Driver and transaction evidence writers now set mode 0644. A second fixed-image CPU container, with no devices/model/test data, failed as intended on an invalid synthetic plan and retained a host-readable terminal marker and heartbeat. This validates real startup-failure evidence, not real evaluation. Original failed evidence remains preserved. Closure generation 6 contains the permission fixes; actual full-supervisor/NPU recovery validation and independent acceptance remain pending.
