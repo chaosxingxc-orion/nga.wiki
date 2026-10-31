@@ -167,9 +167,9 @@ Interface checks cover 11 Track K groups, 1,920 dev questions and 46,342 Track T
 | Prerequisite | Current evidence | Consequence |
 | --- | --- | --- |
 | Fresh same-base K0 | Queued, no current real-model report | Historical 146,246/146,246 rows lack current stamps; diagnostic dev 58.3861% (n=1,264) / 60.5183% (n=656) remains inadmissible as current baseline |
-| Distinct R0 gating | Guarded full-population scoring is queued after restart v2 on chip 1; the separate CPU report is in the current queue v10 | No real R0 score/report yet; CPU v10 now resolves pinned frozen sources; real R0 execution remains pending |
+| Distinct R0 gating | Guarded full-population scoring is queued after restart v3 on chip 1; the separate CPU report is in the current queue v10 | No real R0 score/report yet; CPU v10 now resolves pinned frozen sources; real R0 execution remains pending |
 | Independent exact-plan acceptance | Prior Astra attempts returned acknowledgements, not artifact reviews | No valid PASS; current engineering runs cannot be retroactively promoted to formal runs |
-| Current-config restart | Trained-state step-2,200 source frozen; generation-2 bounded 20-step continuous versus 10+10 restart with controls queued after 0.8B K0 | CPU contract checks passed; NPU trajectory evidence absent |
+| Current-config restart | Trained-state step-2,200 source frozen; generation-3 bounded 20-step continuous versus 10+10 restart with controls queued after 0.8B K0 | CPU contract checks passed; NPU trajectory evidence absent |
 | Current fast_ref optimization | Numerical loss/gradient contract then paired 45-step probes queued after 2B K0 | No current numerical or throughput result; probe config differs from full K1 |
 | Three-day automatic archive | Daily persistent user timer active/enabled, Linger=yes, first execution exit 0; six filesystem tests pass | Protected current documents, preregistration, code and dependencies; no expired eligible files yet; actual reboot recovery not exercised |
 
@@ -193,7 +193,7 @@ This page consolidates the current state and cumulative validated conclusions. D
 
 Both 0.8B K1 seeds completed 3,116 steps with exit 0 (seed 3 at 13:43:49 UTC; seed 2 at 13:47:03). Read permissions on exported adapter files were repaired with identical before/after hashes; a CPU-only repair service covers the ten explicitly queued full-training runs. Frozen running trainers were unchanged.
 
-Generation-2 restart verification rejects nonfinite/negative distances, overflowed tolerance and missing corruption controls without changing the registered thresholds or 20-step design. Full instruct R0 scoring is frozen and queued after restart v2 on chip 1. CPU imports and frozen code checks passed; no R0 scores or report are yet available.
+Generation-2 restart verification rejects nonfinite/negative distances, overflowed tolerance and missing corruption controls without changing the registered thresholds or 20-step design. Full instruct R0 scoring is frozen and queued after restart v3 on chip 1. CPU imports and frozen code checks passed; no R0 scores or report are yet available.
 
 CPU v10 preserves seventeen reports, eight comparisons and one fresh-K0 precheck task in one serial lane. Five early diagnostics do not wait for R0; two additional K2 comparisons require the hash-bound R0 report. It uses new frozen consumer closures, an external R0 execution pin and report validation before publication. The exact live process was verified after safely superseding an idle v7 controller. Sixty-five targeted tests passed; source commit `df999e8`. NPU scoring code and statistical protocols were unchanged.
 
@@ -234,3 +234,7 @@ The 9B full-chain successor services are now activated and their actual process 
 New formal preparation and launch now require an externally pinned augmentation/CPU-LoRA evidence package and verify that it matches the actual train code, prompt, train data, image and complete model inventory. The current package passed validation across 36 dependencies including the package itself. Three evidence tests, four fresh-precheck tests and seven launcher tests passed (`a5ff3ea`). Existing engineering and frozen scale queues are unchanged; restart evidence and independent exact-plan acceptance remain required.
 
 Dated correction (2026-10-31 15:20 UTC): the current CPU controller is v10 on the management host, PID 2207331, with 17 reports, 8 comparisons and 1 fresh-K0 precheck. Its actual process command was verified. Earlier v9 PID 2190981 and 22-task descriptions are historical, not current v10 identities. Another direct Astra request returned only a guideline acknowledgement; it supplies no independent acceptance.
+
+### Restart execution correction (2026-10-31)
+
+The queued restart v2 contract expected an `arm` metadata field absent from its legacy source plan, although the exact training command declares K1. Generation 3 fixes that startup failure, accepts the command-declared arm and rejects conflicting metadata. Four CPU tests and the actual frozen source-plan validation passed (`675e4d0`). The trained step-2,200 checkpoint, 20-step/10+10 protocol, three replicas, two corruption controls and thresholds are unchanged. The idle successor controllers were safely replaced so R0 now follows restart v3; current training/inference was not interrupted. A 600-second watchdog covers v3. No NPU restart result or independent acceptance exists yet.
