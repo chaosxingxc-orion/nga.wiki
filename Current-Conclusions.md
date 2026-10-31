@@ -5,7 +5,7 @@ Authority: this file is the current remote collaboration entry. Detailed run pro
 
 ## Current position
 
-D1 reference reporting is closed for the registered test matrix: 36 of 38 model-by-dataset combinations have results; Open-Jev-2B×JEVal and Open-Jev-9B×JEVal remain `blocked/null`. Test metrics are preserved by task formula, temperature, hard/soft target and effective denominator. Formal Jev training has not started. The three-step Qwen3.5-0.8B NPU preflight proves only the training path and guarded resource handoff; it is not a training result or a test-set result.
+D1 reference reporting is closed for the registered test matrix: 36 of 38 model-by-dataset combinations have results; Open-Jev-2B×JEVal and Open-Jev-9B×JEVal remain `blocked/null`. Test metrics are preserved by task formula, temperature, hard/soft target and effective denominator. Formal Jev training has not started. The 45-step Qwen3.5-0.8B engineering run completed and released its chip. Its performance summary is undergoing reproducible CPU verification; it is not a formal training result or a test-set result.
 
 The engineering constraints are fixed: NPU work consumes a per-chip FIFO queue; CPU scoring, independent checks, baseline locking, Astra review and report refresh run asynchronously in an ordered lane. The controller has regression tests, but a production queue and ready manifest are not deployed, so current continuous NPU saturation must not be claimed.
 
@@ -114,7 +114,7 @@ Start with Qwen3.5-0.8B K0 untuned readout, then K1 LoRA. Seeds 2 and 3 are regi
 
 ### Open learning/optimization methods and engineering base
 
-Use same-backbone, same-data, same-test-lock CE/LoRA as the first baseline. Then add one factor at a time: one-fact contrast data, option-restricted loss, ordinal/proper-scoring terms, temperature/prior calibration, distillation and menu optimization. Record per-chip throughput, memory, recovery, paired test gain and calibration change. The preflight passed three steps; formal training still requires a frozen code snapshot, real claim/release adapter, detached resumable containers and a throughput window of at least ten warmup-excluded steps over at least 60 seconds.
+Use same-backbone, same-data, same-test-lock CE/LoRA as the first baseline. Then add one factor at a time: one-fact contrast data, option-restricted loss, ordinal/proper-scoring terms, temperature/prior calibration, distillation and menu optimization. Record per-chip throughput, memory, recovery, paired test gain and calibration change. Engineering runs completed up to 45 steps; formal training still requires a frozen code snapshot, real claim/release adapter, detached resumable containers and a throughput window of at least ten warmup-excluded steps over at least 60 seconds.
 
 ### Business-gap datasets
 
@@ -132,9 +132,11 @@ Every RL result uses the same test split, decision-level paired protocol and cos
 
 ## Engineering-base milestone (2026-10-31)
 
-R3 engineering acceptance is complete on the target NPU host. The Qwen3.5-0.8B K1 LoRA reference path (seed 2) ran 45 steps on one chip with five warmup and 40 measured steps. The measured post-warmup window was 134.825 s at 865.703 tokens/s/chip and 3.3306 questions/s/chip; peak reserved memory was 6.7 GiB. The retained container exited with rc=0 and chip ownership was released through the guarded adapter. This is an engineering result only: scientific acceptance is false and the test split was not read.
+The Qwen3.5-0.8B K1 reference-path engineering run v12 completed 45 steps on one chip, with a successful terminal marker and guarded resource release. Excluding five warmup steps leaves 40 steps totaling 134.825 s. The previously quoted 865.703 tokens/s/chip and 3.3306 questions/s/chip are arithmetic means of per-step rates, not total-work throughput. Rounded peak reserved memory was 6.7 GiB.
 
-The run also closed several launch issues: malformed Docker environment propagation, target-host interpreter selection, executable/shebang assumptions, and a verifier parser mismatch for the recorded `reserved_gib 6.7` form. These are recorded in the local milestone report; the remote wiki keeps only this conclusion.
+Correction: the original acceptance file was produced by an ad hoc script after the frozen verifier rejected its default ten-step window and failed to parse space-separated memory fields. This is not independent Astra acceptance. A reproducible CPU verifier correction is being tested without altering the frozen run. The enlarged measurement window is retrospective engineering analysis, not a new scientific result.
+
+Formal seeds 2 and 3 have not launched. Current CPU checks pass data integrity on train/dev/calibration, augmentation equivalence for both seeds and epochs, development prompt-variant discrimination, and stored K0 development argmax recomputation. Exact executable plans and independent Astra review are in preparation. No continuous NPU utilization is claimed.
 
 ## Coordination status and next milestone
 
