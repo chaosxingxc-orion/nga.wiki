@@ -158,7 +158,7 @@ Eight resident NPU processes meet current occupancy coverage, but sustained comp
 
 The first-wave queue has two running 0.8B K1 candidate Track K/T scoring jobs and six waiting for training. Fresh 0.8B/2B K0 scoring waits for the corresponding seed-2 inference to exit and release its chip. Full 4B dual-seed training, its inference, fresh 4B K0 and CPU comparison are queued but not started. 9B has completed its 100-step probe only.
 
-The current CPU queue has thirteen reports and five recipe comparisons in one serial lane, skipping unready work. Its live process identity and all NPU successor identities were checked. NPU successors do not wait for unrelated CPU analysis. Probe-to-training and full-training-to-inference handoffs have executed; completed real-inference→CPU-comparison remains unobserved.
+The current v7 CPU queue has fourteen reports and seven comparisons in one serial lane, skipping unready work. Its live process identity and all NPU successor identities were checked. NPU successors do not wait for unrelated CPU analysis. Probe-to-training and full-training-to-inference handoffs have executed; completed real-inference→CPU-comparison remains unobserved.
 
 Interface checks cover 11 Track K groups, 1,920 dev questions and 46,342 Track T records per role with synthetic scores. They passed without candidate-test reads or report-half metric output, but mocked provenance does not establish model results. Fixes for retry-terminal handling, selection-half aggregation, frozen-code bytecode contamination and size-specific K-align applicability passed targeted checks. Historical measurements retain their original definitions: builder hashes exclude JSON-line LF; closure hashes cover raw bytes. No baseline provenance was backfilled.
 
@@ -201,4 +201,10 @@ Both 0.8B K1 seeds completed 3,116 steps with exit 0 (terminal timestamps seed 3
 
 Full R0 scoring is now bound to the guarded execution adapter and queued after the generation-2 restart check on chip 1. Target-image CPU imports and code-record checks exited 0; seventeen launcher tests and nine successor tests pass. It scores one full shard under CONFIG_R0 and leaves report/verification to CPU. No R0 scores or adoption evidence exist yet; its CPU report integration remains in progress. Code: `49f58cf`.
 
-The full R0 CPU report consumer is implemented and frozen with seven targeted tests passing, including missing/duplicate populations, provenance, execution release, and code-record coverage. It has not consumed real R0 scores or been attached to the serial CPU queue yet. Code: `163362e`. Seed-3 inference has begun writing nonempty raw readout data; this is progress, not a completed metric report.
+The full R0 CPU report consumer is implemented and frozen with seven targeted tests passing, including missing/duplicate populations, provenance, execution release, and code-record coverage. It has not consumed real R0 scores. It is now attached to the serial CPU queue. Code: `163362e`. Seed-3 inference has begun writing nonempty raw readout data; this is progress, not a completed metric report.
+
+### R0 CPU automation milestone — 2026-10-31 13:58 UTC
+
+CPU controller v7 is verified live with fourteen reports and seven comparisons in one serial lane. Five early development comparisons remain independent of R0 availability; two additional K2 comparisons wait for the successful, hash-bound full R0 report. Comparisons retain R0 marker/report/code-record hashes. Fifteen queue tests and six comparison tests pass in the persistent NumPy environment. Code: `fcc4627` plus a real-child queue regression test.
+
+A full-population R0 CPU contract completed with exit 0: 102,654 actual records per role, three roles, real population checks, threshold fitting, constant/uniform controls and Track T mathematics; no torch import or NPU use. Scores, producer identity and provenance verification were explicitly simulated. This validates the interface at full data size, not model quality or real provenance. Both current 0.8B inference jobs continue writing nonempty readouts; no completed report or candidate test result exists yet.
