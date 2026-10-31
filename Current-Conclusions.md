@@ -304,3 +304,9 @@ Declared differences remain: label-continuation readout versus Kev pointer head,
 Seed-2 ordinal CPU diagnosis confirms the same failure pattern: original/base argmax is 392/1,080, while both operator floors entirely abstain; all T1 variants abstain on 4,319/4,320 rows, with the lone random-name decision wrong, and T2 abstains on 3,240/3,240. Thus the seed-3 observation is not isolated, but training causality and change versus K0 remain unmeasured.
 
 Dated audit correction: the first additional verification selected the inference closure and was rejected by the report-half guard; its corrected successor uses the CPU queue-pinned selection closure and completed successfully. Neither saved report was changed. This is source reconstruction by the main session’s CPU process, not independent Astra acceptance.
+
+### CPU reconstruction prepared for the pending restart contract
+
+Commit `55ef2ef` adds a separate CPU reconstruction after existing receipt validation: it reads saved LoRA tensors and per-step loss, recomputes the three replica distances, resumed distance and both corruption controls, and checks exact steps, deterministic fields, scheduler, tensor inventories/shapes/dtypes and finiteness. Checkpoints use `weights_only=True`; evidence hashes are rechecked after reconstruction. Frozen numerical thresholds are unchanged.
+
+Six CPU counterexample tests passed in the fixed image with no NPU devices; nine existing receipt-validation tests also passed. The initial CPU import failed because torch attempted to auto-load the NPU backend; disabling backend auto-loading for this CPU container resolved it. A detached 600-second script successor now waits for the pinned real restart experiment to terminate successfully and release resources before launching the CPU check. Actual restart and tensor reconstruction results remain pending; this neither grants formal admission nor supplies independent Astra acceptance.
