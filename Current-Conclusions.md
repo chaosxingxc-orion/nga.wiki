@@ -222,3 +222,9 @@ Fresh K0 evidence, the current NPU restart contract and valid independent exact-
 2B K1 seed 2 completed all 3,116 steps at 14:55:52 UTC with terminal exit 0 and no finite-value/step-continuity issues. Chip 3 was released with guarded exit evidence and the retained real-model inference container is now running. Adapter read-permission repair preserved byte hashes. The host now has five training jobs and three inference jobs; 2B seed 3 has reached 2,835 steps. CPU v9 still waits for completed inference/report dependencies. No new candidate score or training gain is claimed.
 
 Current augmentation and CPU LoRA evidence is now available as a shared CephFS package with 35 verified dependency hashes for future formal-plan binding. Fresh K0, current restart evidence and independent exact-plan acceptance remain outstanding.
+
+### Pre-registered next engineering scale — 9B (2026-10-31)
+
+After the 100-step 9B probe completed with exit 0 and finite, continuous training records, two 9B K1 engineering runs are frozen for seeds 2/3, each 3,116 steps, using the same reference kernel, LoRA recipe and train-only data. Seed 2 follows completed 4B K0 scoring/release on chip 4; seed 3 follows completed 4B seed-3 inference/release on chip 5. Each is followed by development/calibration Track K/T inference; a fresh same-base 9B K0 follows seed-2 inference. No test read or formal acceptance is authorized by this engineering queue. CPU comparison will report both seeds against that K0 with the same development population and statistics.
+
+This is a prospective scale/stability and same-base comparison. A slower/larger model is not presumed better; failures and negative deltas remain reportable. Existing 4B evidence dependencies are preserved. Frozen preparation verification passed; actual 9B full training has not started.
