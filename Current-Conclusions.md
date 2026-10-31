@@ -230,6 +230,18 @@ Track T preparation initially rejected all seven files because its validator use
 
 Direct Astra review at a lower reasoning setting again returned only a guideline acknowledgement, not an artifact review. Formal independent acceptance remains absent.
 
+### Combined scoring, fresh K0 queue and asynchronous CPU reporting (2026-10-31)
+
+The current post-training queue covers all eight full training runs with combined Track K/Track T raw scoring: 15 exact data dependencies, 27 frozen Python modules, fixed float32/rightpad/HF32-off scorer, and no test partitions. Its target-image limited mock exited 0, produced 11 Track K and 21 Track T files, and listed all 32 in one producer manifest. A production-header receipt supports later verified CPU reconstruction. This is plumbing evidence, not real-model scores.
+
+Fresh model-only K0 rescores for 0.8B and 2B are bound to the same combined evaluator and data. A deployed successor queue waits for the corresponding K1 seed-2 inference's exact terminal, retained container and guarded release before starting K0 on chips 1/3. K0 does not impersonate completed training or reuse unstamped historical rows. Both jobs are currently waiting; no new baseline number exists. Seven successor tests and 16 inference-launcher tests pass.
+
+A separate ten-job CPU queue now waits for the eight candidate and two K0 inference outputs. It processes ready reports in declared order, one CPU worker at a time, verifies provenance/weights/data/populations, and publishes `selection_report.json`. CPU reporting never claims chips or gates successor NPU execution. Worker receipts, durable terminals and PID-command checks prevent duplicate processing after uncertainty. Six queue tests and six report-consumer tests pass; the deployed service was verified live.
+
+A selection-only boundary defect was fixed: tau-fitting GROUP70 training rows can also belong to akhilaaa3 QUESTION70 report-half populations. Retaining them for threshold fitting previously allowed report-half metric aggregation. The CPU aggregator now keeps the registered fitting view but excludes every non-selection group before metric aggregation and computes only selection decision lines. Two numerical regression tests show identical fitted thresholds and identical selection metrics to the corresponding full-aggregation selection cells, with no report-half metric calls. Thirty evidence-consumer tests remain passing. A separate immutable CPU closure carries this fix; NPU scoring snapshots are unchanged.
+
+Most recent step observations: K1 0.8B seeds 2/3 at 1,660/1,717; shared K2 at 412/384; K1 2B at 462/183. All were finite and contiguous at observation. Complete training, real combined inference, fresh K0 scoring, exact Astra acceptance and final same-test gains remain unproven.
+
 ## Coordination status and next milestone
 
 - **Done:** D1 reference matrix and latest cumulative report; E39 legacy Kev CPU re-audit; bounded E40/E41 Open-Jev engineering diagnostics and guarded release; Q-host CPU contract; R3 three-step training preflight; asynchronous queue CPU regression tests.
