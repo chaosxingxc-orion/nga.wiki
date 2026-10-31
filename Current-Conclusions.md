@@ -462,3 +462,12 @@ The waiting CPU v1 controller was stopped after verifying its actual process and
 ### Monitoring cadence clarification — 2026-10-31
 
 Routine model-driven NPU inspection shares one persisted 600-second allowance across the main session and all subagents. Reaching the deadline permits a check but does not wake a model automatically; no model sleep/check loop should be used merely to wait for it. New completion, failure, stall or idle events permit targeted inspection of affected tasks. Background queue dispatch, safe resource release and ordered CPU analysis remain independent of model inspection. This clarification was verified against local policy and the locking inspection entry point without another live NPU query; it does not claim a new external notification service.
+
+
+### Seven-member final-evaluation integration — 2026-10-31
+
+Final admission now binds the exact seven-member 0.8B campaign to eligibility, FINAL and review artifacts and validates the current member's base bytes, seed, training manifest and recipe. Base/instruct K0 and QO/PT controls are supported. QO retains dropped-input scoring in both producer validation and exported vectors; PT retains full input. Neither control can enter candidate-gain arithmetic. Larger model sizes still require their own complete protocol contract.
+
+Independent engineering review found a recovery digest mismatch: file-byte SHA was compared with canonical JSON SHA. The implementation now uses the existing canonical digest convention consistently. Eighty-six final-path CPU tests pass in the NumPy analysis environment, including synthetic source/metric reconstruction, interrupted publication and direct recovery rejection before source reads. New closure generation 9 contains 41 files and passes frozen import verification; it remains nondeployable and does not replace the queued NPU recovery probe.
+
+These are engineering bindings, not proof of whole-campaign source validity, formal training eligibility, final selection or actual independent Astra acceptance. No candidate test dataset was read and no test gain is established. The latest available runtime snapshot remains 21:56 UTC; this milestone required no new NPU status inspection.
