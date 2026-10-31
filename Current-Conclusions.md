@@ -140,7 +140,7 @@ Engineering generation `engineering_k1_08b_20261031_v2` runs seeds 2/3 on chips 
 
 The first launch generation failed before claiming a chip because Docker's lowercase “no such object” response was misclassified. The next generation fixes this and has six passing launcher tests. Existing resource-adapter tests number six. CPU data/augmentation/dev checks remain passing. Actual Astra artifact review is still missing: direct reviewer agents returned acknowledgements without a verdict. Engineering execution proceeds under the user's explicit instruction; it is not labeled independent acceptance and does not promote results to a formal baseline.
 
-Continuous whole-host saturation is **not achieved**. Four chips now execute engineering work: 1/4 run the two 0.8B seeds and 6 runs K2 seed 2 after the completed 2B probe, and 7 runs the bounded 4B probe. Chips 0/2/3/5 remain assigned to historical work. Reclaim requires actual retained-container exit and guarded ownership transition. The general FIFO controller is tested but its production adapters/ready manifest are still pending. No test metrics or training gains are claimed for these new runs.
+Continuous whole-host saturation is **not achieved**. Five chips now have engineering runs: 1/4 run 0.8B K1, 6/7 run reference K2, and 0 validates shared-prompt K2. Chips 2/3/5 remain assigned to historical work. Reclaim requires actual retained-container exit and guarded ownership transition. The general FIFO controller is tested but its production adapters/ready manifest are still pending. No test metrics or training gains are claimed for these new runs.
 
 ### Evaluation preparation and next-generation fixes (2026-10-31)
 
@@ -163,6 +163,14 @@ The 2B probe completed all 100 requested optimizer steps with exit 0 and guarded
 A detached, finite engineering controller now waits for each predecessor's terminal, exact retained container and release evidence before handing the chip to the next frozen plan. **The chip-6 handoff was observed end to end:** 2B exited/released, then the controller launched 0.8B K2 seed 2. The chip-7 K2 seed-3 task waits for the ongoing 4B probe. CPU analysis is outside this handoff and does not gate it. K2 uses the option-restricted loss, the same 0.8B base/data and 3,116-step schedule; formal acceptance/test remain locked.
 
 This is a deployed two-entry engineering handoff, not completion of the general ordered-CPU/FIFO scheduler. Two handoff tests, two structured-summary tests and six launcher tests pass. Unknown Docker observations are retried without declaring completion or restarting a run. Independent Astra artifact review still has no valid verdict.
+
+### Second handoff and K2 efficiency investigation (2026-10-31)
+
+The 4B probe completed 100 steps with exit 0 and no finite-value/step-sequence issues in structured records. Excluding five warmup steps gives 95 steps over 596.810 s: **446.090 tokens/s/chip** and **1.59180 questions/s/chip** on one chip (trainer step time; startup/checkpoint overhead excluded). Its guarded release triggered K2 seed 3 automatically. Both entries of the finite engineering handoff now have observed retained target containers; the controller wrote its completion record. This establishes handoff execution, not training completion or scientific acceptance.
+
+The reference K2 path repeatedly forwards the prompt for each option and is substantially slower per question than K1. A separate shared-prompt validation was prepared from the modern installed trainer. Seven sampled step-unit hashes across both epochs match the reference data path for seed 2. Historical preregistration records shared-path loss/gradient/dropout checks, but they do not independently accept this new snapshot. Shared prompt dropout is per question; equivalence must not be claimed solely from throughput.
+
+Chip 0 was reclaimed from the successfully exited legacy Kev-0.8B inference container using pinned terminal/ownership evidence. Shared K2 generation v1 exhausted memory before one complete optimizer step with micro-token budget 12,000 and 96 candidate rows; its container exited and chip was released. Generation v2 is running with the historically measured reference-kernel grouping of 3,000 micro-tokens and 48 candidate rows, bounded to 45 steps. No speedup or numerical-equivalence claim is yet made. Current live engineering slots are 0/1/4/6/7; chips 2/3/5 remain under historical ownership.
 
 ## Coordination status and next milestone
 
