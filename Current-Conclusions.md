@@ -167,9 +167,9 @@ Interface checks cover 11 Track K groups, 1,920 dev questions and 46,342 Track T
 | Prerequisite | Current evidence | Consequence |
 | --- | --- | --- |
 | Fresh same-base K0 | Queued, no current real-model report | Historical 146,246/146,246 rows lack current stamps; diagnostic dev 58.3861% (n=1,264) / 60.5183% (n=656) remains inadmissible as current baseline |
-| Distinct R0 gating | Existing fp32 directory has plans/rate analysis only; no full instruct readouts or successful terminal | Fresh K0 cannot discharge this requirement; a real R0 execution still needs preparation |
+| Distinct R0 gating | Legacy fp32 directory remains plan-only. A new frozen preparation covers all 102,654 records per role and three roles; scoring has not started | Fresh K0 cannot discharge this requirement; guarded scoring and separate CPU-report execution remain to be integrated |
 | Independent exact-plan acceptance | Prior Astra attempts returned acknowledgements, not artifact reviews | No valid PASS; current engineering runs cannot be retroactively promoted to formal runs |
-| Current-config restart | Trained-state step-2,200 source frozen; bounded 20-step continuous versus 10+10 restart with controls queued after 0.8B K0 | CPU contract checks passed; NPU trajectory evidence absent |
+| Current-config restart | Trained-state step-2,200 source frozen; generation-2 bounded 20-step continuous versus 10+10 restart with controls queued after 0.8B K0 | CPU contract checks passed; NPU trajectory evidence absent |
 | Current fast_ref optimization | Numerical loss/gradient contract then paired 45-step probes queued after 2B K0 | No current numerical or throughput result; probe config differs from full K1 |
 | Three-day automatic archive | Script exists; management-host user timer list empty; crontab inspection unavailable | Continuous automation unverified; protect active dependencies before deployment |
 
@@ -188,3 +188,9 @@ The one pending experiment-scope choice is whether to continue both row-K2 runs 
 The public-task gain criterion remains ≥+1.0 percentage point over same-base K0 on at least one primary test suite, no more than −1.0 point on the other, paired 90% bootstrap intervals on both, and all seed/provenance/independent-scoring/test-ticket acceptance conditions. It is not a business KPI. Negative results remain reportable. Candidate test stays locked until selection and eligibility are complete.
 
 This page consolidates the current state and cumulative validated conclusions. Detailed Chinese explanation, process evidence and superseded progress snapshots remain local/CephFS; historical values keep their timestamps and protocols. Archiving a pre-registration does not revoke it.
+
+### Pre-execution verification milestone — 2026-10-31 13:40 UTC
+
+Restart contract generation 2 now rejects nonfinite/negative distances, overflowed tolerances and missing registered corruption controls, and verifies configuration fields against its fixed implementation. Three CPU tests pass; thresholds and the 20-step experiment design are unchanged. Its replacement successor and watchdog were verified live after the old waiting controller was stopped with exact process identity and no worker/start-intent evidence. No NPU restart result exists. Code: `ee4bedc`.
+
+The fresh R0 preparation pins the instruct model, seven task files and the original full R0 population/split; five CPU preparation tests pass. It remains explicitly not ready to launch. The legacy worker releases allocation from inside a still-running container, so that launch path will not be reused. Scoring and CPU final verification are being separated. Direct Astra attempts again returned guideline acknowledgements only; independent acceptance is still absent.
