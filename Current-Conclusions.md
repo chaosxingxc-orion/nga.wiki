@@ -1,12 +1,14 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 22:15 UTC runtime snapshot; subsequent CPU milestones are dated below. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 22:59 UTC CPU evidence milestone; subsequent CPU milestones are dated below. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
 D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. Both 0.8B K1 engineering seeds completed all 3,116 steps, development/calibration inference and source-rebuilt CPU reports. Their development seed means are 82.911% on decision-v7 (n=1,264) and 64.101% on transfer-v4 (n=656). Fresh same-base K0 comparison remains pending; these are not candidate test gains.
 
 At 22:15 UTC host 175 had three training and five inference containers. The bounded digest reported no failed or stalled jobs. Row-K2 seeds were at 944/887 of 3,116 steps and 4B K1 seed 2 at 1,600 steps. 2B K1 and shared-K2 seeds completed training and continue inference. Device residency does not establish continuous saturation. Queued successors, controls, K0/R0 scoring and CPU analysis remain independent of model inspection, which shares a minimum 600-second interval across agents.
+
+CPU control-evidence milestone (22:59 UTC): the real train-only QO contract passed on host175. It checked 20 decision-v7 training records over epochs 0 and 1, with 26 and 24 generated examples, and verified that dropping the input state preserves the question, options, task, gold label and response. The fixed-image CPU PT LoRA construction also passed for the Qwen3.5-0.8B instruct base: 186 pairs, 372 trainable tensors, 10,822,656 float32 parameters, frozen non-LoRA weights and read-only base inventory. These are preparation evidence only; no test data was read and no scientific acceptance is implied. Formal QO/PT training has not started because fresh K0, restart/reconstruction and exact-plan independent Astra review artifacts are still required.
 
 The 0.8B final campaign contains seven required identities: candidate seeds 2/3, Base K0, instruct K0, QO seed 2 and PT seeds 2/3. Control training/evaluation, separate PT R0-configuration scoring and instruct K0 are queued. PT CPU consumer generation 2 fixes the actual frozen R0 API incompatibility. Final control identity, input mode, publication/recovery and vector bindings now have engineering tests; these do not prove whole-campaign source validity or formal eligibility. Engineering runs cannot be silently relabelled formal. Candidate test remains locked pending actual eligibility, selection, recovery evidence and independent review. No valid Astra acceptance or same-test training gain has been established.
 
