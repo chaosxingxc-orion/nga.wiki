@@ -4,6 +4,8 @@ Updated: 2026-10-31 22:59 UTC CPU evidence milestone; subsequent CPU milestones 
 
 ## Current position
 
+Commit `5d93622` further requires a real bounded reconstruction report with numerical pass fields and immutable input/plan hashes; preparation hand-offs cannot count as reconstruction evidence. The current state remains WAITING.
+
 An adversarial review hardened the readiness audit in commit `3556bbc`: only a real `K0_PRECHECKS.json`, an exit-0 source `TRAIN_EXIT.json`, a successful CPU reconstruction, and a complete exact-plan Astra identity can establish readiness. Two negative tests cover false PASS cases; the current audit remains WAITING.
 
 The read-only formal-control readiness audit is now committed as `6fa6c4c`. It validates both QO/PT v3 packs as PASS and reports the remaining prerequisites separately: fresh K0 report, real restart source exit, CPU reconstruction, and independent exact-plan Astra review. It creates no approval and does not read test data.
