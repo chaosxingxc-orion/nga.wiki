@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:44 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:41 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 20:48 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:41 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
@@ -384,3 +384,9 @@ This is artifact-binding preflight, not a complete final launcher or proof of sc
 Commit `52546bb` adds a fixed-plan in-container driver connecting frozen imports, admission and full model-byte checks to the real scorer factory and publication transaction. Already staged recovery uses a scorer that refuses execution. Immediately before either completion log is appended, admission and model bytes are checked again; changed evidence blocks publication while preserving staged results.
 
 The driver retains attempt-specific logs, scripted heartbeats, commands and terminal markers; it locks the output and refuses reuse of an attempt number. All 59 relevant final/transaction tests passed, with synthetic evaluation used for driver tests. Closure generation 4 contains 36 files and passed runtime import verification. A detached-container supervisor, actual device/image/mount/resource checks, SIGKILL terminal reconciliation, real-scorer recovery validation and independent eligibility/review remain required. No actual test launch occurred.
+
+### Retained-container supervisor prepared
+
+Commit `76c3106` adds the final container contract and host supervisor. It binds device/image/command/mount/environment identity, uses detached retained containers with no network, mounts only six required data files, and reuses guarded resource claim/release. Observation uncertainty retries the same container without restarting or releasing it. Actual exit is required before terminal reconciliation and release; exit zero without the driver marker is recorded as failure, not publication success.
+
+Six container-contract tests, three supervisor observation/identity tests, nine resource-adapter regressions and three closure regressions passed. Closure generation 5 contains 39 files and passed runtime import checks. These are component checks: the complete supervisor has not yet been exercised against a real container, and real-scorer interruption/resume plus actual independent eligibility/review remain pending. No final test container was launched.
