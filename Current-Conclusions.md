@@ -1,12 +1,15 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-10-31 20:51 UTC. Both completed 0.8B K1 development reports have been rebuilt from source evidence; no new candidate test result or same-base gain is established. Latest routine runtime snapshot: 20:41 UTC. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
+Updated: 2026-10-31 22:15 UTC runtime snapshot; subsequent CPU milestones are dated below. This is the current remote collaboration authority; process evidence remains local/CephFS. Historical measurement definitions are unchanged.
 
 ## Current position
 
-D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. The two 0.8B K1 engineering runs completed all 3,116 steps with exit 0; their real-model development/calibration inference and CPU reports have completed. Both 2B K1 seeds have also completed and entered inference; both shared-K2 seeds have now also completed 3,116 steps with exit 0 and entered inference. Two row-K2 training runs remain active on host 175. No new candidate test score or training-quality gain is established.
+D1 retains its fixed 38-cell scope: 36 cells have results and Open-Jev-2B×JEVal / Open-Jev-9B×JEVal remain blocked/null. Both 0.8B K1 engineering seeds completed all 3,116 steps, development/calibration inference and source-rebuilt CPU reports. Their development seed means are 82.911% on decision-v7 (n=1,264) and 64.101% on transfer-v4 (n=656). Fresh same-base K0 comparison remains pending; these are not candidate test gains.
 
-Both 0.8B K1 seeds now have full training→completed scoring→CPU reports. Fresh same-base 0.8B K0 automatically started on chip 1 after seed-2 inference; 4B seed-2 training started on chip 4 after seed-3 inference. CPU comparisons await fresh K0. At 20:41 UTC Docker confirmed three training and five inference jobs; the bounded watchdog reported no failed or stalled runs. Device residency does not establish continuous saturation. Candidate test stays locked. Valid independent Astra acceptance is still absent.
+At 22:15 UTC host 175 had three training and five inference containers. The bounded digest reported no failed or stalled jobs. Row-K2 seeds were at 944/887 of 3,116 steps and 4B K1 seed 2 at 1,600 steps. 2B K1 and shared-K2 seeds completed training and continue inference. Device residency does not establish continuous saturation. Queued successors, controls, K0/R0 scoring and CPU analysis remain independent of model inspection, which shares a minimum 600-second interval across agents.
+
+The 0.8B final campaign contains seven required identities: candidate seeds 2/3, Base K0, instruct K0, QO seed 2 and PT seeds 2/3. Control training/evaluation, separate PT R0-configuration scoring and instruct K0 are queued. PT CPU consumer generation 2 fixes the actual frozen R0 API incompatibility. Final control identity, input mode, publication/recovery and vector bindings now have engineering tests; these do not prove whole-campaign source validity or formal eligibility. Engineering runs cannot be silently relabelled formal. Candidate test remains locked pending actual eligibility, selection, recovery evidence and independent review. No valid Astra acceptance or same-test training gain has been established.
+
 
 ## Dimension 1 — how Jev-class gains are obtained
 
@@ -471,3 +474,12 @@ Final admission now binds the exact seven-member 0.8B campaign to eligibility, F
 Independent engineering review found a recovery digest mismatch: file-byte SHA was compared with canonical JSON SHA. The implementation now uses the existing canonical digest convention consistently. Eighty-six final-path CPU tests pass in the NumPy analysis environment, including synthetic source/metric reconstruction, interrupted publication and direct recovery rejection before source reads. New closure generation 9 contains 41 files and passes frozen import verification; it remains nondeployable and does not replace the queued NPU recovery probe.
 
 These are engineering bindings, not proof of whole-campaign source validity, formal training eligibility, final selection or actual independent Astra acceptance. No candidate test dataset was read and no test gain is established. The latest available runtime snapshot remains 21:56 UTC; this milestone required no new NPU status inspection.
+
+
+### Fresh formal training requires CPU restart reconstruction — 2026-10-31
+
+Commit `8bd7d30` connects the independently reconstructed restart artifact to new formal K1 preparation and launch checks. The report and its original target plan are externally pinned; both the original reconstruction target and proposed training recipe must satisfy the actual receipt validator. Exact input inventories, code identities, numerical verdicts and post-validation hashes are checked. Eight dedicated reconstruction-binding tests pass, alongside nine receipt, five engineering-control and seven launcher tests. A further seven-test metric suite now exercises the actual frozen header builder. Existing engineering queues and immutable deployments are unchanged. Artifact binding does not authenticate execution authorship or replace independent review.
+
+The formal-control audit confirms that QO's dropped-input recipe and PT's instruct base require their own matching evidence; Base/full-input restart evidence cannot be reused. Existing engineering controls remain queued, and preparers for their separate restart checks are under construction. A new whole-campaign development source tool is also under repair after review reproduced a cross-member snapshot race; it is not yet accepted as a complete source result.
+
+The newly requested Astra v9 agent returned only an acknowledgement of repository rules, without an artifact review. Its status is **NOT_REVIEWED**, not PASS. No final candidate test read or same-test gain is reported.
