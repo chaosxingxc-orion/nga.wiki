@@ -4,13 +4,15 @@ Updated: 2026-11-01 UTC; runtime snapshot 06:01 UTC; chip 3 event verification 0
 
 ## Current position
 
-芯片 3 效率与恢复实验新进展（2026-11-01 06:04 UTC）：fastref v2 实际 exit1，独立限定片段诊断确认是冻结 trainer 忽略 NGA_R0_CODE、找不到 prompt，失败发生在梯度比较前。新 v3 仅修复两处路径解析；隔离导入回归旧版失败/新版通过，18 项相关测试通过，原数值阈值不变。v3 于 05:54:35 UTC 实际启动，05:59:35 UTC 整体 exit1，终态和保留容器一致。model_contract、ref、fast_ref 三个子阶段收据均 exit0，但最终结果没有通过，已提交独立限定片段诊断；子阶段成功不能替代整体数值和性能验收。
+芯片 3 效率与恢复实验新进展（2026-11-01 06:04 UTC）：fastref v2 实际 exit1，独立限定片段诊断确认是冻结 trainer 忽略 NGA_R0_CODE、找不到 prompt，失败发生在梯度比较前。新 v3 仅修复两处路径解析；隔离导入回归旧版失败/新版通过，18 项相关测试通过，原数值阈值不变。v3 于 05:54:35 UTC 实际启动，05:59:35 UTC 整体 exit1，终态和保留容器一致。model_contract、ref、fast_ref 三个子阶段收据均 exit0，但最终测量有效性检查失败。独立限定片段诊断确认失败位于至少 60 秒且每步耗时为正的断言；固定 45 总步、5 预热、40 测量步不能保证较快实现达到窗口长度。允许读取的中段 perf 摘要支持窗口偏短这一判断，但未独立重算完整 40 步总时间，不能据此报告有效提速。
+
+fastref 测量修复（2026-11-01 06:10 UTC）：按独立诊断要求，在新 v4 冻结计划启动前登记两臂均运行 85 步、排除前 5 步、测量 80 步；3116 步训练调度、最低 60 秒和所有数值阈值不变。新增每臂实际秒数、非正耗时数量和有效性诊断，窗口不合格仍失败。9 项相关 CPU 测试通过，计划与后继清单校验通过；实际后继服务已启动并核验命令，等待 K2 v6 真实释放芯片 3，未重复启动训练。独立补丁审查进行中，旧 v3 仍记为失败，未把中段吞吐当作合格收益。
 
 Prefix 推理探针实际 exit0：12 条固定开发样本、24 个案例，收据哈希及数值重算一致，最大偏差 2.8610e−5 nats，小于登记 1e−3，远离平局的 argmax 无不一致。full/original/warm 单芯片 rightpad 为 1.5964 questions/s，fast 为 8.3956 questions/s；当时 reserved 分别为 4.9199、9.5684 GiB，峰值是进程累计且执行顺序固定，不能直接宣称普遍提速或独立内存节省。其输出不含训练步，原通用训练摘要的零步告警已纠正为专用探针摘要。没有替换现有评分器。
 
 真实评分中断恢复探针三阶段容器均已核验：连续参考 exit0，中断 exit137，恢复 exit0；8 条开发样本中先提交 2 条，恢复复用 2 条、补算 6 条，生产验证报告 max_abs_nats=0。Prefix 与恢复结果现获独立 Astra PASS_WITH_SCOPE：135 项索引源前后哈希一致，独立重算 prefix 的 2,808 个分数及全部 24 个判断；恢复的两份最终文件逐字节相同，8 行、324 个分数一致，7,054 字节已提交前缀未改变。调用记录确认只补算剩余六个键，无重复或无法解释的预置行，冻结持久化存储验证器接受两份收据。review SHA `9bec1a90e16261b45e132a07874ea62b428119507ecdd10797e6a4080b13c1cf`。该证据仅覆盖两题一批、4 条 banking77 加 4 条 MMLU 的开发样本，在提交并 fsync 两条后 SIGKILL 的恢复；没有覆盖常规 32 题调用、任意写入中断、掉电或实际权重字节的独立核验。阶段旧 running 摘要及 prefix 的 23/24 心跳残留，以终态和完成收据为准，不当作仍在运行。不能替代整体正式准入。
 
-K2 deferred-sync benchmark v5 于 05:51:13 UTC 实际 exit1，未产出有效 RESULT 或提速结论。独立限定片段诊断已获 PASS_WITH_SCOPE：两次 reference 前向/反向均完成且梯度有限，但重复结果没有满足逐位相等门槛；原输出无法区分 loss、统计量或哪份梯度不同，不能断言实现根因，candidate 和计时配对尚未执行。新 v6 在原门槛前保存分项差异、最大梯度偏差及 RNG 指纹，并让 NPU 种子设置失败明确报错；不放宽 exact 门槛，不改 dropout、候选运算顺序或计时窗口。18 项 CPU 测试通过，6 份源码与冻结测试清单一致；execution 与 successor 清单校验通过。successor v4 已激活并核验实际服务命令；v6 容器于 06:03:53 UTC 实际启动，承接 fastref v3 释放的芯片 3，未抢占现有训练。新诊断代码的独立复审正在进行，不能视作根因已修复或已有提速收益。
+K2 deferred-sync benchmark v5 于 05:51:13 UTC 实际 exit1，未产出有效 RESULT 或提速结论。独立限定片段诊断已获 PASS_WITH_SCOPE：两次 reference 前向/反向均完成且梯度有限，但重复结果没有满足逐位相等门槛；原输出无法区分 loss、统计量或哪份梯度不同，不能断言实现根因，candidate 和计时配对尚未执行。新 v6 在原门槛前保存分项差异、最大梯度偏差及 RNG 指纹，并让 NPU 种子设置失败明确报错；不放宽 exact 门槛，不改 dropout、候选运算顺序或计时窗口。18 项 CPU 测试通过，6 份源码与冻结测试清单一致；execution 与 successor 清单校验通过。successor v4 已激活并核验实际服务命令；v6 容器于 06:03:53 UTC 实际启动，承接 fastref v3 释放的芯片 3，未抢占现有训练。新诊断代码独立复审已获 PASS_WITH_SCOPE：冻结代码一致，candidate 三处许可替换独立重建一致，exact 门槛、计时边界及原配对协议保持；审查前后共核验 46 项唯一绑定文件。审查没有独立复跑 CPU 测试，也未证明 NPU 重复一致、根因修复或提速。review SHA `623f6525225b1befc7f6f7bffadc39f7de86d189583ccc9abde19f7d304fa9bb`。
 
 
 2B 开发集收益（2026-11-01，Astra PASS_WITH_SCOPE）：
@@ -62,7 +64,7 @@ All seven completed development reports were independently rebuilt from verified
 | Development reporting | Main CPU v11, control reports v2, PT/R0 reports v4 | Completed inference receipts and ordered reconstruction/comparison |
 | PT fresh K0 checks | Instruct K0 report → six same-base prechecks | Actual outputs; queued does not mean passed |
 | Scorer interruption recovery | Current source closure v2; chip3 prefix → dev-only recovery | Real reference→SIGKILL→resume over eight native dev rows, chunk2, 1e-3 nats |
-| K2 efficiency | v5 reference repeatability failed; diagnostic v6 actually launched | Independent patch review and numerical diagnosis pending; no speed/equivalence claim |
+| K2 efficiency | v5 reference repeatability failed; diagnostic v6 actually launched | Patch accepted within scope; numerical diagnosis pending, no speed/equivalence claim |
 
 The old Base step2200 reconstruction failed after checkpoint pruning and remains a failure. The replacement step3000 structural preflight passed with 372 LoRA tensors and 372 optimizer states; this does not establish numerical recovery. The current prepared final source closure (2026-11-01 v1) incorporates the accepted metric repairs: 42 files verified, 30 CPU runtime modules imported from the frozen closure, manifest `7c3588de299f19dba0852257dd9cedb1454f2bb16d7efce6b7ad862a81fbe753`. It supersedes the earlier 41-file preparation and remains non-deployable; no exact final plan or test authorization was created. Engineering training generations retain their original status and cannot become formal by relabelling JSON.
 
