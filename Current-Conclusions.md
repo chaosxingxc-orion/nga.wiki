@@ -12,13 +12,13 @@ Development comparisons remain: decision-v7 (n=1,264), K0 58.3861%, K1 82.9114%,
 
 ## Recovery and review boundary
 
-The old Base step2200 CPU reconstruction failed after checkpoint pruning; its failure is preserved. A new registered step3000 restart retains the original 20-step/3-replica contract and is queued behind chip1 R0. Its fixed-image CPU structural check passed, and all 33 frozen dependencies rehashed consistently; actual restart and numerical reconstruction remain pending. Automatic CPU reconstruction handoff is not yet deployed.
+The old Base step2200 CPU reconstruction failed after checkpoint pruning; its failure is preserved. A new registered step3000 restart retains the original 20-step/3-replica contract and is queued behind chip1 R0. Its fixed-image CPU structural check passed, and all 33 frozen dependencies rehashed consistently; actual restart and numerical reconstruction remain pending. Automatic CPU reconstruction handoff is now deployed: host175 PID `2825827` was verified against its actual command; `base_retained3000_cpu_queue_20261101_v1` is waiting_restart, checking every 600 seconds. It requires actual exit/release before fixed-image CPU-only reconstruction. Thirteen related tests passed. New code `70584f3` is outside the earlier frozen review bundle and remains independently unreviewed.
 
 Second-round Astra verdict remains CHANGES_REQUIRED. Repairs now have 53 fixed-image CPU tests, a verified 124-file source snapshot, 30 related CPU tests, a real retained-container configuration check, and a fresh source-verified K0 generation/consumption with exit0 (95 inputs, six checks; dev/calibration only). K0 bundle SHA: `8f97ec9e559830cf62f9ec15e064cce959a42ee65b7ca66a56a3835efb8f7810`.
 
 The third-round 107-file code-repair bundle has manifest SHA `e527fe5b7f381b3534e1f07ccf4856d7de3fc2a193c975f1cdf395ba298efe69`; all files were rehashed. Managed Astra returned rule acknowledgements only, so status is **NOT_REVIEWED**, not PASS. Code review cannot substitute for the missing exact formal target-plan review. Candidate tests remain locked until complete admission.
 
-Queues and CPU analysis stay asynchronous; model inspection uses a shared approximately 600-second window. Next work is automatic CPU recovery handoff, substantive independent review, complete target plans, development selection, then admitted same-test reporting. No additional owner decision is currently required; existing scope, thresholds and out-of-production boundary remain in force.
+Queues and CPU analysis stay asynchronous; model inspection uses a shared approximately 600-second window. Next work is completion and verification of automatic CPU recovery, substantive independent review, complete target plans, development selection, then admitted same-test reporting. No additional owner decision is currently required; existing scope, thresholds and out-of-production boundary remain in force.
 
 ## Dimension 1 — how Jev-class gains are obtained
 
