@@ -10,6 +10,17 @@ At the 00:58 UTC bounded check, host175 had five training and two inference cont
 
 **Correction:** watchdog text `unused chips 4` denotes chip ID 4, not four idle chips. Its one running/zero queued count covers that watchdog's inference scope, not the whole host. The 4B seed2 successor hit `invalid container name`; repaired generation `scale4b_dispatch_20261101_v2` started the actual chip4 inference container at 01:03 UTC, independently confirmed running. Queue/launcher regressions: 33 passed. Sustained all-chip saturation is not established. Queue continuation is already authorized and does not require further user approval.
 
+## Development comparison milestone — not test results
+
+The completed 0.8B development comparisons have exit-0 receipts and matching report/input hashes. K0 is one deterministic checkpoint; K1 and shared K2 use seeds 2 and 3, averaged per question. Accuracy and paired 90% bootstrap differences use the same dev population: decision-v7 n=1,264 and transfer-v4 n=656. Bootstrap: 10,000 resamples, RNG seed 20261030, linear percentiles. These are our registered development diagnostics, not literature test-set scores or decision-consistency metrics.
+
+| Development suite | K0 accuracy | K1 seed-mean accuracy | K1 − K0 (pp; paired 90% CI) | Shared K2 seed-mean accuracy | Shared K2 − K1 (pp; paired 90% CI) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| decision-v7 | 58.3861% | 82.9114% | +24.5253 [22.1519, 26.9778] | 83.0696% | +0.1582 [−0.5934, 0.9098] |
+| transfer-v4 | 60.5183% | 64.1006% | +3.5823 [0.2287, 7.0122] | 62.9573% | −1.1433 [−2.5915, 0.2287] |
+
+K1 meets the registered development K-align and K-floor checks. Both arms meet K-floor. Shared K2 fails the registered maximum 1.0-point suite degradation limit relative to K1 on transfer-v4, and its R0-dependent condition c remains blocked. The paired difference does not establish that shared K2 outperforms K1. Keep K1 as the development comparison reference; do not promote shared K2 or tune thresholds after observing this result. Candidate locking, formal eligibility, independent review and same-test gain verification remain outstanding. Seed averaging and unequal suite sizes must not be confused with independent extra samples.
+
 ## Independent review and current release gate
 
 The actual requested `gpt-6-astra` CLI produced `CHANGES_REQUIRED` on the ten-file readiness bundle (manifest `56fdd8faf97bc449695e2a347213b340be158f0480e84932f5a119dc9846a052`). Review scope: readiness and evidence-binding code, not model scores. The process has exited and its report is retained; that generation lacks a recorded runner EXIT/COMPLETE chain. It is not an approval.
