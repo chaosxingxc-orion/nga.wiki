@@ -1,8 +1,10 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-11-01 UTC; shared runtime snapshot 07:22:59 UTC. Terminal CPU queue v5 and K2 boundary interpretation reviews are reflected below. QO launch evidence is from 07:20:08 UTC; this publication made no new NPU observation. Historical metric values remain unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
+Updated: 2026-11-01 UTC; shared runtime snapshot 07:33:04 UTC. Base saved-tensor calculations and queue v5 review are complete within their stated scope. QO recovery exited successfully and PT resumed on chip 3. Historical metric values remain unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
 
 ## Current position
+
+接续更新（2026-11-01 07:36 UTC 核验）：QO step3000 恢复于 07:29:38 UTC exit0，保留容器身份、退出码与资源释放已通过冻结后继检查；生产合同通过，CPU/独立张量复核继续异步进行。为避免等待芯片 2 的前序推理，已核验并停止两个尚未产出 PT 恢复结果的等待服务，将同一 PT 自身 step3000 来源、20 步、三 replicas、10+10 恢复与原阈值迁入新的芯片 3 代次。PT 容器于 07:34:02 UTC 实际 running，supervisor 与 CPU 队列实际命令已核验，后继已完成交接；没有中断正在运行的实验。共享快照中 PT seed2 推理为 138,786/148,542（93.4%），R0 为 158,974/307,962（51.6%）；占用容器数量不等于所有芯片持续满利用率。K2 下一轮定位探针正在准备，未修改生产计算或准入阈值。
 
 最新结论更新（2026-11-01）：CPU 剩余成员队列 v5 的独立审查已终态 **PASS_WITH_SCOPE**，review SHA `09860c6b5c3e5f91a1a347cd8435978db1cf875d868cb6d6888ffd1bc96fa9e9`。42 项固定文件前后匹配，审查者在内存文件系统复跑 14 项回归，另外三项文件系统/子进程测试未复跑；实际源重建在测试中使用模拟，不能据此宣称三个剩余成员已重建。旧版 CHANGES_REQUIRED 保留为历史；v5 修复持久化失败后的缓存复用及完成收据检查期间的替换问题。队列 worker 的独立执行收据现确认本地 17 项测试全部通过、零跳过，提交 `97eabdb15102594f99b7c3bd7c212acd7b8d8c6f` 的两项代码文件与受审字节一致；这与审查者的 14 项内存回归分开报告，两者均未实际执行成员源重建。07:33:56 UTC 的 CPU 有界收据确认三个成员仍在等待各自生产报告终态。
 
