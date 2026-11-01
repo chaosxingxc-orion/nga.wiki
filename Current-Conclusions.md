@@ -29,6 +29,12 @@ Eight findings cover false readiness from hand-off status, missing canonical rec
 
 Formal release still requires actual restart receipts and CPU reconstruction, per-model K0 evidence, exact control/seed plans and independent review; candidate selection remains development-only and test access requires separate admission. Negative outcomes will be reported without changing registered thresholds.
 
+## Recovery evidence blocker
+
+The Base K1 restart completed on NPU with exit/release/supervisor code 0 and its full Docker command matches the strengthened validator. Its old CPU reconstruction exited 1: training checkpoint retention (`keep=2`) removed the original step2200 path. The prelaunch-pinned `SOURCE.pt` copy remains present with matching SHA256 `9310631fda3c4efb209136b0d114002278e0657dc6b494c2cc0936604cbea57b`. Numerical CPU reconstruction is therefore not accepted yet. The original path will not be backfilled. A source-retention validation contract is being prepared for independent review, or a new restart experiment will be required. Base evidence cannot stand in for QO/PT evidence. R0 inference has already followed the released restart asynchronously.
+
+Future control CPU preparation now pins the strengthened validator (`225e1c2`; 8 entry and 4 queue tests passed). Existing frozen evidence is not relabelled; a new execution generation is required.
+
 ## Dimension 1 — how Jev-class gains are obtained
 
 This is our literature grouping, not a claim that each paper established a causal mechanism. A work can belong to more than one group.
