@@ -1,16 +1,18 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-11-01 UTC; runtime snapshot 03:25 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
+Updated: 2026-11-01 UTC; runtime snapshot 04:28 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
 
 ## Current position
 
 The fixed reference scope has 36 result-bearing units out of 38; Open-Jev-2B/9B × JEVal remain blocked/null. Coverage is not blanket acceptance. The [latest baseline file](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) preserves protocol splits and historical audit limitations. No new candidate test gain is admitted.
 
-The bounded 03:25 snapshot observed three training and five inference containers, with no watchdog failure/stall flags. Row-wise K2 seeds2/3 were at 1,372/1,312 of 3,116 steps; 4B K1 seed2 completed with exit0 and its inference followed, while seed3 reached 2,568 steps. Six first-wave candidate inference streams and 0.8B K0 each have 148,542 records; this is workload progress, not test sample size. 2B K0 reached 50,654 records (34.1%). Engineering QO seed2 completed at 01:46:46 UTC with exit0 and automatically handed off to inference; PT seed2 has also handed off to inference; PT seed3 status is maintained by its queue. Formal target plans and admission remain incomplete. Container residency does not prove sustained utilization.
+The bounded 04:28 snapshot observed two training and six inference containers, with no watchdog failure/stall flags. Row-wise K2 seeds2/3 reached 1,458/1,396 of 3,116 steps. Both 4B K1 training seeds completed with actual exit0 and automatically handed off to development inference. Their receipt counts were 14,956/0; seed3 had a verified live worker but had not committed its first 32-row chunk, so progress needs follow-up. 2B K0 reached 92,508/148,542 (62.3%); QO seed2 108,184 (72.8%); PT seed2 32,360 (21.8%). R0 uses a separate frozen population: 62,984/307,962 (20.5%). These are workload records, not test sample sizes or quality metrics. Formal admission remains incomplete; residency does not prove sustained utilization.
+
+4B 训练里程碑（2026-11-01）：seed3 完成 3,116 步，终态及保留容器均为 exit0；seed2 此前已完成，因此 4B 两个种子的训练均结束。芯片 5 于 04:21:12 UTC 释放，队列自动启动同一冻结训练计划对应的开发推理，实际容器于 04:22:19 UTC 启动并已核验运行。训练退出至后继启动约 86 秒，其中释放后约 67 秒用于队列准备/启动；这不是持续满载证明。未人工重复启动，未读取候选测试集，最终开发比较仍待完整推理与 CPU 计分。
 
 Development comparisons remain: decision-v7 (n=1,264), K0 58.3861%, K1 82.9114%, shared K2 83.0696%; transfer-v4 (n=656), K0 60.5183%, K1 64.1006%, shared K2 62.9573%. K1−K0 paired 90% intervals are [22.1519, 26.9778] and [0.2287, 7.0122] pp. Shared K2−K1 intervals are [−0.5934, 0.9098] and [−2.5915, 0.2287] pp. Shared K2 does not establish superiority and its transfer point drop exceeds the registered 1 pp limit. Seeds2/3 are averaged per question; they do not double sample size. These are development findings, not test or business gains.
 
-Efficiency remains incomplete: the02:32watchdog digest shows60-minute AICore means83.0%–94.7% on chips0–5, but58.7%/49.6% on row-wiseK2 chips6/7 (six samples per chip). At02:41, those K2 runs delivered0.241/0.232base questions/s/chip, one chip each. HBM usage14.5/14.4GiB is not reserved memory. Per-question forward/backward and scalar synchronization are a code-based bottleneck hypothesis, not a measured cause. The current candidate defers scalar transfer while preserving call order; its registered paired check requires exact loss and gradients before any speed claim.
+Efficiency remains incomplete: the 04:22 watchdog reports 60-minute AICore means of 68.3%–90.8% on chips 0–5 and 59.7%/47.8% on row-wise K2 chips 6/7, six samples each. The earlier 02:41 K2 measurements remain 0.241/0.232 base questions/s/chip, one chip each; 14.5/14.4 GiB HBM usage is not reserved memory. Per-question synchronization remains a hypothesis until the registered paired benchmark measures exact loss/gradients and speed. Frozen running implementations are unchanged.
 
 ## Current engineering conclusions and remaining evidence
 
@@ -36,6 +38,14 @@ K2's current candidate only defers scalar loss transfer to step end, retaining f
 The latest fixed-image suite passed37tests, zero skips, with13frozen file hashes verified and actual retained exit0. Input preflight also exited0:13steps,130base questions,160augmented examples,max length1,036tokens; no weights or NPU. Historical fixture/setup failures remain preserved. Astra K2 v3 **PASS_WITH_SCOPE** (review SHA `fe2c68253dcfc881d5ca75d59a7a0ef90d8a0c036765290a9b8559f5c209775d`) independently rejected same-name replacement, commit-boundary identity replacement and new live holders without ledger/proof mutation. Its read-only sandbox lacked a temporary directory, so it did not independently rerun the37-test suite. Resource serialization assumes cooperating lock users; Docker and ledger are not an OS-atomic transaction.
 
 Benchmark v5 execution SHA `1ae7944ec5d07d1f1c6a94384b364e348ce500ebf297e2876623115f40393147`; live successor v3 pin `309f5634a49cbb330d1c9fe8666ad928dd29dcbacd383d18b1ce98387501dfbd`. Current/frozen/reviewed tools match. Handoff is script-driven after actual predecessor release. The bounded monitor now shows paired progress, failures and terminal-bound reported metrics; its four tests passed, without claiming independent completion or scientific acceptance.
+
+参考证据补录（2026-11-01）：最新基线页原先遗漏了已完成的 E39 结论，现已恢复入口。E39 覆盖七次保存运行、8,462 条记录、11,495 个问题和 28 个旧版 Kev 面板；此前实际 Astra 独立重建全部面板，最大矩阵差 1.11e−16。本次重新核对 47 项结果/审查/终态文件、8,952 项保存扫描前后一致性及 28 面板指标，未重新推理或改动旧数值。原始 `absent_legacy_inline_audit` 限制仍在；独立审查未重读 77 项包外依赖、未验证无人值守恢复。结论索引为 `experiments/REFERENCE-DATED-REAUDIT-LATEST.json`。
+
+2026-11-01 参考证据路径核对：固定矩阵与增量中的 96 个唯一“路径/哈希”引用均找到同字节文件，90 个仍在原处、五个在本地 archive、一个旧版本从 Git 历史恢复。新增 `experiments/REFERENCE-SOURCE-LOCATIONS.json` 仅修复归档查询入口；不改写原始快照或指标，也不将缺失的历史 audit-SHA 终态绑定改为通过。
+
+新增 CPU 数值复核工具从 13 对记录中排除三对 warmup，重算两臂总耗时、加速比、每芯片吞吐和 reserved 峰值，并拒绝篡改汇总、顺序/计数错误和非有限数。固定镜像实际通过七项测试，包括真实 benchmark 编排函数的合成输出接入验证；保留容器与终态均为 exit0。100 个基础问题沿用冻结协议，不能用增强后的 stats.rows 替代。该工具的独立审查范围见下段，只验证结果算术，不验证未保存的梯度、实际训练人口或容器完成性；没有真实提速结果，也未改动排队中的冻结执行器。
+
+数值复核现已接入日常有界摘要：终态与文件哈希匹配后，还必须通过逐对算术复核才显示性能读数；绑定正确但汇总错误的结果会转为 needs_inspection。包含实际编排接入的固定镜像集成测试十二项通过、零跳过，六项源码哈希一致，保留容器实际 exit0。Astra 第一轮返回 CHANGES_REQUIRED：畸形元数据可能导致摘要异常，近零负数汇总可被绝对容差接受，摘要未拒绝重复 JSON 键，部分退出码/计数未严格检查整数类型。四类具体反例已修复并加入回归；新的固定镜像十五项测试通过、零跳过，六项源码哈希一致，保留容器实际 exit0。第二轮 Astra 已返回 PASS_WITH_SCOPE，真实 exit0、输出哈希、八项审查包文件及当前六项源码均已匹配核验。独立探针确认四类问题修复，并验证 200 个生产汇总合成案例、141 个错误字段案例、70 个畸形元数据案例和 1,000 次有界字段变异；未发现本范围内剩余问题。审查使用内存模拟文件系统，未独立验证真实文件系统或复跑需要 torch 的镜像测试。该通过仅覆盖算术和摘要，不能证明真实梯度、进程、NPU 性能或完整训练轨迹；已有 NPU 队列继续执行。
 
 ## Dimension 1 — how Jev-class gains are obtained
 
@@ -170,19 +180,4 @@ Every RL result uses the same test split, decision-level paired protocol and cos
 
 No new owner decision is required. The reference scope stays38units, compute has no budget cap, and preregistered metrics/thresholds are unchanged. Scope, business-goal or metric changes require a concrete decision supported by evidence. Model inspections share approximately600seconds; background dispatch operates independently. Each milestone refreshes current conclusions. Superseded process text is archived locally every three days, remains queryable and is not current authority. This consolidation preserves the four dimensions and all their tables verbatim; the prior full text is retained locally with hashes.
 
-
-新增 CPU 数值复核工具从 13 对记录中排除三对 warmup，重算两臂总耗时、加速比、每芯片吞吐和 reserved 峰值，并拒绝篡改汇总、顺序/计数错误和非有限数。固定镜像实际通过七项测试，包括真实 benchmark 编排函数的合成输出接入验证；保留容器与终态均为 exit0。100 个基础问题沿用冻结协议，不能用增强后的 stats.rows 替代。该工具的独立审查范围见下段，只验证结果算术，不验证未保存的梯度、实际训练人口或容器完成性；没有真实提速结果，也未改动排队中的冻结执行器。
-
-数值复核现已接入日常有界摘要：终态与文件哈希匹配后，还必须通过逐对算术复核才显示性能读数；绑定正确但汇总错误的结果会转为 needs_inspection。包含实际编排接入的固定镜像集成测试十二项通过、零跳过，六项源码哈希一致，保留容器实际 exit0。Astra 第一轮返回 CHANGES_REQUIRED：畸形元数据可能导致摘要异常，近零负数汇总可被绝对容差接受，摘要未拒绝重复 JSON 键，部分退出码/计数未严格检查整数类型。四类具体反例已修复并加入回归；新的固定镜像十五项测试通过、零跳过，六项源码哈希一致，保留容器实际 exit0。第二轮 Astra 已返回 PASS_WITH_SCOPE，真实 exit0、输出哈希、八项审查包文件及当前六项源码均已匹配核验。独立探针确认四类问题修复，并验证 200 个生产汇总合成案例、141 个错误字段案例、70 个畸形元数据案例和 1,000 次有界字段变异；未发现本范围内剩余问题。审查使用内存模拟文件系统，未独立验证真实文件系统或复跑需要 torch 的镜像测试。该通过仅覆盖算术和摘要，不能证明真实梯度、进程、NPU 性能或完整训练轨迹；已有 NPU 队列继续执行。
-
-
-2026-11-01 参考证据路径核对：固定矩阵与增量中的 96 个唯一“路径/哈希”引用均找到同字节文件，90 个仍在原处、五个在本地 archive、一个旧版本从 Git 历史恢复。新增 `experiments/REFERENCE-SOURCE-LOCATIONS.json` 仅修复归档查询入口；不改写原始快照或指标，也不将缺失的历史 audit-SHA 终态绑定改为通过。
-
-
 归档维护（2026-11-01）：已核实每天运行的三天保留定时器处于 enabled/active，最近一次服务执行成功；补入严格匹配 `inspection-YYYYMMDDTHHMMSS.json` 的本地巡检快照。七项归档测试通过，当前 dry-run 没有到龄文件；current/latest、登记文件、执行输入和 Git 跟踪文件继续受保护。
-
-
-参考证据补录（2026-11-01）：最新基线页原先遗漏了已完成的 E39 结论，现已恢复入口。E39 覆盖七次保存运行、8,462 条记录、11,495 个问题和 28 个旧版 Kev 面板；此前实际 Astra 独立重建全部面板，最大矩阵差 1.11e−16。本次重新核对 47 项结果/审查/终态文件、8,952 项保存扫描前后一致性及 28 面板指标，未重新推理或改动旧数值。原始 `absent_legacy_inline_audit` 限制仍在；独立审查未重读 77 项包外依赖、未验证无人值守恢复。结论索引为 `experiments/REFERENCE-DATED-REAUDIT-LATEST.json`。
-
-
-4B 训练里程碑（2026-11-01）：seed3 完成 3,116 步，终态及保留容器均为 exit0；seed2 此前已完成，因此 4B 两个种子的训练均结束。芯片 5 于 04:21:12 UTC 释放，队列自动启动同一冻结训练计划对应的开发推理，实际容器于 04:22:19 UTC 启动并已核验运行。训练退出至后继启动约 86 秒，其中释放后约 67 秒用于队列准备/启动；这不是持续满载证明。未人工重复启动，未读取候选测试集，最终开发比较仍待完整推理与 CPU 计分。
