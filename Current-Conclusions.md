@@ -4,17 +4,17 @@ Updated: 2026-11-01 UTC; runtime snapshot 05:20 UTC. Latest conclusions are main
 
 ## Current position
 
-2B 开发集收益（2026-11-01，独立结果复审待完成）：
+2B 开发集收益（2026-11-01，Astra PASS_WITH_SCOPE）：
 
 | 开发集 | 问题数 | K0 | K1 seed2 | K1 seed3 | K1 两种子均值提升 | 配对 90% CI（百分点） |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | decision-v7 | 1,264 | 810/1,264（64.0823%） | 1,082/1,264（85.6013%） | 1,079/1,264（85.3639%） | +21.4003 pp | [19.1456, 23.6570] |
 | transfer-v4 | 656 | 414/656（63.1098%） | 454/656（69.2073%） | 469/656（71.4939%） | +7.2409 pp | [3.8872, 10.5183] |
 
-六个面板的原始分数平局数均为零；K0 是单一确定性基座，未伪装成双种子。置信区间按登记方法对问题重采样 10,000 次，先逐问题平均两个训练种子；合并开发集 n=1,920 的提升为 16.5625 pp，90% CI [14.6615, 18.4635] pp，不替代分任务结果。两个种子的 K-floor 在生产比较中均通过；0.8B 专用 K-align 不套用于 2B。以上终态、报告向量及算术一致性已核验，原始读出和配对区间的独立 Astra 重算已启动。尚未完成正式候选锁定、同测试集评测或整臂采用，不能写成正式测试收益。
+六个面板的原始分数平局数均为零；K0 是单一确定性基座，未伪装成双种子。置信区间按登记方法对问题重采样 10,000 次，先逐问题平均两个训练种子；合并开发集 n=1,920 的提升为 16.5625 pp，90% CI [14.6615, 18.4635] pp，不替代分任务结果。两个种子的 K-floor 在生产比较中均通过；0.8B 专用 K-align 不套用于 2B。独立 Astra 已返回 PASS_WITH_SCOPE：从两个开发数据集重算三模型 clean/question-only 共 11,520 条读出，逐项核对问题键、候选顺序、gold、原始分数 argmax、平局及模型标记；三个完整正确性向量、六个面板和 source/type 分组均一致。独立实现三个配对 bootstrap，所有未舍入值及 discordant 数逐项一致。按 15,576 条训练问题拟合常数基线并重算 question-only 后，K-floor 独立通过，最小余量为 25.1524 pp。四项审查包文件、37 项索引源及额外三项代码的前后哈希均匹配，实际终态和输出绑定已核验；review SHA `426b3aab4dc3164d0b4b169135f326a02a02824836e60c7b346119f1b8572a50`。审查没有重建完整报告，不覆盖 Track T、训练恢复和实际权重身份。尚未完成正式候选锁定、同测试集评测或整臂采用，不能写成正式测试收益。
 
 
-2B K0 推理与自动接续（2026-11-01）：推理记录已达 148,542/148,542，终态标记和实际保留容器均为 exit0，容器于 05:39:20 UTC 退出；芯片 3 的 fastref 工程任务于 05:40:15 UTC 自动启动，实际容器 running，接续间隔约 55 秒。未人工重复启动；这些记录不是测试样本数或质量收益。新任务在定向检查时尚无已完成训练步或吞吐读数，不能据此证明持续满载。2B K0 的 CPU 报告及两种子配对比较随后已自动 exit0；生产工具完成源重建，终态、输出和输入哈希均已核对，独立结果复审进行中。
+2B K0 推理与自动接续（2026-11-01）：推理记录已达 148,542/148,542，终态标记和实际保留容器均为 exit0，容器于 05:39:20 UTC 退出；芯片 3 的 fastref 工程任务于 05:40:15 UTC 自动启动，实际容器 running，接续间隔约 55 秒。未人工重复启动；这些记录不是测试样本数或质量收益。新任务在定向检查时尚无已完成训练步或吞吐读数，不能据此证明持续满载。2B K0 的 CPU 报告及两种子配对比较随后已自动 exit0；生产工具完成源重建，终态、输出和输入哈希均已核对，独立开发结果复审已获 PASS_WITH_SCOPE，详见本节收益表及范围。
 
 The fixed reference scope has 36 result-bearing units out of 38; Open-Jev-2B/9B × JEVal remain blocked/null. Coverage is not blanket acceptance. The [latest baseline file](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) preserves protocol splits and historical audit limitations. No new candidate test gain is admitted.
 
