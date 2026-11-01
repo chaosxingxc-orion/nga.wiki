@@ -169,3 +169,6 @@ Every RL result uses the same test split, decision-level paired protocol and cos
 5. Then develop the frozen business-gap tasks and direct-readout baselines before learning-method/RL comparisons. Production integration remains outside this stage.
 
 No new owner decision is required. The reference scope stays38units, compute has no budget cap, and preregistered metrics/thresholds are unchanged. Scope, business-goal or metric changes require a concrete decision supported by evidence. Model inspections share approximately600seconds; background dispatch operates independently. Each milestone refreshes current conclusions. Superseded process text is archived locally every three days, remains queryable and is not current authority. This consolidation preserves the four dimensions and all their tables verbatim; the prior full text is retained locally with hashes.
+
+
+新增 CPU 数值复核工具从 13 对记录中排除三对 warmup，重算两臂总耗时、加速比、每芯片吞吐和 reserved 峰值，并拒绝篡改汇总、顺序/计数错误和非有限数。固定镜像实际通过七项测试，包括真实 benchmark 编排函数的合成输出接入验证；保留容器与终态均为 exit0。100 个基础问题沿用冻结协议，不能用增强后的 stats.rows 替代。该工具尚未独立审查，只验证结果算术，不验证未保存的梯度、实际训练人口或容器完成性；没有真实提速结果，也未改动排队中的冻结执行器。
