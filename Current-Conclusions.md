@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-11-01 UTC; runtime snapshot 06:01 UTC; chip 3 event verification 06:04 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
+Updated: 2026-11-01 UTC; runtime snapshot 06:42 UTC; chip 3 reference diagnostic running. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
 
 ## Current position
 
@@ -23,7 +23,7 @@ K2 梯度诊断独立分析已完成：逐项核验十份源文件及 prompt 依
 
 fastref v4 实际工程吞吐（2026-11-01）：整体标记及保留容器均 exit0，06:16:12 UTC 完成；独立 Astra PASS_WITH_SCOPE 重算每臂 85 条步骤记录，排除前 5 步后共 80 步，逐步工作量一致，每臂 800 个基础问题、216,304 tokens。ref/fast_ref 测量分别 194.0051/76.5861 秒，均超过 60 秒；各用 1 芯片、1 进程，每芯片 4.1236/10.4458 questions/s、1114.9398/2824.3251 tokens/s，吞吐比 2.5332×。计时只含同步训练步，不含加载、存档等外部开销。reserved 为第 80 步累计峰值 23.4883/18.0859 GiB，不能称为完整 85 步峰值。18 项源/输出及额外 15 项代码依赖前后哈希一致；review SHA `f1f08c8752fdd062f20c9ce849c4e01d01aca153a913a56b4a816358baf169d6`。数值契约的代码、阈值、命令及 exit0 身份已核对，但此次审查未读取数值日志内容、未独立重算梯度张量或数值余量。契约 dropout=0/overhead=4000，而吞吐 dropout=.05/overhead=2000；此结论只支持固定工程窗口内速度观察，不能替代训练轨迹等价、正式实现采用或测试集收益。
 
-K2 逐问题 reference 追踪已接入独立 runner 和冻结诊断计划：在原函数每题反向及标量累积后观察梯度，并在实际分块处记录 token/mask/评分索引的指纹；保留原训练设置、计算顺序和两次参考复用同一模型。15 项固定镜像 CPU 测试通过、8 项源码哈希核对一致，包含真实 runner 与 AST 观察器贯穿的合成模型回归；诊断完成标记不会成为 benchmark 通过。计划与后继清单校验通过，独立部署审查进行中，尚未激活。输出仅含有界差异和指纹，不输出实际 token、梯度或权重；未形成新的 NPU 根因证据，同步插桩可能抑制差异，匹配也不构成验收。
+K2 逐问题 reference 追踪已接入独立 runner 和冻结诊断计划：在原函数每题反向及标量累积后观察梯度，并在实际分块处记录 token/mask/评分索引的指纹；保留原训练设置、计算顺序和两次参考复用同一模型。15 项固定镜像 CPU 测试通过、8 项源码哈希核对一致，包含真实 runner 与 AST 观察器贯穿的合成模型回归；诊断完成标记不会成为 benchmark 通过。计划与后继清单校验通过。根据已授权的工程先执行、审查异步原则，后继已激活，实际诊断容器于 06:40:39 UTC 启动并核验运行；它不更新权重，独立部署审查仍进行中，结果暂不验收。此次纠正了将工程诊断启动串行等待 CPU 审查的安排，后续按真实资源释放接续，审查发现问题在新冻结版本修复。输出仅含有界差异和指纹，不输出实际 token、梯度或权重；未形成新的 NPU 根因证据，同步插桩可能抑制差异，匹配也不构成验收。
 
 开发报告完整源重建已异步启动：已完成生产报告的 K1 seed2、K1 seed3、Base K0、QO 四个成员，使用经审查的源重建工具，逐成员重新核对实际模型字节、记录与目录快照、完整开发报告（含 Track T）和训练身份。四个成员的源重建现已全部 exit0，输出清单、请求及代码哈希已核对，独立源证据复审已自动启动并核验真实进程；尚未完成独立验收，四成员输出不等于七成员整体准入；Instruct K0 与 PT 两个种子继续等待现有队列。已配置成功终态后自动启动独立源证据复审；评分恢复也按成功终态及资源释放触发复审，均校验脚本哈希并防止重复启动，不依赖主会话频繁轮询。
 
@@ -41,7 +41,7 @@ K2 逐问题 reference 追踪已接入独立 runner 和冻结诊断计划：在�
 
 The fixed reference scope has 36 result-bearing units out of 38; Open-Jev-2B/9B × JEVal remain blocked/null. Coverage is not blanket acceptance. The [latest baseline file](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) preserves protocol splits and historical audit limitations. No new candidate test gain is admitted.
 
-The bounded 06:01 snapshot observed three training and four inference containers. Row-wise K2 seeds2/3 reached 1,594/1,509 of 3,116 steps; PT seed3 reached 930. Both 4B K1 training seeds completed; development inference counts were 23,200/3,244. PT seed2 inference reached 55,838/148,542 (37.6%); R0 reached 81,566/307,962 (26.5%). The main CPU queue had 12 done, 5 waiting_reports and 9 waiting_inference. Chip 3 was between failed fastref v3 and the subsequent K2 v6 launch, actually verified at 06:03:53 UTC. These counts are workload records, not test sample sizes or quality metrics, and do not prove sustained utilization.
+The bounded 06:42 snapshot observed three training and four inference containers, plus the separately verified chip 3 K2 reference diagnostic. Row-wise K2 seeds2/3 reached 1,649/1,559 of 3,116 steps; PT seed3 reached 1,752. 4B development inference counts were 25,728/5,944. PT seed2 reached 92,444/148,542 (62.2%); R0 reached 106,334/307,962 (34.5%). The main CPU queue had 12 done, 5 waiting_reports and 9 waiting_inference. These are workload records, not test metrics or proof of sustained utilization. Independent review runs asynchronously; diagnostic execution grants no acceptance.
 
 4B 训练里程碑（2026-11-01）：seed3 完成 3,116 步，终态及保留容器均为 exit0；seed2 此前已完成，因此 4B 两个种子的训练均结束。芯片 5 于 04:21:12 UTC 释放，队列自动启动同一冻结训练计划对应的开发推理，实际容器于 04:22:19 UTC 启动并已核验运行。训练退出至后继启动约 86 秒，其中释放后约 67 秒用于队列准备/启动；这不是持续满载证明。未人工重复启动，未读取候选测试集，最终开发比较仍待完整推理与 CPU 计分。
 
