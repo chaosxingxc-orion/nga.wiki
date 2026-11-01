@@ -1,12 +1,12 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-11-01 UTC; runtime snapshot 01:40 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
+Updated: 2026-11-01 UTC; runtime snapshot 01:53 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
 
 ## Current position
 
 The fixed reference scope has 36 result-bearing units out of 38; Open-Jev-2B/9B × JEVal remain blocked/null. Coverage is not blanket acceptance. The [latest baseline file](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) preserves protocol splits and historical audit limitations. No new candidate test gain is admitted.
 
-The bounded 01:40 snapshot observed five training and three inference containers, with no watchdog failure/stall flags. Row-wise K2 seeds2/3 were at 1,224/1,172 of 3,116 steps; 4B K1 seed2 completed with exit0 and its inference followed, while seed3 reached 1,539 steps. Six first-wave candidate inference streams and 0.8B K0 each have 148,542 records; this is workload progress, not test sample size. 2B K0 reached 32,168 records (21.7%). Engineering QO/PT seed2 are running; PT seed3 awaits its predecessor. Formal target plans and admission remain incomplete. Container residency does not prove sustained utilization.
+The bounded 01:53 snapshot observed four training and four inference containers, with no watchdog failure/stall flags. Row-wise K2 seeds2/3 were at 1,239/1,190 of 3,116 steps; 4B K1 seed2 completed with exit0 and its inference followed, while seed3 reached 1,681 steps. Six first-wave candidate inference streams and 0.8B K0 each have 148,542 records; this is workload progress, not test sample size. 2B K0 reached 34,292 records (23.1%). Engineering QO seed2 completed at 01:46:46 UTC with exit0 and automatically handed off to inference; PT seed2 is running and PT seed3 awaits its predecessor. Formal target plans and admission remain incomplete. Container residency does not prove sustained utilization.
 
 Development comparisons remain: decision-v7 (n=1,264), K0 58.3861%, K1 82.9114%, shared K2 83.0696%; transfer-v4 (n=656), K0 60.5183%, K1 64.1006%, shared K2 62.9573%. K1−K0 paired 90% intervals are [22.1519, 26.9778] and [0.2287, 7.0122] pp. Shared K2−K1 intervals are [−0.5934, 0.9098] and [−2.5915, 0.2287] pp. Shared K2 does not establish superiority and its transfer point drop exceeds the registered 1 pp limit. Seeds2/3 are averaged per question; they do not double sample size. These are development findings, not test or business gains.
 
@@ -16,7 +16,9 @@ The old Base step2200 CPU reconstruction failed after checkpoint pruning; its fa
 
 Second-round Astra verdict remains CHANGES_REQUIRED. Repairs now have 53 fixed-image CPU tests, a verified 124-file source snapshot, 30 related CPU tests, a real retained-container configuration check, and a fresh source-verified K0 generation/consumption with exit0 (95 inputs, six checks; dev/calibration only). K0 bundle SHA: `8f97ec9e559830cf62f9ec15e064cce959a42ee65b7ca66a56a3835efb8f7810`.
 
-The third-round 107-file code-repair bundle has manifest SHA `e527fe5b7f381b3534e1f07ccf4856d7de3fc2a193c975f1cdf395ba298efe69`; all files were rehashed. Managed Astra returned rule acknowledgements only, so status is **NOT_REVIEWED**, not PASS. Code review cannot substitute for the missing exact formal target-plan review. Candidate tests remain locked until complete admission.
+The fourth-round 108-file code-repair bundle includes automatic CPU handoff, manifest SHA `d06092db16ea55e32a7519e5bf3cc164bc60a174cd9ef187d0a1cd734aa58339`. Managed Astra repeatedly returned rule acknowledgements only (**NOT_REVIEWED**), and the task-management MCP transport failed. A read-only CLI fallback started at 01:56 UTC with child PID `2613170`, actual command and heartbeat verified; substantive verdict is pending. This is a separate runner, not a managed-agent success. Code review cannot substitute for exact formal target-plan review. Candidate tests remain locked.
+
+QO/PT CPU reconstruction queue v3 now uses the current validator. The prior idle controller was checked to have no worker before replacement; new host175 PID `2844606` was verified, both jobs waiting_restart at 600-second cadence. Frozen old evidence and NPU execution were preserved.
 
 Queues and CPU analysis stay asynchronous; model inspection uses a shared approximately 600-second window. Next work is completion and verification of automatic CPU recovery, substantive independent review, complete target plans, development selection, then admitted same-test reporting. No additional owner decision is currently required; existing scope, thresholds and out-of-production boundary remain in force.
 
