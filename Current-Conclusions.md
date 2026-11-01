@@ -22,6 +22,10 @@ QO/PT CPU reconstruction queue v3 now uses the current validator. The prior idle
 
 Queues and CPU analysis stay asynchronous; model inspection uses a shared approximately 600-second window. Next work is completion and verification of automatic CPU recovery, substantive independent review, complete target plans, development selection, then admitted same-test reporting. No additional owner decision is currently required; existing scope, thresholds and out-of-production boundary remain in force.
 
+## Final-evaluation source identity
+
+A separate production-path probe found that the previous final-closure check accepted a preloaded `r3_final_metrics` object claiming the exact frozen path. Repair `e0f7277` compiles verified bytes and unifies local module identity across adapter/transaction/log/admission; fake modules and malicious unchecked-hash pyc are regression probes. Fifty related tests passed; a new 41-file closure imported 29 runtime modules on CPU without data/scoring. Manifest: `8bb413901b01cb389a658bdde3dcfce072382075aa3529d76c35e5e29355f1a9`. It remains non-deployable and independently unreviewed. A separate 61-file review bundle is frozen; the running readiness v4 review does not cover this later change. Real scorer recovery validation remains required.
+
 ## Dimension 1 — how Jev-class gains are obtained
 
 This is our literature grouping, not a claim that each paper established a causal mechanism. A work can belong to more than one group.
