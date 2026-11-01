@@ -1,5 +1,9 @@
 # Current Jev experiment conclusions
 
+正式 K1 seed2 已实际启动（2026-11-01 10:34 UTC 核验）：芯片 1 的保留容器 `f75b64ed46fb739d3ca6a59ee7974425ee03115e1906cdfbb73f38e39608308d` 于 10:31:44.498 UTC 启动，现场 Docker 状态 running。主会话核验镜像 `8190b3ec…`、精确 v7 计划 `7557ad…`、attempt1 命令、仅芯片 1 的计算设备绑定和非自动删除策略；原始 LAUNCH_RECEIPT 已生成，接续摘要为 training，未见 NEEDS_REPAIR 标记。芯片 1 已接入正式训练任务，步数、实际吞吐及持续利用率仍须后续摘要确认，不以容器运行代替学习进度或满载证明。
+
+seed3 继续等待完整 4B/9B 链，其他既有实验未中断。正式训练监控接入及训练后评估准备、PT 观察器独立审查、R0 后续判定证据分析继续并行。当前完成的是精确训练任务启动，仍未取得新 DEV、正式候选选择、FINAL 或相同 TEST 集收益。
+
 R0 实际结果已独立复核（2026-11-01 10:32 UTC）：83 项检查通过，21 个结果文件、307962 条模型记录（每个 primary / empty-input / question-only 角色各 102654 条）完整重建，报告数值逐项一致；五份 DEV 报告和配对 bootstrap 同样复算一致。主会话核验执行器 exit0、原始结果、两项路径引用及 23 项映射证据哈希，审查 SHA `874c052c5db0178466b7e758de48c87647ea179cc2413cbe6e61f705fb0d2802`。这里接受的是重建正确性及工程比较，不授予正式候选或 TEST 准入。
 
 R0 typed-decisions 的 T1 B-2：boolean 的真实/空输入翻转率为 0.2875816993 / 0.4916815211，差值 0.2040998217，561 个单元、3366 对，按登记规则 pass；但 primary 与 question-only 的原始布尔判定完全一致，常量对照警示仍成立，不能把 pass 单独解释为依赖业务 input 的收益。nominal 与 ordinal 为 void。条件 c 使用 T1 B-2；nominal/ordinal 被 R0 的 void 排除，boolean 又因共享 K2 第一个种子（实际 seed2）的 B-2 void 排除，因此有效判定单元为 0，状态保持 INCOMPLETE，不按空集合判通过。argmax 翻转、阈值化翻转、任务单元数和配对数分别统计，不合并口径。
