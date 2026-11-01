@@ -451,11 +451,13 @@ Every RL result uses the same test split, decision-level paired protocol and cos
 
 ## Execution priorities and decisions
 
-1. Keep the existing <10B NPU queues consuming continuously; CPU reporting and review stay asynchronous. Fix measured efficiency/scheduling defects first.
-2. Execute the reviewed K2 efficiency benchmark and complete Base/QO/PT and scorer recovery evidence. Preserve unsuccessful results and the registered thresholds.
-3. Complete same-base K0 checks, exact formal plans, development selection, R0 conditions and the seven-member0.8Bcampaign. Larger sizes need their own complete membership contract.
-4. After independent exact-plan admission, freeze selection and evaluate on the registered test populations against same-backbone baselines, separating literature formulas, temperatures and denominators. Source-level passes are not test gains.
-5. Then develop the frozen business-gap tasks and direct-readout baselines before learning-method/RL comparisons. Production integration remains outside this stage.
+1. Keep the current NPU queues running. Formal K1 seed2 and its CPU capture watcher are active. Prepare separate seed3 activation before the full chip4 4B/9B chain finishes; the seed2 ticket does not authorize seed3.
+2. Prepare genuine postrun and fresh DEV/calibration/Track T evaluation checks while training runs. Capture metadata alone does not approve adapter usability, inference or selection.
+3. Repair QO repeated numerical admission on the post-release path and split-read materialization. Complete exact review/admission during K1 evaluation once its execution identity is frozen; retain live resource/source checks. Proposed chip1 order is K1 train → K1 evaluation → QO train, with CPU analysis asynchronous.
+4. Validate PT cross-UID access, complete runtime inventories, protected new paths and actual write/fsync behavior before deployment. Genuine Instruct report/precheck completion remains required for PT formal preparation and full admission.
+5. Continue the bounded retained-tensor diagnostic after its actual predecessor completes. The old K2 benchmark failed; source readiness is not a speedup or numerical-equivalence result, and this diagnostic does not gate current K1 training.
+6. Qualify fresh formal DEV/control evidence and complete the campaign before locked same-TEST evaluation. Keep K1 first-baseline rules distinct from K2 replacement rules; check relevant paired gates and different-chip floor applicability/evidence. Larger sizes require their own complete protocol. Report literature formulas, temperatures, denominators and paired uncertainty separately.
+7. Keep business-gap datasets and RL in the later phase; any new task/scope/protocol proposal is prospective. Production integration remains excluded.
 
 No new owner decision is required. The reference scope stays38units, compute has no budget cap, and preregistered metrics/thresholds are unchanged. Scope, business-goal or metric changes require a concrete decision supported by evidence. Model inspections share approximately600seconds; background dispatch operates independently. Each milestone refreshes current conclusions. Superseded process text is archived locally every three days, remains queryable and is not current authority. This consolidation preserves the four dimensions and all their tables verbatim; the prior full text is retained locally with hashes.
 
