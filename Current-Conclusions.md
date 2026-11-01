@@ -1,5 +1,13 @@
 # Current Jev experiment conclusions
 
+正式 K1 自动接续准备已交付（2026-11-01 08:58 UTC，尚未激活）：主会话核验执行器 exit0、交付结果以及 44 项收据/清单绑定（含重复项），确认原计划仅增加真实审查的 review_sha256，原始计划归档、历史清单和两个规范化计划身份不变；两份审查均与独立审查原件逐字节相同。实际 reviewed=True CPU 启动验证各通过 197 项绑定；主会话复跑 17 项接续测试和 11 项原评估接续回归，全部通过。队列 SHA `382ebb058dd80b4759f0e38a188403bffc9e602627f4da5a3de2212cac89a95e`，源码 SHA `fa2d5339fb224bcf8cb6e1d68ec4376b7d5ae35709489f4d00b74eb2637f72db`。这些是准备证据，尚无正式训练或候选 TEST 收益。
+
+正式训练启动前登记：Qwen3.5-0.8B-Base K1，seed2/3，参考 kernel，2 epochs / 3116 steps，10 个基础问题/step，micro_tokens=12000、max_len=4096、LoRA r16/alpha32/dropout0.05、AdamW weight decay0.01、OneCycle max_lr1e-4；其余定义与各计划冻结的 R3-SFT-PREREG 和训练波次登记一致。新建正式输出，不复用工程 adapter/checkpoint。K-align 假设为两种子平均 decision-v7 dev ≥0.80、transfer-v4 dev ≥0.60，且按已登记 K0 比较两套任务均不得回退超过 1.0 pp；训练结束本身不代表达标。缺陷对应、无约束退化最优、question-only/empty-input 对照、held-out 来源及配对判别要求保持原登记，准确率不能代替一致性。候选测试仍锁定。
+
+调度与验收：seed2 在芯片 1 的 R0 正常结束、真实终态/释放/容器身份核验后接续；seed3 等芯片 4 的完整 4B/9B 有用后继链结束。两个种子独立推进，不相互阻塞；不抢占、不自动重试不确定的任务。独立源码/生命周期审查已交给新的子任务，完成后按现场资源证据决定激活。日志、心跳、吞吐/显存和终态保留于 CephFS；正式训练之后还需独立核验 adapter 与输入来源、新 DEV 推理和完整 campaign 选择，不能借用工程报告补齐。此处是启动前公开记录，不是资源放行或执行结果。
+
+当前三路 handoff：①正式接续控制器独立验收；②QO 正式计划及 PT 前置证据准备；③K2 实际张量诊断方案独立验收。各有独立交付目录、PID、心跳与终态文件，限制为三个执行器；主会话只消费摘要、验证证据并调度。沿用已披露的 Astra CLI 后备执行方式，不把规则确认当作执行。08:56:24 UTC 共享检查显示两路训练、六路推理运行中，无新失败或停滞；R0 247324/307962（80.3%），Instruct 4956/148542。下一次常规检查不早于 09:06:24 UTC；无需负责人新增决策。
+
 Updated: 2026-11-01 08:52 UTC; shared runtime snapshot 08:46:06 UTC. Latest review findings, diagnostic terminal and delegated work are recorded below. Historical readings remain unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
 
 ## Current position
