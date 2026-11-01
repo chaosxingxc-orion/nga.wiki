@@ -4,6 +4,8 @@ Updated: 2026-11-01 UTC; runtime snapshot 05:20 UTC. Latest conclusions are main
 
 ## Current position
 
+2B K0 推理与自动接续（2026-11-01）：推理记录已达 148,542/148,542，终态标记和实际保留容器均为 exit0，容器于 05:39:20 UTC 退出；芯片 3 的 fastref 工程任务于 05:40:15 UTC 自动启动，实际容器 running，接续间隔约 55 秒。未人工重复启动；这些记录不是测试样本数或质量收益。新任务在定向检查时尚无已完成训练步或吞吐读数，不能据此证明持续满载。2B K0 的 CPU 报告及后续对比仍需有序重建验收。
+
 The fixed reference scope has 36 result-bearing units out of 38; Open-Jev-2B/9B × JEVal remain blocked/null. Coverage is not blanket acceptance. The [latest baseline file](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) preserves protocol splits and historical audit limitations. No new candidate test gain is admitted.
 
 The bounded 05:20 snapshot observed three training and five inference containers, with no watchdog failure/stall flags. Row-wise K2 seeds2/3 reached 1,533/1,456 of 3,116 steps. Both 4B K1 training seeds completed and automatically handed off to development inference; receipt counts were 20,704/1,500. 2B K0 reached 135,608/148,542 (91.3%). QO seed2 completed 148,542/148,542 with actual exit0; its report and K1/shared-K2 comparisons completed automatically, and PT seed3 training took over the released chip at 05:13:31 UTC. PT seed2 inference reached 45,324 (30.5%). R0 uses a separate frozen population: 76,203/307,962 (24.7%). These are workload records, not test sample sizes or quality metrics. Formal admission remains incomplete; residency does not prove sustained utilization.
