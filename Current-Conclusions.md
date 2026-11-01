@@ -16,6 +16,8 @@ Efficiency remains incomplete: the 04:22 watchdog reports 60-minute AICore means
 
 ## Current engineering conclusions and remaining evidence
 
+QO 开发诊断缺口（2026-11-01）：单独计分已排队，但通用比较器要求两个种子且输入模式一致，不能直接消费登记为单种子、drop 输入的 QO。新增独立诊断工具先重建并核对报告，再按同一批 transfer-v4 dev 的 656 个问题逐种子汇报相对 QO 的差值，以及是否达到登记 §5.5 的 5 pp 必要界限；不生成跨种子通过或正式采用结论。四项合成回归通过，Astra 源码审查已启动；工具尚未部署，自动结果消费仍待接入，不能把该缺口写成已完成。
+
 Source identity, forbidden-read boundaries, prepared CPU-controller authentication and effective-container policy passed Astra readiness v7 **PASS_WITH_SCOPE** (review SHA `fb18607bdfdcaa81bc73e3cac9d9aeff0eb8e41dfcb617fb5ef25e637642ceea`). All 422 bundle entries and terminal output hashes were verified; current source and deployed Base v4/control v6 CPU closures were matched. This is source-level evidence, not real tensor/scorer recovery or formal-test approval. Managed agents returned acknowledgements only; substantive review used the disclosed monitored read-only Astra CLI fallback.
 
 All seven completed development reports were independently rebuilt from verified source with identical JSON and hashes. Original report and terminal hashes remain unchanged. Fresh Base K0 reconstruction/consumption exited0 over 95 inputs and six checks, dev/calibration only.
