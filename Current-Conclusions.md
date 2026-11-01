@@ -1,12 +1,12 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-11-01 UTC; runtime snapshot 04:28 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
+Updated: 2026-11-01 UTC; runtime snapshot 04:49 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
 
 ## Current position
 
 The fixed reference scope has 36 result-bearing units out of 38; Open-Jev-2B/9B × JEVal remain blocked/null. Coverage is not blanket acceptance. The [latest baseline file](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) preserves protocol splits and historical audit limitations. No new candidate test gain is admitted.
 
-The bounded 04:28 snapshot observed two training and six inference containers, with no watchdog failure/stall flags. Row-wise K2 seeds2/3 reached 1,458/1,396 of 3,116 steps. Both 4B K1 training seeds completed with actual exit0 and automatically handed off to development inference. Their receipt counts were 14,956/0; seed3 had a verified live worker but had not committed its first 32-row chunk, so progress needs follow-up. 2B K0 reached 92,508/148,542 (62.3%); QO seed2 108,184 (72.8%); PT seed2 32,360 (21.8%). R0 uses a separate frozen population: 62,984/307,962 (20.5%). These are workload records, not test sample sizes or quality metrics. Formal admission remains incomplete; residency does not prove sustained utilization.
+The bounded 04:49 snapshot observed two training and six inference containers, with no watchdog failure/stall flags. Row-wise K2 seeds2/3 reached 1,489/1,416 of 3,116 steps. Both 4B K1 training seeds completed with actual exit0 and automatically handed off to development inference; receipt counts were 18,508/64. Seed3 has now committed two 32-row chunks; a sustained throughput estimate is still pending. 2B K0 reached 112,236/148,542 (75.6%); QO seed2 127,328 (85.7%); PT seed2 39,020 (26.3%). R0 uses a separate frozen population: 69,131/307,962 (22.4%). These are workload records, not test sample sizes or quality metrics. Formal admission remains incomplete; residency does not prove sustained utilization.
 
 4B 训练里程碑（2026-11-01）：seed3 完成 3,116 步，终态及保留容器均为 exit0；seed2 此前已完成，因此 4B 两个种子的训练均结束。芯片 5 于 04:21:12 UTC 释放，队列自动启动同一冻结训练计划对应的开发推理，实际容器于 04:22:19 UTC 启动并已核验运行。训练退出至后继启动约 86 秒，其中释放后约 67 秒用于队列准备/启动；这不是持续满载证明。未人工重复启动，未读取候选测试集，最终开发比较仍待完整推理与 CPU 计分。
 
@@ -16,7 +16,7 @@ Efficiency remains incomplete: the 04:22 watchdog reports 60-minute AICore means
 
 ## Current engineering conclusions and remaining evidence
 
-QO 开发诊断缺口（2026-11-01）：单独计分已排队，但通用比较器要求两个种子且输入模式一致，不能直接消费登记为单种子、drop 输入的 QO。新增独立诊断工具先重建并核对报告，再按同一批 transfer-v4 dev 的 656 个问题逐种子汇报相对 QO 的差值，以及是否达到登记 §5.5 的 5 pp 必要界限；不生成跨种子通过或正式采用结论。四项合成回归通过，Astra 源码审查已启动；工具尚未部署，自动结果消费仍待接入，不能把该缺口写成已完成。
+QO 开发诊断接续（2026-11-01）：诊断工具按同一批 transfer-v4 dev 的 656 个问题逐种子比较 K1/K2 与单种子 drop 输入 QO，先源重建，再汇报是否达到登记 §5.5 的 5 pp 必要界限；不汇总成跨种子通过或正式采用结论。Astra 首轮发现代码闭包子目录软链接可绕过清单身份，该问题已修复并加入真实软链接回归。新增独立 CPU 消费队列只等待现有生产队列的报告，核对冻结清单、成功终态和报告哈希，不重复生产报告；三路比较分别覆盖 K1、共享 K2、逐候选 K2。10 项诊断/外部依赖测试及 21 项现有队列回归通过。新不可变队列已准备但尚未启用；修复与接入的独立 Astra 复审正在运行，只有源码范围验收后才启动。真实 QO 报告尚未完整产出，没有新增科学结论。
 
 Source identity, forbidden-read boundaries, prepared CPU-controller authentication and effective-container policy passed Astra readiness v7 **PASS_WITH_SCOPE** (review SHA `fb18607bdfdcaa81bc73e3cac9d9aeff0eb8e41dfcb617fb5ef25e637642ceea`). All 422 bundle entries and terminal output hashes were verified; current source and deployed Base v4/control v6 CPU closures were matched. This is source-level evidence, not real tensor/scorer recovery or formal-test approval. Managed agents returned acknowledgements only; substantive review used the disclosed monitored read-only Astra CLI fallback.
 
