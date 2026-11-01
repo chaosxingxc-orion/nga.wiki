@@ -1,12 +1,12 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-11-01 UTC; runtime snapshot 04:49 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
+Updated: 2026-11-01 UTC; runtime snapshot 05:20 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
 
 ## Current position
 
 The fixed reference scope has 36 result-bearing units out of 38; Open-Jev-2B/9B × JEVal remain blocked/null. Coverage is not blanket acceptance. The [latest baseline file](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) preserves protocol splits and historical audit limitations. No new candidate test gain is admitted.
 
-The bounded 04:49 snapshot observed two training and six inference containers, with no watchdog failure/stall flags. Row-wise K2 seeds2/3 reached 1,489/1,416 of 3,116 steps. Both 4B K1 training seeds completed with actual exit0 and automatically handed off to development inference; receipt counts were 18,508/64. Seed3 has now committed two 32-row chunks; a sustained throughput estimate is still pending. 2B K0 reached 112,236/148,542 (75.6%); QO seed2 127,328 (85.7%); PT seed2 39,020 (26.3%). R0 uses a separate frozen population: 69,131/307,962 (22.4%). These are workload records, not test sample sizes or quality metrics. Formal admission remains incomplete; residency does not prove sustained utilization.
+The bounded 05:20 snapshot observed three training and five inference containers, with no watchdog failure/stall flags. Row-wise K2 seeds2/3 reached 1,533/1,456 of 3,116 steps. Both 4B K1 training seeds completed and automatically handed off to development inference; receipt counts were 20,704/1,500. 2B K0 reached 135,608/148,542 (91.3%). QO seed2 completed 148,542/148,542 with actual exit0; its report and K1/shared-K2 comparisons completed automatically, and PT seed3 training took over the released chip at 05:13:31 UTC. PT seed2 inference reached 45,324 (30.5%). R0 uses a separate frozen population: 76,203/307,962 (24.7%). These are workload records, not test sample sizes or quality metrics. Formal admission remains incomplete; residency does not prove sustained utilization.
 
 4B 训练里程碑（2026-11-01）：seed3 完成 3,116 步，终态及保留容器均为 exit0；seed2 此前已完成，因此 4B 两个种子的训练均结束。芯片 5 于 04:21:12 UTC 释放，队列自动启动同一冻结训练计划对应的开发推理，实际容器于 04:22:19 UTC 启动并已核验运行。训练退出至后继启动约 86 秒，其中释放后约 67 秒用于队列准备/启动；这不是持续满载证明。未人工重复启动，未读取候选测试集，最终开发比较仍待完整推理与 CPU 计分。
 
