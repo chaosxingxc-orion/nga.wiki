@@ -1,5 +1,5 @@
 # NGA experiment collaboration
 
-Read [Current Conclusions](Current-Conclusions) for the latest cumulative results, four-dimensional analysis and next steps. This is the single current-fact authority.
+Read [Current Conclusions](Current-Conclusions) for the current four-dimensional results, limitations and next steps. This is the collaboration fact summary; raw evidence and process history stay local/CephFS.
 
-Two Qwen3.5-0.8B K1 engineering training runs have started on host 175. Formal acceptance and candidate test results remain pending. Process records and raw evidence stay local.
+Engineering training and inference are running. Independent Astra review requested changes to readiness and evidence binding; fixes and chip4 successor recovery are in progress. No candidate test gain is approved for publication.
