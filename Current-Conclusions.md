@@ -1,16 +1,16 @@
 # Current Jev experiment conclusions
 
-Updated: 2026-11-01 UTC; runtime snapshot 05:20 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
+Updated: 2026-11-01 UTC; runtime snapshot 06:01 UTC; chip 3 event verification 06:04 UTC. Latest conclusions are maintained here; superseded chronology is archived locally. Historical metric values and definitions are unchanged. [Current status, decisions and next plan](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/09-status-decisions-next-plan-2026-11-01.md).
 
 ## Current position
 
-芯片 3 效率与恢复实验新进展（2026-11-01 05:56 UTC）：fastref v2 实际 exit1，独立限定片段诊断确认是冻结 trainer 忽略 NGA_R0_CODE、找不到 prompt，失败发生在梯度比较前。新 v3 仅修复两处路径解析；隔离导入回归旧版失败/新版通过，18 项相关测试通过，原数值阈值不变。新队列等待 benchmark 释放后自动接续，v3 实际容器于 05:54:35 UTC 启动并核实运行，数值合格仍待实验结果。
+芯片 3 效率与恢复实验新进展（2026-11-01 06:04 UTC）：fastref v2 实际 exit1，独立限定片段诊断确认是冻结 trainer 忽略 NGA_R0_CODE、找不到 prompt，失败发生在梯度比较前。新 v3 仅修复两处路径解析；隔离导入回归旧版失败/新版通过，18 项相关测试通过，原数值阈值不变。v3 于 05:54:35 UTC 实际启动，05:59:35 UTC 整体 exit1，终态和保留容器一致。model_contract、ref、fast_ref 三个子阶段收据均 exit0，但最终结果没有通过，已提交独立限定片段诊断；子阶段成功不能替代整体数值和性能验收。
 
 Prefix 推理探针实际 exit0：12 条固定开发样本、24 个案例，收据哈希及数值重算一致，最大偏差 2.8610e−5 nats，小于登记 1e−3，远离平局的 argmax 无不一致。full/original/warm 单芯片 rightpad 为 1.5964 questions/s，fast 为 8.3956 questions/s；当时 reserved 分别为 4.9199、9.5684 GiB，峰值是进程累计且执行顺序固定，不能直接宣称普遍提速或独立内存节省。其输出不含训练步，原通用训练摘要的零步告警已纠正为专用探针摘要。没有替换现有评分器。
 
 真实评分中断恢复探针三阶段容器均已核验：连续参考 exit0，中断 exit137，恢复 exit0；8 条开发样本中先提交 2 条，恢复复用 2 条、补算 6 条，生产验证报告 max_abs_nats=0。Prefix 与恢复结果现获独立 Astra PASS_WITH_SCOPE：135 项索引源前后哈希一致，独立重算 prefix 的 2,808 个分数及全部 24 个判断；恢复的两份最终文件逐字节相同，8 行、324 个分数一致，7,054 字节已提交前缀未改变。调用记录确认只补算剩余六个键，无重复或无法解释的预置行，冻结持久化存储验证器接受两份收据。review SHA `9bec1a90e16261b45e132a07874ea62b428119507ecdd10797e6a4080b13c1cf`。该证据仅覆盖两题一批、4 条 banking77 加 4 条 MMLU 的开发样本，在提交并 fsync 两条后 SIGKILL 的恢复；没有覆盖常规 32 题调用、任意写入中断、掉电或实际权重字节的独立核验。阶段旧 running 摘要及 prefix 的 23/24 心跳残留，以终态和完成收据为准，不当作仍在运行。不能替代整体正式准入。
 
-K2 deferred-sync benchmark v5 于 05:51:13 UTC 实际 exit1，终态与释放已核验，未产出有效 RESULT 或提速结论；具体原因已交给限定日志片段诊断。随后 fastref v3 自动启动，退出至接续约 202 秒；不把容器接续当成持续满载证明。
+K2 deferred-sync benchmark v5 于 05:51:13 UTC 实际 exit1，未产出有效 RESULT 或提速结论。独立限定片段诊断已获 PASS_WITH_SCOPE：两次 reference 前向/反向均完成且梯度有限，但重复结果没有满足逐位相等门槛；原输出无法区分 loss、统计量或哪份梯度不同，不能断言实现根因，candidate 和计时配对尚未执行。新 v6 在原门槛前保存分项差异、最大梯度偏差及 RNG 指纹，并让 NPU 种子设置失败明确报错；不放宽 exact 门槛，不改 dropout、候选运算顺序或计时窗口。18 项 CPU 测试通过，6 份源码与冻结测试清单一致；execution 与 successor 清单校验通过。successor v4 已激活并核验实际服务命令；v6 容器于 06:03:53 UTC 实际启动，承接 fastref v3 释放的芯片 3，未抢占现有训练。新诊断代码的独立复审正在进行，不能视作根因已修复或已有提速收益。
 
 
 2B 开发集收益（2026-11-01，Astra PASS_WITH_SCOPE）：
@@ -23,11 +23,11 @@ K2 deferred-sync benchmark v5 于 05:51:13 UTC 实际 exit1，终态与释放已
 六个面板的原始分数平局数均为零；K0 是单一确定性基座，未伪装成双种子。置信区间按登记方法对问题重采样 10,000 次，先逐问题平均两个训练种子；合并开发集 n=1,920 的提升为 16.5625 pp，90% CI [14.6615, 18.4635] pp，不替代分任务结果。两个种子的 K-floor 在生产比较中均通过；0.8B 专用 K-align 不套用于 2B。独立 Astra 已返回 PASS_WITH_SCOPE：从两个开发数据集重算三模型 clean/question-only 共 11,520 条读出，逐项核对问题键、候选顺序、gold、原始分数 argmax、平局及模型标记；三个完整正确性向量、六个面板和 source/type 分组均一致。独立实现三个配对 bootstrap，所有未舍入值及 discordant 数逐项一致。按 15,576 条训练问题拟合常数基线并重算 question-only 后，K-floor 独立通过，最小余量为 25.1524 pp。四项审查包文件、37 项索引源及额外三项代码的前后哈希均匹配，实际终态和输出绑定已核验；review SHA `426b3aab4dc3164d0b4b169135f326a02a02824836e60c7b346119f1b8572a50`。审查没有重建完整报告，不覆盖 Track T、训练恢复和实际权重身份。尚未完成正式候选锁定、同测试集评测或整臂采用，不能写成正式测试收益。
 
 
-2B K0 推理与自动接续（2026-11-01）：推理记录已达 148,542/148,542，终态标记和实际保留容器均为 exit0，容器于 05:39:20 UTC 退出；芯片 3 的 fastref 工程任务于 05:40:15 UTC 自动启动，实际容器 running，接续间隔约 55 秒。未人工重复启动；这些记录不是测试样本数或质量收益。新任务在定向检查时尚无已完成训练步或吞吐读数，不能据此证明持续满载。2B K0 的 CPU 报告及两种子配对比较随后已自动 exit0；生产工具完成源重建，终态、输出和输入哈希均已核对，独立开发结果复审已获 PASS_WITH_SCOPE，详见本节收益表及范围。
+2B K0 推理与自动接续（2026-11-01）：推理记录已达 148,542/148,542，终态标记和实际保留容器均为 exit0，容器于 05:39:20 UTC 退出；芯片 3 的 fastref 工程任务于 05:40:15 UTC 自动启动，当时实际容器 running（现已退出，后续见本页最新记录），接续间隔约 55 秒。未人工重复启动；这些记录不是测试样本数或质量收益。新任务在定向检查时尚无已完成训练步或吞吐读数，不能据此证明持续满载。2B K0 的 CPU 报告及两种子配对比较随后已自动 exit0；生产工具完成源重建，终态、输出和输入哈希均已核对，独立开发结果复审已获 PASS_WITH_SCOPE，详见本节收益表及范围。
 
 The fixed reference scope has 36 result-bearing units out of 38; Open-Jev-2B/9B × JEVal remain blocked/null. Coverage is not blanket acceptance. The [latest baseline file](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) preserves protocol splits and historical audit limitations. No new candidate test gain is admitted.
 
-The bounded 05:20 snapshot observed three training and five inference containers, with no watchdog failure/stall flags. Row-wise K2 seeds2/3 reached 1,533/1,456 of 3,116 steps. Both 4B K1 training seeds completed and automatically handed off to development inference; receipt counts were 20,704/1,500. 2B K0 reached 135,608/148,542 (91.3%). QO seed2 completed 148,542/148,542 with actual exit0; its report and K1/shared-K2 comparisons completed automatically, and PT seed3 training took over the released chip at 05:13:31 UTC. PT seed2 inference reached 45,324 (30.5%). R0 uses a separate frozen population: 76,203/307,962 (24.7%). These are workload records, not test sample sizes or quality metrics. Formal admission remains incomplete; residency does not prove sustained utilization.
+The bounded 06:01 snapshot observed three training and four inference containers. Row-wise K2 seeds2/3 reached 1,594/1,509 of 3,116 steps; PT seed3 reached 930. Both 4B K1 training seeds completed; development inference counts were 23,200/3,244. PT seed2 inference reached 55,838/148,542 (37.6%); R0 reached 81,566/307,962 (26.5%). The main CPU queue had 12 done, 5 waiting_reports and 9 waiting_inference. Chip 3 was between failed fastref v3 and the subsequent K2 v6 launch, actually verified at 06:03:53 UTC. These counts are workload records, not test sample sizes or quality metrics, and do not prove sustained utilization.
 
 4B 训练里程碑（2026-11-01）：seed3 完成 3,116 步，终态及保留容器均为 exit0；seed2 此前已完成，因此 4B 两个种子的训练均结束。芯片 5 于 04:21:12 UTC 释放，队列自动启动同一冻结训练计划对应的开发推理，实际容器于 04:22:19 UTC 启动并已核验运行。训练退出至后继启动约 86 秒，其中释放后约 67 秒用于队列准备/启动；这不是持续满载证明。未人工重复启动，未读取候选测试集，最终开发比较仍待完整推理与 CPU 计分。
 
@@ -62,7 +62,7 @@ All seven completed development reports were independently rebuilt from verified
 | Development reporting | Main CPU v11, control reports v2, PT/R0 reports v4 | Completed inference receipts and ordered reconstruction/comparison |
 | PT fresh K0 checks | Instruct K0 report → six same-base prechecks | Actual outputs; queued does not mean passed |
 | Scorer interruption recovery | Current source closure v2; chip3 prefix → dev-only recovery | Real reference→SIGKILL→resume over eight native dev rows, chunk2, 1e-3 nats |
-| K2 efficiency | Scorer recovery → benchmark v5, actual exit 1 | Failure diagnosis pending; no valid speed/equivalence result; fastref v3 has taken over |
+| K2 efficiency | v5 reference repeatability failed; diagnostic v6 actually launched | Independent patch review and numerical diagnosis pending; no speed/equivalence claim |
 
 The old Base step2200 reconstruction failed after checkpoint pruning and remains a failure. The replacement step3000 structural preflight passed with 372 LoRA tensors and 372 optimizer states; this does not establish numerical recovery. The current prepared final source closure (2026-11-01 v1) incorporates the accepted metric repairs: 42 files verified, 30 CPU runtime modules imported from the frozen closure, manifest `7c3588de299f19dba0852257dd9cedb1454f2bb16d7efce6b7ad862a81fbe753`. It supersedes the earlier 41-file preparation and remains non-deployable; no exact final plan or test authorization was created. Engineering training generations retain their original status and cannot become formal by relabelling JSON.
 
