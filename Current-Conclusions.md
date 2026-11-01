@@ -1,6 +1,6 @@
 # Current Jev experiment conclusions
 
-> 2026-11-01 范围复查更新：用户提出数据集覆盖偏少。现有 38 单元仍是已报告的历史基线；未来扩展正在复查，尚无新增实验或指标。当前正式训练主要使用 decision-v7，两个主要 DEV 套件不足以证明广泛能力。本地另有 BEV、Typed Decisions、Open-Jev v1.1、DecisionPivot、DecisionRobust 等候选，按训练、开发与独立测试分别接入。见 [具体扩展建议](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/10-dataset-coverage-expansion-2026-11-01.md)。
+> 2026-11-01 范围复查更新：用户提出数据集覆盖偏少。现有 38 单元仍是已报告的历史基线；未来扩展正在复查，尚无新增实验或指标。当前正式训练主要使用 decision-v7，两个主要 DEV 套件不足以证明广泛能力。本地另有 BEV、Typed Decisions、Open-Jev v1.1、DecisionPivot、DecisionRobust 等候选，按训练、开发与独立测试分别接入。见 [具体扩展建议](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/10-dataset-coverage-expansion-2026-11-01.md)。 执行顺序已补充：先核查来源与划分，扩展既定模型×公开任务的可比测试矩阵并汇报原生指标，再讨论下一代训练混合；数据准备与现有 NPU 任务并行。新增任务尚未接入或启动。
 
 本页是任务的最新结论报告，替代旧进度报告作为当前状态入口；旧版本保留备查。运行状态采用 **2026-11-01 13:54:55 UTC** 的共享快照，工程交付采用下列已保存报告；不是实时监控。这里不提供一个混合所有阶段的“总完成百分比”，因为训练步数、推理读出、审查和最终测试的工作量不可直接相加。
 
