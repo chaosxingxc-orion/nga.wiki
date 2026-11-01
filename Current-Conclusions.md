@@ -310,3 +310,5 @@ M1 的 CPU 审查与 M2 的工程实现可以同时推进；M3 的不同模型�
 Repeated timestamps, PIDs, repair/test counts and superseded progress tables are archived, not current authority. Old failed reviews remain failed. Root reconciled source changes and refreshed the saved runtime snapshot before publication. No current status is inferred from an old progress counter.
 
 2026-11-01 新增覆盖准备：[第一批公开评估登记草案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/12-public-eval-preregistration-2026-11-01.md) 已发布；P5–P8 精确配置、公式、分母与来源哈希仍待核查，尚未冻结或启动。新增范围先完成参考测试指标汇报，再讨论训练混合。
+
+2026-11-01 覆盖接入状态：第一批公开评估契约已在本地生成 14 个候选单元（Kev hard/documents/devtools、Typed Decisions、BEV、Open-Jev v1.1、DecisionPivot core、DecisionRobust text），14/14 为 `needs_review`。尚未读取候选 TEST、启动新增推理或冻结训练混合；先完成 split/mask/公式/来源及暴露核查。
