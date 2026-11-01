@@ -4,6 +4,15 @@ Updated: 2026-11-01 UTC; runtime snapshot 05:20 UTC. Latest conclusions are main
 
 ## Current position
 
+芯片 3 效率与恢复实验新进展（2026-11-01 05:56 UTC）：fastref v2 实际 exit1，独立限定片段诊断确认是冻结 trainer 忽略 NGA_R0_CODE、找不到 prompt，失败发生在梯度比较前。新 v3 仅修复两处路径解析；隔离导入回归旧版失败/新版通过，18 项相关测试通过，原数值阈值不变。新队列等待 benchmark 释放后自动接续，v3 实际容器于 05:54:35 UTC 启动并核实运行，数值合格仍待实验结果。
+
+Prefix 推理探针实际 exit0：12 条固定开发样本、24 个案例，收据哈希及数值重算一致，最大偏差 2.8610e−5 nats，小于登记 1e−3，远离平局的 argmax 无不一致。full/original/warm 单芯片 rightpad 为 1.5964 questions/s，fast 为 8.3956 questions/s；当时 reserved 分别为 4.9199、9.5684 GiB，峰值是进程累计且执行顺序固定，不能直接宣称普遍提速或独立内存节省。其输出不含训练步，原通用训练摘要的零步告警已纠正为专用探针摘要。没有替换现有评分器。
+
+真实评分中断恢复探针三阶段容器均已核验：连续参考 exit0，中断 exit137，恢复 exit0；8 条开发样本中先提交 2 条，恢复复用 2 条、补算 6 条，生产验证报告 max_abs_nats=0。Prefix 与恢复结果的独立重算审查正在进行，尚不能替代整体正式准入。
+
+K2 deferred-sync benchmark v5 于 05:51:13 UTC 实际 exit1，终态与释放已核验，未产出有效 RESULT 或提速结论；具体原因已交给限定日志片段诊断。随后 fastref v3 自动启动，退出至接续约 202 秒；不把容器接续当成持续满载证明。
+
+
 2B 开发集收益（2026-11-01，Astra PASS_WITH_SCOPE）：
 
 | 开发集 | 问题数 | K0 | K1 seed2 | K1 seed3 | K1 两种子均值提升 | 配对 90% CI（百分点） |
@@ -53,7 +62,7 @@ All seven completed development reports were independently rebuilt from verified
 | Development reporting | Main CPU v11, control reports v2, PT/R0 reports v4 | Completed inference receipts and ordered reconstruction/comparison |
 | PT fresh K0 checks | Instruct K0 report → six same-base prechecks | Actual outputs; queued does not mean passed |
 | Scorer interruption recovery | Current source closure v2; chip3 prefix → dev-only recovery | Real reference→SIGKILL→resume over eight native dev rows, chunk2, 1e-3 nats |
-| K2 efficiency | Scorer recovery → benchmark v5 through live successor v3 | Benchmark has not started; real NPU speed and equivalence unmeasured |
+| K2 efficiency | Scorer recovery → benchmark v5, actual exit 1 | Failure diagnosis pending; no valid speed/equivalence result; fastref v3 has taken over |
 
 The old Base step2200 reconstruction failed after checkpoint pruning and remains a failure. The replacement step3000 structural preflight passed with 372 LoRA tensors and 372 optimizer states; this does not establish numerical recovery. The current prepared final source closure (2026-11-01 v1) incorporates the accepted metric repairs: 42 files verified, 30 CPU runtime modules imported from the frozen closure, manifest `7c3588de299f19dba0852257dd9cedb1454f2bb16d7efce6b7ad862a81fbe753`. It supersedes the earlier 41-file preparation and remains non-deployable; no exact final plan or test authorization was created. Engineering training generations retain their original status and cannot become formal by relabelling JSON.
 
