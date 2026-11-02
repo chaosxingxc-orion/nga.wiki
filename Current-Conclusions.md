@@ -1,5 +1,12 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02：控制CPU交接v5精确启动前登记
+
+v5已通过独立复审与23项CPU测试，隔离bootstrap跨工具调用存活证据也已独立核验。仅增加setsid后台bootstrap、启动意图锁、PID/start ticks/argv/session身份及新鲜心跳验证，原训练前驱证明和科学条件不变。拟运行固定LAUNCH.sh，再用独立调用VERIFY.sh要求running_verified；不会把shell返回0当启动成功。精确config d43660da28a5e3798b02869ee8db609788bae5f5eb7de091cc81efd0efd3c8ee，controller101e3d961622af522a70329d0ed01b22570b0ddeeafd4ff3f2c99d40a49a976c，bootstrap90e91427428e74eb22b0bb964e8121266bd621fd54193c7fe4c249f9a28c8449。仅CPU捕获/等待真实postrun审查/准备DEV，不启动推理或授予TEST资格。失败v4保留。
+
+2B公开TEST已有6518问完整runner与host exit0，CPU最终指标与独立结果核验尚待完成。分桶后继修复仍在进行，不把该推理完成当训练收益。
+
+
 ## 2026-11-02：CPU交接部署更正
 
 控制CPU交接v4首次后台启动未形成PID、digest或终态，不能计作服务已启动。独立诊断验证Python及固定配置有效；隔离对照中plain nohup未存活、setsid --fork存活，支持工具会话清理为原因。前述源码/前驱证明审查仍有效，运行部署接受已撤回；保留失败v4，修正部署方式并增加独立启动核验后再启。现有NPU训练/推理未因该CPU部署尝试重启。分桶后继控制器v1仍被拒绝且未部署，完整分桶NPU性能结果仍待实际执行。
