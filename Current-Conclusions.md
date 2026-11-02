@@ -1,5 +1,13 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 15:54 UTC：真实postrun核验已推进到DEV准备
+
+primary_s2实际collection已成功，SHA c75da87971663627d5a7165e368d0bc2ed9c8e6541312714d87f76ae14b77a8e；独立实际postrun审查核对250项快照来源、199项训练依赖、3116步以及372个F32张量/10,822,656元素有限payload，真实Docker exit0一致。REVIEW 96be95af7679d02a1b5711b810333d0ee3587aa22786f979a08e7aeec37a5f0a已注入handoff，准许CPU准备，未准许NPU或TEST；仍按冻结顺序等待samechip_s2释放后执行primary_s2 DEV。
+
+PT seed3真实postrun审查及未修改资格器training_runtime重放通过，REVIEW f1fbdea8f2ef9e73127eba1aef8363fe391f20e6e30638dbe75f8b2c6ddba5df已注入，后台已产出DEV spec 5de0944de4a99bb1f6d5bddd202e9a62eb8ea7145553fc127d3c1202f2481b80；固定chip4执行包正在准备，尚未启动DEV。以上实际审查均为继承模型独立审查，不冒称Astra。
+
+源码f6b2e1e已推送：原生runtime三项输入/数值校验修复经独立13测试及上游CPU模拟对照接受；配置化collector v2经25测试及真实资源转换重放接受。原生NPU数值、实际模型资格与相同TEST上的训练收益仍未完成。早反馈CPU队列集成另行开发，不修改在跑正式协议。
+
 ## 2026-11-02 15:30 UTC：两项训练完成，重复训练已接续
 
 正式 primary_s2 保留容器于14:50:11 UTC exit0；同卡重复 samechip_s2 于15:12:25 UTC实际启动，容器1e6d0bca8c60cba8612754274f7935886f1d4f2330159f40a055fe08a235de2f。前项退出至后项启动22.24分钟；期间启动器执行依赖检查，不能记作连续NPU满载。PT seed3控制于15:09:26 UTC exit0。两项CPU handoff均已捕获并等待独立postrun证据，尚未授予正式DEV或TEST资格。
