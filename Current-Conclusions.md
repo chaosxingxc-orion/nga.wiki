@@ -1,5 +1,17 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02：BEV公开TEST启动前登记与独立准入
+
+拟运行Qwen3.5-0.8B-Base的固定直接驱动基线，chip7、attempt1。目的：补齐公开numeric_temporal测试集读数；假设固定模型可形成完整有效readout，准确率可能高、低或接近退化基线。对应defect4数值/有序解释与测量完整性；公开标签记忆是可能的退化最优解，因此本实验只报告描述性公开split基线，不宣称输入使用能力或不变性。
+
+人口：发布TEST全部3329行、6518问（choice3002/noul2835/score681），24条重复请求按原row/question身份保留。数据SHA `d06e1948260e07f70435fab8435b687fbff3fcae4e7db871b02127aed60416b8`。协议 `bev-local-typed-exact-release-test-v1`：原候选顺序、first-max、noul true/false、score零基序数；fp32/rightpad、HF32关闭、batch8、token budget16384、max4096。不截断、抽样、调参或做TEST标签oracle；CPU gold不挂载到NPU。
+
+预定指标：各类型correct/full accuracy及明确标记的本地问题加权总体；缺失/拒答/失败/非法/超长保留分母计错。score同时报告valid-only索引MAE、归一化绝对误差及各自分母；全分母归一化误差对失败取1。只有完整6518项有效有限输出及生命周期核验通过后才能发布已完成基线；不从部分活动输出生成最终指标。此口径不等于AnyJev默认原生TEST，不宣称训练收益、一致性或候选选择。
+
+实际Astra对v5精确计划审查PASS：60项回归通过，原额外gold挂载/额外芯片/变更有效环境反例现均拒绝；43项依赖重哈希和3329行全人口重建一致。主会话复跑41项public/workflow测试通过。plan SHA `291257d7e91796e8e35c6a6f41bef19aa76074407c4cf0d3f438c29231901952`；CPU config SHA `f6d8e1b1005bb1b6d34d3755537ed0547f39ed691eb5c258564b275d02cd78b3`；review SHA `3d99b7793951ee484c6c1dc58baa2c0a9e2cbf4890c2cfffeb2b86725f94f935`；代码提交 `cafa246`。v4拒绝记录保留，不沿用其授权。
+
+即时检查BEV4B前驱runner/host/retained容器均exit0、释放匹配，chip7账本free且无运行容器占用；启动器仍须原子claim与重查冲突。使用配置化固定脚本、detached保留容器、逐项恢复、持久心跳/终态和异步CPU消费者；模型观察事件或600秒。本段是启动前登记，不是已启动或测试结果。
+
 ## 2026-11-02：正式准备工具已验收，公开 TEST v4 仍需修复
 
 正式 successor 的两个终态缺陷已修复：失败的 BEV 前驱不再永远等待 COMPLETE；失败 lane 不再使整个队列永不结束，另一 lane 可独立继续。新增两阶段配置化准备与四角色 CPU DEV handoff。实际 Astra 对精确源给出 PASS_SCOPED_CPU_PREPARATION_SOURCE，独立与主会话各复跑129项CPU测试通过；源代码已提交推送 `664d552`。允许冻结新v3并实际生成primary，尚未批准未来计划、启动或科学资格。
