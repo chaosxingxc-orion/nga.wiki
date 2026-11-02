@@ -1,5 +1,13 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 12:38 UTC：DEV编码提速探针v2启动前登记
+
+首attempt误用外来计时的问题已修复：申请前和runner锁内检查新运行，排他创建测量目录/产物，完全移除计时复用，v2只允许fresh attempt1。实际独立审查PASS，59项CPU测试及额外提交竞争反例通过，主会话复跑59项通过。所有样本、scorer、模型、批次与数值协议保持；v1不运行且原拒绝记录保留。
+
+拟执行chip7、Qwen3.5-0.8B-Base、72条固定TRAIN-derived DEV、九批/三轮交替54项测量；先通过原版重复与新版的零容差token/layout/raw/typed比较。计划SHA `4e7c228bf313fb1645595ad24f3a6fbdd7ec4042998307f511f15a77e70becca`，精确独立review SHA `d80fd7c2b45c4a0b17c396da2cfb2526cf3716795638b961bdca74393ccdf19e`。同进程模型，fp32/rightpad/HF32off、chunk8/budget16384/max4096；不读取TEST、不授权科学结论或恢复attempt。
+
+仅报告完整54项后原/新版score_batch同步墙钟、三轮差异、每卡吞吐及共享进程reserved高水位。单独CPU代理计时包括render/tokenize/validate/decode，不能称纯编码耗时。新版可能无收益；数值不等则失败，不放宽阈值。本段仍是启动前登记，真实启动和测量结果随后更新。
+
 ## 2026-11-02 12:32 UTC：控制v3已接续，效率探针修复中
 
 控制v3已在175 detached启动，SERVICE记录PID1008996；PT seed3已请求启动，supervisor PID1009568，正在做完整CPU验证，尚未观察到NPU LAUNCH_RECEIPT。QO等待原DEV、PT2等待QO。源码已推送12468db，实际队列并未重启v2；不把CPU进程存活说成NPU已训练。主训练12:28 watchdog为250/3116，单芯片806 tok/s、reserved6.7GiB，仅该时刻快照。
