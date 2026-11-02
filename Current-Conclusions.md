@@ -1,5 +1,16 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02：评测效率实测与异步交接
+
+最新累计结论见[Evaluation Efficiency](Evaluation-Efficiency)：两次0.8B完整scorer约339分钟，是训练的2.1–2.2倍。DEV72编码复用实测耗时减少1.6253%，一轮更慢，不宣称稳定生产提速。全量DEV分桶CPU审计为2,008→1,575次forward、23,322,177→17,901,736计算位置；尚无分桶NPU速度结果。LoRA多卡训练继续暂缓。
+
+分桶诊断源码及规范已推送016a10f；65项BEV回归、4项形状测试和独立精确准备审查通过。启动前登记：Qwen3.5-0.8B-Base、同一TRAIN-derived DEV72、fp32/rightpad/HF32off、chunk8/budget16384/max4096，仅改变题目顺序；原版、重复及分桶全操作数先保存，逐ID token/candidate/raw/typed零容差，三轮完整人口配对计时。失败保留、不放宽阈值、不用TEST选实现。plan为9e137ca6c3dcaebbb2ffb7fe9a889566b3cb68778cba14277f0b4386f236aa24；规范为主仓库experiments/efficiency/BEV-LENGTH-BUCKET-DEV-v1.md。准备审查不预留设备，尚未启动。
+
+2B公开TEST仍待完整终态与CPU核验，已有0.8B读数不变。后继控制器v1被独立审查拒绝：未在锁内绑定前驱释放代次、实际命令绑定不足；未部署，另代修复中。
+
+控制训练→DEV的CPU交接v4已通过独立复审，16项测试、实际PT3的76份前驱哈希通过。部署前登记：config24358a35cdffc5900279467f35f0ace3a7d2ee371d9fb15f29694dd9f2de23ea，controller3af566f08d93895b3260006a71276f1e4390fed26d26cf4554c88d4e058d407e，固定LAUNCH.sh启动CPU监听，Ceph日志/心跳/终态、事件加600秒兜底。仅捕获训练终态、等待独立postrun审查并准备DEV规格，不授予推理、资源或TEST资格；此刻未声明服务已部署。
+
+
 ## 2026-11-02 13:00 UTC：2B公开TEST已实际接续启动
 
 真实Docker核验chip7容器cb59658bb607a416165aa8e91bcf7d8521f469801807b352c7ced09584c445bf于13:00:12.26313604 UTC启动、running、AutoRemove=false，仅映射chip7，命令与精确计划一致。supervisor PID1155503；独立CPU消费者PID3922955，主会话核对/proc命令与SERVICE一致。前序DEV性能实验已完整退出并释放，配置化workflow完成绑定和启动，未重跑0.8B。
