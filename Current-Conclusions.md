@@ -1,5 +1,15 @@
 # Jev 当前进度、待决策事项与下一阶段计划
 
+## NPU 优先级更新与 BEV 4B 启动前登记（2026-11-02 08:54 UTC）
+
+按用户最新要求，主会话先推进 NPU 启动和后继，配置工作流修复、测试与报告由子智能体异步执行。08:49 左右实际 Docker 设备绑定与资源账本核对：chips0–6 各有一项运行任务，chip7 空闲；这不是持续满载证明。61 份旧队列的有界审计未发现额外已准入备用任务。chips1/2 当前完整重复训练后尚无 NPU 后继，仍须提前准备。
+
+**4B 目的与假设：** 在与 0.8B/2B 完全相同的 6,516 问 TRAIN-derived DEV 上补齐 4B Base 直接驱动表现。假设固定契约能够执行并评分全部请求；准确率可以提高或下降。保持本地 choice/noul/score 评分、人口、prompt、fp32/right-padding/batch8 与 4096 上限，不根据已有结果挑样或改阈值。真实 4B tokenizer 审计最长 2,463；tokenizer_config 与小模型不同，不能称所有 tokenizer 文件字节一致。
+
+精确 plan `a3c74bb5df139819751a286d0402407c9adc1452e16531c90af47ddd7d495272`；CPU config `6bd619b15f4a12221e692425175261d81197059ad65573e8504728ab81124c6f`；预注册 `43dc5c410f7927168269856e5b43b504c932bd5979b3baa250cc6132931ff234`。准备包已生成；独立准入正在进行，获准后仅执行 chip7 attempt1 并接续独立 CPU 评分。相同 4B/镜像 fp32 的现有推理记录支持兼容性准备，但不能替代本次首批显存与实际执行证据。启动仍需即时资源 guard；当前本节不宣称已启动。
+
+此实验属于 S1 公共任务模型矩阵扩展；不是原生 TEST、训练收益或 S2 新业务数据。正在运行的 2B 不改动。配置工作流首个启动适配器已推送 `07795bd`；完整 BEV 实例工作流存在审查发现的 bind 重试功能问题，CPU 侧修复，不阻塞本次沿用已接受启动器。
+
 更新：2026-11-02 08:33 UTC。本文整合此前增量，替代旧状态作为当前阅读入口；历史读数按代次保留，原报告已在本地归档。运行状态使用各自采样时间，不代表实时全机状态。方法、人口与精确数值仍以冻结预注册和结果文件为准。
 
 ## 1. 当前判断与执行顺序
@@ -23,7 +33,7 @@
 | 角色与后继队列 | 独立 225 项测试及真实四角色传播检查通过，已推送 `5e27d9a` | 可以提交的功能基础；启动器锁内检查、四份正式计划与 DEV 接续未闭合 |
 | R0 兼容重建 | 三类各 102,654 条读出；225 项绑定通过；完整对象 13,991 个标量比较零差异 | 可复用已有保存读出；boolean pass、nominal/ordinal void，不自动授予科学资格 |
 | 新资格消费者 v2 | 实现者 87 项测试通过，已修实际计划解析与临时目录集成 | 独立接受待完成，完整未来 wave 尚未验证 |
-| 统一配置入口 | 首个 BEV 固定触发入口已实现，11 项测试与真实包只读校验通过；独立审查及建包/CPU 接续集成进行中 | 目前只覆盖已准备推理包，尚未完成全流程配置化 |
+| 统一配置入口 | 首个 BEV 固定触发入口通过独立审查并推送 `07795bd`；11 项测试、6 项拒绝检查和真实包只读验证通过；建包/CPU 接续集成正在验收 | 已合并范围只覆盖已准备推理包；真实新实例建包已完成验证，完整工作流待独立接受 |
 
 BEV 2B 启动前登记已推送 Wiki `a772cec`；容器前缀 `1a3123c39674`、监督器 PID 4065436、CPU PID 3798294 有实际收据。08:19 全局摘要曾提示 chips6/7 空闲，chip6 后续已接续 2B；chip7 未在本次重新确认。全局目录记录含历史、中间产物，不能把其 running 条目数当作占卡数。**没有证据支持八卡持续满载，后继储备不足仍需解决。**
 
@@ -100,7 +110,7 @@ M0–M2 的独立工作可并行，表格是交付优先级，不要求 NPU 等�
 
 ## 8. 文件与事实入口
 
-- [三阶段执行约束](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/02-three-stage-execution-contract.md)；[可复用非功能要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/03-reusable-nonfunctional-requirements.md)，已推送主仓库 `5235a44`。
+- [三阶段执行约束](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/02-three-stage-execution-contract.md)；[可复用非功能要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/03-reusable-nonfunctional-requirements.md)，已推送主仓库 `5235a44`，配置化要求补充于 `366f93c`。
 - 参考矩阵 SHA `03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e`；增量 SHA `fd5fc213295de50d8ffe4a38fd5c8b4fbc81517474bbd378341412286e3ab74b`。
 - v15 比较 SHA `bcf037cf8b036d91955f46d080bbf535d873b96529c42321f4d519e002b091cb`；BEV 0.8B 报告 SHA `8efd6d8205940a0b979fcd453b025e01a85c86240546a26d66b663639fa22615`。
 - 本地核验：`stage1-status-snapshot-current.*`、`bev-2b-deployment-current.*`、`bev-2b-admission-and-result-current.*`、`formal-integrated-independent-current.*`、`formal-qualifier-newwave-repair-current.*`。
