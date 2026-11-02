@@ -39,7 +39,9 @@ BEV `numeric_temporal` 已完成元数据契约准备，状态仍为 `needs_revi
 
 已找到的 AnyJev 评分实现针对 BEV **default** 配置，使用过滤后的问题分母；它不能作为 `numeric_temporal` 原生榜单口径。后者的原生公式尚未确认，本地 accuracy、ordinal error 等仍需单独预注册。缺失 Jevals Decision Score 公式只阻塞该综合分复算，不阻塞其他已定义协议的接入。
 
-本次新增的是可审查契约和具体阻塞项，**没有新增准入面板、推理结果或训练收益**。过程证据留在本地 `dataset-next-panel-current`；本页保留结论。
+2026-11-02 工程增量：typed adapter 与本地 scorer 初稿已通过 10 项合成测试，覆盖 CHOICE 稳定 key、NOUL boolean、SCORE 零基 ordinal 及失败/拒答分母。随后实际扫描固定 TRAIN 的 16,477 行，全部是 direct question object，合计 32,848 问题（choice 15,002 / noul 14,369 / score 3,477），声明问题数均匹配。TRAIN JSON 含标签字段，但未输出样本文本或标签、未用于模型选择；TEST 行未读取。该扫描只确认布局与计数，未完成所有字段语义验证。
+
+R3/model prompt bridge 尚未实现，来源重叠审计、本地指标预注册和独立准入仍待完成。**没有新增准入面板、推理结果或训练收益**。过程证据留在本地 `dataset-next-panel-current` 与 `bev-adapter-current`；本页保留结论。
 
 ## 接下来三个可验收里程碑
 
