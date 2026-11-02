@@ -1,5 +1,13 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02：实际队列部署与评测优化源码接受
+
+正式v4队列已在175实际detached启动，PID905176；chip1 primary seed2已进入launch_requested，实际supervisor PID929460在做启动前完整CPU验证，尚未观察到NPU LAUNCH_RECEIPT，因此不能说训练已开始。chip2仍等待原DEV完整释放，两个aux保持FIFO。CPU DEV handoff PID3903344独立运行，四角色waiting_training，事件/600秒接续。16份精确原审查收据已同步到175原路径并重哈希一致。
+
+控制v2在175真实部署后exit1，尚未申请NPU或启动训练：QO缺少host路径r3_control_data_contract.py；PT3因加载的评测启动器缺result_directory失败。真实host缺陷未被51项合成测试覆盖，原失败终态完整保留，当前不自动重放。v3修复由原实施者进行，要求编译精确绑定依赖、真实host只读前驱验证后再审查部署。原v2两项Astra问题已修复，但不等于已完成运行环境兼容。
+
+BEV编码复用补丁已由实际显式请求gpt-6-astra的独立子智能体接受为source-only：47项回归通过；独立旧/新runner+真实冻结scorer接口探针保持token、Enc、展开行和输出一致，合成tokenizer调用61→32；主会话复跑47项通过。源码已推送53fd9c6；无NPU数值/性能提速声明。DEV-only固定样本、单卡重复对照探针准备中，原TEST不重跑。控制队列源码e17d98d亦已推送，其现场部署问题以本段为最新状态。
+
 ## 2026-11-02：正式v4训练与控制v2接续启动前登记
 
 正式v4将执行Qwen3.5-0.8B-Base K1单卡LoRA，两epoch/3116步、TRAIN哈希与固定ref配方不变。chip1按primary seed2→samechip seed2，chip2按primary seed3→diffchip seed2接续；同/异卡重复仅估计数值与运行底噪，不进入候选均值。假设训练后决策可改进且效果超过登记退化控制/底噪，结果也可能不满足；对应既有defect registry及预注册中的输入使用、稳定性和typed判别问题。任务最优的退化解（忽略输入/标签先验）以既定QO、空输入、K0及任务判别对照排查。既有v15 DEV曝光明确保留，非全新未知DEV。
