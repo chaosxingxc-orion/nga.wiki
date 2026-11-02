@@ -6,6 +6,15 @@
 
 07:39 UTC 接续里程碑：BEV CPU评分消费者通过独立11项测试及实际13项依赖/6,516有序ID检查，已detached启动PID3774814，命令与no-bytecode环境核验通过，状态waiting_inference。配置`572e06afed729337a1d14ac4885d4661f52620a789a19da9e312600aa19ccc43`，独立审查`ef5c4ae1e520daac1ff01b00505b91f154e947a06191fa868120a53fe425c234`；600秒观察，等待完整输出、真实容器退出、host/runner终态和release后评分。尚无全量准确率；“DEV多数”明确为按类型的多数位置oracle，非训练基线。
 
+## 9B 训练完成、推理与 CPU 队列已接续（2026-11-02 07:51 UTC）
+
+9B K1 seed2 的真实 TRAIN_EXIT 为 exit0（host07:40:31），chip3 guarded release 已完成（host07:40:54）。后继评估保留容器 `8b2d8a9367c3436472f5f489f359937591776ec4ba1a01aaaf5750b06e7a351e` 于host07:43:00启动，已现场核验 running及实际监督器PID3839520。此为工程DEV执行，不是科学资格通过。
+
+自动绑定器按600秒周期生成了精确seed2报告队列与双种子比较队列。独立审查核验绑定器、真实生产计划及错误身份拒绝；主会话随后核验生成队列的精确哈希、生产身份、唯一已发现写入者与输出空白，启动seed2 CPU服务PID3780608和比较服务PID3780686，命令/no-bytecode环境均通过实态核验，分别waiting_inference、waiting_reports。没有复活旧迁移路径，也没有重复seed3消费者。生成队列的激活是主会话工程验收，不冒称额外Astra科学接受。
+
+正式来源审查纠正一处易混结论：当前R0的B-2布尔类型为pass，nominal/ordinal为void；历史K2 condition-c零有效交集是另一件事，不能概括成R0完全缺失。28个共享源文件中23个相同，5个差异涉及来源验证、manifest换行处理、selection-only与TEST logger接口。现有v3资格消费者仍硬绑定旧v7，实际R0来源也被旧契约拒绝。正在构造新的显式CPU兼容重建与新wave资格消费者，保留原生产哈希和全部数值门槛；只有CPU证据不足时才安排必要NPU重评分。
+
+
 ## BEV 全量已启动与释放效率修复（2026-11-02 07:36 UTC）
 
 在启动前 Wiki 登记 `01db0c1` 已推送、独立准入及现场空闲核验完成后，全量 6,516 问 DEV attempt1 已实际在 chip6 启动。监督器 host PID 3786317；保留容器 `bebdf066fb69e6d804643a8a2632c532d9bd9fae87547a384b68f7a32f590f7a` 已核验 running、单卡绑定与非自动删除。专用 watchdog 按600秒读取，关闭重复全机 NPU 采样。CPU消费者已有11项测试及真实6,516 gold/request ID验证，独立审查进行中，尚未启动评分服务或发布准确率。
