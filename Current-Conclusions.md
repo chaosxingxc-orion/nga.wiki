@@ -1,5 +1,11 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02：性能实测验收与资格源码修复接受
+
+编码复用DEV72完整完成。独立复核152项通过、主会话103份来源及54测量复算一致；整体评分48.733885→47.941791秒，仅1.016522×，三轮中一轮略慢。CPU代理1.007602→0.537399秒；单芯片12581.205→12789.072 tokens/s，shared reserved6.171875GiB。只接受固定样本描述性结果，无稳定生产提速或训练收益声明。详见[Evaluation Efficiency](Evaluation-Efficiency)。chip7已释放；2B基座同6518公开TEST已通过实际CPU prepare/validate/dry-run，等待独立精确准入，不是训练后候选选择。
+
+生产DEV资格源码通过实际独立复审、主会话79项测试及49份来源核验，提交a5b51c7。接受真实review闭合；删除未登记正贡献suite门槛和外部mapping授权。确实缺少a/c承载定义时仍INDETERMINATE，真实不完整campaign仍WAIT；源码接受不等于全流程完成或TEST许可。真实campaign配置/异步服务准备继续。
+
 ## 2026-11-02 12:39 UTC：DEV性能实验与PT3控制训练已实际启动
 
 真实Docker核验：chip7 DEV编码探针v2容器 `ba4c0257f4bdd624e9ead2db99e7134aa7d5f12eaf723caa4cd6f06eaaab36e0` 于12:38:48.93275749 UTC启动，running、AutoRemove=false，只映射chip7；supervisor PID1059683。12:39:10心跳进入equivalence，已完成首批检查，计时尚0/54。源码与两代协议已推送70bbe4b；预登记Wiki1332092。不从运行状态推断精确等价已全通过或已有提速。
