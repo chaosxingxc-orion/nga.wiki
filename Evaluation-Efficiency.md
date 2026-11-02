@@ -21,6 +21,12 @@
 
 主指标诊断接口的 76 项既有测试和 16 项独立攻击检查均通过，范围仍严格为 `diagnostic_only`，不会授予候选、TEST 或资源释放。独立审查同时复现了一个可用性限制：混合队列中，诊断状态为 `observation_uncertain` 时，当前调度器会暂停其他已就绪的正式报告。为避免 CPU 脑力任务互相阻塞，首版部署前应将诊断消费放入独立队列；或者先做单独审查的故障隔离改动。真实 producer、模型/adapter、launcher 闭包和完整报告对账也仍未完成，因此这项源码通过不等于已经部署或得到实际延迟收益。
 
+### 分段测量的覆盖范围
+
+下一项 profile 先覆盖正式 Track K/T 的执行路径，不能将 BEV 72 问的小样本速度外推到完整资格评测。拟从 11 个 K cell 和 21 个 T task/source/role cell 各取原顺序中的一个完整 chunk32，最多约 1,024 问，固定选择规则后生成实际 ID/哈希；不重排、不重新拼 batch、不按已有分数筛选。该诊断面板不保证配对组完整，不计算科学一致性指标，也不直接估计全人口阶段占比。
+
+无 profiler 的同步墙钟与有界 trace 分开测量，分别报告冷启动、warmup、至少三次完整重复及 profiler 开销。包装器原参数调用冻结方法恰好一次，内部阶段采用算子 trace，避免额外 barrier 改变原执行。若 H2D、forward、head 或同步无法可靠分离，明确报告合并阶段或 unavailable。中断的计时 pass 不与恢复片段拼接成连续计时。目前只有方案，runner、实际面板与 NPU 实测尚未完成。
+
 ## 当前方向与功能进度：早反馈源码已接受，尚未部署
 
 冻结producer实际先评分decision-v7/dev/clean，之后穿插六个已登记块，再评分transfer-v4/dev/clean；两者1264+656=1920问。现有CPU完整报告正确地等待Track T、最终scoring receipt和真实容器终态。下一代拟在两个clean块均经过既有committed store与人口核验后，发布独立不可变MAIN_METRIC_COMPLETE及完整身份快照，再由现有CPU队列新增诊断job消费。首版保持原调用顺序和batch布局，不修改正在运行的冻结closure。
