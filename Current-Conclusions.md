@@ -1,5 +1,15 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 13:00 UTC：2B公开TEST固定基座启动前登记
+
+目的：在与已发布0.8B相同的numeric_temporal公开TEST上补齐Qwen3.5-2B-Base直接驱动基线，支持同人口模型尺寸比较，不做训练后候选选择。对应defect4数值/有序解释及测量完整性；假设指标可能改善、下降或接近退化基线。公开标签记忆是可能退化最优，因此不据此宣称输入使用、不变性或业务收益。
+
+全3329行/6518问，choice3002、noul2835、score681，24条重复请求原身份保留。固定本地typed exact协议，原候选顺序/first-max、noul true/false、score零基序数；fp32/rightpad/HF32off/chunk8/budget16384/max4096，gold只在CPU目录。按类型correct/full accuracy，明确标记本地总体；失败/缺失保留分母计错；score索引MAE及归一化误差报告各自分母，失败惩罚按原协议。完整终态/来源核验前不发布完成指标。不称AnyJev原生复现。
+
+实际独立精确审查PASS，76项CPU测试、38份来源及全量人口重建通过；真实CPU prepare/validate/dry-run终态exit0。计划SHA f880bf95fff2876094452526174f3167b8363ee00693931ee74ff21f0b1a2367；CPU配置SHA 77dfd4206da7ddf160725a9e2cb477da1b9aef707d7578fa189cf4dbc55d9c21；审查SHA fce0d8c95a75742d385566a0f51825acf57b113463d477617574dbe0f9f51060。编码复用仅消除重复CPU工作，评分算法不变；没有声称已运行2B额外数值探针。
+
+拟chip7 attempt1，独立CPU消费者等待完整终态，detached retained Docker、逐项恢复、持久日志/心跳/terminal、锁内claim与资源重查。DEV性能实验已成功退出并释放chip7。此为启动前登记，不是已启动或指标结果。
+
 ## 2026-11-02：性能实测验收与资格源码修复接受
 
 编码复用DEV72完整完成。独立复核152项通过、主会话103份来源及54测量复算一致；整体评分48.733885→47.941791秒，仅1.016522×，三轮中一轮略慢。CPU代理1.007602→0.537399秒；单芯片12581.205→12789.072 tokens/s，shared reserved6.171875GiB。只接受固定样本描述性结果，无稳定生产提速或训练收益声明。详见[Evaluation Efficiency](Evaluation-Efficiency)。chip7已释放；2B基座同6518公开TEST已通过实际CPU prepare/validate/dry-run，等待独立精确准入，不是训练后候选选择。
