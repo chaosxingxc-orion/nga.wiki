@@ -1,5 +1,15 @@
 # Jev 当前进度、待决策事项与下一阶段计划
 
+## BEV 9B 后继启动前登记（2026-11-02 09:07 UTC）
+
+在当前NPU任务运行期间提前准备下一项同任务模型比较：Qwen3.5-9B Base，固定6,516问TRAIN-derived DEV（choice2,976/noul2,851/score689），与0.8B/2B/4B相同请求、提示、本地评分和fp32/rightpad/batch8/tokenbudget16,384/max4096。目的为补齐直接驱动模型尺寸矩阵；假设全部请求能合法评分，效果可正可负，不按已有结果改变人口、阈值或公式。模型16文件/19.329GB与实际tokenizer最长2,463已核验；同镜像9B fp32既有运行显存约41GiB只是兼容先例。
+
+精确plan `ba0367200ee442a54b9601a98d173e33a47119975577e130b4d301eea6366497`，CPU config `87dbaef1575d659381c559f5bee4462ca675d7b7fce3e34cd0d441269f6cb129`，预注册 `a641b771f8f61bbd49fbe9e3f796294f9f9d69c176a17fc800ee644eb05ffc20`。拟用chip1 attempt1；必须先取得独立精确准入，等待 `k1_full_repeat_20261102_v1/seed2` 真实终态、保留容器退出、guarded release且设备无owner，再由固定启动器即时claim。当前未占卡、未启动，准备中不能称ready。
+
+2026-11-02启动前资源勘误：复制的预注册叙述仍写“One chip6”；精确9B执行plan为chip1。本实例仅计划chip1 attempt1，原文本和哈希保留，独立审查须明确此更正。它不改模型、人口、评分或数值参数，也不允许抢占chip1现有训练。此为S1本地DEV，不授予原生TEST、训练收益、科学资格或业务结论。
+
+同一轮CPU任务正在准备配置化前驱等待器；只部署经测试与审查的精确配置，按事件/600秒等待。正式四角色启动器的锁内条件检查同步开发，保持已运行冻结包不变。
+
 ## BEV 4B 已实际启动与配置工作流合并（2026-11-02 09:01 UTC）
 
 优先级已切换为先启动 NPU，CPU 工程/报告交子智能体。4B 在独立精确审查、启动前 Wiki 资源勘误 `81484aa` 和即时资源 guard 后，由固定配置入口实际启动 chip7 attempt1。已核验保留容器 `21562292cc9d5f0bcb9e54ba1b377ebcc677d7965586e8b5f6714975e9010bc2` 为 running、只映射 chip7、AutoRemove=false，host supervisor PID23194。启动配置 SHA `3903cf32b6c332902664a93894ace06a68826d9a07a7b4b6e6d1fe58111bf651`，审查 SHA `b80663f1acdcc34e5ebbccb84f7b192fb3711019c0f0eb087a25fa8f85df7a36`。这是运行证据，不是首批兼容性、吞吐或结果验收。CPU 评分已通过固定 cpu_start 接口独立启动，PID3807246，命令/no-bytecode 核验通过，waiting_inference，按600秒等待终态。准备阶段已有 relaunch 元数据与独占创建冲突，在无writer且尚未启动时保留原件为 RELAUNCH.prepared.json，再生成实际启动记录；冻结代码和配置未变。
