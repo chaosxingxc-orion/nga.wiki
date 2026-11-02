@@ -1,5 +1,22 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 11:57 UTC：公开TEST直接基座结果已独立复算
+
+Qwen3.5-0.8B-Base公开numeric_temporal TEST全6518问已完成。原NPU容器于11:41:27.89369714 UTC退出0；新CPU兼容消费者完成exit0。通过collaboration显式请求gpt-6-astra的独立结果审查，重算完整report与保存结果完全一致，核对6563份来源哈希，并独立从raw/gold重算各指标一致；主会话认证实际dispatch/完成状态，不宣称backend运行时身份认证。真实retained Docker、claim/release、原事前审查和新兼容审查血缘通过。
+
+| 类型 | correct / 全分母 | 准确率 |
+| --- | ---: | ---: |
+| 本地问题加权总体 | 2847 / 6518 | 43.679043% |
+| choice | 1307 / 3002 | 43.537642% |
+| noul | 1353 / 2835 | 47.724868% |
+| score | 187 / 681 | 27.459618% |
+
+score索引MAE为1.15712187958884，归一化误差0.3625795398923157，分母均681。全部6518输出合法，24条重复请求按原身份保留，无tie；accuracy异常flags为空，100%合法性另行核验不是恒定预测或完美任务表现。
+
+这是未训练Base在发布TEST上的固定本地typed协议结果；不等于AnyJev原生协议复现、输入使用能力、一致性或训练收益。报告SHA `c23b44791454b9c9471772f0c33ebbf8c0eaede1088e511322ab733e7686bf88`，独立审查SHA `420952678ab810d96236e8d64c651eaf47437c79ca2c1d92ad5b6dff53d2a734`。与参考原生口径的对齐及同TEST训练后比较仍未完成。
+
+正式v4两个primary与两个aux已分别通过精确Astra审查并附加，286份aux依赖核验无差异。正式队列已组装并通过reviewed=True验证：QUEUE SHA `06985d05836a5bf6b70ce3a8ede19168177c9559f0b9bca574ff7e598eaf6073`，CPU handoff SHA `6596b3cb7a61d6f5e2f56e80a01fa5a819f8333434e7275d5dda5a970c903e5d`。尚未激活NPU，下一步核验前驱释放与竞争服务，完成精确启动登记后部署。
+
 ## 2026-11-02：评测效率审计交付与CPU接收完成
 
 评测详细分析见[Evaluation Efficiency](Evaluation-Efficiency)：完整0.8B评测scorer约339分钟，为训练2.1–2.2倍；全量148,542读出，Track T占读出93.59%。完整Track KT padding4.625%，BEV DEV23.30%。主会话重核37份来源，源码证实BEV重复编码及候选prefix重复前向。优先编码复用/分段计时和独立主指标反馈，再按测量优化批处理、评测分片及缓存；LoRA多卡训练延期，尚无新提速实测。
