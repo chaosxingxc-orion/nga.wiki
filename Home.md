@@ -1,13 +1,12 @@
 # NGA experiment collaboration
 
-Read [Current Conclusions](Current-Conclusions) for the current four-dimensional results, limitations and next steps. This is the collaboration fact summary; raw evidence and process history stay local/CephFS.
+最新累计进展、实验结论、待决策事项与下一步计划见 [Current Conclusions](Current-Conclusions)。按用户最新要求，工作顺序为 **工程基座 → System1 业务任务与数据评测 → 基于稳定系统轨迹的学习方法**；当前处于第一阶段。
 
-See [Dataset Coverage](Dataset-Coverage) for the current coverage gaps, concrete expansion priorities and admission order. Candidate-source counts are kept separate from completed test results.
+工程开发先完成功能，并用测试锁定基线，再集中优化可用性、可靠性、稳定性与性能。NPU 持续消费实验队列；CPU 分析、调度和后继准备异步开展，按终态事件或约十分钟周期监控。
 
-当前完整进度、已验证收益、待决策事项和下一阶段验收计划见 [Current Conclusions](Current-Conclusions)（2026-11-02 更新）。训练、DEV 推理、CPU 报告与比较服务异步执行；数据面板接入并行推进。最新报告区分历史工程 DEV 与新 v15，尚无获准发布的新候选同 TEST 收益；实际 Astra 已审查诊断链路，科学验收仍未获准。
+- [三阶段执行契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/02-three-stage-execution-contract.md)
+- [可复用非功能要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/03-reusable-nonfunctional-requirements.md)
+- [Dataset Coverage](Dataset-Coverage)：任务覆盖与缺口。
+- [Experiment Efficiency](Experiment-Efficiency)：已测效率瓶颈与改进边界。
 
-实验效率量化诊断与 CPU/NPU 异步改进见 [Experiment Efficiency](Experiment-Efficiency)。最新终态与修正见 Current Conclusions 顶部增量。
-
-v15 工程 DEV 配对比较已完成：decision +24.96 pp；transfer +2.52 pp、90% 区间含零。详见 Current Conclusions 顶部 06:23 增量；尚未科学验收或同 TEST 发布。
-
-两项完整同种子工程重复训练已在 chips1/2 实际启动；BEV 分组 DEV 与 tokenizer 审计完成，runner 准备中。见 Current Conclusions 最新执行增量。
+远程保留最新结论与必要的证据标识，过程文稿和原始运行证据留在本地/CephFS。DEV 工程结果、参考 TEST 和正式候选 TEST 分列；历史数值与冻结统计口径保持不变。
