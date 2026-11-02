@@ -1,5 +1,13 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 12:39 UTC：DEV性能实验与PT3控制训练已实际启动
+
+真实Docker核验：chip7 DEV编码探针v2容器 `ba4c0257f4bdd624e9ead2db99e7134aa7d5f12eaf723caa4cd6f06eaaab36e0` 于12:38:48.93275749 UTC启动，running、AutoRemove=false，只映射chip7；supervisor PID1059683。12:39:10心跳进入equivalence，已完成首批检查，计时尚0/54。源码与两代协议已推送70bbe4b；预登记Wiki1332092。不从运行状态推断精确等价已全通过或已有提速。
+
+控制PT seed3容器 `36fb3ab1dbc9efe340a66ccfebd3a3dcf3d4a95c74a7639e278beee9f72b5b9a` 于12:32:58.21734204 UTC启动，running、AutoRemove=false，只映射chip4，真实命令与原seed3计划一致；修复后的控制v3已实际驱动NPU。主训练12:38 watchdog进度440/3116，单卡983 tok/s、6.7GiB仅该时刻快照。CPU接续与训练/评测并行，事件/600秒监控，无八卡持续满载推断。
+
+DEV资格消费者独立复审接受PQ1真实审查收据消费，拒绝PQ2新增的“所有正贡献suite逐一过floor”规则；它不由原登记授权，不能靠额外签名追认。正在移除该规则：保留原a/b/c与各自floor，确实缺少承载定义的情况明确INDETERMINATE。77项测试通过不等于科学语义接受；未授予候选或TEST资格。
+
 ## 2026-11-02 12:38 UTC：DEV编码提速探针v2启动前登记
 
 首attempt误用外来计时的问题已修复：申请前和runner锁内检查新运行，排他创建测量目录/产物，完全移除计时复用，v2只允许fresh attempt1。实际独立审查PASS，59项CPU测试及额外提交竞争反例通过，主会话复跑59项通过。所有样本、scorer、模型、批次与数值协议保持；v1不运行且原拒绝记录保留。
