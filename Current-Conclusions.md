@@ -1,5 +1,7 @@
 # Current Jev experiment conclusions
 
+> 2026-11-02 01:47 UTC CPU 自动接续已部署：v15 seed2/seed3 报告队列经过独立 Codex 工程审查及 CephFS 迁移复核，均为 PASS_WITH_SCOPE。精确队列 SHA `7337707e838f1206e4cf129fc1d10f6343933730e765cdff19cf64a8ff1b78fe`，服务 PID 3547183 实际存活，两个 job 当前 waiting_inference；600 秒轮巡，满足完整评分/退出/释放/supervisor/保留容器门槛后顺序重建 DEV/calibration/Track T selection-half 报告。该审查不是 Astra 科学验收。K0 使用当前 selection consumer 从保存读出重新重建已 exit0，与原报告逐字节相同（SHA `530fb970bb633ee4a4c74efd944ba20a2dc59ef0dcf5245f6b286cc66c2acac7`）；24 个代码文件一致，3 个差异文件的合成边界回归通过。比较 CPU 环境补齐 NumPy 2.2.6，6 项配对比较测试通过；比较命令已准备但尚未执行。没有新增候选 TEST 指标或正式收益结论。
+
 > 2026-11-02 01:38 UTC 工程里程碑：原来空闲的 chip0/chip3 已分别启动 Qwen3.5-9B-Base K0 DEV 与 K1 seed2 训练，实际 Docker 状态均为 running，claim/启动收据已核对。seed2 的独立训练后 DEV 等待器已运行；旧 K0 和训练启动等待器已核验身份后退役，seed3 训练及其评估队列继续运行。迁移保留原模型、数据、代码字节和科学协议，只改变运行位置与资源绑定；尚无新指标或持续满载结论。另修复了 v15 CPU 准备引用旧 producer closure 的错误：实际挂载为 `selection_cpu_closure_20261031_v2`；新 verifier 对 declared closure 与实际只读 code mounts 交叉检查，31 项测试通过，主仓库 `d3deb1f`。v15 CPU 队列仍未部署，独立审查无产物；K0/v15 有三份代码文件差异，需要明确兼容范围后再比较。所有 TEST 与科学发布门槛仍保持。
 
 > 2026-11-02 9B 工程排程更新：K0 已通过 guarded claim 在 chip0 启动，保留容器 `nga-r3-eng-eval-k0-9b-chip0-20261102-a1` 的实际状态为 running，启动收据绑定容器 ID `02bfb02930ea4f3fd27bcb3750dbdb78993b0f7d92c10eaad21fb228ce809b58`。同时预登记 9B K1 seed2 的 chip3 迁移：目的为完成同模型第二个训练种子，假设与原工程训练计划一致，DEV 结果可能无提升；训练代码、模型、数据、seed2、两轮与 3116 步保持不变，仅路径/芯片/容器身份改变。原计划字节依赖已核对，执行 verifier 进行中；训练结束后由独立新队列接续 DEV/calibration/Track T。新目录 `r3_runs/engineering_k1_9b_seed2_chip3_20261102_v1`，不读 TEST、不授予科学验收。启动前退役旧训练 successor，已运行的 seed3 及其 DEV 队列保持运行。
