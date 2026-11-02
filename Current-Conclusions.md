@@ -1,5 +1,10 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 13:47 UTC：CPU控制交接v5实际启动并核验
+
+固定LAUNCH.sh启动后，独立工具调用VERIFY.sh返回running_verified：PID3940408，session3940408，/proc启动ticks及完整argv匹配SERVICE，Ceph digest/heartbeat已产生。三个控制任务均waiting_training，完成后捕获产物并等待真正独立postrun审查。该CPU服务已脱离工具会话；不授予DEV推理或TEST资格。源码推送3d7f459；失败v4及其空日志保留。后台服务修复已实际落地，NPU训练无需等待CPU分析。
+
+
 ## 2026-11-02：控制CPU交接v5精确启动前登记
 
 v5已通过独立复审与23项CPU测试，隔离bootstrap跨工具调用存活证据也已独立核验。仅增加setsid后台bootstrap、启动意图锁、PID/start ticks/argv/session身份及新鲜心跳验证，原训练前驱证明和科学条件不变。拟运行固定LAUNCH.sh，再用独立调用VERIFY.sh要求running_verified；不会把shell返回0当启动成功。精确config d43660da28a5e3798b02869ee8db609788bae5f5eb7de091cc81efd0efd3c8ee，controller101e3d961622af522a70329d0ed01b22570b0ddeeafd4ff3f2c99d40a49a976c，bootstrap90e91427428e74eb22b0bb964e8121266bd621fd54193c7fe4c249f9a28c8449。仅CPU捕获/等待真实postrun审查/准备DEV，不启动推理或授予TEST资格。失败v4保留。
