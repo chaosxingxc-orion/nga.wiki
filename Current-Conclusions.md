@@ -1,5 +1,13 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 15:30 UTC：两项训练完成，重复训练已接续
+
+正式 primary_s2 保留容器于14:50:11 UTC exit0；同卡重复 samechip_s2 于15:12:25 UTC实际启动，容器1e6d0bca8c60cba8612754274f7935886f1d4f2330159f40a055fe08a235de2f。前项退出至后项启动22.24分钟；期间启动器执行依赖检查，不能记作连续NPU满载。PT seed3控制于15:09:26 UTC exit0。两项CPU handoff均已捕获并等待独立postrun证据，尚未授予正式DEV或TEST资格。
+
+控制组DEV启动器修复09daf97已推送：支持实际冻结计划缺省顶层arm并从规范argv核验，同时拒绝短缩写/重复/未知参数。37项回归及独立519项前缀反例通过，接受范围仅控制身份验证；未部署新DEV执行包。实际review报告声明继承模型，不能仅凭请求的Astra task名称将它算作Astra审查。
+
+正式primary_s2真实采集首次失败，未发布collection：旧验证器要求updated_by为guarded successor release，当前冻结资源适配器实际为r3_resource_adapter release。递归状态差异仅此标签；修复将绑定已接受资格检查器的完整claim/release转换校验，保留旧失败证据，不改资源收据。原生runtime两项校验修复后复审又发现额外tokenizer张量未绑定，正在补齐；原生NPU路径仍未准入。
+
 ## 2026-11-02：评测效率累计结论更新
 
 当前效率计划以 [Evaluation Efficiency](Evaluation-Efficiency) 为准：LoRA 单卡保持，多卡训练及 1 卡/2 卡训练基准延期。两个 0.8B 历史完整评测容器各约 5.70 小时，占训练开始至评测结束约 64%；先做独立 clean DEV 反馈和 CPU/NPU 异步接续，再按分段计时优化原批次热路径，之后验证评测分片。分片属于独立推理副本方案，尚无实测提速。
