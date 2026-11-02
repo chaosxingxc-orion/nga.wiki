@@ -15,6 +15,10 @@ Qwen3.5-4B-Base 已完成同一 numeric_temporal 发布 TEST：3329 行、6518 �
 
 4B 报告 SHA256：`2a399cf5e72c01ef97e007bff711cda776dc11c205c308d98c09fc16cf1c61c0`。这是固定基座在本地 `bev-local-typed-exact-release-test-v1` 下的描述性 TEST 对比，仍与 AnyJev 原生 46320 问口径单列；不构成训练收益、一致性、显著性或新训练候选资格。历史 38 单元参考矩阵不变，本增量另计三个模型面板。后续正式训练同 TEST 收益、原生协议对齐和实际追加 Astra 审查仍未完成。以下旧里程碑的 4B“待完成”状态由本段取代，历史读数保持。
 
+## 2026-11-02：评测异步消费的部署限制
+
+主指标诊断源码已通过 76 项既有测试和 16 项独立攻击检查，且严格不授予 TEST、候选或资源释放。独立审查发现，若把诊断和正式 CPU 报告放进同一混合队列，`observation_uncertain` 可能暂时阻塞其他 ready 任务。首版应隔离诊断队列，完成真实 producer、模型/adapter/launcher 闭包和完整报告对账后再部署；当前没有实际延迟收益声明。
+
 ## 2026-11-02 15:54 UTC：真实postrun核验已推进到DEV准备
 
 primary_s2实际collection已成功，SHA c75da87971663627d5a7165e368d0bc2ed9c8e6541312714d87f76ae14b77a8e；独立实际postrun审查核对250项快照来源、199项训练依赖、3116步以及372个F32张量/10,822,656元素有限payload，真实Docker exit0一致。REVIEW 96be95af7679d02a1b5711b810333d0ee3587aa22786f979a08e7aeec37a5f0a已注入handoff，准许CPU准备，未准许NPU或TEST；仍按冻结顺序等待samechip_s2释放后执行primary_s2 DEV。
