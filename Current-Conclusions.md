@@ -21,6 +21,14 @@
 
 释放收据说明可进一步核验资源，不是实时占用证明。当前后继储备仍不足，没有证据证明八卡持续满载。新任务正在按价值和准入条件准备，不能复制无意义实验填卡。
 
+## 下一项启动前登记：seed3 重复训练 DEV 诊断（2026-11-02）
+
+目的：把已完成的全量3,116步同种子重训与真实成对决策差异关联；假设在原协议上读出可执行，差异可正、可负、可为零。使用原 v15 实际 selection_cpu_closure_20261031_v2，保留原 Track K DEV/校准与 Track T 读出协议；CPU 只消费原 selection 半，不打开或汇报 report 半指标，不读候选 TEST。decision-v7 DEV n1,264、transfer-v4 DEV n656；预先固定准确率、repeat-minus-original、argmax flip、stable-correct/wrong、两方单独正确计数与概率差异，身份不符/缺失/重复/非有限值拒绝，不能删行。
+
+本实例仅拟用 chip2 attempt1。plan SHA `763585577c799f2440d3bf6b14265293e0f78f6eefce376a1213c8e92f22390c`，execution SHA `51e3d71915fb8ed7fee0b11e510b2c8753c3e9dbb277e2851d24d4a72832e7b1`，CPU queue SHA `95c63f95139dcc37280022d42d6edaa660a025250ab22bf752411fa8d6bdd643`，预注册 SHA `f5894944c5d2ff05f0fc8b5f9c6c0254b5be6e07bb7a04fb9aeeb7b8b0e3790a`。独立准入进行中，启动仍须即时核验前驱保留容器退出、释放和无资源冲突。沿用已提交工程 launcher，CPU 事件/600秒消费与NPU释放独立。
+
+本登记不是已启动声明。已有选择评分可消费，专门配对诊断消费者仍待实现和独立验证；该诊断不替换原候选、不并入双种子均值、不授予正式同卡/异卡底噪资格或科学接受。所有历史读数保持。
+
 ## 本轮新增：BEV 2B 与 0.8B 同人口比较
 
 | 类型 | 2B 正确 / 分母 | 2B 精确率 | 相对 0.8B |
