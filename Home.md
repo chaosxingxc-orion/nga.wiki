@@ -2,7 +2,7 @@
 
 最新累计进展、实验结论、待决策事项与下一步计划见 [Current Conclusions](Current-Conclusions)。按用户最新要求，工作顺序为 **工程基座 → System1 业务任务与数据评测 → 基于稳定系统轨迹的学习方法**；当前处于第一阶段。
 
-工程开发先完成功能，并用测试锁定基线，再集中优化可用性、可靠性、稳定性与性能。NPU 持续消费实验队列；CPU 分析、调度和后继准备异步开展，按终态事件或约十分钟周期监控。
+工程开发先完成功能，并用测试锁定基线，再集中优化可用性、可靠性、稳定性与性能。工程基座按版本化固定脚本交付，常规实验通过配置触发，避免每轮重新编写启动和评分流程。NPU 持续消费实验队列；CPU 分析、调度和后继准备异步开展，按终态事件或约十分钟周期监控。
 
 - [三阶段执行契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/02-three-stage-execution-contract.md)
 - [可复用非功能要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/03-reusable-nonfunctional-requirements.md)
