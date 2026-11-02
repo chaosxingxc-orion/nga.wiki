@@ -30,6 +30,10 @@ plan SHA `0fb082a9a90876d430160bc903624d3d0e595f50dffd5ce657ccd8928e2b27cc`；ex
 
 接受范围是固定收据的有界诊断，不是生产提速或主机校时认证。固定负责人后续按节奏验证已实现的CPU事件/并发在新代次中的实际收益；当前没有新增常驻模型轮询。操作合同见[反馈时延工具](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/NFR-FEEDBACK-LATENCY.md)。
 
+## chip6 seed2 后继已启动（2026-11-02）
+
+独立准入及启动前 Wiki 登记完成后，固定 launcher 在 host175 **10:07:10 UTC** 启动 seed2 重训后 DEV/Track T 工程诊断：保留容器 `024ed288f7443242c3153da42c87a49066502d88128a0c8caf90eccfdd548d0d`，仅映射 chip6，supervisor PID368465；CPU 消费者 PID3845917，事件唤醒/600秒回退。原训练 chip1 身份和跨芯片限制保持。此项不是正式 floor、候选 TEST 或训练收益。
+
 ## 未完成推理与预计时间（2026-11-02 09:52 UTC 快照）
 
 | 任务 | 当前进度 | 预计剩余时间或阻塞 |
