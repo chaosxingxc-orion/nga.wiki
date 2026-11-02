@@ -1,5 +1,14 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02：4B公开TEST启动前登记
+
+目的：补齐Qwen3.5-4B-Base在相同numeric_temporal公开TEST人口上的直接驱动基线，对应defect4数值/有序解释及测量完整性；允许总体或子项退步。公开标签记忆为可能退化最优，不据此宣称输入使用、不变性或业务收益。全3329行/6518问，choice3002、noul2835、score681，24重复保留；与0.8B/2B请求和gold逐字节一致。
+
+本地typed exact协议、原候选顺序/first-max、noul true/false、score零基序数，fp32/rightpad/HF32off/chunk8/budget16384/max4096。按类型correct/full accuracy及明确标记本地总体；score索引MAE及归一化误差沿用原公式/分母/失败惩罚。gold仅CPU目录，完整终态和独立结果核验前不发布完成指标。不是原生AnyJev或训练后候选TEST。
+
+精确plan b5185a622259240e11465de5742c0ec46287ad79949f4c5acba453856bf844d9，CPU36942aea4a6d9dd38b519879d5397ff6aae8e82655def447f348be193ad27614，PREPARED8e3b8c2054930342914e4a2813632d851a66517289315cfe1cfe3debc6d927c6。实际独立继承模型准入PASS：37来源指纹、6518全tokenizer重放及35测试（25public+10workflow）通过，真实host只读兼容核验通过。主会话另跑相关51测试通过。显式Astra追加调用尚无有效产物，不冒称其审查。使用固定workflow bind/validate/start，后台保留容器、Ceph持久产物、600秒CPU消费，chip7申请时重查。此为登记，尚非已启动。
+
+
 ## 2026-11-02：原生BEV人口和CPU公式边界锁定
 
 原生源码的mapper与summarise已在两个完整发布人口重放：default为24386行/46320问（choice18808、noul17572、score9940），numeric_temporal为3329行/6518问；实际均无过滤，分别保留9/24重复。native qid非全局ID。原生choice用criteria值、noul为Yes/No、score显示1..K而输出零基index，首遍通过prefill标签token logits读取；不能将本地候选分支评分改名原生。
