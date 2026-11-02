@@ -4,6 +4,8 @@
 
 07:14 UTC 补充诊断：host175 的结构化监督器终态显示 `needs_reconciliation/exit1`，原因为调用 resource adapter 释放 chip6 超过 30 秒；这是与推理容器 exit0 分开的监督器失败。输出文件同时存在跨用户读取权限问题。原失败收据保留，资源账本与真实容器核对、权限修复和追加交接记录交给专门子智能体，尚未宣布修复完成。
 
+07:39 UTC 接续里程碑：BEV CPU评分消费者通过独立11项测试及实际13项依赖/6,516有序ID检查，已detached启动PID3774814，命令与no-bytecode环境核验通过，状态waiting_inference。配置`572e06afed729337a1d14ac4885d4661f52620a789a19da9e312600aa19ccc43`，独立审查`ef5c4ae1e520daac1ff01b00505b91f154e947a06191fa868120a53fe425c234`；600秒观察，等待完整输出、真实容器退出、host/runner终态和release后评分。尚无全量准确率；“DEV多数”明确为按类型的多数位置oracle，非训练基线。
+
 ## BEV 全量已启动与释放效率修复（2026-11-02 07:36 UTC）
 
 在启动前 Wiki 登记 `01db0c1` 已推送、独立准入及现场空闲核验完成后，全量 6,516 问 DEV attempt1 已实际在 chip6 启动。监督器 host PID 3786317；保留容器 `bebdf066fb69e6d804643a8a2632c532d9bd9fae87547a384b68f7a32f590f7a` 已核验 running、单卡绑定与非自动删除。专用 watchdog 按600秒读取，关闭重复全机 NPU 采样。CPU消费者已有11项测试及真实6,516 gold/request ID验证，独立审查进行中，尚未启动评分服务或发布准确率。
