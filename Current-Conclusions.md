@@ -10,6 +10,10 @@ chip7 已启动 Qwen3.5-9B-Base 同协议6518问公共TEST，保留容器 `01fd7
 
 2026-11-02 17:18 UTC追加：v3已通过真实producer→launcher→claim callback重放，FDG-1修复确认；152项测试通过。独立双进程反例又发现FDG-2：SERVICE写入前两个start都能Popen，产生两次watcher spawn。尚未证明重复NPU执行，但服务身份可能遗失，因此v3仍禁止激活；v4正补充启动锁与spawn前持久意图。实际资源快照为7个容器、chip6空闲，不能写成8卡满载。分段profile和原生读出DEV探针准备继续，不改变在跑冻结实验。
 
+当前 v4 已完成 FDG-2 修复并准备新包：154 项测试通过，修复版配置与执行 SHA 已登记；正在独立复审，未激活。原生 DEV72 探针也已形成 CPU_PREPARED 包，20 项测试在 reviewer runtime 通过，仍缺 Ascend loader、detached 生命周期和真实 NPU 等价验证。普通分析环境没有 torch，不能把失败环境当作探针失败；正确 runtime 的测试结果才是当前依据。
+
+当前 v4 已完成 FDG-2 修复并准备新包：154 项测试通过，修复版配置与执行 SHA 已登记；正在独立复审，未激活。原生 DEV72 探针也已形成 CPU_PREPARED 包，20 项测试在 reviewer runtime 通过，仍缺 Ascend loader、detached 生命周期和真实 NPU 等价验证。普通分析环境没有 torch，不能把失败环境当作探针失败；正确 runtime 的测试结果才是当前依据。
+
 ## 2026-11-02 16:27 UTC：正式训练与 PT3 DEV 继续，后继提前准备
 
 现场确认正式 primary_s3 与 samechip_s2 容器均在运行；PT3 DEV 已于 16:23:28 UTC 在 chip4 实际启动，保留容器 `88eb2886323c7ab983de8eaf9c6b91ae4739fa5a80e4c81459f06cdd5653068f`，CPU watcher PID3976048 独立等待完整终态。配置、目的和启动状态见 [PT3 DEV](PT3-DEV-Qualification)。这是执行进展，尚非完整 DEV 资格或训练后 TEST 收益。
