@@ -1,5 +1,11 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 12:16 UTC：正式primary seed2已实际训练
+
+175真实Docker核验：Qwen3.5-0.8B-Base正式v4 primary seed2容器 `e851bd6c923379ceef46a2deeae84a03ae693757aa7d5dc136b5fcf879e4e49e` running，StartedAt为host12:13:24.67428629 UTC，只映射chip1，AutoRemove=false。训练进程实际命令为K1 seed2、2epochs/3116步、ref kernel、gradient checkpointing、micro_tokens12000、max_len4096、未合并LoRA，与精确已审计划相符。启动前完整CPU验证、claim前驱重查均经固定队列执行，原前驱BEV9B保留容器和释放血缘已验。
+
+队列PID905176与训练supervisor PID929460独立存活；chip2 seed3继续等待原DEV释放，两个辅助重复按FIFO接续。CPU handoff PID3903344已运行并等待四角色完整训练终态。此为实际执行里程碑，不是训练完成、DEV资格或同TEST收益；不由单容器存活推断整机满载。控制v2失败记录仍保留，v3真实host兼容修复进行中。下游定时600秒/完成事件，未因观察超时重启任何NPU任务。
+
 ## 2026-11-02：实际队列部署与评测优化源码接受
 
 正式v4队列已在175实际detached启动，PID905176；chip1 primary seed2已进入launch_requested，实际supervisor PID929460在做启动前完整CPU验证，尚未观察到NPU LAUNCH_RECEIPT，因此不能说训练已开始。chip2仍等待原DEV完整释放，两个aux保持FIFO。CPU DEV handoff PID3903344独立运行，四角色waiting_training，事件/600秒接续。16份精确原审查收据已同步到175原路径并重哈希一致。
