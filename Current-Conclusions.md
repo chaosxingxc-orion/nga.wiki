@@ -1,5 +1,11 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 16:55 UTC：9B公共基线已实际接续
+
+chip7 已启动 Qwen3.5-9B-Base 同协议6518问公共TEST，保留容器 `01fd75ca7a5001c3c2533f489587ffbd046d1c16406fd8610ee9892cb67515d3` 于16:55:24 UTC running，独立CPU消费者PID3983876等待完整终态。39项来源指纹、全人口/tokenizer重放及35项测试通过，实际继承模型审查不冒称Astra。目的、设置和初次部署缺失文件的修复见 [9B公共TEST](BEV-9B-Public-TEST)。不是训练后候选TEST，结果仍待完成。
+
+正式资格配置v3已修正PT3与primary_s2的派生路径，55项固定指纹与四份源码字节一致，独立精确配置审查通过。当前真实检查为41/139依赖存在、98项缺失，仍WAIT；未启动资格watcher或授予候选资格。主指标异步消费者源码已推送6b99a7f但未生产部署，正式train→DEV成功前驱守护器仍在实现与测试。
+
 ## 2026-11-02 16:27 UTC：正式训练与 PT3 DEV 继续，后继提前准备
 
 现场确认正式 primary_s3 与 samechip_s2 容器均在运行；PT3 DEV 已于 16:23:28 UTC 在 chip4 实际启动，保留容器 `88eb2886323c7ab983de8eaf9c6b91ae4739fa5a80e4c81459f06cdd5653068f`，CPU watcher PID3976048 独立等待完整终态。配置、目的和启动状态见 [PT3 DEV](PT3-DEV-Qualification)。这是执行进展，尚非完整 DEV 资格或训练后 TEST 收益。
