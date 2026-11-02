@@ -1,5 +1,10 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02：分桶数值检查失败，未产生速度结论
+
+已启动v3探针在bucketed逐项比较失败，0/6次计时完成，runner/host/Docker exit1并释放资源。冻结零容差保持，失败证据保留，正在独立核对raw差异与typed决策；不会把CPU工作量减少写成NPU提速。下一项公开基线准备与差异分析并行。正式0.8B及控制训练继续，训练后同TEST收益尚未闭合。详见[Evaluation Efficiency](Evaluation-Efficiency)。
+
+
 ## 2026-11-02 14:02 UTC：分桶DEV实际启动
 
 chip7保留容器f8f5468ad28239ab39d75522d147d0051548f758278ad7586e92ff505165274b于14:02:45.75073901 UTC实际running，AutoRemove=false，仅映射chip7，命令绑定v3固定plan。控制器PID1437741、supervisor1439858；前驱2B TEST已exit0释放。启动采用已实际完成的独立继承模型审查，明确不冒称显式Astra；追加Astra调用尚无实际审查产物。DEV72数值门禁及三轮计时结果待完成，不是已验证提速。2B退出到本探针启动约19分51秒，原因是修复/独立审查/发布准备，不能计为持续满载。
