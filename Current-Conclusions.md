@@ -1,5 +1,7 @@
 # Current Jev experiment conclusions
 
+> 2026-11-02 9B 工程排程更新：K0 已通过 guarded claim 在 chip0 启动，保留容器 `nga-r3-eng-eval-k0-9b-chip0-20261102-a1` 的实际状态为 running，启动收据绑定容器 ID `02bfb02930ea4f3fd27bcb3750dbdb78993b0f7d92c10eaad21fb228ce809b58`。同时预登记 9B K1 seed2 的 chip3 迁移：目的为完成同模型第二个训练种子，假设与原工程训练计划一致，DEV 结果可能无提升；训练代码、模型、数据、seed2、两轮与 3116 步保持不变，仅路径/芯片/容器身份改变。原计划字节依赖已核对，执行 verifier 进行中；训练结束后由独立新队列接续 DEV/calibration/Track T。新目录 `r3_runs/engineering_k1_9b_seed2_chip3_20261102_v1`，不读 TEST、不授予科学验收。启动前退役旧训练 successor，已运行的 seed3 及其 DEV 队列保持运行。
+
 > 2026-11-02 9B K0 工程 DEV 预登记：为解除 chip4 排程阻塞，将尚未执行的 Qwen3.5-9B-Base K0 迁移到 chip0 与新输出目录 `r3_runs/k0_9b_chip0_20261102_v1`。目的为补齐同骨干未训练控制组；预期得到可比较的 DEV/calibration/Track T 读出，不预判收益。模型、数据、frozen scorer、fp32/rightpad/no-HF32/token budget 16384 保持原协议；只改变输出位置、容器和芯片绑定。启动前核验并停止旧 K0 等待器以防重复。此项属于已授权工程执行，不代表独立 Astra 验收，不读 TEST，scientific acceptance=false。当前为已绑定待启动，完成后仍需 CPU 重建和独立科学审查。
 
 > 2026-11-02 01:29 UTC CPU 接续修复：新 Track KT 报告队列可启用完整终态门槛，核对 plan/execution hash、EXIT/RELEASE、评分完成标记、SUPERVISOR_DONE 及保留 Docker 容器身份/命令/退出状态。SSH 超时保持观察不确定，不触发重启；评分错误与零退出码冲突、OOM、容器被替换均阻止报告。默认 CPU 轮巡为 600 秒。30 项测试通过，v15 双 seed 准备配置通过 verifier；修复已推送主仓库 `021a1bc`。准备尚未部署：独立 producer/consumer 审查没有交付产物，同骨干 K0 比较尚未绑定。本次工程修复不产生新的 DEV/TEST 指标，也不授予科学验收。
