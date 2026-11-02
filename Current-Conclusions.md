@@ -1,5 +1,11 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 17:30 UTC：正式DEV自动接续已激活
+
+guarded v4通过实际独立复审，154项回归及24项独立检查通过；FDG-1真实接口和FDG-2双进程竞态均确认修复。host175 watcher PID2378833已运行，状态为`waiting_successful_training`；独立CPU watcher PID3990507等待完整推理。primary_s2 DEV尚未开始，它将遵守samechip_s2成功释放后的固定chip1顺序。源码已推送1ea948b，启动登记和精确身份见[正式primary_s2 DEV](Formal-Primary-S2-DEV)。这次为继承模型独立审查，非Astra。
+
+同一提交包含原生DEV72操作数探针，20项测试和26项独立检查通过，范围仅CPU源码/输入合同；真实NPU loader、生命周期与数值资格未完成。profile面板32cells/1024问从148542条记录逐字节重建一致，但独立变异发现model/adapter未绑定及candidate-selection标志未拒绝，修复前禁止启动；没有实际加速结论。资格消费者配置正继续绑定最终guarded v4输出，旧配置保留。
+
 ## 2026-11-02 16:55 UTC：9B公共基线已实际接续
 
 chip7 已启动 Qwen3.5-9B-Base 同协议6518问公共TEST，保留容器 `01fd75ca7a5001c3c2533f489587ffbd046d1c16406fd8610ee9892cb67515d3` 于16:55:24 UTC running，独立CPU消费者PID3983876等待完整终态。39项来源指纹、全人口/tokenizer重放及35项测试通过，实际继承模型审查不冒称Astra。目的、设置和初次部署缺失文件的修复见 [9B公共TEST](BEV-9B-Public-TEST)。不是训练后候选TEST，结果仍待完成。
