@@ -1,5 +1,15 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02：正式v4训练与控制v2接续启动前登记
+
+正式v4将执行Qwen3.5-0.8B-Base K1单卡LoRA，两epoch/3116步、TRAIN哈希与固定ref配方不变。chip1按primary seed2→samechip seed2，chip2按primary seed3→diffchip seed2接续；同/异卡重复仅估计数值与运行底噪，不进入候选均值。假设训练后决策可改进且效果超过登记退化控制/底噪，结果也可能不满足；对应既有defect registry及预注册中的输入使用、稳定性和typed判别问题。任务最优的退化解（忽略输入/标签先验）以既定QO、空输入、K0及任务判别对照排查。既有v15 DEV曝光明确保留，非全新未知DEV。
+
+四份精确计划已通过实际Astra独立审查，队列SHA `06985d05836a5bf6b70ce3a8ede19168177c9559f0b9bca574ff7e598eaf6073`，WAVE SHA `2fb86d40325b3dcebda22a37b94e4240cb5a3c9e3483b6cc5182b736f695315e`。新训练仅TRAIN，不触发TEST；DEV在训练产物完整且独立后验审查后由CPU handoff制作，推理另行准入。模型/数据/指标/阈值与四角色定义以冻结计划为准。
+
+175上实际验证了chip1 BEV9B前驱exit0、retained Docker和claim/release一致；chip2前驱仍运行，队列须等待其完整释放。没有现存formal successor进程，host审查证据已逐字节同步。CPU torch2.10.0可用；队列在实际claim锁内再次检查前驱和设备冲突。事件/600秒监控，固定脚本配置启动、detached、持久日志/终态及逐项恢复。
+
+控制v2的Astra两项运行时缺陷已修复并复审PASS，51项测试通过。拟执行chip3现有DEV→QO seed2→PT seed2，以及chip4现有K0 DEV→PT seed3；三个原控制计划和review不改。配置SHA `85698efab5ff731692d3508aaa4b27262d3a6e18ce7eaeb2643905744175e32e`，控制器SHA `682ced1f6a6320cad55e66f1cb8deeebbd6e6ceb9a7457cab60608d88821a82e`。两lane独立，孤儿/不确定启动不重放，失败不阻塞另一lane。此段登记目的和设置，不等于服务或NPU已启动；激活还需外部精确ticket及现场资源检查。
+
 ## 2026-11-02 11:57 UTC：公开TEST直接基座结果已独立复算
 
 Qwen3.5-0.8B-Base公开numeric_temporal TEST全6518问已完成。原NPU容器于11:41:27.89369714 UTC退出0；新CPU兼容消费者完成exit0。通过collaboration显式请求gpt-6-astra的独立结果审查，重算完整report与保存结果完全一致，核对6563份来源哈希，并独立从raw/gold重算各指标一致；主会话认证实际dispatch/完成状态，不宣称backend运行时身份认证。真实retained Docker、claim/release、原事前审查和新兼容审查血缘通过。
