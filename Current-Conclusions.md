@@ -6,6 +6,8 @@ chip7 已启动 Qwen3.5-9B-Base 同协议6518问公共TEST，保留容器 `01fd7
 
 正式资格配置v3已修正PT3与primary_s2的派生路径，55项固定指纹与四份源码字节一致，独立精确配置审查通过。当前真实检查为41/139依赖存在、98项缺失，仍WAIT；未启动资格watcher或授予候选资格。主指标异步消费者源码已推送6b99a7f但未生产部署，正式train→DEV成功前驱守护器仍在实现与测试。
 
+2026-11-02追加：资格readiness服务及配置说明源码已推送740f1b6，未激活。正式DEV守护器v2虽通过151项测试和静态verify，独立跨组件复现发现FDG-1：producer写evaluation根目录的前驱证明，launcher却从attempts目录读取，导致申请资源前必然失败。v2明确禁止启动，保留旧证据；新代修复须加入真实producer→launcher消费测试后复审。该问题未影响在跑冻结实验。
+
 ## 2026-11-02 16:27 UTC：正式训练与 PT3 DEV 继续，后继提前准备
 
 现场确认正式 primary_s3 与 samechip_s2 容器均在运行；PT3 DEV 已于 16:23:28 UTC 在 chip4 实际启动，保留容器 `88eb2886323c7ab983de8eaf9c6b91ae4739fa5a80e4c81459f06cdd5653068f`，CPU watcher PID3976048 独立等待完整终态。配置、目的和启动状态见 [PT3 DEV](PT3-DEV-Qualification)。这是执行进展，尚非完整 DEV 资格或训练后 TEST 收益。
