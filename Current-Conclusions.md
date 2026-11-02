@@ -246,7 +246,7 @@ The main missing artifacts are business-authored rules, equivalence classes, unk
 
 ### NxM direct-readout baseline
 
-D1 remains the current 38-cell reference scope; it is not expanded. Internal experiments will build a separate NxM product: N model sizes (first Qwen3.5-0.8B, then 2B, 4B and 9B) × M frozen tasks (Kev decision/transfer, Typed, JEVal and later gap datasets). Every cell uses the same harness, test lock, paired decision-level metrics and resource evidence; missing cells are `blocked`, never zero.
+Dated clarification, 2026-11-02: D1's historical 38-cell reference snapshot remains immutable; it is not a cap on future dataset coverage. New admitted tasks and results extend a separate matrix, as detailed in [Dataset Coverage](Dataset-Coverage). Internal experiments will build an NxM product: N model sizes (first Qwen3.5-0.8B, then 2B, 4B and 9B) × M frozen tasks (Kev decision/transfer, Typed, JEVal and admitted additions). Comparable cells use the same task protocol, test lock and resource evidence; paired decision-level metrics additionally require valid pair definitions. Missing cells are `blocked`, never zero.
 
 Start with Qwen3.5-0.8B K0 untuned readout, then K1 LoRA. Seeds 2 and 3 are registered before any result is read. K1 dev gates and test lock are in `R3 training preregistration (local archive)`. K2 option-restricted loss is the fixed challenger. K4/RL and real-business integration are not started early.
 
