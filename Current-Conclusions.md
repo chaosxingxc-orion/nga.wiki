@@ -1,5 +1,7 @@
 # Current Jev experiment conclusions
 
+> 2026-11-02 01:51 UTC 恢复确认：K2 seed3 DEV 后继已生成新容器启动收据（ID `3b90d466762deb8dedd0e53a7ea00a1cc06f8c72bc8780ff9aa3565fd90465ae`），supervisor 命令核验存活，容器心跳 running。chip7 已恢复任务接续；下方“尚待容器确认”由此更新替代。仍无新完成指标或科学验收。
+
 > 2026-11-02 01:51 UTC 排程修复与归因：K2 seed3 训练于 01:38 UTC 正常 exit0 并释放 chip7，DEV 后继因 `unbound code dependency` 拒绝启动。根因是本轮主会话兼容检查导入 frozen Python 时生成了未登记 `.pyc`，不是模型失败。缓存已原样归档、源码未改；原执行 verifier 再次通过。确认旧 supervisor 不存活、容器不存在且没有 claim 后，同一未启动 attempt1 已重新启动 supervisor（PID 2066000），尚待容器启动确认。后续 frozen-source 检查使用禁写 bytecode 模式。另 9B K0 的有界诊断发现权重已加载、评分进程活跃，单次 chip0 AICore 91%；32 问题一批完成前不发评分心跳，当前证据不足以区分首批耗时与编译，保持运行并按十分钟窗口复查，不宣称已完成有效样本或持续满载。
 
 > 2026-11-02 01:47 UTC CPU 自动接续已部署：v15 seed2/seed3 报告队列经过独立 Codex 工程审查及 CephFS 迁移复核，均为 PASS_WITH_SCOPE。精确队列 SHA `7337707e838f1206e4cf129fc1d10f6343933730e765cdff19cf64a8ff1b78fe`，服务 PID 3547183 实际存活，两个 job 当前 waiting_inference；600 秒轮巡，满足完整评分/退出/释放/supervisor/保留容器门槛后顺序重建 DEV/calibration/Track T selection-half 报告。该审查不是 Astra 科学验收。K0 使用当前 selection consumer 从保存读出重新重建已 exit0，与原报告逐字节相同（SHA `530fb970bb633ee4a4c74efd944ba20a2dc59ef0dcf5245f6b286cc66c2acac7`）；24 个代码文件一致，3 个差异文件的合成边界回归通过。比较 CPU 环境补齐 NumPy 2.2.6，6 项配对比较测试通过；比较命令已准备但尚未执行。没有新增候选 TEST 指标或正式收益结论。
