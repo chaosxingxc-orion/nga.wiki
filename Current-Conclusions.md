@@ -1,5 +1,14 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02：原生BEV人口和CPU公式边界锁定
+
+原生源码的mapper与summarise已在两个完整发布人口重放：default为24386行/46320问（choice18808、noul17572、score9940），numeric_temporal为3329行/6518问；实际均无过滤，分别保留9/24重复。native qid非全局ID。原生choice用criteria值、noul为Yes/No、score显示1..K而输出零基index，首遍通过prefill标签token logits读取；不能将本地候选分支评分改名原生。
+
+新CPU协议修复v2通过实际独立继承模型复审、16测试和17个附加反例。N1完整人口/source/model/runtime及逐请求绑定、N2非法route/margin/bool索引与one_forward不一致记录均修复；源码23af56c。接受范围仅CPU映射/公式/身份检查，非模型推理等价或原生成绩。原生可能出现无限margin，新严格包装器拒绝非有限值；adaptive全局窗口预算尚未验证。下一步仍需原生NPU读取路径、gold分离builder、长度/数值合同及精确执行准入，已有本地TEST结果保持单列。
+
+仓库experiments/REFERENCE-BASELINE-LATEST.md及增量JSON已同步0.8B/2B完整TEST读数（a9085e0），不改历史38单元统计。4B同人口固定基座包已准备，独立准入审查中，尚未启动。
+
+
 ## 2026-11-02：分桶数值检查失败，未产生速度结论
 
 已启动v3探针在bucketed逐项比较失败，0/6次计时完成，runner/host/Docker exit1并释放资源。冻结零容差保持，失败证据保留，正在独立核对raw差异与typed决策；不会把CPU工作量减少写成NPU提速。下一项公开基线准备与差异分析并行。正式0.8B及控制训练继续，训练后同TEST收益尚未闭合。详见[Evaluation Efficiency](Evaluation-Efficiency)。
