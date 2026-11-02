@@ -1,5 +1,7 @@
 # Current Jev experiment conclusions
 
+> 2026-11-02 01:22 UTC 工程接续更新：v15 seed2/seed3 的 DEV 容器在本轮实际 Docker 检查中均为 running，尚无完成标记。逐 seed watchdog 已启动并验证两条独立运行身份，周期为 600 秒，替代会把子任务合并的专用父目录监控；评分终态仍不等于退出、资源释放和容器闭合。双 seed CPU 报告队列准备已通过配置 verifier，但完整终态门槛与独立来源审查尚未闭合，未部署。此次请求的 Astra 子智能体只返回规范确认，没有提供审查产物，因此不算完成独立审查，TEST 和科学发布资格仍未通过。此前事前审查缺失不能由事后审查回填。
+
 > 2026-11-02 数据集覆盖更新：实际评测范围仍不足以支撑广泛业务能力结论。D1 的 38 个模型×数据集单元（36 有结果、2 blocked/null）不等于 38 个独立数据集。最近 v9 扩展来源审计为 12 个 needs_review、0 个 ready_for_inference；旧扩展文稿中的估计总数不作为当前覆盖计数。具体缺口、任务优先级和逐面板接入顺序以 [Dataset Coverage](Dataset-Coverage) 为当前入口。以下带时间的运行快照不是实时状态。
 
 > 2026-11-01 七成员工程报告更新：独立 CPU 重建完成，七个成员的报告与来源绑定一致，campaign、evidence、source-snapshots 三份输出逐字节一致；主会话复核审查中的 26 个显式文件引用，无哈希差异。范围仅限工程 DEV/calibration 和 Track T 选择半区，未选择候选、未授予正式资格、未产生 TEST 收益。冻结指标实现被复用，并非第二套独立数学实现。Open-Jev 合成 ordinal 的零 floor accuracy 与非零 argmax accuracy、高 C 分支率并存；小样本单元和极值警示保留。
