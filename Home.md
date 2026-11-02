@@ -9,3 +9,5 @@ See [Dataset Coverage](Dataset-Coverage) for the current coverage gaps, concrete
 实验效率量化诊断与 CPU/NPU 异步改进见 [Experiment Efficiency](Experiment-Efficiency)。最新终态与修正见 Current Conclusions 顶部增量。
 
 v15 工程 DEV 配对比较已完成：decision +24.96 pp；transfer +2.52 pp、90% 区间含零。详见 Current Conclusions 顶部 06:23 增量；尚未科学验收或同 TEST 发布。
+
+两项完整同种子工程重复训练已在 chips1/2 实际启动；BEV 分组 DEV 与 tokenizer 审计完成，runner 准备中。见 Current Conclusions 最新执行增量。
