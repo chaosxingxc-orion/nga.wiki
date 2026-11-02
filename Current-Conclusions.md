@@ -2,11 +2,11 @@
 
 ## BEV 4B 已实际启动与配置工作流合并（2026-11-02 09:01 UTC）
 
-优先级已切换为先启动 NPU，CPU 工程/报告交子智能体。4B 在独立精确审查、启动前 Wiki 资源勘误 `81484aa` 和即时资源 guard 后，由固定配置入口实际启动 chip7 attempt1。已核验保留容器 `21562292cc9d5f0bcb9e54ba1b377ebcc677d7965586e8b5f6714975e9010bc2` 为 running、只映射 chip7、AutoRemove=false，host supervisor PID23194。启动配置 SHA `3903cf32b6c332902664a93894ace06a68826d9a07a7b4b6e6d1fe58111bf651`，审查 SHA `b80663f1acdcc34e5ebbccb84f7b192fb3711019c0f0eb087a25fa8f85df7a36`。这是运行证据，不是首批兼容性、吞吐或结果验收；CPU 评分接续独立进行。
+优先级已切换为先启动 NPU，CPU 工程/报告交子智能体。4B 在独立精确审查、启动前 Wiki 资源勘误 `81484aa` 和即时资源 guard 后，由固定配置入口实际启动 chip7 attempt1。已核验保留容器 `21562292cc9d5f0bcb9e54ba1b377ebcc677d7965586e8b5f6714975e9010bc2` 为 running、只映射 chip7、AutoRemove=false，host supervisor PID23194。启动配置 SHA `3903cf32b6c332902664a93894ace06a68826d9a07a7b4b6e6d1fe58111bf651`，审查 SHA `b80663f1acdcc34e5ebbccb84f7b192fb3711019c0f0eb087a25fa8f85df7a36`。这是运行证据，不是首批兼容性、吞吐或结果验收。CPU 评分已通过固定 cpu_start 接口独立启动，PID3807246，命令/no-bytecode 核验通过，waiting_inference，按600秒等待终态。准备阶段已有 relaunch 元数据与独占创建冲突，在无writer且尚未启动时保留原件为 RELAUNCH.prepared.json，再生成实际启动记录；冻结代码和配置未变。
 
 同模板 BEV 配置工作流 `906c544` 已通过最终独立限定验收并推送：固定 prepare/bind/validate/dry-run/start/start-cpu/status，10 项工作流和11项入口测试通过；错误审查修正后可再次绑定的功能缺陷已修复。真实模板建包与6,516问验证通过。同类实验复用固定代码，新实例配置和新准入；新模型/协议、训练adapter与自动发布仍未全部纳入，因此整个S1基座未宣布完成。操作说明：[配置工作流](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/WORKFLOW.md)。
 
-BEV 9B 的下一项有效储备已分配子智能体准备；尚未准入或占卡。chips1/2 当前重复训练的后继空档风险仍保留，不把准备中任务算 ready。后续继续终态事件/约600秒摘要，避免频繁模型巡检。
+BEV 9B 下一项储备已准备：同6,516问，16个模型文件、19.329GB，18项测试与新CPU配置/人口验证通过；暂定chip1，独立准入进行中，必须等待前驱真实释放。尚未准入或占卡。chips1/2 当前重复训练的后继空档风险仍保留，不把准备中任务算 ready。后续继续终态事件/约600秒摘要，避免频繁模型巡检。
 
 ## NPU 优先级更新与 BEV 4B 启动前登记（2026-11-02 08:54 UTC）
 
