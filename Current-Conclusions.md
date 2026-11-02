@@ -4,6 +4,17 @@
 
 07:14 UTC 补充诊断：host175 的结构化监督器终态显示 `needs_reconciliation/exit1`，原因为调用 resource adapter 释放 chip6 超过 30 秒；这是与推理容器 exit0 分开的监督器失败。输出文件同时存在跨用户读取权限问题。原失败收据保留，资源账本与真实容器核对、权限修复和追加交接记录交给专门子智能体，尚未宣布修复完成。
 
+## Astra 实际数值复核与正式发布缺口（2026-11-02 07:29 UTC）
+
+通过子智能体工具明确请求 `gpt-6-astra` 的新审查已实际执行并交付。它独立复算 v15 的问题键、分母、两种子逐问题均值和 10,000 次 bootstrap：decision-v7 为 +24.9604 pp，90% CI [22.5475, 27.4921]；transfer-v4 为 +2.5152 pp，CI [−0.7622, 5.8689]，与已公布读数一致。6 项比较测试在指定分析环境通过。此次复核使用存储的 selection evidence，没有再次从原始 readout 评分，也不等于历史执行真实性完整审查。
+
+审查依据实际预注册条款确认，需要前瞻审查的新正式代次：训练 wave §7 明确要求真实 Astra 对精确执行计划与资源 adapter 在启动前 PASS；旧 v15 的身份字符串不能代替该事件。SFT §14.10 还要求事先固定 seed2 同卡／异卡完整重复及 DEV 计划。当前两个重复实验是 seed2 在 chip1、seed3 在 chip2，登记为 loss/gradient/adapter 诊断，不能补齐 seed2 的同卡／异卡 DEV accuracy/flip 底噪，且不能倒签为事前安排。
+
+下一正式方案按四项训练准备：seed2 主运行、seed3 主运行、seed2 同卡完整重复、seed2 异卡完整重复；重复不加入候选均值。先完成来源、控制与 R0 适用性核验，再对精确方案取得真实审查后排队。已有七成员工程重建、Base/QO/PT 消费、R0 重建和 qualification consumer 都保留，不盲目重复已有工作。首次 K1 基线不因“没有 incumbent”而自动受阻，也不能套用 K2 替换门槛。
+
+正式候选冻结、calibration、同 TEST ticket 与对参考工作的匹配比较仍未完成。现有正式 TEST 增益门槛不变：至少一套 >=+1 pp、两套均 >=−1 pp，并报告配对 90% CI；不额外要求 CI 必须全正。更广的 2B/4B/9B 结果需要各自资格，不能用 0.8B 代表整个家族。无需用户重复决策，按既有要求推进工程修复和正式准备。
+
+
 ## BEV 工程验证与交接完成（2026-11-02 07:22 UTC）
 
 BEV 64 问 TRAIN-derived DEV smoke 已完成全部合法读出：完整 ID、形状、有限数值和输入哈希检查通过，runner 与保留容器均 exit 0。修复仅调整 output 文件读取权限，未改变内容；主会话复核 80 份仍存在文件字节不变，资源释放 intent 在成功交接后正常转为 release 收据。原 host `needs_reconciliation/exit1` 保留，追加记录证明原 guarded release 重放成功、chip6 已释放，没有重跑 NPU。此为带事后交接修复的工程成功，不能称原监督链路无故障。
