@@ -1,5 +1,17 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02：评测效率方案与DEV探针启动前登记
+
+LoRA多卡训练及1卡/2卡训练对照明确暂停，待训练集扩大、需要数据并行时再开展。效率分析已补充到[Evaluation Efficiency](Evaluation-Efficiency)：两个0.8B历史实验完整scorer约339分钟，是训练154–162分钟的2.1–2.2倍。优先缩短反馈等待、消除重复CPU编码，再按实测优化批处理/评测分片/缓存；不能将源码调用数减少解释为NPU加速。
+
+拟在chip7执行72条固定TRAIN-derived DEV输入的编码复用探针，Qwen3.5-0.8B-Base、同进程同模型、fp32/rightpad、HF32关闭、chunk8/token budget16384/max4096。按choice/noul/score及长度分层固定九批，原版重复与原/新版的token、布局、raw score、typed输出均要求精确相等，再做三轮交替54项计时。退化最优是跳过评分/常量输出，以完整同输入分数和敏感性测试排除；只做工程测量，不改变模型或科学指标。
+
+计时覆盖score_batch及最终同步、不包含持久写入；另外测CPU render/tokenize/validate/decode代理，不把它称为纯编码耗时或从整体时间直接相减。报告每轮、每批、总计、每卡吞吐、卡数与reserved显存。精度失败即停止，不换样本或放宽误差。测试集不用于选择性能实现，正式测试人口和口径保持。
+
+精确v1计划SHA `871fa6f2dabf5fbe4501d4d9fce2272da5e78051d4df50f2b3b69aa2d835584e`；冻结协议SHA `dc9c44a42f4c8005efad69627b90b953a060f8bd87d1fcba668c0de16c3da02e`。56项CPU测试通过、独立精确准入审查进行中，尚未申请资源/启动。运行须detached保留容器、持久逐项产物/失败标记与终态；仅首attempt审查，恢复另审，不把恢复后的混合计时自动当连续基准。
+
+正式primary seed2仍按冻结队列训练。控制v2宿主兼容失败已有新v3修复：54项CPU测试通过、真实host只读校验PT3前驱就绪，独立精确审查进行中；尚未启动v3，原失败记录保留。
+
 ## 2026-11-02 12:16 UTC：正式primary seed2已实际训练
 
 175真实Docker核验：Qwen3.5-0.8B-Base正式v4 primary seed2容器 `e851bd6c923379ceef46a2deeae84a03ae693757aa7d5dc136b5fcf879e4e49e` running，StartedAt为host12:13:24.67428629 UTC，只映射chip1，AutoRemove=false。训练进程实际命令为K1 seed2、2epochs/3116步、ref kernel、gradient checkpointing、micro_tokens12000、max_len4096、未合并LoRA，与精确已审计划相符。启动前完整CPU验证、claim前驱重查均经固定队列执行，原前驱BEV9B保留容器和释放血缘已验。
