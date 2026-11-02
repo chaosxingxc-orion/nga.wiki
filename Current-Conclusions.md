@@ -1,5 +1,13 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-02 11:09 UTC：公开TEST已实际启动
+
+完成真实Astra精确审查、Wiki启动前登记和chip7即时资源核验后，固定配置工作流已在host175启动Qwen3.5-0.8B-Base公开numeric_temporal TEST。实际Docker StartedAt为11:09:15.22922456 UTC，容器 `b106a432a895866fb7581f5900d735b06b5a97b8434c9129d6a7536cbbfc0931`，仅映射chip7，AutoRemove=false；11:11 UTC再次实查running。CPU消费者PID3877698，实际命令与SERVICE一致，状态waiting_inference，按600秒周期消费完整终态。
+
+这是6518问固定本地typed协议的未训练基座公开TEST基线。最终指标、生命周期接受和参考对齐尚未完成；不能当作训练收益、候选选择或AnyJev原生协议复现。代码已推送 `cafa246`，启动前登记Wiki提交 `06654cf`。当前领取设备覆盖八卡，不由此推断持续算子满载。
+
+正式准备另有进展：v3两个primary已真实生成并完成全部CPU unreviewed验证，worker exit0；QO seed2、PT seed2/seed3也均通过实际完整CPU验证。它们还不是可启动资格。实际子智能体review传输与旧策略强制OS退出码不匹配，正在新增兼容真实collaboration完成信号的策略，保留旧v3不改；不会填造worker exit0。DEV生产资格消费者同步开发，以正确区分缺证等待、证据错误、完整负结果和DEV可选资格。
+
 ## 2026-11-02：BEV公开TEST启动前登记与独立准入
 
 拟运行Qwen3.5-0.8B-Base的固定直接驱动基线，chip7、attempt1。目的：补齐公开numeric_temporal测试集读数；假设固定模型可形成完整有效readout，准确率可能高、低或接近退化基线。对应defect4数值/有序解释与测量完整性；公开标签记忆是可能的退化最优解，因此本实验只报告描述性公开split基线，不宣称输入使用能力或不变性。
@@ -91,8 +99,8 @@ plan SHA `0fb082a9a90876d430160bc903624d3d0e595f50dffd5ce657ccd8928e2b27cc`；ex
 | 9B K1 seed2/seed3 | 10:31 UTC实际容器均在运行 | 完整评估和两种子比较 |
 | 4B学习比较 | K1两seed已有selection report；K0在10:31 UTC实际容器运行 | K0终态、CPU评分和对照比较 |
 | 0.8B重复训练诊断 | 两训练TRAIN_EXIT均exit0；chip2/6的DEV正在运行 | DEV终态、原/重复配对消费者及核验；非正式floor |
-| BEV公开TEST | v4独立审查CHANGES_REQUESTED；57回归通过但3反例穿透 | 修复隔离和资源血缘、冻结新代、精确复审、chip7启动及完整评分 |
-| 正式wave及控制 | 精确源及129测试已由实际Astra接受；QO/PT2完整CPU验证通过 | 生成primary及精确review后准备aux，控制审查后运行，再完成DEV/选择/校准与独立TEST票据 |
+| BEV公开TEST | v5修复获实际Astra PASS，11:09 UTC chip7已启动；CPU独立等待 | 完整6518问终态、生命周期核验、评分和参考口径说明 |
+| 正式wave及控制 | 两primary与三控制均完成真实CPU准备；尚未启动 | 实际review传输兼容、精确审查、aux准备，运行及DEV/选择/校准后独立TEST票据 |
 
 此前09:52 UTC的推理ETA已归档，不继续作当前承诺。各任务只有满足真实终态和对应消费条件才计完成；没有证据支持S1或正式同TEST收益已完成。
 
