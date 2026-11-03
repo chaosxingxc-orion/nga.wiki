@@ -1,8 +1,8 @@
 # 研究状态与下一阶段计划
 
-更新：2026-11-03 UTC。运行状态于 **04:20 UTC** 核对，随后收到chip6性能剖析成功终态并确认释放；原五个实验继续；本页纳入资格 v6 精确 CPU 配置核验及chip7原生DEV72完成。旧流水报告已存本地 archive，历史读数保留。本页为最新协作入口；指标和准入仍由冻结合同及实际报告约束。
+更新：2026-11-03 UTC。最新正式DEV/9B/PT3摘要核对为05:40 UTC，无失败或停滞；完整原生公共面板于05:45 UTC核实在chip7运行。本文纳入长DEV真实验收、控制consumer独立修复和PT3完整成员接受。历史读数保持，准入由冻结合同及实际报告约束。
 
-**当前仍在 S1：工程基座锁定阶段。四项正式训练已经成功结束，四个模型规模的 BEV 公共 TEST 已有同口径结果；但完整正式 DEV、控制组、候选资格和训练后同 TEST 收益尚未闭合。当前主要执行问题是后继准备与接续不足：最新已接上 chip1 samechip_s2、chip2 primary_s3 和 chip4 PT3 R0，连同两项9B工程DEV曾与chip6性能剖析共六个实验运行；profile现已结束，原生DEV72已完成并释放chip7，异步profile采集成功释放chip6、CPU解析失败待修复，chip0/6/7仍待有信息量的后继，持续满载要求没有达到。**
+**当前仍在 S1：工程基座锁定阶段。四项正式训练已经成功结束，四个模型规模的 BEV 公共 TEST 已有同口径结果；但完整正式 DEV、控制组、候选资格和训练后同 TEST 收益尚未闭合。当前主要执行问题是后继准备与接续不足：最新已接上 chip1 samechip_s2、chip2 primary_s3 和 chip4 PT3 R0，连同两项9B工程DEV曾与chip6性能剖析共六个实验运行；profile现已结束，原生DEV72已完成并释放chip7，异步profile采集成功释放chip6、两次CPU解析失败待CANN诊断，chip7已接完整46320题公共基座评测，chip0/6仍待有信息量的后继，持续满载要求没有达到。**
 
 阶段顺序保持：S1 锁定已有任务、开源模型、学习实现与评测工程；S2 明确 System1 业务目标并补充数据集、评测及稳定轨迹；S3 基于这些轨迹探索系统级学习与强化学习。真实业务部署不在当前范围。
 
@@ -16,11 +16,11 @@
 | 正式 DEV | primary_s2 完整 DEV 和 CPU 报告已完成；PT seed3 控制的完整 DEV 和 CPU 报告也已完成 | 两份结果均已独立完整重建；各有 B2 5 fail/1 pass/4 void，待资格分析；primary_s3 在 chip2、samechip 在 chip1 运行；diffchip 守护器已启动并等待 primary_s3 成功释放 |
 | 正式控制组 | PT seed3 训练与 DEV 已完成 | QO seed2 等待 chip3 的旧 9B DEV 前驱；PT seed2 排在 QO 后，尚未完成训练及后续 DEV |
 | 9B 工程评测 | chip3 的 seed2、chip5 的 seed3 仍在运行 | 完整终态、CPU 分析及对照比较；容器运行时间不能直接换算剩余时间 |
-| 资格消费者 | v6精确独立715检查/90测试通过；607固定哈希保留v5全部227；410成员输入、16已pin依赖补齐 | primary_s2完整member已独立通过并绑定（1/9）；两个K0生命周期组件通过。其余成员来源/适用性、指定Astra和campaign裁决仍待完成 |
+| 资格消费者 | v6精确独立715检查/90测试通过；607固定哈希保留v5全部227；410成员输入、16已pin依赖补齐 | primary_s2与PT3共2个完整member已独立通过；PT3待绑定新v7配置。其余成员、当前K0身份控制、指定Astra和campaign裁决仍待完成 |
 | 自动执行工程 | 固定配置启动、持久终态、CPU 异步消费已有实际成功路径；guard v4 完成一次真实 train→DEV 接续 | 尚未覆盖所有后继路径，不能宣布全队列无人值守闭合 |
 | 评测性能 | profile v4 CPU 源码/准备范围审查通过；编码复用和分桶已有探针结果 | host175实测已成功结束，1024问均值199.47秒；trace同步解析占卡已定位，尚无生产提速结论 |
 
-完整成员接入新增发现：primary_s2 的360个输入哈希复核通过，训练/评测生命周期组件通过；完整成员仍缺独立来源认证与裁决，报告重建入口另因 `provenance_r3`、`testlock_r3` 与冻结消费者版本不一致而拒绝。前者增加selected_files范围，后者加强TEST记录核验，不能靠忽略哈希差异放行。旧K0窄兼容模块已独立审查通过工程范围；v6消费者独立715检查/90测试通过，完整报告、训练来源及两个旧K0生命周期组件真实回放通过，primary_s2完整成员已接纳，其余成员仍缺；以新版本消费者处理，原冻结版本及历史记录保持。
+完整成员状态：primary_s2已有完整独立接受；PT3的控制参数消费修复经174项核验/91测试通过，完整member在原read_boundary内通过，457输入前后不变。新v7配置正在组装，冻结v6和旧null裁决保持。两个K0仍需当前身份控制及限定源码兼容；K0 v5人口与抽样审查通过，但host不可读依赖和CPU生命周期缺陷被拒，v6修复中。
 
 性能剖析已完成224个计算块并独立核对数值一致，runtime/host均exit0且chip6已释放。1024问平均199.467496秒（5.133668问/秒/卡，reserved7.810547GiB）；含同步解析的trace阶段为1225.926520秒，暴露了CPU/NPU串行环节，下轮优先拆开采集与离线解析。该比值不是生产提速收益。原生DEV72经独立准入在chip7完成，三遍216项完整操作数与原生typed输出精确一致，设备已释放。该结果不包含质量指标、生产吞吐或公开TEST。
 
@@ -152,10 +152,10 @@ S2 前再提交具体任务样例与直接驱动基线，请你决定 System1/Sy
 - [评测效率](Evaluation-Efficiency)、[单卡与多卡](Training-Parallelism)、[数据覆盖](Dataset-Coverage)。
 - [三阶段契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/02-three-stage-execution-contract.md)；[可复用非功能要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/03-reusable-nonfunctional-requirements.md)；[配置工作流](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/WORKFLOW.md)。
 
-状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练的核验已注入 handoff，执行包生成完成，primary_s3 与 samechip 已实际启动，diffchip 守护器等待成功前驱；profile实际完成并释放；原生DEV72已成功完成并释放chip7；资格配置v6完成精确代码/配置/组件核验，完整成员与campaign仍为WAIT。历史指标未改变。
+状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练的核验已注入 handoff，执行包生成完成，primary_s3 与 samechip 已实际启动，diffchip 守护器等待成功前驱；profile实际完成并释放；原生DEV72与合成长DEV均已成功完成；chip7现运行完整公共面板；primary_s2/PT3完整成员已独立接受，v7绑定和其余成员/campaign仍待完成。历史指标未改变。
 
 关键产物：9B CPU report SHA256 `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`；primary_s2 DEV report `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`；PT3 DEV report `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`。后两者均已独立逐字节重建，科学资格仍未通过。
 
 本地核验索引为 `.local/reports/` 下的 `public9b-result-independent-current`、`formal-v4-remaining-postrun-current`、`eval-profile-result-independent-current`、`qualification-v6-exact-review-current`、`native-dev-execution-v4-independent-current` MD/JSON。过程材料留本地/CephFS；三天归档保护活跃输入、冻结依赖和当前报告，远程保留最新结论与必要证据标识。
 
-本轮完整消费进一步发现两个具体缺口：PT3旧消费器漏传control_arm/input_mode，隔离补传后完整训练来源检查通过，正在新版本修复；两个K0尚需selection_evidence/track_t的精确来源兼容和历史identity控制适用性审查。前者无须据此重跑NPU，后者不能直接把旧CLEAN/IDENTICAL作为当前成员批准。原生46320问完整生产与CPU评分方案已交独立实现任务准备，不以DEV72成绩替代公开TEST。
+本轮下一步：完成当前K0身份控制v6修复及独立复审；将PT3独立裁决绑定v7配置；等待完整公共面板真实终态后自动CPU消费并独立重建。CPU profiling正确入口已修复，但实际CANN导出失败，原raw保留，单独诊断，不阻塞其他NPU任务。
