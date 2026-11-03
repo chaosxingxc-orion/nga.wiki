@@ -1,6 +1,6 @@
 # 当前 K0 身份控制
 
-2026-11-03 前瞻登记。状态：v5执行包已准备，独立审查中；尚未启动。
+2026-11-03 前瞻登记；当前更新：v7 NPU控制已完成并释放，CPU消费失败已定位，续消费修复待独立审查后运行。保留历史准备版本及失败证据。
 
 目的：确认当前两份K0读出确由指定Base/Instruct权重与固定评分器产生，补齐正式DEV成员资格所需身份控制。沿用原§14.6 item3及既有身份验证阈值。旧k0_fp32抽样及R0 bf16报告身份控制有历史适用范围，不能直接改名为当前验收。无约束退化是忽略权重而复制缓存；跨模型评分必须失败作为辨别对照。
 
@@ -12,7 +12,7 @@
 | 数值 | fp32、HF32关闭、token budget16384、32-question calls；上限1e-3 nats，两种tie规则的eligible argmax分歧为0；低gap另列 |
 | 失败后果 | 一个own cell失败作废并重算该cell，多于一个失败完整重算K0；cross通过则验证无效；不得放宽阈值 |
 | 来源 | 当前execution/raw候选顺序/RUN_IDENTITY/样本/权重/报告全部绑定；运行时重新核磁盘模型哈希 |
-| 生命周期 | 单卡chip0待真实资源申请；detached保留容器，Ceph心跳/终态、批次恢复、600秒事件等待；释放后CPU独立重建报告 |
+| 生命周期 | 单卡chip0已执行并释放；detached保留容器，Ceph心跳/终态、批次恢复、600秒事件等待；释放后CPU独立重建报告 |
 
 T1使用原注册`records_needed(CONFIG_R3)`范围，typed/openjev/akhilaaa3分别9620/12392/1292条，并非完整源文件。源ID含test不授予项目TEST权限；KEV使用实际DEV clean。当前T1 bytes与旧manifest不同，固定当前已审查member bundle版本，按原选择函数核对原始读出key，不能通过改manifest掩盖差异。
 
@@ -26,4 +26,11 @@ v5拒绝保留；v6真实CPU预检发现历史source闭包缺失，v7补齐并�
 
 计划SHA `84c4880a8f93f8de1c5c9b576ff0b267e404fcf7a39f157420797c59da92e091`，工程审查凭据SHA `846a08c8a79178db7032623fd42376ca892985ad87d1be26aab01f90b427cb4d`。审查使用继承模型，不是Astra/Fable。
 
-启动状态：实际保留容器 `eb0addf47c0bd9871a41c53bc98c6b1b136a45d20548e1052719304fc567c578` 已观察为 running，chip0、固定镜像、无自动删除，host supervisor PID1514462。Docker StartedAt为2026-11-03 06:06:41 UTC。完整控制与CPU终态尚待完成；不将启动当作身份验证成功。
+启动状态：实际保留容器 `eb0addf47c0bd9871a41c53bc98c6b1b136a45d20548e1052719304fc567c578` 已观察为 running，chip0、固定镜像、无自动删除，host supervisor PID1514462。Docker StartedAt为2026-11-03 06:06:41 UTC。NPU/host终态均为0，07:15:05已释放。CPU于07:15:30退出1，失败不是推理失败。真实错误日志在cpu/host-1/runtime.log；原监控漏注册该嵌套路径，现通过配置补齐。
+
+
+## 当前结果与恢复边界
+
+CPU消费者原将生产者的hf32三开关字典误当布尔值；修复要求恰好conv/hf32/matmul三键且值全部为false。14项回归与20条真实描述通过，原1047依赖及原NPU生命周期保持。持久化数据诊断重建得到10个c32、10个own通过、10个cross失败；尚不等于独立完整数学重建或两份严格selection报告接受。
+
+CPU续消费将使用独立输出目录保留原失败。首版host存在父子启动锁竞态，已被独立反例拒绝；修复版采用继承锁FD，并晋升为配置驱动的可复用工具入口，待定向复审。仅重放CPU消费，不重跑成功NPU，不授成员、campaign或TEST资格。
