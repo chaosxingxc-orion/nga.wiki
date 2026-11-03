@@ -20,7 +20,7 @@
 | 正式 DEV 资格汇总 v9 | 1894 固定依赖全部核验，保留 v8 全部 1069 项；21 项拒绝探针通过 | primary_s2、PT3、K0 Base/Instruct 共 4/9 成员已绑定；WAIT 100/155，55 项路径缺失，仅为存在性统计 | 仍缺 primary_s3、samechip_s2、diffchip_s2、QO/PT seed2；完整 campaign、实际 Astra 审查与 TEST 许可未闭合；watcher 未激活 |
 | 评测 profile / chip6 | 两终态exit0、设备已释放；224/224块数值一致 | 1024问平均199.467496秒，5.133668问/秒/卡；1卡reserved7.810547GiB；含同步解析trace阶段1225.926520秒 | 6.145996倍是profiler总开销比；异步分离路径已完成，覆盖边界见下行；[结果与边界](DEV-Evaluation-Profile) |
 | 原生完整公共面板 | 0.8B/2B/4B 三面板运行中；脚本进度分别 31600/22300/12700 问 | 每项 24386 行/46320 问，同人口、全标签 fp32/b1/max8192；暂无完整指标 | chip7/6/5，08:36:41 脚本摘要；释放后自动 CPU 消费及独立重建；[0.8B](Native-Full-Panel)、[2B](Native-2B-Full-Panel)、[4B](Native-4B-Full-Panel) |
-| 配置化 9B 长 DEV | v4 已实际完成 9/9 forward，host/runtime 退出 0，已释放 | 4097/5296/8192 三长度 × 三路径，共 9 forwards；fp32、HF32 off、完整 248320 维 logits | chip0 已释放；单卡 reserved/peak 38.607421875 GiB；原始报告全等，独立数值验收中 |
+| 配置化 9B 长 DEV | v4 已实际完成 9/9 forward，host/runtime 退出 0，已释放 | 4097/5296/8192 三长度 × 三路径，共 9 forwards；fp32、HF32 off、完整 248320 维 logits | chip0 已释放；单卡 reserved/peak 38.607421875 GiB；原始报告全等，独立 9 项操作数验收通过 |
 | 异步profile生命周期smoke | NPU采集释放后，v4无设备CPU完整解析成功 | 原58文件不变，7×32数值一致；188365框架算子/38329设备任务导出匹配 | 逐forward具名范围覆盖仍未证明；32问解析14.25秒不能与旧1024问1003.64秒推算加速；[结果与边界](DEV-Profile-Async-Smoke) |
 | AnyJev 原生读出 | DEV72三遍216项真实NPU完成，独立完整操作数复核通过，chip7已释放 | 248320维完整logits与typed输出全等；1卡reserved3.457031GiB；没有质量或吞吐结论 | [结果与边界](Native-DEV72-Equivalence)；default46320公开指标待三个完整面板终态与重建 |
 | 编码复用 / 长度分桶探针 | 两项探针已有结论 | 编码复用耗时减少 1.6253%，一轮更慢；分桶零容差失败，0/6 计时完成 | 未形成稳定生产提速；保留失败结果，下一步按分段实测优化 |

@@ -25,4 +25,6 @@
 
 启动环境更正（2026-11-03）：首次 host 验证因宿主 Python 缺 NumPy 在占卡前失败。显式选择本地已有 CPU 依赖环境后，真实 host preflight 退出 0；冻结计划、执行代码和容器命令未改。随后已发起后台 host 启动，须以实际容器凭据核验，不将 host 启动等同于 forward 完成。
 
-当前执行结果（2026-11-03）：保留容器 `a0b9a0af0d628925c10f2036ac962ae097cfba78f3edc1b171166dbdfb7aa733` 已退出 0；运行报告为 9 项完成、0 项复用、all_raw_exact=true，单卡 reserved/peak 38.607421875 GiB。该报告支持实际 8192 长度已执行，不代替独立数值重建或完整面板准入；无性能加速主张。启动等待已结束，不应据旧宿主核验状态重复启动。
+当前执行结果（2026-11-03）：保留容器 `a0b9a0af0d628925c10f2036ac962ae097cfba78f3edc1b171166dbdfb7aa733` 已退出 0；运行报告为 9 项完成、0 项复用、all_raw_exact=true，单卡 reserved/peak 38.607421875 GiB。该报告支持实际 8192 长度已执行，且九份操作数、完整 logits、输入 mask 与受限算术已独立重建；不代替完整面板质量或 TEST 准入；无性能加速主张。启动等待已结束，不应据旧宿主核验状态重复启动。
+
+独立验收（2026-11-03 09:01 UTC）：PASS_EXACT_SYNTHETIC_LONG_DEV。三长度×三路径的 9 份全量 logits 与 restricted arithmetic 通过独立 NumPy 重建；仅覆盖 3 个 synthetic choice 输入，不代表完整 public panel 的显存、吞吐或质量。凭据 acceptance SHA `122c864d5d93b2641a857045a12e2c46e59c6c57dd7f7ac992260a0bc8be4c89`。
