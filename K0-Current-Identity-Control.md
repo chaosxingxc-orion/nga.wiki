@@ -25,3 +25,5 @@ v5计划SHA：`520cf85e3454e2db0636d0fa986a455e98fb87dfa9d3c3bc0989bc6465f670c9`
 v5拒绝保留；v6真实CPU预检发现历史source闭包缺失，v7补齐并保持样本、数值门槛和c32矩阵不变。独立2130项检查、14测试通过，原7项及新增生命周期反例共22项逐个拒绝，真实host/无设备CPU预检通过。允许按冻结脚本在chip0启动当前身份控制，NPU释放后自动CPU重建；尚无本次控制结果或科学准入。
 
 计划SHA `84c4880a8f93f8de1c5c9b576ff0b267e404fcf7a39f157420797c59da92e091`，工程审查凭据SHA `846a08c8a79178db7032623fd42376ca892985ad87d1be26aab01f90b427cb4d`。审查使用继承模型，不是Astra/Fable。
+
+启动状态：实际保留容器 `eb0addf47c0bd9871a41c53bc98c6b1b136a45d20548e1052719304fc567c578` 已观察为 running，chip0、固定镜像、无自动删除，host supervisor PID1514462。Docker StartedAt为2026-11-03 06:06:41 UTC。完整控制与CPU终态尚待完成；不将启动当作身份验证成功。

@@ -32,3 +32,5 @@ v3独立审查发现采集report→manifest与CPU完成代际绑定缺口；v4�
 这支持在新的 CPU 续解析包中移除该组 host 挂载，继续复用原 raw、固定镜像与正确 API。直接导出成功尚不能证明完整 torch_npu 解析和 trace 覆盖成功；v4 修复正在准备，精确审查后再运行。无需重新占 NPU 采集。原失败代次完整保留。
 
 完整CPU续解析v4已获独立171项检查/9测试通过；计划SHA `2dafcbdac749fd2807d1d906ff14dcb90c169cf59ef28198b5fdd4c29251aa40`，凭据SHA `98e49d5b2b14619ea94dc444f03f88c349545a7141944dc35db87e5700ce40ed`。准许无设备运行完整解析；完成后另审trace覆盖。此处记录执行准入，不代表解析已经成功。
+
+v4实际启动：保留容器 `c0ef0cad1a3e73420ddfbe2e5b2de483ee71fc1e5c15507af9369c1b1418f3be` 已观察为 running，devices=[]、privileged=false、AutoRemove=false、镜像匹配。Docker StartedAt为2026-11-03 06:06:48 UTC。完整解析与覆盖仍待终态验收。
