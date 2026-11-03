@@ -1,0 +1,21 @@
+# 当前 K0 身份控制
+
+2026-11-03 前瞻登记。状态：v5执行包已准备，独立审查中；尚未启动。
+
+目的：确认当前两份K0读出确由指定Base/Instruct权重与固定评分器产生，补齐正式DEV成员资格所需身份控制。沿用原§14.6 item3及既有身份验证阈值。旧k0_fp32抽样及R0 bf16报告身份控制有历史适用范围，不能直接改名为当前验收。无约束退化是忽略权重而复制缓存；跨模型评分必须失败作为辨别对照。
+
+| 项目 | 事前固定定义 |
+| --- | --- |
+| 样本 | 当前Base/Instruct × decision-v7、transfer-v4、三类T1，各64条，共640条；单一seed20261030 RNG，保留原模型/suite/key/抽样次序 |
+| 当前打分验证 | 每条own与other checkpoint各一次，共1280次question-model评估；10个own全部通过，10个cross全部失败 |
+| c32与恢复 | 原10个固定cell，包含adapter；fresh exact、rp_c32、resume5和16，固定样本重新编码并核原sample SHA1；fresh exact同时与历史exact比较 |
+| 数值 | fp32、HF32关闭、token budget16384、32-question calls；上限1e-3 nats，两种tie规则的eligible argmax分歧为0；低gap另列 |
+| 失败后果 | 一个own cell失败作废并重算该cell，多于一个失败完整重算K0；cross通过则验证无效；不得放宽阈值 |
+| 来源 | 当前execution/raw候选顺序/RUN_IDENTITY/样本/权重/报告全部绑定；运行时重新核磁盘模型哈希 |
+| 生命周期 | 单卡chip0待真实资源申请；detached保留容器，Ceph心跳/终态、批次恢复、600秒事件等待；释放后CPU独立重建报告 |
+
+T1使用原注册`records_needed(CONFIG_R3)`范围，typed/openjev/akhilaaa3分别9620/12392/1292条，并非完整源文件。源ID含test不授予项目TEST权限；KEV使用实际DEV clean。当前T1 bytes与旧manifest不同，固定当前已审查member bundle版本，按原选择函数核对原始读出key，不能通过改manifest掩盖差异。
+
+v5计划SHA：`520cf85e3454e2db0636d0fa986a455e98fb87dfa9d3c3bc0989bc6465f670c9`，922个固定输入；样本SHA1：`33ebf20127deed13049a66a70b1588c33c54f3cc`。准备阶段10测试与真实镜像无设备预检通过，完整CPU报告入口重建两份selection报告通过，原指标及报告hash不变。这些是准备证据，不代替真实NPU控制或运行后重建。
+
+完成判据：所有规定控制真实成功、当前报告重建与样本/执行绑定、原claim对应释放、CPU终态及独立scoped裁决。任何CPU COMPLETE不自动构成成员或整场资格接受。原报告、旧身份控制和v1–v4准备版本均保留，不作静默改写。不预报未测得的总时长；历史c32约20分钟，当前还增加fresh exact等工作。
