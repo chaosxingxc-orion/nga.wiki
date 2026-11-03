@@ -2,7 +2,7 @@
 
 更新：2026-11-03 UTC。运行状态于 **04:20 UTC** 核对，随后收到chip6性能剖析成功终态并确认释放；原五个实验继续；本页纳入资格 v6 精确 CPU 配置核验及chip7原生DEV72完成。旧流水报告已存本地 archive，历史读数保留。本页为最新协作入口；指标和准入仍由冻结合同及实际报告约束。
 
-**当前仍在 S1：工程基座锁定阶段。四项正式训练已经成功结束，四个模型规模的 BEV 公共 TEST 已有同口径结果；但完整正式 DEV、控制组、候选资格和训练后同 TEST 收益尚未闭合。当前主要执行问题是后继准备与接续不足：最新已接上 chip1 samechip_s2、chip2 primary_s3 和 chip4 PT3 R0，连同两项9B工程DEV曾与chip6性能剖析共六个实验运行；profile现已结束，原生DEV72已完成并释放chip7，chip6已启动异步profile smoke，chip0/7仍待有信息量的后继，持续满载要求没有达到。**
+**当前仍在 S1：工程基座锁定阶段。四项正式训练已经成功结束，四个模型规模的 BEV 公共 TEST 已有同口径结果；但完整正式 DEV、控制组、候选资格和训练后同 TEST 收益尚未闭合。当前主要执行问题是后继准备与接续不足：最新已接上 chip1 samechip_s2、chip2 primary_s3 和 chip4 PT3 R0，连同两项9B工程DEV曾与chip6性能剖析共六个实验运行；profile现已结束，原生DEV72已完成并释放chip7，异步profile采集成功释放chip6、CPU解析失败待修复，chip0/6/7仍待有信息量的后继，持续满载要求没有达到。**
 
 阶段顺序保持：S1 锁定已有任务、开源模型、学习实现与评测工程；S2 明确 System1 业务目标并补充数据集、评测及稳定轨迹；S3 基于这些轨迹探索系统级学习与强化学习。真实业务部署不在当前范围。
 
@@ -152,7 +152,7 @@ S2 前再提交具体任务样例与直接驱动基线，请你决定 System1/Sy
 - [评测效率](Evaluation-Efficiency)、[单卡与多卡](Training-Parallelism)、[数据覆盖](Dataset-Coverage)。
 - [三阶段契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/02-three-stage-execution-contract.md)；[可复用非功能要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/03-reusable-nonfunctional-requirements.md)；[配置工作流](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/WORKFLOW.md)。
 
-状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练的核验已注入 handoff，执行包生成完成，primary_s3 与 samechip 已实际启动，diffchip 守护器等待成功前驱；profile实际完成并释放；原生DEV72已启动chip7；资格配置v6完成精确代码/配置/组件核验，完整成员与campaign仍为WAIT。历史指标未改变。
+状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练的核验已注入 handoff，执行包生成完成，primary_s3 与 samechip 已实际启动，diffchip 守护器等待成功前驱；profile实际完成并释放；原生DEV72已成功完成并释放chip7；资格配置v6完成精确代码/配置/组件核验，完整成员与campaign仍为WAIT。历史指标未改变。
 
 关键产物：9B CPU report SHA256 `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`；primary_s2 DEV report `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`；PT3 DEV report `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`。后两者均已独立逐字节重建，科学资格仍未通过。
 
