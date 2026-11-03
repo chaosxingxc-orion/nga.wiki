@@ -1,6 +1,6 @@
 # DEV profiler 采集与解析分离验证
 
-登记与状态更新，2026-11-03。**v4采集成功并释放设备；无NPU的CPU解析失败，完整异步流程未通过。**
+登记与状态更新，2026-11-03。**采集→释放NPU→独立CPU完整解析已成功；逐forward具名范围覆盖仍未证明。**
 
 原1024问性能实验中，同步CPU解析约1003.64秒期间容器继续占用NPU。本实验验证能否在raw采集持久化后释放设备，再由独立无NPU的CPU容器解析；不研究模型精度或声称forward提速。
 
@@ -34,3 +34,9 @@ v3独立审查发现采集report→manifest与CPU完成代际绑定缺口；v4�
 完整CPU续解析v4已获独立171项检查/9测试通过；计划SHA `2dafcbdac749fd2807d1d906ff14dcb90c169cf59ef28198b5fdd4c29251aa40`，凭据SHA `98e49d5b2b14619ea94dc444f03f88c349545a7141944dc35db87e5700ce40ed`。准许无设备运行完整解析；完成后另审trace覆盖。此处记录执行准入，不代表解析已经成功。
 
 v4实际启动：保留容器 `c0ef0cad1a3e73420ddfbe2e5b2de483ee71fc1e5c15507af9369c1b1418f3be` 已观察为 running，devices=[]、privileged=false、AutoRemove=false、镜像匹配。Docker StartedAt为2026-11-03 06:06:48 UTC。完整解析与覆盖仍待终态验收。
+
+## 当前验收结论（2026-11-03）
+
+CPU v4实际退出0，host/parse/COMPLETE同代成功；原58文件未变。七阶段各32问数值、argmax、tie全等；188365个框架算子与38329个设备任务导出对齐。父会话复核45项证据及实际保留容器成功退出。完整analyse调用14.250851秒，此32问负载不可与旧1024问解析时间作提速比。
+
+原始数据未记录forward/ProfilerStep具名范围，不能证明三个forward各自完整覆盖，coverage_adjudicated=false保持。下次前瞻性能采集增加稳定范围标记；本次已建立释放设备后独立解析的功能基线，无须重跑正式评测补历史标记。
