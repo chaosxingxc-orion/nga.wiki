@@ -15,3 +15,5 @@
 长DEV真实验收（2026-11-03）：容器2297370807b4于06:50:15启动、06:51:16退出0，06:51:19原claim对应释放chip5。9份完整248320维fp32操作数、输入/掩码、标签算术及typed结果精确相同，单卡reserved/peak20.41796875GiB。独立67项证据已核对；接受凭据SHA `7ffda822bc7f41f914bb938b7e7fb21697a326896904b6dd8deceac28d91c126`。完整公共面板正在另行精确审查，尚未启动；无准确率或训练收益结论。
 
 完整面板执行包独立324项检查、13测试及20生命周期反例通过；真实host preflight/approval成功，错误2B长DEV凭据被拒。允许chip5 fresh attempt1，精确凭据SHA `5d6bf1a7e1c4942fbd968c76446103de98cdd0c244fe768a55ca9fc880c84f2e`。完整人口和4B数值绑定保持；当前没有完整面板指标，终态后须CPU独立重建。
+
+实际启动：07:07:24 UTC按启动收据核实容器`51834190157fbfbdc47d154532ba9a3daddd167ef4595cbab63d068d0deb8b3b`running，chip5、镜像、命令、保留容器均匹配。Docker StartedAt07:05:39，host supervisor PID1771635。后续监控交给脚本日志/心跳/终态摘要；成功释放后自动CPU评分。当前尚无完整质量指标。
