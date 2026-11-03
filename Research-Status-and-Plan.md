@@ -2,7 +2,7 @@
 
 更新：2026-11-03 UTC。最新运行增量为 **02:59:41 UTC primary_s3 实际启动**（初次资源快照为 02:24 UTC）；本页纳入随后收齐的独立 CPU 核验产物。旧流水报告已存本地 archive，历史读数保留。本页为最新协作入口；指标和准入仍由冻结合同及实际报告约束。
 
-**当前仍在 S1：工程基座锁定阶段。四项正式训练已经成功结束，四个模型规模的 BEV 公共 TEST 已有同口径结果；但完整正式 DEV、控制组、候选资格和训练后同 TEST 收益尚未闭合。当前主要执行问题是后继准备与接续不足：最新已接上 chip2 primary_s3 DEV，现有三张卡执行实验，其余五张卡仍未接续，持续满载要求没有达到。**
+**当前仍在 S1：工程基座锁定阶段。四项正式训练已经成功结束，四个模型规模的 BEV 公共 TEST 已有同口径结果；但完整正式 DEV、控制组、候选资格和训练后同 TEST 收益尚未闭合。当前主要执行问题是后继准备与接续不足：最新已接上 chip1 samechip_s2、chip2 primary_s3 和 chip4 PT3 R0，连同两项9B工程DEV共五卡运行，chip0/6/7仍空闲，持续满载要求没有达到。**
 
 阶段顺序保持：S1 锁定已有任务、开源模型、学习实现与评测工程；S2 明确 System1 业务目标并补充数据集、评测及稳定轨迹；S3 基于这些轨迹探索系统级学习与强化学习。真实业务部署不在当前范围。
 
@@ -13,7 +13,7 @@
 | 历史参考 TEST 矩阵 | 固定 38 个模型×数据集单元中 36 个有结果，不同统计口径分列 | Open-Jev-2B/9B × JEVal 两格仍因候选批次数值准入失败而 blocked/null；38 不是独立数据集数，也不是完整 NxM |
 | 新增 BEV 公共 TEST | 同一 numeric_temporal TEST 上，0.8B、2B、4B、9B 四个固定基座结果均已独立重建 | AnyJev 原生读出仍是另一套协议；四个规模不等于四个新增数据集 |
 | 正式 0.8B 训练 | primary_s2、primary_s3、samechip_s2、diffchip_s2 四项均成功退出，训练来源已有独立核验产物 | 三份新核验已接入 handoff，四角色 handoff 已成功；三份新 DEV 执行包已生成，待前驱门禁及精确准入；来源核验不等于模型质量通过 |
-| 正式 DEV | primary_s2 完整 DEV 和 CPU 报告已完成；PT seed3 控制的完整 DEV 和 CPU 报告也已完成 | 两份结果均已独立完整重建；各有 B2 5 fail/1 pass/4 void，待资格分析；primary_s3 已在 chip2 启动；samechip/diffchip 执行包已生成，尚未启动 |
+| 正式 DEV | primary_s2 完整 DEV 和 CPU 报告已完成；PT seed3 控制的完整 DEV 和 CPU 报告也已完成 | 两份结果均已独立完整重建；各有 B2 5 fail/1 pass/4 void，待资格分析；primary_s3 在 chip2、samechip 在 chip1 运行；diffchip 守护器已启动并等待 primary_s3 成功释放 |
 | 正式控制组 | PT seed3 训练与 DEV 已完成 | QO seed2 等待 chip3 的旧 9B DEV 前驱；PT seed2 排在 QO 后，尚未完成训练及后续 DEV |
 | 9B 工程评测 | chip3 的 seed2、chip5 的 seed3 仍在运行 | 完整终态、CPU 分析及对照比较；容器运行时间不能直接换算剩余时间 |
 | 资格消费者 | v4 精确配置独立审查通过，68 个固定哈希验证；139 项依赖中 72 项存在、67 项缺失 | 仍 WAIT；九个独立成员描述、最终证据包、裁决和服务激活未完成；文件存在数不是资格完成率 |
@@ -142,7 +142,7 @@ S2 前再提交具体任务样例与直接驱动基线，请你决定 System1/Sy
 - [评测效率](Evaluation-Efficiency)、[单卡与多卡](Training-Parallelism)、[数据覆盖](Dataset-Coverage)。
 - [三阶段契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/02-three-stage-execution-contract.md)；[可复用非功能要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/03-reusable-nonfunctional-requirements.md)；[配置工作流](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/WORKFLOW.md)。
 
-状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练的核验已注入 handoff，执行包生成完成，primary_s3 已实际启动，其余两项待接续；profile v4 和资格配置 v4 从审查中断更新为 CPU 范围通过，后者仍 WAIT。历史指标未改变。
+状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练的核验已注入 handoff，执行包生成完成，primary_s3 与 samechip 已实际启动，diffchip 守护器等待成功前驱；profile v4 和资格配置 v4 从审查中断更新为 CPU 范围通过，后者仍 WAIT。历史指标未改变。
 
 关键产物：9B CPU report SHA256 `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`；primary_s2 DEV report `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`；PT3 DEV report `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`。后两者均已独立逐字节重建，科学资格仍未通过。
 
