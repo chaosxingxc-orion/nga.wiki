@@ -12,8 +12,8 @@
 | --- | --- | --- |
 | 历史参考 TEST 矩阵 | 固定 38 个模型×数据集单元中 36 个有结果，不同统计口径分列 | Open-Jev-2B/9B × JEVal 两格仍因候选批次数值准入失败而 blocked/null；38 不是独立数据集数，也不是完整 NxM |
 | 新增 BEV 公共 TEST | 同一 numeric_temporal TEST 上，0.8B、2B、4B、9B 四个固定基座结果均已独立重建 | AnyJev 原生读出仍是另一套协议；四个规模不等于四个新增数据集 |
-| 正式 0.8B 训练 | primary_s2、primary_s3、samechip_s2、diffchip_s2 四项均成功退出，训练来源已有独立核验产物 | 三份新核验已接入 handoff，仍需生成并准入各自 DEV；来源核验不等于模型质量通过 |
-| 正式 DEV | primary_s2 完整 DEV 和 CPU 报告已完成；PT seed3 控制的完整 DEV 和 CPU 报告也已完成 | 两份结果均已独立完整重建；各有 B2 5 fail/1 pass/4 void，待资格分析；其余三个正式角色尚未接续 DEV |
+| 正式 0.8B 训练 | primary_s2、primary_s3、samechip_s2、diffchip_s2 四项均成功退出，训练来源已有独立核验产物 | 三份新核验已接入 handoff，四角色 handoff 已成功；三份新 DEV 执行包已生成，待前驱门禁及精确准入；来源核验不等于模型质量通过 |
+| 正式 DEV | primary_s2 完整 DEV 和 CPU 报告已完成；PT seed3 控制的完整 DEV 和 CPU 报告也已完成 | 两份结果均已独立完整重建；各有 B2 5 fail/1 pass/4 void，待资格分析；其余三个正式角色已生成执行包，尚未启动 DEV |
 | 正式控制组 | PT seed3 训练与 DEV 已完成 | QO seed2 等待 chip3 的旧 9B DEV 前驱；PT seed2 排在 QO 后，尚未完成训练及后续 DEV |
 | 9B 工程评测 | chip3 的 seed2、chip5 的 seed3 仍在运行 | 完整终态、CPU 分析及对照比较；容器运行时间不能直接换算剩余时间 |
 | 资格消费者 | v4 精确配置独立审查通过，68 个固定哈希验证；139 项依赖中 72 项存在、67 项缺失 | 仍 WAIT；九个独立成员描述、最终证据包、裁决和服务激活未完成；文件存在数不是资格完成率 |
@@ -86,6 +86,10 @@ v15 在 decision DEV 上有明确改善；transfer 的区间含零，不能确�
 
 TRAIN-derived BEV DEV 与公开 TEST 分开：前者 6,516 问，0.8B/2B/4B 总准确率为 43.815224%/50.936157%/59.039288%。2B/4B score MAE 为 1.300435/1.098694；0.8B 为 1.2525399129172714。它们提供工程开发与尺寸比较证据，不能替换上面的 6,518 问 TEST。
 
+本轮正式 DEV 补充：primary_s2 的 decision/transfer 为 1048/1264（82.911392%）和 423/656（64.481707%）；PT seed3 为 1059/1264（83.781646%）和 430/656（65.548780%）。两份报告独立逐字节重建一致。各有 B2 selection 5 fail、1 pass、4 void，但失败单元不同；它们不是 report-half 最终判据，也不构成额外的“全部 B2 通过”first-K1 门槛。primary_s2 的单种子 K-floor 已满足，完整资格仍需要全部冻结成员和裁决。
+
+PT B-4 需要 R0 配置下 train-side 拟合和完整 held-out 读出。当前 R3 不能直接改名复用：三个 input 模式共需 307,962 条 R0 读出，其中 169,317 个 key 未在现有 R3 人口中提供。共享项仍缺输入、数值布局与持久来源等价桥接；先复用固定 R0 路径准备独立任务。B-4 对照是独立结论要求，不扩大为 first-K1 DEV 的全局前置条件。诊断来源为本地 `formal-dev-control-diagnosis-current.md/json`。
+
 ## 3. 为什么效率仍然低
 
 **第一瓶颈是可执行后继不足。** 02:24 UTC 现场仅 chip3、chip5 两个 9B 工程 DEV 容器运行，chip0/1/2/4/6/7 已释放。02:15 账本核算从这些卡最近释放到采样累计约 31 卡时空闲；这是账本等待时间，不是硬件利用率测量。训练后证据、精确 DEV 包和实际启动未及时接上，局部自动化尚未形成全队列闭环。
@@ -138,7 +142,7 @@ S2 前再提交具体任务样例与直接驱动基线，请你决定 System1/Sy
 - [评测效率](Evaluation-Efficiency)、[单卡与多卡](Training-Parallelism)、[数据覆盖](Dataset-Coverage)。
 - [三阶段契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/02-three-stage-execution-contract.md)；[可复用非功能要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/03-reusable-nonfunctional-requirements.md)；[配置工作流](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/WORKFLOW.md)。
 
-状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练从缺 postrun 审查更新为核验产物齐全且已注入 handoff，尚未启动 DEV；profile v4 和资格配置 v4 从审查中断更新为 CPU 范围通过，后者仍 WAIT。历史指标未改变。
+状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练的核验已注入 handoff，执行包生成完成，尚未启动 DEV；profile v4 和资格配置 v4 从审查中断更新为 CPU 范围通过，后者仍 WAIT。历史指标未改变。
 
 关键产物：9B CPU report SHA256 `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`；primary_s2 DEV report `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`；PT3 DEV report `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`。后两者均已独立逐字节重建，科学资格仍未通过。
 

@@ -20,4 +20,4 @@
 
 实际保留容器 `601b73ce1d48b22d483f5bc2cc39ec5c8b127bfa7f642e6ed0de7351d8639cfd`。guard 和 CPU watcher 已正常退出；原始启动记录、终态和逐项产物保留于 CephFS，不在本页重复过程日志。
 
-结果边界：实际独立核验覆盖每份 148,542 条来源读出，并另行复算 9,516 条 Track K 决策；不是指定 Astra/Fable 审查。B2 selection 10 个单元中 5 fail、1 pass、4 void，不能用主指标掩盖控制失败。PT B-4 还需独立 R0 配置评分，完整科学裁决仍依赖全套成员。核验依据：本地 `completed-formal-dev-independent-current.md/json` 及其指向的 Ceph 持久重建产物。
+结果边界：实际独立核验覆盖每份 148,542 条来源读出，并另行复算 9,516 条 Track K 决策；不是指定 Astra/Fable 审查。B2 selection 10 个单元中 5 fail、1 pass、4 void，不能用主指标掩盖诊断失败，也不能把全部 B2 单元通过发明为 first-K1 新门槛。PT B-4 还需独立 R0 配置评分，完整科学裁决仍依赖全套成员。核验依据：本地 `completed-formal-dev-independent-current.md/json` 及其指向的 Ceph 持久重建产物。

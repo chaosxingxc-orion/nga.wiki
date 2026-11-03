@@ -22,4 +22,4 @@ NPU 与 CPU 异步执行已完成：保留容器 `88eb2886323c7ab983de8eaf9c6b91
 
 身份：execution SHA256 `fe508d6cf65abd7594b490cf291e5b7840a558d071a006c353e8f52f3746d4ff`；CPU queue SHA256 `15f378439533419aeb6ce9d6653960a3479db520adfbd005a614433f9a2310a9`；derived spec SHA256 `5bb173343e0ad86a13c5c6d40bcb19d3bb6631cf8aae18ba9872719a24313690`。过程证据仅在本地/Ceph保留。
 
-结果边界：实际独立核验覆盖每份 148,542 条来源读出，并另行复算 9,516 条 Track K 决策；不是指定 Astra/Fable 审查。B2 selection 10 个单元中 5 fail、1 pass、4 void，不能用主指标掩盖控制失败。PT B-4 还需独立 R0 配置评分，完整科学裁决仍依赖全套成员。核验依据：本地 `completed-formal-dev-independent-current.md/json` 及其指向的 Ceph 持久重建产物。
+结果边界：实际独立核验覆盖每份 148,542 条来源读出，并另行复算 9,516 条 Track K 决策；不是指定 Astra/Fable 审查。B2 selection 10 个单元中 5 fail、1 pass、4 void，不能用主指标掩盖诊断失败，也不能把全部 B2 单元通过发明为 first-K1 新门槛。PT B-4 还需独立 R0 配置评分，完整科学裁决仍依赖全套成员。核验依据：本地 `completed-formal-dev-independent-current.md/json` 及其指向的 Ceph 持久重建产物。
