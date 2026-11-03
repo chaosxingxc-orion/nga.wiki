@@ -2,7 +2,7 @@
 
 更新：2026-11-03 UTC。运行状态于 **04:20 UTC** 核对，随后收到chip6性能剖析成功终态并确认释放；原五个实验继续；本页纳入资格 v6 精确 CPU 配置核验及chip7原生DEV72启动。旧流水报告已存本地 archive，历史读数保留。本页为最新协作入口；指标和准入仍由冻结合同及实际报告约束。
 
-**当前仍在 S1：工程基座锁定阶段。四项正式训练已经成功结束，四个模型规模的 BEV 公共 TEST 已有同口径结果；但完整正式 DEV、控制组、候选资格和训练后同 TEST 收益尚未闭合。当前主要执行问题是后继准备与接续不足：最新已接上 chip1 samechip_s2、chip2 primary_s3 和 chip4 PT3 R0，连同两项9B工程DEV曾与chip6性能剖析共六个实验运行；profile现已结束，chip0/7此前空闲，持续满载要求没有达到。**
+**当前仍在 S1：工程基座锁定阶段。四项正式训练已经成功结束，四个模型规模的 BEV 公共 TEST 已有同口径结果；但完整正式 DEV、控制组、候选资格和训练后同 TEST 收益尚未闭合。当前主要执行问题是后继准备与接续不足：最新已接上 chip1 samechip_s2、chip2 primary_s3 和 chip4 PT3 R0，连同两项9B工程DEV曾与chip6性能剖析共六个实验运行；profile现已结束，原生DEV72已接chip7，chip0/6仍待有信息量的后继，持续满载要求没有达到。**
 
 阶段顺序保持：S1 锁定已有任务、开源模型、学习实现与评测工程；S2 明确 System1 业务目标并补充数据集、评测及稳定轨迹；S3 基于这些轨迹探索系统级学习与强化学习。真实业务部署不在当前范围。
 
@@ -16,7 +16,7 @@
 | 正式 DEV | primary_s2 完整 DEV 和 CPU 报告已完成；PT seed3 控制的完整 DEV 和 CPU 报告也已完成 | 两份结果均已独立完整重建；各有 B2 5 fail/1 pass/4 void，待资格分析；primary_s3 在 chip2、samechip 在 chip1 运行；diffchip 守护器已启动并等待 primary_s3 成功释放 |
 | 正式控制组 | PT seed3 训练与 DEV 已完成 | QO seed2 等待 chip3 的旧 9B DEV 前驱；PT seed2 排在 QO 后，尚未完成训练及后续 DEV |
 | 9B 工程评测 | chip3 的 seed2、chip5 的 seed3 仍在运行 | 完整终态、CPU 分析及对照比较；容器运行时间不能直接换算剩余时间 |
-| 资格消费者 | v5 精确配置独立核验通过，389 项检查和 227 个固定哈希验证；139 项依赖中 80 项存在、59 项缺失 | 仍 WAIT；primary_s2/PT3 的冻结 evaluation_runtime 回放通过；两个历史K0释放凭据缺 claim_sha256，需审查兼容证明或前瞻重跑；完整成员与裁决仍缺 |
+| 资格消费者 | v6精确独立715检查/90测试通过；607固定哈希保留v5全部227；410成员输入、16已pin依赖补齐 | 完整报告、训练来源及两个K0生命周期组件通过；null裁决仍WAIT。九成员齐备、来源认证接入、指定Astra和campaign裁决仍待完成 |
 | 自动执行工程 | 固定配置启动、持久终态、CPU 异步消费已有实际成功路径；guard v4 完成一次真实 train→DEV 接续 | 尚未覆盖所有后继路径，不能宣布全队列无人值守闭合 |
 | 评测性能 | profile v4 CPU 源码/准备范围审查通过；编码复用和分桶已有探针结果 | host175实测已成功结束，1024问均值199.47秒；trace同步解析占卡已定位，尚无生产提速结论 |
 
@@ -121,10 +121,10 @@ Token 审计补充：本机历史记录的非缓存输入加输出合计 219,804
 | P0：控制关键路径 | chip3 前驱结束后按原 QO seed2→PT seed2 队列执行并接 DEV | 控制训练、评测、独立证据齐全，不用 PT3 或基座 TEST 替代 |
 | P1：正式资格与同 TEST | 收齐九成员身份/结果、底噪、控制，完成实际指定审查、证据包与裁决 | 资格通过才冻结并执行训练候选 TEST；不通过保留负结果、修订下一轮，不改已观察门槛 |
 | P1：增加有信息量的 ready 任务 | 完成原生读出 loader/数值验证；逐项接入已有覆盖计划，补同任务模型比较 | 有来源/split/协议/分母/adapter/准入并实际入队；名单增长不当覆盖增长 |
-| P1：实测评测成本 | chip6 已启动固定 DEV 分段测量；等待终态后重建和分析 | 明确打包、传输/同步、设备和持久化耗时边界；每芯片吞吐、芯片数、reserved memory 齐全 |
+| P1：实测评测成本 | chip6实测及独立重建完成；下一轮将采集/释放与CPU离线解析分开，随后验证NPU兼容融合候选 | 明确打包、传输/同步、设备和持久化耗时边界；每芯片吞吐、芯片数、reserved memory 齐全 |
 | P2：稳定基座版本 | 在功能锁定组件上优化预取、异步消费和后继准备，再验证保留原 microbatch 的评测分片 | 同负载可比，功能/数值/恢复通过；报告单项时延、整批完成时间与总卡时 |
 
-CPU 最多三个席位，分配执行接续与配置、结果/任务准入、固定非功能改进，审查与实现独立。已完成的子智能体交付了性能包、v5配置核验和Token审计。后续派发含新建会话均只回复指南确认，未产生工作，不能称为三个任务并行执行。主会话已接手性能包工程核验与启动，继续处理证据组装；指定Astra核验仍未完成，尚无离线自动唤醒服务。
+CPU最多三个席位，审查与实现独立。目前真实完成的子任务包括profile结果/设备分析、v6集成与独立审查、原生DEV72执行包及修复复审；继续并行推进完整成员裁决和profile异步改造。个别followup仅回复确认，已按无交付处理并重新分配具体任务，不能计为审查通过。指定Astra新审查仍未完成，尚无离线自动唤醒服务。
 
 功能优先按组件执行：真实输入→配置启动→持久终态→评分→比较先锁定测试；已验收组件可并行优化。ready 与 blocked 分开，某项审查不堵塞无关实验。事件接续、约 600 秒轮巡兜底，主会话只读有界摘要，异常再委派定点分析。
 
@@ -152,8 +152,8 @@ S2 前再提交具体任务样例与直接驱动基线，请你决定 System1/Sy
 - [评测效率](Evaluation-Efficiency)、[单卡与多卡](Training-Parallelism)、[数据覆盖](Dataset-Coverage)。
 - [三阶段契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/02-three-stage-execution-contract.md)；[可复用非功能要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/03-reusable-nonfunctional-requirements.md)；[配置工作流](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/WORKFLOW.md)。
 
-状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练的核验已注入 handoff，执行包生成完成，primary_s3 与 samechip 已实际启动，diffchip 守护器等待成功前驱；profile v4 已通过 CPU 范围核验；资格配置 v5 完成精确 CPU 核验并绑定三个新 DEV 路径，仍为 WAIT。历史指标未改变。
+状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练的核验已注入 handoff，执行包生成完成，primary_s3 与 samechip 已实际启动，diffchip 守护器等待成功前驱；profile实际完成并释放；原生DEV72已启动chip7；资格配置v6完成精确代码/配置/组件核验，完整成员与campaign仍为WAIT。历史指标未改变。
 
 关键产物：9B CPU report SHA256 `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`；primary_s2 DEV report `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`；PT3 DEV report `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`。后两者均已独立逐字节重建，科学资格仍未通过。
 
-本地核验索引为 `.local/reports/` 下的 `public9b-result-independent-current`、`formal-v4-remaining-postrun-current`、`eval-profile-v4-independent-current`、`qualification-v5-exact-review-current` MD/JSON。过程材料留本地/CephFS；三天归档保护活跃输入、冻结依赖和当前报告，远程保留最新结论与必要证据标识。
+本地核验索引为 `.local/reports/` 下的 `public9b-result-independent-current`、`formal-v4-remaining-postrun-current`、`eval-profile-result-independent-current`、`qualification-v6-exact-review-current`、`native-dev-execution-v4-independent-current` MD/JSON。过程材料留本地/CephFS；三天归档保护活跃输入、冻结依赖和当前报告，远程保留最新结论与必要证据标识。
