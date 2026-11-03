@@ -40,3 +40,5 @@
 本地详细报告：`.local/reports/TOKEN-EFFICIENCY-AUDIT-LATEST.md`；本地证据：`.local/reports/token-audit-20261103/`。原始会话与逐响应过程清单不发布远程。
 
 OpenAI usage 定义：[缓存输入包含在 input、reasoning 包含在 output](https://developers.openai.com/api/docs/guides/agents-api/observability)。
+
+工具验证增量：实际解析入口的合成测试覆盖继承排除、累计快照不相加、流式去重、项目边界与缓存/推理子项；两项测试通过。截止时间改为按带时区时间值比较。以上历史数值仍为原固定截止快照，未伪称新版本全量重算。
