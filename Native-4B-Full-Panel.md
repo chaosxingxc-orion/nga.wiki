@@ -13,3 +13,5 @@
 长DEV工程准入已通过独立102项检查、9项拒绝检查及13测试；真实host preflight成功。仅fresh attempt1，计划SHA `35226e28435455c85feadb1f8ad954b27eb603d7cedae7cae8bd6e75130c2b30`，凭据 `b2b4848984cfecf63aa23b4b32a7440f1a829d17ec13267882d8ba7dbf165e26`。实际4B长DEV数值验收后才另审完整面板，不复用2B结果。
 
 长DEV真实验收（2026-11-03）：容器2297370807b4于06:50:15启动、06:51:16退出0，06:51:19原claim对应释放chip5。9份完整248320维fp32操作数、输入/掩码、标签算术及typed结果精确相同，单卡reserved/peak20.41796875GiB。独立67项证据已核对；接受凭据SHA `7ffda822bc7f41f914bb938b7e7fb21697a326896904b6dd8deceac28d91c126`。完整公共面板正在另行精确审查，尚未启动；无准确率或训练收益结论。
+
+完整面板执行包独立324项检查、13测试及20生命周期反例通过；真实host preflight/approval成功，错误2B长DEV凭据被拒。允许chip5 fresh attempt1，精确凭据SHA `5d6bf1a7e1c4942fbd968c76446103de98cdd0c244fe768a55ca9fc880c84f2e`。完整人口和4B数值绑定保持；当前没有完整面板指标，终态后须CPU独立重建。
