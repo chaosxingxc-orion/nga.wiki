@@ -1,0 +1,22 @@
+# 原生完整面板与长上下文验证
+
+2026-11-03 前瞻登记。状态：脚本与 v2 配置已准备，独立审查中，尚未启动。
+
+目的为 S1 工程基座：锁定固定 Qwen3.5-0.8B-Base 在完整公开参考人口上的直接驱动表现，关联 defect 4 与测量完整性。无约束最优可以记忆公开标签，因此本实验不证明业务泛化或训练收益，也不新增不变性假设。
+
+| 项目 | 冻结定义 |
+| --- | --- |
+| 公共面板 | avbiswas/bev-decision default TEST，24,386 行、46,320 问 |
+| 类型 | choice 18,808；yes_no 17,572；score 9,940 |
+| 重复与长度 | 保留全部 9 个语义重复请求的原序号；44 个输入超过 4096，最长 5296；不得截断或按结果筛选 |
+| 模型与读出 | 固定 0.8B Base、无训练 adapter；原生 Transformers full-label，batch1、fp32、HF32 关闭、上限 8192 |
+| 首先验证 | 合成长 DEV：4097/5296/8192 token，各 reference/reference-repeat/adapter，共 9 次 forward；独立重建全词表 operands 并检查严格等价 |
+| 完整评测 | 长 DEV 通过后另审完整执行包；推理只接收无 gold 输入，CPU 按原序号和请求哈希 join |
+| 报告 | one_forward correct/46,320；按类型统计单列；adaptive 未评测 |
+| 生命周期 | 固定脚本与配置、单芯片 detached retained 容器、Ceph 终态与恢复、原 claim 对应释放、CPU 独立消费 |
+
+准备阶段已逐题重建 46,320 条输入及 token/request 身份，9 项功能测试通过；合成模型测试仅验证接口，不能代替真实 NPU 长上下文验收。
+
+长 DEV v2 计划 SHA：`e02622855d73e05ab270777c0aeeb9f06b09ff0562360927256531b98e7a209e`。完整公共面板 v2 计划 SHA：`026cd728d55135a670eb6b4ee468043cbc805a6a1de569c703c291015fdcc8cb`。v1 保留历史，不启动。
+
+发布的 vLLM top20/H100/Tacit 训练权重口径保持单列，上游发布运行的确切 revision lineage 仍缺。本公共固定基座评测不授予训练候选 TEST 权限；既有 DEV72 等价通过也不等于本次长上下文或完整面板已通过。
