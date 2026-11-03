@@ -35,4 +35,6 @@
 
 默认profiler schedule停在RECORD也会发覆盖警告，随后仍执行stop/finalize/callback；警告本身不证明丢失。设备trace覆盖与算子归因继续单独核验。当前不把嵌套host span相加，不将诊断面板外推为完整生产评测成本，也不宣布生产提速。
 
+设备CSV已由独立无NPU容器流式汇总：2632858条kernel、11337790条operator、2634578条task。trace Computing为163.976176秒，Stage为217.429043秒（75.416%，不是npu-smi利用率）；140次forward平均约18806个kernel。CPU encode span约1.24秒，padding占6.38%；该面板中应优先验证NPU兼容融合/调度，而非继续优先tokenization。设备与CPU耗时可能重叠，不能相加；fast-path回退日志只提供线索，收益须对照实验。
+
 本实验仅诊断工程性能，不改变冻结协议、科学门槛或候选 TEST 资格。后续原位更新结果及下一步优化决定；过程证据留本地/CephFS。
