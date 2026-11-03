@@ -1,6 +1,6 @@
 # 实验总账
 
-更新时间：2026-11-03 UTC；NPU 资源快照：02:24 UTC。每项实验的当前状态原位维护，历史过程保留在 Git、本地 archive 和原始实验凭据中。
+更新时间：2026-11-03 UTC；NPU 资源快照：03:02 UTC。每项实验的当前状态原位维护，历史过程保留在 Git、本地 archive 和原始实验凭据中。
 
 | 实验 | 完成量 | 结果 | 资源、效率与剩余 |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | BEV 公共 TEST / 9B Base | 6518/6518，独立重建完成 | 3980 正确，accuracy 61.061675%，相对 4B +3.774164 pp；score MAE 0.963289 | 单卡 runner 8043.291 秒，reserved 55.049 GiB；本项推理剩余 0；[结果与口径](BEV-9B-Public-TEST) |
 | 历史 v15 / 0.8B LoRA DEV | 2 个种子完成 | decision 平均 +24.9604 pp；transfer +2.5152 pp，90% CI 跨 0 | 每种子单卡训练约 2.6 小时、完整评测约 5.7 小时；工程 DEV 收益，非正式 TEST 收益 |
 | 正式 0.8B / 四角色训练 | 4/4 成功退出，训练来源独立核验完成 | primary_s2/s3、samechip_s2、diffchip_s2；尚无正式收益裁决 | 各用单卡；四角色 handoff 已 exit0，余三项 DEV 执行包已生成，不能将训练结束算作评测结束 |
-| 正式四角色 DEV | 1/4 推理和 CPU 报告完成 | primary_s2 独立重建通过：decision 82.911392%、transfer 64.481707%；余三项已准备执行包、待前驱门禁及精确准入 | chip1：samechip_s2；chip2：primary_s3→diffchip_s2。约 5.7 小时/项，后者两项约 11.4 小时计算链；[详情](Formal-Primary-S2-DEV) |
+| 正式四角色 DEV | 1/4 完成、1/4 运行中 | primary_s2 独立重建通过：decision 82.911392%、transfer 64.481707%；primary_s3 已在 chip2 运行，samechip/diffchip 执行包待 DEV 前驱门禁 | chip1：待 samechip_s2；chip2：primary_s3→diffchip_s2；[primary_s3](Formal-Primary-S3-DEV)。约 5.7 小时/项，后者两项约 11.4 小时计算链；[详情](Formal-Primary-S2-DEV) |
 | PT seed3 正式控制 | 训练、完整 DEV、CPU 报告完成 | 独立重建通过：decision 83.781646%、transfer 65.548780%；科学接受仍为 false | chip4 已释放；DEV 约 5 小时 40 分钟；[详情](PT3-DEV-Qualification) |
 | QO seed2 / PT seed2 正式控制 | 尚未完成 | QO 等待 chip3 旧 9B DEV 前驱，PT2 排在 QO 后 | 固定顺序继续；尚无完整 ETA，不能由 PT3 替代 |
 | 9B 工程 DEV / seed2、seed3 | 2 项运行中 | 尚无本轮完整比较结论 | chip3、chip5；运行时长约 19/22 小时不能当剩余量，ETA 未定 |
@@ -21,10 +21,10 @@
 | 编码复用 / 长度分桶探针 | 两项探针已有结论 | 编码复用耗时减少 1.6253%，一轮更慢；分桶零容差失败，0/6 计时完成 | 未形成稳定生产提速；保留失败结果，下一步按分段实测优化 |
 | 自动接续与异步消费 | 固定配置、独立 CPU 消费和一次真实 train→DEV 接续成功 | 前驱训练退出→DEV 容器开始约 56 秒，非严格释放→启动时延 | 尚未覆盖全部后继；先补配置化接续，常规事件/600 秒监控 |
 
-当前仍处于 S1 工程基座锁定阶段。资源快照仅 chip3、chip5 两张卡执行实验，其余六张卡已释放；持续有效满载尚未实现。首要瓶颈是后继准备与接续不足，其次是完整评测耗时。单卡 LoRA 保持，暂不开展多卡训练。
+当前仍处于 S1 工程基座锁定阶段。资源快照chip2 执行正式 primary_s3 DEV，chip3、chip5 执行 9B 工程 DEV，其余五张卡尚未接上任务；持续有效满载尚未实现。首要瓶颈是后继准备与接续不足，其次是完整评测耗时。单卡 LoRA 保持，暂不开展多卡训练。
 
 BEV 四规模使用同一 3329 行/6518 问公共 TEST，保留 24 条重复请求，是一个任务的四个模型面板，与历史 38 单元单列。基座比较、历史 DEV 改善、训练来源核验均不等于正式训练后 TEST 收益。primary_s2 与 PT3 各有 B2 5 fail/1 pass/4 void：这是 selection 诊断，不是自动否决 first-K1 的额外门槛；完整控制与资格裁决仍缺。本轮继承模型独立核验不能冒称指定 Astra/Fable 审查。
 
-下一步优先接续三个正式 DEV，同时分析已核验 DEV 的 B2 失败项、推进 QO/PT 控制；完整资格通过后再开展训练候选同 TEST。11.4 小时是剩余 DEV 的条件计算链估计，不包含准备、控制、审查和最终 TEST，不是整体完成承诺。
+下一步优先接续 samechip/diffchip 两个正式 DEV，同时分析已核验 DEV 的 B2 失败项、推进 QO/PT 控制；完整资格通过后再开展训练候选同 TEST。11.4 小时是剩余 DEV 的条件计算链估计，不包含准备、控制、审查和最终 TEST，不是整体完成承诺。
 
 [详细研究状态、四维结论、决策事项与计划](Research-Status-and-Plan) · [完整参考指标](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [评测效率](Evaluation-Efficiency)
