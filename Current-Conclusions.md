@@ -1,5 +1,19 @@
 # Jev 当前结论与下一阶段执行计划
 
+## 2026-11-03 02:15 UTC：完成状态核对与下一阶段重排
+
+现场Docker、持久终态与CPU摘要核对：正式primary_s2、samechip_s2、primary_s3、diffchip_s2四项训练均exit0。primary_s2完整DEV与PT seed3完整DEV均exit0、释放成功、CPU报告done，但报告仍明确scientific_acceptance=false，不能提前宣布训练收益或TEST资格。其余三个正式角色的训练后handoff处于REVIEW_REQUIRED，尚未接上各自完整DEV。
+
+guarded v4实际接续成功：samechip_s2训练于11月2日17:45:17 UTC退出，primary_s2 DEV容器于17:46:13 UTC开始，约56秒（退出→下一容器开始，不是严格释放→启动指标）；DEV于23:25:18 UTC完成。PT3 DEV于22:03:33 UTC完成。两项CPU报告哈希分别为primary_s2 `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`、PT3 `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`，完整独立结果接受尚未完成。
+
+9B公共TEST已于19:09:53 UTC容器exit0，CPU报告exit0。生产报告初读：总体3980/6518=61.061675%，choice1838/3002、noul1888/2835、score254/681，score MAE0.9632892804698973、归一化误差0.30922662750856583；报告SHA `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`。**待独立完整重算，不作为最终接受读数**；这是固定基座规模对比，不是LoRA训练收益，仍与AnyJev原生计算方法单列。
+
+实际只有chip3和chip5两个9B工程评测容器在跑；账本chip0/1/2/4/6/7空闲。按各卡最近释放时间到本次核对累计约31卡时账本空闲（非硬件利用率测量）。持续满载要求尚未达到，主要缺口是后继准备/审查/接续，而非只需优化kernel。QO seed2仍等待chip3前驱，PT seed2排在QO之后；这些控制阻塞正式campaign，不能用PT3或已有基座TEST替代。
+
+外部审查通道出现真实限制：profile修复复审与资格配置v4复审子会话均因接口预扣费余额不足返回403，未形成完整复审。之前显式Astra调用仅返回指令确认，也不计为审查。取消NPU预算与外部接口账户余额是不同问题；已授权本地开发、CPU核验和现有NPU任务仍可继续，不能制造缺失的独立审查收据。
+
+下一阶段优先级：先收齐四项训练后证据并接续剩余正式DEV，同时将9B/PT3/primary_s2已完成报告独立重算；对已登记无依赖后继补齐配置化队列，记录每张空卡原因。QO/PT2按既定顺序继续，禁止擅自迁移正式角色以填卡。其次完成profile修复复审及真实host生命周期、原生标签读出NPU loader/数值验证。完整DEV与控制资格通过后才开放训练候选的相同TEST；若未通过，保留负结果并调整下一轮训练。现阶段无需重新决定模型范围或LoRA多卡训练；需要处理的是独立审查接口可用性。不能承诺整个campaign在某一固定日期完成：剩余完整0.8B DEV历史约5.7小时/次，chip2两项按既定顺序至少构成约11.4小时计算链，另加控制训练、评测与审查；不是从现在起的保证ETA。
+
 ## 2026-11-02 17:30 UTC：正式DEV自动接续已激活
 
 guarded v4通过实际独立复审，154项回归及24项独立检查通过；FDG-1真实接口和FDG-2双进程竞态均确认修复。host175 watcher PID2378833已运行，状态为`waiting_successful_training`；独立CPU watcher PID3990507等待完整推理。primary_s2 DEV尚未开始，它将遵守samechip_s2成功释放后的固定chip1顺序。源码已推送1ea948b，启动登记和精确身份见[正式primary_s2 DEV](Formal-Primary-S2-DEV)。这次为继承模型独立审查，非Astra。
