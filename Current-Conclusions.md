@@ -33,4 +33,4 @@ BEV 四规模使用同一 3329 行/6518 问公共 TEST，保留 24 条重复请�
 
 [详细研究状态、四维结论、决策事项与计划](Research-Status-and-Plan) · [完整参考指标](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [评测效率](Evaluation-Efficiency)
 
-2026-11-03 06:29 UTC 当前状态更正：9B seed3早在05:44:32成功退出、05:44:59释放chip5；旧监控漏看终态导致误报running/stalled，已修正，原“七卡运行”撤回。chip5空闲，9B seed3数值报告独立重建中。chip6的2B长DEV也已真实完成，9份完整操作数独立通过，当前等待完整面板精确审查。CPU profiler v4完整解析及导出核验已成功，逐forward范围覆盖仍未证明。完整逐卡配置与依赖见[当前状态与计划](Research-Status-and-Plan)，本次未改变历史指标。
+2026-11-03 06:29 UTC 当前状态更正：9B seed3早在05:44:32成功退出、05:44:59释放chip5；旧监控漏看终态导致误报running/stalled，已修正，原“七卡运行”撤回。chip5空闲，9B seed3数值报告独立重建中。chip6的2B长DEV也已真实完成，9份完整操作数独立通过，已接完整面板并在06:36核实running。CPU profiler v4完整解析及导出核验已成功，逐forward范围覆盖仍未证明。完整逐卡配置与依赖见[当前状态与计划](Research-Status-and-Plan)，本次未改变历史指标。
