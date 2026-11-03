@@ -25,7 +25,7 @@
 | 异步profile生命周期smoke | NPU采集释放后，v4无设备CPU完整解析成功 | 原58文件不变，7×32数值一致；188365框架算子/38329设备任务导出匹配 | 该旧smoke不证明逐forward覆盖；新具名采集已单列验证；32问解析14.25秒不能与旧1024问1003.64秒推算加速；[结果与边界](DEV-Profile-Async-Smoke) |
 | 0.8B DEV72真实分片 | 72新计算、0复用，1662项独立检查通过 | 全词表logits/input/mask/读出精确全等，稀疏源序号与顺序不变 | chip7于11:04:52 UTC释放后CPU验收；两个36问顺序分片，非多卡或加速；[结论](Native-DEV72-Shard-Validation) |
 | 具名forward DEV32 | 21forward、3trace范围、7阶段操作数全等 | 38329设备任务：38310归属forward、18外部、1未归属；原56文件不变 | chip1于11:07:58释放，CPU于11:08:24启动；1卡reserved7.05078125GiB；[结论](DEV-Named-Forward-Profile) |
-| 2B DEV72模型参考 | 72×三路径，v2审查通过且chip6实际启动 | 待216forward及CPU独立数值核验 | chip6实际面板release是前驱，不等待TEST CPU质量接受；[预登记](Native-2B-DEV72-Reference) |
+| 2B DEV72模型参考 | 72×三路径，v2审查通过且chip6实际启动 | 216新forward/144组全词表比较精确全等，3264项独立检查通过 | chip6实际面板release是前驱，不等待TEST CPU质量接受；[预登记](Native-2B-DEV72-Reference) |
 | AnyJev 原生读出 | DEV72三遍216项真实NPU完成，独立完整操作数复核通过，chip7已释放 | 248320维完整logits与typed输出全等；1卡reserved3.457031GiB；没有质量或吞吐结论 | [结果与边界](Native-DEV72-Equivalence)；default46320公开指标按四个模型分别等待终态与独立重建 |
 | 编码复用 / 长度分桶探针 | 两项探针已有结论 | 编码复用耗时减少 1.6253%，一轮更慢；分桶零容差失败，0/6 计时完成 | 未形成稳定生产提速；保留失败结果，下一步按分段实测优化 |
 | 自动接续与异步消费 | 固定配置、独立 CPU 消费和一次真实 train→DEV 接续成功 | 前驱训练退出→DEV 容器开始约 56 秒，非严格释放→启动时延 | 尚未覆盖全部后继；先补配置化接续，常规事件/600 秒监控 |
