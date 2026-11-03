@@ -10,9 +10,9 @@
 | BEV 公共 TEST / 4B Base | 6518/6518，独立重建完成 | 3734 正确，accuracy 57.287512%，score MAE 1.217327 | 单卡；本项推理剩余 0 |
 | BEV 公共 TEST / 9B Base | 6518/6518，独立重建完成 | 3980 正确，accuracy 61.061675%，相对 4B +3.774164 pp；score MAE 0.963289 | 单卡 runner 8043.291 秒，reserved 55.049 GiB；本项推理剩余 0；[结果与口径](BEV-9B-Public-TEST) |
 | 历史 v15 / 0.8B LoRA DEV | 2 个种子完成 | decision 平均 +24.9604 pp；transfer +2.5152 pp，90% CI 跨 0 | 每种子单卡训练约 2.6 小时、完整评测约 5.7 小时；工程 DEV 收益，非正式 TEST 收益 |
-| 正式 0.8B / 四角色训练 | 4/4 成功退出，训练来源独立核验完成 | primary_s2/s3、samechip_s2、diffchip_s2；尚无正式收益裁决 | 各用单卡；剩余三份 REVIEW 待接入后继，不能将训练结束算作评测结束 |
-| 正式四角色 DEV | 1/4 推理和 CPU 报告完成 | primary_s2 完成，待独立结果接受；余三项尚未接续 | chip1：samechip_s2；chip2：primary_s3→diffchip_s2。约 5.7 小时/项，后者两项约 11.4 小时计算链；[详情](Formal-Primary-S2-DEV) |
-| PT seed3 正式控制 | 训练、完整 DEV、CPU 报告完成 | 科学接受为 false，待独立完整结果接受 | chip4 已释放；DEV 约 5 小时 40 分钟；[详情](PT3-DEV-Qualification) |
+| 正式 0.8B / 四角色训练 | 4/4 成功退出，训练来源独立核验完成 | primary_s2/s3、samechip_s2、diffchip_s2；尚无正式收益裁决 | 各用单卡；剩余三份 REVIEW 已接入后继准备，不能将训练结束算作评测结束 |
+| 正式四角色 DEV | 1/4 推理和 CPU 报告完成 | primary_s2 独立重建通过：decision 82.911392%、transfer 64.481707%；余三项尚未接续 | chip1：samechip_s2；chip2：primary_s3→diffchip_s2。约 5.7 小时/项，后者两项约 11.4 小时计算链；[详情](Formal-Primary-S2-DEV) |
+| PT seed3 正式控制 | 训练、完整 DEV、CPU 报告完成 | 独立重建通过：decision 83.781646%、transfer 65.548780%；科学接受仍为 false | chip4 已释放；DEV 约 5 小时 40 分钟；[详情](PT3-DEV-Qualification) |
 | QO seed2 / PT seed2 正式控制 | 尚未完成 | QO 等待 chip3 旧 9B DEV 前驱，PT2 排在 QO 后 | 固定顺序继续；尚无完整 ETA，不能由 PT3 替代 |
 | 9B 工程 DEV / seed2、seed3 | 2 项运行中 | 尚无本轮完整比较结论 | chip3、chip5；运行时长约 19/22 小时不能当剩余量，ETA 未定 |
 | 正式 DEV 资格汇总 v4 | CPU 配置审查通过；72/139 依赖文件存在 | WAIT，缺 67 项；成员描述、证据包、裁决未闭合 | CPU 工作；文件存在比例不是资格完成率，训练候选 TEST 未开放 |
@@ -23,8 +23,8 @@
 
 当前仍处于 S1 工程基座锁定阶段。资源快照仅 chip3、chip5 两张卡执行实验，其余六张卡已释放；持续有效满载尚未实现。首要瓶颈是后继准备与接续不足，其次是完整评测耗时。单卡 LoRA 保持，暂不开展多卡训练。
 
-BEV 四规模使用同一 3329 行/6518 问公共 TEST，保留 24 条重复请求，是一个任务的四个模型面板，与历史 38 单元单列。基座比较、历史 DEV 改善、训练来源核验均不等于正式训练后 TEST 收益。本轮继承模型独立核验不能冒称指定 Astra/Fable 审查。
+BEV 四规模使用同一 3329 行/6518 问公共 TEST，保留 24 条重复请求，是一个任务的四个模型面板，与历史 38 单元单列。基座比较、历史 DEV 改善、训练来源核验均不等于正式训练后 TEST 收益。primary_s2 与 PT3 各有 B2 5 fail/1 pass/4 void，仍需完整控制与资格裁决。本轮继承模型独立核验不能冒称指定 Astra/Fable 审查。
 
-下一步优先接续三个正式 DEV，同时独立复核已完成 DEV、推进 QO/PT 控制；完整资格通过后再开展训练候选同 TEST。11.4 小时是剩余 DEV 的条件计算链估计，不包含准备、控制、审查和最终 TEST，不是整体完成承诺。
+下一步优先接续三个正式 DEV，同时分析已核验 DEV 的 B2 失败项、推进 QO/PT 控制；完整资格通过后再开展训练候选同 TEST。11.4 小时是剩余 DEV 的条件计算链估计，不包含准备、控制、审查和最终 TEST，不是整体完成承诺。
 
 [详细研究状态、四维结论、决策事项与计划](Research-Status-and-Plan) · [完整参考指标](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [评测效率](Evaluation-Efficiency)

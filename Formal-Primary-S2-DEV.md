@@ -2,9 +2,9 @@
 
 ## 2026-11-03 状态更正
 
-该 DEV 已实际完成。guarded v4 在 chip1 于 2026-11-02 17:46:13 UTC 启动，23:25:18 UTC 结束，退出码为 0；随后写入资源释放证明。CPU selection 报告已生成，SHA256 为 `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`，但报告明确 `scientific_acceptance=false`，范围是 development/selection-half evidence。它尚未完成独立结果接受，也不能授予候选资格或开放训练后 TEST。
+该 DEV 已实际完成。guarded v4 在 chip1 于 2026-11-02 17:46:13 UTC 启动，23:25:18 UTC 结束，退出码为 0；随后写入资源释放证明。CPU selection 报告已生成，SHA256 为 `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`，但报告明确 `scientific_acceptance=false`，范围是 development/selection-half evidence。继承模型独立结果重建已完成，与原报告逐字节一致；decision DEV 为 1048/1264（82.911392%），transfer DEV 为 423/656（64.481707%）。该核验不授予候选资格或开放训练后 TEST。
 
-本次更正取代旧页的等待状态，启动前目的与协议保持。独立训练来源审查已完成，但仍需将冻结的 review 注入后继 handoff，并按 chip1 的既定顺序准备 samechip_s2 DEV；这两步不能由本次 primary_s2 DEV 报告替代。
+本次更正取代旧页的等待状态，启动前目的与协议保持。独立训练来源审查已完成，但冻结的 review 已注入后继 handoff，仍需按 chip1 的既定顺序准备和准入 samechip_s2 DEV；这两步不能由本次 primary_s2 DEV 报告替代。
 
 ## 目的与冻结协议
 
@@ -19,3 +19,5 @@
 配置SHA `d24fc24733efbfac07d23dda67163df83e258613bc7d19df39918ea3331b3b26`；execution `ce7a99ae3b07cd3c38c0633abb353bc15bcf7cabce481e9f6d62cab79cdbb646`；CPU队列 `a63a67ec55ade57ab7905e818e4ed0c5c45fe56116a7abc01219c37dab1c2a29`；审查 `30f53f733fea9d80f71624befbd7356cea93371d8e090578093bf0fc05b2b336`。本次执行完成不等于正式资格通过。
 
 实际保留容器 `601b73ce1d48b22d483f5bc2cc39ec5c8b127bfa7f642e6ed0de7351d8639cfd`。guard 和 CPU watcher 已正常退出；原始启动记录、终态和逐项产物保留于 CephFS，不在本页重复过程日志。
+
+结果边界：实际独立核验覆盖每份 148,542 条来源读出，并另行复算 9,516 条 Track K 决策；不是指定 Astra/Fable 审查。B2 selection 10 个单元中 5 fail、1 pass、4 void，不能用主指标掩盖控制失败。PT B-4 还需独立 R0 配置评分，完整科学裁决仍依赖全套成员。核验依据：本地 `completed-formal-dev-independent-current.md/json` 及其指向的 Ceph 持久重建产物。

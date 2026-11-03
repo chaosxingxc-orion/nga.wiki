@@ -2,7 +2,7 @@
 
 ## 2026-11-03 状态更正
 
-PT3 DEV 已实际完成。chip4 容器于 2026-11-02 16:23:28 UTC 启动，22:03:33 UTC 结束，退出码为 0，并已写入释放证明。CPU selection 报告 SHA256 为 `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`；报告范围仍是 development/selection-half，明确 `scientific_acceptance=false`。完整独立结果接受、控制资格和训练后 TEST 资格尚未完成。
+PT3 DEV 已实际完成。chip4 容器于 2026-11-02 16:23:28 UTC 启动，22:03:33 UTC 结束，退出码为 0，并已写入释放证明。CPU selection 报告 SHA256 为 `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`；报告范围仍是 development/selection-half，明确 `scientific_acceptance=false`。继承模型独立结果重建已完成，与原报告逐字节一致；decision DEV 为 1059/1264（83.781646%），transfer DEV 为 430/656（65.548780%）。控制资格和训练后 TEST 资格尚未完成。
 
 本次更正取代旧页的运行状态，原始启动记录保留于 CephFS。该结果不能代替正式 primary/samechip/diffchip 角色，也不能单独证明训练收益。
 
@@ -21,3 +21,5 @@ PT3 DEV 已实际完成。chip4 容器于 2026-11-02 16:23:28 UTC 启动，22:03
 NPU 与 CPU 异步执行已完成：保留容器 `88eb2886323c7ab983de8eaf9c6b91ae4739fa5a80e4c81459f06cdd5653068f` 为 exit0，`AutoRemove=false`。CPU 按独立队列消费完整终态；日志、心跳、终态和恢复命令位于 CephFS。资源释放与报告生成均不替代独立结果接受。
 
 身份：execution SHA256 `fe508d6cf65abd7594b490cf291e5b7840a558d071a006c353e8f52f3746d4ff`；CPU queue SHA256 `15f378439533419aeb6ce9d6653960a3479db520adfbd005a614433f9a2310a9`；derived spec SHA256 `5bb173343e0ad86a13c5c6d40bcb19d3bb6631cf8aae18ba9872719a24313690`。过程证据仅在本地/Ceph保留。
+
+结果边界：实际独立核验覆盖每份 148,542 条来源读出，并另行复算 9,516 条 Track K 决策；不是指定 Astra/Fable 审查。B2 selection 10 个单元中 5 fail、1 pass、4 void，不能用主指标掩盖控制失败。PT B-4 还需独立 R0 配置评分，完整科学裁决仍依赖全套成员。核验依据：本地 `completed-formal-dev-independent-current.md/json` 及其指向的 Ceph 持久重建产物。

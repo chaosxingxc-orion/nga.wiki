@@ -12,8 +12,8 @@
 | --- | --- | --- |
 | 历史参考 TEST 矩阵 | 固定 38 个模型×数据集单元中 36 个有结果，不同统计口径分列 | Open-Jev-2B/9B × JEVal 两格仍因候选批次数值准入失败而 blocked/null；38 不是独立数据集数，也不是完整 NxM |
 | 新增 BEV 公共 TEST | 同一 numeric_temporal TEST 上，0.8B、2B、4B、9B 四个固定基座结果均已独立重建 | AnyJev 原生读出仍是另一套协议；四个规模不等于四个新增数据集 |
-| 正式 0.8B 训练 | primary_s2、primary_s3、samechip_s2、diffchip_s2 四项均成功退出，训练来源已有独立核验产物 | 三份新核验还需接入 handoff，再生成并准入各自 DEV；来源核验不等于模型质量通过 |
-| 正式 DEV | primary_s2 完整 DEV 和 CPU 报告已完成；PT seed3 控制的完整 DEV 和 CPU 报告也已完成 | 两份结果尚待独立完整结果接受；其余三个正式角色尚未接续 DEV |
+| 正式 0.8B 训练 | primary_s2、primary_s3、samechip_s2、diffchip_s2 四项均成功退出，训练来源已有独立核验产物 | 三份新核验已接入 handoff，仍需生成并准入各自 DEV；来源核验不等于模型质量通过 |
+| 正式 DEV | primary_s2 完整 DEV 和 CPU 报告已完成；PT seed3 控制的完整 DEV 和 CPU 报告也已完成 | 两份结果均已独立完整重建；各有 B2 5 fail/1 pass/4 void，待资格分析；其余三个正式角色尚未接续 DEV |
 | 正式控制组 | PT seed3 训练与 DEV 已完成 | QO seed2 等待 chip3 的旧 9B DEV 前驱；PT seed2 排在 QO 后，尚未完成训练及后续 DEV |
 | 9B 工程评测 | chip3 的 seed2、chip5 的 seed3 仍在运行 | 完整终态、CPU 分析及对照比较；容器运行时间不能直接换算剩余时间 |
 | 资格消费者 | v4 精确配置独立审查通过，68 个固定哈希验证；139 项依赖中 72 项存在、67 项缺失 | 仍 WAIT；九个独立成员描述、最终证据包、裁决和服务激活未完成；文件存在数不是资格完成率 |
@@ -102,8 +102,8 @@ TRAIN-derived BEV DEV 与公开 TEST 分开：前者 6,516 问，0.8B/2B/4B 总�
 
 | 优先级 / 里程碑 | 工作 | 完成标准 |
 | --- | --- | --- |
-| P0：恢复正式 DEV 接续 | 将三份训练 REVIEW 接入 handoff；chip1 接 samechip_s2 DEV；chip2 按 primary_s3 DEV→diffchip_s2 DEV 接续；固定脚本生成/验证配置并启动 | 实际容器、成功终态、释放、CPU 消费可追溯；仅生成配置或 watcher 存活不算完成 |
-| P0：消费已有结果 | 独立重建 primary_s2、PT3 完整 DEV；发布 9B 公共 TEST 增量；9B 工程 DEV 结束即评分比较 | 人口、指标、身份、报告一致，异常与负结果保留；milestone 同步 Wiki 和参考表 |
+| P0：恢复正式 DEV 接续 | 三份训练 REVIEW 已接入 handoff；chip1 接 samechip_s2 DEV；chip2 按 primary_s3 DEV→diffchip_s2 DEV 接续；固定脚本生成/验证配置并启动 | 实际容器、成功终态、释放、CPU 消费可追溯；仅生成配置或 watcher 存活不算完成 |
+| P0：消费已有结果 | primary_s2、PT3 独立重建已完成，继续分析控制失败；9B 公共 TEST 增量已发布；9B 工程 DEV 结束即评分比较 | 人口、指标、身份、报告一致，异常与负结果保留；milestone 同步 Wiki 和参考表 |
 | P0：控制关键路径 | chip3 前驱结束后按原 QO seed2→PT seed2 队列执行并接 DEV | 控制训练、评测、独立证据齐全，不用 PT3 或基座 TEST 替代 |
 | P1：正式资格与同 TEST | 收齐九成员身份/结果、底噪、控制，完成实际指定审查、证据包与裁决 | 资格通过才冻结并执行训练候选 TEST；不通过保留负结果、修订下一轮，不改已观察门槛 |
 | P1：增加有信息量的 ready 任务 | 完成原生读出 loader/数值验证；逐项接入已有覆盖计划，补同任务模型比较 | 有来源/split/协议/分母/adapter/准入并实际入队；名单增长不当覆盖增长 |
@@ -120,7 +120,7 @@ CPU 最多三个席位，分配执行接续与配置、结果/任务准入、固
 
 QO/PT2 依赖在跑 9B 结束及各自训练/评测，可能形成更长关键路径。9B 容器已运行约 19/22 小时，但尚无可外推整任务的完整阶段剩余量，不能凭运行时长报倒计时。正式 TEST 又依赖资格通过，因此当前无可信整体 ETA；下一次在 DEV 真正接续、控制开始后更新区间。
 
-短期交付是“空闲 lane 接上正式 DEV、两份已有 DEV 独立核验完成、9B TEST 同步”；随后才是“完整资格裁决与同 TEST 训练收益”。性能探针和新增数据任务并行，不作为无关正式任务的全局等待条件。
+短期交付是“空闲 lane 接上正式 DEV、已核验 DEV 的控制问题得到解释”；随后才是“完整资格裁决与同 TEST 训练收益”。性能探针和新增数据任务并行，不作为无关正式任务的全局等待条件。
 
 ## 6. 需要你决策的内容
 
@@ -138,8 +138,8 @@ S2 前再提交具体任务样例与直接驱动基线，请你决定 System1/Sy
 - [评测效率](Evaluation-Efficiency)、[单卡与多卡](Training-Parallelism)、[数据覆盖](Dataset-Coverage)。
 - [三阶段契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/02-three-stage-execution-contract.md)；[可复用非功能要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/03-reusable-nonfunctional-requirements.md)；[配置工作流](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/WORKFLOW.md)。
 
-状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练从缺 postrun 审查更新为核验产物齐全但尚未接入/启动 DEV；profile v4 和资格配置 v4 从审查中断更新为 CPU 范围通过，后者仍 WAIT。历史指标未改变。
+状态更正：9B TEST 从待重算更新为继承模型完整重建通过；三个剩余正式训练从缺 postrun 审查更新为核验产物齐全且已注入 handoff，尚未启动 DEV；profile v4 和资格配置 v4 从审查中断更新为 CPU 范围通过，后者仍 WAIT。历史指标未改变。
 
-关键产物：9B CPU report SHA256 `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`；primary_s2 DEV report `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`；PT3 DEV report `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`。后两者仍待独立完整结果接受。
+关键产物：9B CPU report SHA256 `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`；primary_s2 DEV report `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`；PT3 DEV report `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`。后两者均已独立逐字节重建，科学资格仍未通过。
 
 本地核验索引为 `.local/reports/` 下的 `public9b-result-independent-current`、`formal-v4-remaining-postrun-current`、`eval-profile-v4-independent-current`、`qualification-v4-exact-review-current` MD/JSON。过程材料留本地/CephFS；三天归档保护活跃输入、冻结依赖和当前报告，远程保留最新结论与必要证据标识。
