@@ -43,7 +43,7 @@
 | 2 | 0.8B Base + primary_s3 LoRA | 同chip1冻结DEV/calibration和R3数值协议 | 06:21摘要运行。完成并释放后，原队列自动接diffchip_s2，不更换冻结角色/芯片 |
 | 3 | 9B Base + 工程seed2 LoRA | 相同任务族的工程DEV/calibration，k_score+t_score、R3、rightpad、fp32、HF32 off、budget16384 | 06:26摘要运行；当前12392分块8736已完成，不能当整场70%。后继QO seed2，再PT seed2 |
 | 4 | 0.8B Instruct + PT seed3 adapter，R0 B-4对照 | Track T、R0配置、DEV/calibration；三种input模式共307962条读出；rightpad、fp32、HF32 off、budget16384 | 06:26当前30720分块100%，未见整场终态。用于B-4独立对照，不额外阻塞first-K1资格 |
-| 5 | 原9B Base + 工程seed3 LoRA | R3、k_score+t_score、DEV/calibration、rightpad、fp32、HF32 off、budget16384 | 已完成并释放，当前空闲；CPU独立重建已委派，需准备下一项有信息量的任务 |
+| 5 | 原9B Base + 工程seed3 LoRA | R3、k_score+t_score、DEV/calibration、rightpad、fp32、HF32 off、budget16384 | 已完成并释放，当前空闲；CPU独立重建已完成；4B原生完整面板后继准备中 |
 | 6 | 2B Base原生长上下文验证已完成 | 4097/5296/8192三长度×三路径=9forward，完整词表fp32、HF32 off；通过后才跑完整46320问 | 实际9份完整248320维操作数独立重建通过，容器退出0并释放；单卡reserved9.162GiB。完整面板已在chip6实际运行，长DEV验收不替代完整结果 |
 | 7 | 0.8B Base原生完整公共TEST，无adapter | avbiswas/bev-decision default：24386行/46320问；choice18808、yes_no17572、score9940；保留9重复请求。Transformers全标签、batch1、fp32、HF32 off、max8192、不截断 | 06:17实际running，5700/46320，约3.074问/秒/卡，reserved3.824GiB；释放后自动CPU评分 |
 
@@ -90,3 +90,5 @@
 - [原生完整面板](https://github.com/chaosxingxc-orion/nga/wiki/Native-Full-Panel)
 - [2B原生面板](https://github.com/chaosxingxc-orion/nga/wiki/Native-2B-Full-Panel)
 - [异步profiler结论](https://github.com/chaosxingxc-orion/nga/wiki/DEV-Profile-Async-Smoke)
+
+2026-11-03 06:39增量：9B seed3完整独立数值验收已完成，见[9B工程DEV结果](9B-Seed3-Engineering-DEV)。K0限定消费者组件独立1460项检查、99测试及17个额外拒绝案例通过，实际K0控制尚在运行，未授予成员资格。2B完整原生面板已在chip6实际运行，4B同人口面板正在CPU准备；历史指标不改。
