@@ -1,0 +1,13 @@
+# 4B 固定基座完整原生公共面板
+
+2026-11-03 前瞻登记草稿，未启动，待独立执行审查。S1工程基座的同任务模型规模扩展，关联defect 4和测量完整性；不证明业务泛化或训练收益。公开标签记忆是无约束退化最优，因此只作为固定开源基座参考，不作为学习有效性结论。
+
+固定Qwen3.5-4B-Base，avbiswas/bev-decision default TEST全部24,386行/46,320问；choice18,808、yes_no17,572、score9,940，保留9重复请求及原序号。原生Transformers full-label、batch1、fp32、HF32关闭、max8192、无截断。与0.8B完整面板人口和报告公式相同，和既有6518问numeric_temporal六种驱动来源的TEST是不同面板。
+
+启动顺序：独立审查4B合成长DEV执行包→在chip5运行4097/5296/8192三长度×reference/reference_repeat/adapter九forward→独立重建全248320词表fp32操作数、输入/掩码、标签log-softmax、argmax及margin，要求精确一致→冻结同一模型/runner/native/loader协议绑定的接受凭据→另行审查完整公共面板并启动。0.8B长DEV接受不能替代4B验证。
+
+完整运行按原序号逐item持久化、缺项恢复、detached保留容器、Ceph终态与claim/release；成功释放NPU后自动CPU无gold推理结果与gold按ordinal/request hash严格join。主指标one_forward correct/46320，按类型correct/denominator为NGA自定义补充分层，adaptive NOT_EVALUATED。参考vLLM top20/H100/Tacit训练权重单列，上游确切发布revision lineage仍未知。固定基座公共TEST不授权训练候选TEST。
+
+4B与0.8B tokenizer.json/tokenizer_config.json字节相同；仍逐题重渲染全部人口。实际4B长上下文显存、吞吐、数值等价尚未测量，不外推0.8B结果。当前loader实际根据模型配置加载；新固定脚本配置门只扩展三个明确Base成员和双本地镜像，禁止Instruct/adapter/任意路径。既有冻结0.8B运行文件保持不变。
+
+长DEV工程准入已通过独立102项检查、9项拒绝检查及13测试；真实host preflight成功。仅fresh attempt1，计划SHA `35226e28435455c85feadb1f8ad954b27eb603d7cedae7cae8bd6e75130c2b30`，凭据 `b2b4848984cfecf63aa23b4b32a7440f1a829d17ec13267882d8ba7dbf165e26`。实际4B长DEV数值验收后才另审完整面板，不复用2B结果。
