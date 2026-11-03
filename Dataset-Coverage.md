@@ -1,6 +1,14 @@
 # 数据集覆盖：当前结论与执行顺序
 
-更新：2026-11-02 UTC。此页汇总覆盖结论；逐次审计和执行过程留在本地。详细接入表见[覆盖计划](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/24-dataset-coverage-expansion-v10-20261102.md)。
+## 2026-11-03 状态更正：BEV numeric_temporal 公共 TEST 已闭合
+
+BEV `numeric_temporal` 公共 `test` 已完成四个固定基座规模的同口径推理与独立结果重建：Qwen3.5 0.8B、2B、4B、9B，均为 3,329 行、6,518 个问题，保留 24 个重复请求，使用本地 `bev-local-typed-exact-release-test-v1` 协议。9B 独立重建通过，结果为 3,980/6,518（61.061675%）；choice 1,838/3,002（61.225849%），noul 1,888/2,835（66.596120%），score 254/681（37.298091%），score index MAE 0.963289，归一化误差 0.309227。四个规模均为直接驱动固定基座比较，不是 LoRA 训练收益，也不是 AnyJev 原生协议复现。
+
+这项完成不改变 D1 历史覆盖统计：仍是 38 个模型×数据集单元、36 个有结果、2 个 Open-Jev×JEVal 单元 blocked/null；BEV 是新增的同协议面板，不应被计作四个独立数据集。AnyJev default 的 46,320 问题人口、原生标签读出和 numeric_temporal 本地 typed 协议继续分列。9B 的独立审查为继承模型复核，不是显式 Astra/Fable 审查；训练候选 TEST 和科学接受仍关闭。
+
+本次更正取代旧页中“BEV 尚未验证问题分母、未产生指标”的准入阶段状态，历史登记留在版本记录和本地档案。新增其他来源仍须逐项完成来源、重叠、原生公式、adapter/scorer 和独立准入，不能因 BEV 完成而宣称覆盖矩阵已完整。
+
+更新：2026-11-03 UTC。此页汇总覆盖结论；逐次审计和执行过程留在本地。详细接入表见[覆盖计划](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/24-dataset-coverage-expansion-v10-20261102.md)。
 
 ## 当前判断
 
@@ -8,7 +16,7 @@
 
 冻结基线包含 Kev 的 decision-v7、transfer-v4、hard-v1、documents-v1、devtools-v1；Nimble 的 aegis2、civil_comments、MASSIVE 英/德、PAWS、SummEval consistency/relevance；Typed Decisions、Open-Jev 原生测试，以及 JEVal 和 Open-Jev OOD 增量。语言、mask、温度、评分维度与同源版本不能直接相加为独立数据集数。
 
-最近的 v9 元数据审计登记了 **12 个来源，12 个 needs_review，0 个 ready_for_inference**。该数字仅描述这批扩展来源，不代表已有 D1 任务不可运行。旧文档的“45–55 来源／150+ 面板”没有完成逐项去重核实，不作为当前覆盖数量或执行目标。
+先前的 v9 元数据审计登记了 **12 个来源，12 个 needs_review，0 个 ready_for_inference**。该数字仅描述当时这批扩展来源，不代表已有 D1 任务不可运行，也不覆盖后续已完成的 BEV 增量。旧文档的“45–55 来源／150+ 面板”没有完成逐项去重核实，不作为当前覆盖数量或执行目标。
 
 2026-11-02 具体面板核对：Jevals 0.1.0 Banking77 的上游是 `mteb/banking77`，固定 revision `18072d2685ea682290f7b8924d94c62acc19c0b2` 的 TEST，公开 suite 为 **300 个 item、77 个 nominal 选项、5 次重复**，1500 次请求不是 1500 个独立样本。当前 decision-v7 训练 manifest 已登记 1000 个 `kev-banking77` 问题，因此这个面板可以用于参考协议对齐，不能称为未见来源迁移；具体 item 重叠尚未验证。来源、schema、选项顺序算法和许可元数据已固定，原生 Decision Score/scorer、上游版本匹配、adapter 和 item 去重仍待完成。方法页请求返回代理提示页，未取得权威公式，面板仍为 `needs_review`。本轮未运行该面板推理，也未产生模型指标。
 
@@ -33,25 +41,22 @@
 
 ## 本次落实到具体面板的进展
 
-BEV `numeric_temporal` 已完成元数据契约准备，状态仍为 `needs_review`。发布数据卡列出 TRAIN 16,477 行、TEST 3,329 行；每行可含多个问题，TEST 问题数与实际评分分母尚未验证。这一配置拟补充算术、时间范围、时区和数量阈值任务；它是发布者训练混合的留出部分，不能称为独立 benchmark，也不能在重叠审计前称为当前模型的未见来源。
+BEV `numeric_temporal` 的本地 typed adapter、scorer、公开 TEST 固定入口和独立结果重建已完成。固定 TRAIN 为 16,477 行、32,848 问题（choice 15,002 / noul 14,369 / score 3,477）；公共 TEST 为 3,329 行、6,518 问题（choice 3,002 / noul 2,835 / score 681）。TEST 人口与 24 个重复请求已从原始 Parquet 独立重建，四模型请求与 gold 字节一致。它仍是发布者训练混合的留出部分，不能在来源重叠未完全闭合时声称当前模型的未见来源泛化。
 
 已核实的限制会直接影响实验设计：发布者的 28/172 计算类型与呈现组合留出不是规则族留出；公开 schema 缺少来源/规则族映射和可用 pair ID。`counterfactual_15k` 虽声称包含配对，公开 Parquet 也省略了 pair ID，不能直接报告决策级配对一致性。
 
-已找到的 AnyJev 评分实现针对 BEV **default** 配置，使用过滤后的问题分母；它不能作为 `numeric_temporal` 原生榜单口径。后者的原生公式尚未确认，本地 accuracy、ordinal error 等仍需单独预注册。缺失 Jevals Decision Score 公式只阻塞该综合分复算，不阻塞其他已定义协议的接入。
+AnyJev 原生 mapper 与 summarise 已在发布人口上重放：default 为 24,386 行、46,320 问；numeric_temporal 为 3,329 行、6,518 问，实际均无过滤，分别保留 9/24 个重复。原生标签 token logits 读出与本地候选分支评分不同，不能把本地成绩改名为原生复现。原生 NPU loader、生命周期、数值验证和全人口推理仍未完成；缺失 Jevals Decision Score 公式仅阻塞该综合分复算，不阻塞其他已定义协议。
 
-2026-11-02 工程增量：typed adapter 与本地 scorer 初稿已通过 10 项合成测试，覆盖 CHOICE 稳定 key、NOUL boolean、SCORE 零基 ordinal 及失败/拒答分母。随后实际扫描固定 TRAIN 的 16,477 行，全部是 direct question object，合计 32,848 问题（choice 15,002 / noul 14,369 / score 3,477），声明问题数均匹配。TRAIN JSON 含标签字段，但未输出样本文本或标签、未用于模型选择；TEST 行未读取。该扫描只确认布局与计数，未完成所有字段语义验证。
-
-R3/model prompt bridge 尚未实现，来源重叠审计、本地指标预注册和独立准入仍待完成。**没有新增准入面板、推理结果或训练收益**。过程证据留在本地 `dataset-next-panel-current` 与 `bev-adapter-current`；本页保留结论。
-
+9B CPU 报告 SHA256 为 `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`；详见[公共 TEST 9B](BEV-9B-Public-TEST)与[完整参考表](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md)。四规模面板构成一个新增任务的模型对比，不表示其他能力缺口已经补齐。
 ## 接下来三个可验收里程碑
 
 | 里程碑 | 实际交付 | 完成判据 |
 | --- | --- | --- |
-| M1：首个新增任务产生可比结果 | 优先推进 BEV numeric_temporal，同时推进其他已登记候选；完成来源重叠核查、adapter、评分协议与独立准入 | 至少一个新增面板真正入队并完成固定参考模型 TEST 推理；明确模型、版本、样本/问题分母、原生或本地协议和结果证据。若某来源受阻，其他面板继续 |
+| M1：首个新增任务产生可比结果 | BEV numeric_temporal 本地协议下四规模公共 TEST 已完成；后续补原生协议与下一任务 | 本地协议部分已完成，不能升级为原生 AnyJev 复现。其他任务按各自准入独立推进 |
 | M2：缺失能力逐项有承载任务 | 数字/规则、unknown/OOS、ordinal、扰动一致性、中文定义理解各有具体任务契约 | 每项列清楚已覆盖、可运行、待审或阻塞；一致性任务必须有合法配对及应改变答案的判别对照。契约数量不当作实验完成数量 |
 | M3：形成共同任务矩阵，再讨论训练配方 | 对准入任务补齐选定模型的直接驱动结果，单列不兼容/blocked 单元和不同评分口径 | 同任务、同 split、同协议的模型对比可复核；据此确定下一代训练混合。新训练候选最终 TEST 仍遵循 DEV 选择与冻结流程 |
 
-这是执行顺序与验收约束，不是已经取得的结果，也不是新增算力预算。具体任务与 defect registry 的对应沿用[覆盖计划中的映射](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/24-dataset-coverage-expansion-v10-20261102.md)。
+这是增量执行顺序与验收约束；已完成部分明确标记，其余不算结果，也不是新增算力预算。具体任务与 defect registry 的对应沿用[覆盖计划中的映射](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/24-dataset-coverage-expansion-v10-20261102.md)。
 
 ## 怎样变成实际实验
 
