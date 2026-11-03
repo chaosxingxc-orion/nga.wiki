@@ -11,3 +11,5 @@
 4B与0.8B tokenizer.json/tokenizer_config.json字节相同；仍逐题重渲染全部人口。实际4B长上下文显存、吞吐、数值等价尚未测量，不外推0.8B结果。当前loader实际根据模型配置加载；新固定脚本配置门只扩展三个明确Base成员和双本地镜像，禁止Instruct/adapter/任意路径。既有冻结0.8B运行文件保持不变。
 
 长DEV工程准入已通过独立102项检查、9项拒绝检查及13测试；真实host preflight成功。仅fresh attempt1，计划SHA `35226e28435455c85feadb1f8ad954b27eb603d7cedae7cae8bd6e75130c2b30`，凭据 `b2b4848984cfecf63aa23b4b32a7440f1a829d17ec13267882d8ba7dbf165e26`。实际4B长DEV数值验收后才另审完整面板，不复用2B结果。
+
+长DEV真实验收（2026-11-03）：容器2297370807b4于06:50:15启动、06:51:16退出0，06:51:19原claim对应释放chip5。9份完整248320维fp32操作数、输入/掩码、标签算术及typed结果精确相同，单卡reserved/peak20.41796875GiB。独立67项证据已核对；接受凭据SHA `7ffda822bc7f41f914bb938b7e7fb21697a326896904b6dd8deceac28d91c126`。完整公共面板正在另行精确审查，尚未启动；无准确率或训练收益结论。
