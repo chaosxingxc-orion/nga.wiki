@@ -23,4 +23,10 @@ v3独立审查发现采集report→manifest与CPU完成代际绑定缺口；v4�
 
 2026-11-03 修复结论：固定镜像的真实离线入口为`torch_npu.profiler.profiler.analyse`。新 CPU-only 续解析包 v3 保留旧采集、失败 attempt 和源码，只读复用同一 raw。独立116检查/8测试及无设备真实API探针通过，允许一次 fresh 续解析；计划SHA `b736fedc5b3e9599648566acc797336d7a54c5b494f1a2f681a1e40f43a177b8`，审查凭据SHA `e97a9e1fcc2d70815247ecd702b8267317b7a236bb8850610aced7b2339832ec`。不重新占NPU采集，完成后另验导出覆盖。
 
-续解析容器`735af87f5ac9`启动观察为running，devices=[]、privileged=false，镜像匹配。随后两个终态均退出1，实际保留容器亦退出1，COMPLETE不存在。2026-11-03更正：续解析仍失败，摘要指出CANNExportParser/Analyze/Timeline失败，缺少kernel_details.csv；正确Python入口已调用，但不能认定完整离线解析可用。原始采集保留、NPU早已释放，待限定日志诊断。
+续解析容器`735af87f5ac9`启动观察为running，devices=[]、privileged=false，镜像匹配。随后两个终态均退出1，实际保留容器亦退出1，COMPLETE不存在。2026-11-03更正：续解析仍失败，摘要指出CANNExportParser/Analyze/Timeline失败，缺少kernel_details.csv；正确Python入口已调用，但不能认定完整离线解析可用。原始采集保留、NPU早已释放。后续限定诊断已完成，结论如下。
+
+## CPU 环境诊断结论（2026-11-03）
+
+三次无设备、非特权容器对照表明：不挂载 host driver/sbin/install.info 时，直接 CANN 导出退出0（9.024秒）；恢复该组挂载并导入 torch_npu 时退出255（22.019秒），报 driver 平台初始化失败；移除该组挂载并保持 torch_npu、环境和长路径时，再次退出0（9.022秒）。三项挂载作为一组测试，尚未定位到某个单独文件。
+
+这支持在新的 CPU 续解析包中移除该组 host 挂载，继续复用原 raw、固定镜像与正确 API。直接导出成功尚不能证明完整 torch_npu 解析和 trace 覆盖成功；v4 修复正在准备，精确审查后再运行。无需重新占 NPU 采集。原失败代次完整保留。

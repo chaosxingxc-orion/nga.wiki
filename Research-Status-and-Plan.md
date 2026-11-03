@@ -158,4 +158,4 @@ S2 前再提交具体任务样例与直接驱动基线，请你决定 System1/Sy
 
 本地核验索引为 `.local/reports/` 下的 `public9b-result-independent-current`、`formal-v4-remaining-postrun-current`、`eval-profile-result-independent-current`、`qualification-v6-exact-review-current`、`native-dev-execution-v4-independent-current` MD/JSON。过程材料留本地/CephFS；三天归档保护活跃输入、冻结依赖和当前报告，远程保留最新结论与必要证据标识。
 
-本轮下一步：完成当前K0身份控制v6修复及独立复审；将PT3独立裁决绑定v7配置；等待完整公共面板真实终态后自动CPU消费并独立重建。CPU profiling正确入口已修复，但实际CANN导出失败，原raw保留，单独诊断，不阻塞其他NPU任务。
+本轮下一步：完成当前K0身份控制v6修复及独立复审；将PT3独立裁决绑定v7配置；等待完整公共面板真实终态后自动CPU消费并独立重建。CPU profiling正确入口已修复；三次无设备对照将CANN失败定位到继承的host挂载组合，移除后直接导出成功。v4修复和完整解析/覆盖仍待验，复用原raw，不阻塞其他NPU任务。
