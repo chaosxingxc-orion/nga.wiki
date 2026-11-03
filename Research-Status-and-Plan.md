@@ -2,7 +2,7 @@
 
 更新：2026-11-03 UTC。运行状态于 **04:20 UTC** 核对，随后收到chip6性能剖析成功终态并确认释放；原五个实验继续；本页纳入资格 v6 精确 CPU 配置核验及chip7原生DEV72完成。旧流水报告已存本地 archive，历史读数保留。本页为最新协作入口；指标和准入仍由冻结合同及实际报告约束。
 
-**当前仍在 S1：工程基座锁定阶段。四项正式训练已经成功结束，四个模型规模的 BEV 公共 TEST 已有同口径结果；但完整正式 DEV、控制组、候选资格和训练后同 TEST 收益尚未闭合。当前主要执行问题是后继准备与接续不足：最新已接上 chip1 samechip_s2、chip2 primary_s3 和 chip4 PT3 R0，连同两项9B工程DEV曾与chip6性能剖析共六个实验运行；profile现已结束，原生DEV72已完成并释放chip7，chip0/6/7仍待有信息量的后继，持续满载要求没有达到。**
+**当前仍在 S1：工程基座锁定阶段。四项正式训练已经成功结束，四个模型规模的 BEV 公共 TEST 已有同口径结果；但完整正式 DEV、控制组、候选资格和训练后同 TEST 收益尚未闭合。当前主要执行问题是后继准备与接续不足：最新已接上 chip1 samechip_s2、chip2 primary_s3 和 chip4 PT3 R0，连同两项9B工程DEV曾与chip6性能剖析共六个实验运行；profile现已结束，原生DEV72已完成并释放chip7，chip6已启动异步profile smoke，chip0/7仍待有信息量的后继，持续满载要求没有达到。**
 
 阶段顺序保持：S1 锁定已有任务、开源模型、学习实现与评测工程；S2 明确 System1 业务目标并补充数据集、评测及稳定轨迹；S3 基于这些轨迹探索系统级学习与强化学习。真实业务部署不在当前范围。
 
@@ -157,3 +157,5 @@ S2 前再提交具体任务样例与直接驱动基线，请你决定 System1/Sy
 关键产物：9B CPU report SHA256 `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`；primary_s2 DEV report `396fb838c24e6c7a4f4eef4a637083bdcebb3fe7afe676475efdf6e2fc13bd7a`；PT3 DEV report `4183aee8c5b2931b3244058594b190515cf5dbb148e155b0ef50bb1a8ae702b0`。后两者均已独立逐字节重建，科学资格仍未通过。
 
 本地核验索引为 `.local/reports/` 下的 `public9b-result-independent-current`、`formal-v4-remaining-postrun-current`、`eval-profile-result-independent-current`、`qualification-v6-exact-review-current`、`native-dev-execution-v4-independent-current` MD/JSON。过程材料留本地/CephFS；三天归档保护活跃输入、冻结依赖和当前报告，远程保留最新结论与必要证据标识。
+
+本轮完整消费进一步发现两个具体缺口：PT3旧消费器漏传control_arm/input_mode，隔离补传后完整训练来源检查通过，正在新版本修复；两个K0尚需selection_evidence/track_t的精确来源兼容和历史identity控制适用性审查。前者无须据此重跑NPU，后者不能直接把旧CLEAN/IDENTICAL作为当前成员批准。原生46320问完整生产与CPU评分方案已交独立实现任务准备，不以DEV72成绩替代公开TEST。
