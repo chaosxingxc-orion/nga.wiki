@@ -11,6 +11,7 @@
 - [Dataset Coverage](Dataset-Coverage)：任务覆盖与缺口。
 - [Experiment Efficiency](Experiment-Efficiency)：已测效率瓶颈与改进边界。
 - [Evaluation Efficiency](Evaluation-Efficiency)：评测耗时拆解、单卡提速与评测分片计划；LoRA多卡训练已暂缓。
+- [Token Efficiency Audit](Token-Efficiency-Audit)：本地历史用量、口径限制与编排优化建议。
 - [Training Parallelism](Training-Parallelism)：单卡独立实验与多卡协同训练的实测基线、条件分析和验证方案。
 
 远程保留最新结论与必要的证据标识，过程文稿和原始运行证据留在本地/CephFS。DEV 工程结果、参考 TEST 和正式候选 TEST 分列；历史数值与冻结统计口径保持不变。
