@@ -1,0 +1,20 @@
+# DEV profiler 采集与解析分离验证
+
+启动前登记，2026-11-03。**待v4独立复审，不代表已经启动。**
+
+原1024问性能实验中，同步CPU解析约1003.64秒期间容器继续占用NPU。本实验验证能否在raw采集持久化后释放设备，再由独立无NPU的CPU容器解析；不研究模型精度或声称forward提速。
+
+| 项目 | 事前定义 |
+| --- | --- |
+| 人口 | 原固定profile面板的首个完整32问chunk，原顺序和shape；全部七阶段，禁止按分数挑选 |
+| 模型/数值 | 原0.8B Base+formal primary_s2 adapter，fp32/rightpad/HF32关闭/budget16384 |
+| 数值门槛 | 编码、raw数组、argmax、tie全等；不同即失败 |
+| 设备 | 新smoke单卡chip6；不改变正式角色与控制队列 |
+| 采集 | 固定Ceph目录，handler analyse_flag=False；stop/finalize后manifest+report+terminal |
+| 接续 | 原claim对应成功释放后启动CPU独立容器；原raw只读，复制到独立输出后解析，无NPU devices |
+| 完成 | 采集终态、释放、CPU终态与必需导出哈希均绑定到本代；trace覆盖另行核验 |
+| 恢复 | 采集仅fresh attempt1；CPU已失败且实际退出后可显式attempt2，禁止自动超时重启 |
+
+拒绝条件包括raw不完整/篡改/外来路径、错误终态退出码、外来CPU plan/attempt/report、导出缺失/哈希不同和重复启动。成功终态证明生命周期与指定产物完成；不等于全量trace覆盖、质量收益或生产提速。
+
+v3独立审查发现采集report→manifest与CPU完成代际绑定缺口；v4已修复，自测15项及原88项检查通过，待独立复审。v4计划SHA `b1770ee475a977b2b56534e2e68f555cfc14d0cb144059e1c4db53533c83693f`。无TEST或科学资格。
