@@ -12,9 +12,9 @@ BEV `numeric_temporal` 公共 `test` 已完成四个固定基座规模的同口�
 
 ## 当前判断
 
-截至2026-11-04本轮复核，近期四规模×13面板共52格，47格已验收；ARC前三格推理/评分完成待复核、9B启动核实中，skills9B运行。历史36/38是异构登记清单，不能当完整笛卡尔积；四个Qwen规模也不代表各参考模型已覆盖共同数据集。
+截至2026-11-04本轮复核，近期四规模×13面板共52格，47格已验收；ARC四格推理/评分完成待复核，skills9B运行。历史36/38是异构登记清单，不能当完整笛卡尔积；四个Qwen规模也不代表各参考模型已覆盖共同数据集。
 
-仅Jev-bench的22个登记面板，还有15面板×4规格＝60格尚未完成这条实验支线。StrategyQA closed/grounded八静态包已构建、其中六包资源绑定完成，正在独立审查，预注册已发布；SST5、Yelp5、HelpSteer helpfulness十二格进入下一波CPU准备。它们并非已运行或已出结果。
+仅Jev-bench的22个登记面板，还有15面板×4规格＝60格尚未完成这条实验支线。StrategyQA closed/grounded八静态包已构建，其中六包独立审查完成并于13:33–13:34 UTC真实启动，预注册先行发布；SST5、Yelp5、HelpSteer helpfulness十二格进入下一波CPU准备。ordinal准备包尚未运行，StrategyQA尚无已验收数值结果。
 
 另外十面板存在具体功能/协议缺口：Banking77、CLINC150、MASSIVE、LEDGAR、GoEmotions的大候选集；部分任务的软标签；FEVER/Civil Comments的显式Noul定义；以及实际构建发现MMLU重复选项文本会被当前协议跳过的问题。MMLU保留1000条人口，未删掉问题行。适配器缺口按面板独立处理，不阻塞可运行任务。
 
