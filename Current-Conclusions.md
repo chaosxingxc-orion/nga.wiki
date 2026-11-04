@@ -1,6 +1,6 @@
 # 当前实验结论
 
-状态核验：运行摘要截至 2026-11-04 03:24 UTC；2B 性能任务启动核验于 03:30 UTC。**S1 工程基座锁定｜正式 DEV 资格 6/9｜同 TEST 训练收益尚未验证。**
+状态核验截至：2026-11-04 03:35 UTC。**S1 工程基座锁定｜正式 DEV 资格 6/9｜同 TEST 训练收益尚未验证。**
 
 本页只维护最新结论与状态，后续更新原位替换。实验设置、证据和异常分析见详情链接，历史版本由 Git 保留。“已验收”指该行结果已独立复核，不代表整场科学验收。
 
@@ -30,10 +30,10 @@
 | **正式 DEV** | [0.8B primary s2](Formal-Primary-S2-DEV) | decision 82.911392%；transfer 64.481707% | 已验收、成员已绑定 |
 | 同上 | [0.8B primary s3](Formal-Primary-S3-DEV) | decision 81.882911%；transfer 65.853659% | 已验收、成员已绑定 |
 | 同上 | [0.8B samechip s2](Formal-Samechip-S2-DEV) | decision 83.148734%；transfer 65.548780% | 已验收、成员已绑定 |
-| 同上 | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | 完整指标待恢复评测后验收 | **恢复评测中 · chip2** |
+| 同上 | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | 推理已完成并释放设备；完整指标待验收 | **CPU 状态待核实、结果审查中** |
 | **正式控制 DEV** | [0.8B PT s3](PT3-DEV-Qualification) | decision 83.781646%；transfer 65.548780% | 已验收、成员已绑定 |
 | 同上 | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | 训练已完成；DEV 指标待汇总 | **评测中 · chip3** |
-| 同上 | [0.8B PT s2](PT-Seed2-Training-Recovery) | 训练尚未完成；DEV 指标待评测 | 已自动排队，等待QO释放chip3；DEV 未完成 |
+| 同上 | [0.8B PT s2](PT-Seed2-Training-Recovery) | 训练尚未完成；DEV 指标待评测 | 已排队等待 QO 释放 chip3；CPU 接续服务已启动，DEV 未完成 |
 | [PT3 / R0 对照](PT3-R0-Control) | 0.8B Instruct，PT s3 与重评分 R0 | 20 条 B1 均未通过，10 条 B4 均不准入；仅单种子诊断 | 结果已验收；无训练收益结论 |
 | [K0 身份控制](K0-Current-Identity-Control) | 0.8B Base / Instruct（成对控制） | 10 c32、10 own 通过，10 cross 失败 | 已验收；两个成员已绑定 |
 | **工程 DEV** | 0.8B LoRA，历史 v15 两种子 | decision 平均 +24.9604 pp；transfer +2.5152 pp，90% CI 跨 0 | 已完成；不代表正式 TEST 收益 |
