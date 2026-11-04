@@ -9,10 +9,10 @@
 | 正式 DEV 资格 | 8/9 已绑定，缺 PT2 | 恢复训练证据接口适配、实际 PT2 结果、新代路径迁移、完整 campaign 裁决 |
 | [BEV counterfactual](BEV-Counterfactual-Public-TEST) × 四规模固定基座 | 四规模推理/评分/释放完成，已全量独立验收 | 结果已核验，已接受12个BEV模型×协议单元，仍非跨来源全矩阵 |
 | [BEV hard／skills](BEV-Hard-Skills-Public-TEST) × 四规模 | hard四规模和skills三规模运行，skills9B等待后继释放 | 每个面板独立准入，复用已验证推理实现 |
-| Typed Decisions × 四规模固定基座 | 数据／指标与 readout 适配检查中，尚未启动 | 保留原生完整分布指标；不能直接套用不同语义的读出 |
+| Typed Decisions × 四规模固定基座 | v2 代码与四个完整输入包已独立验收；尚未启动 | 资源策略仍待实际绑定；保留 accuracy／KL／Brier／ECE10，明确单问题协议 |
 | 最终训练候选同 TEST 评测 | 尚未启动 | 九成员裁决、真实最终选择、资格证据转换、精确计划及具名 Astra 审查 |
 
-已完成 BEV numeric_temporal 与 default 两协议各四规模的固定基座结果，不为占卡重复运行。上表新增面板共 16 个待准备组合，**不等于 16 个可执行队列任务**。详见[数据覆盖](Dataset-Coverage)。
+当前有限工作清单为六个面板／协议 × 四规格，共 24 个单元：12 个结果已验收、7 个运行中、5 个尚未启动（skills9B 与 Typed 四规格）。这 24 个单元不是完整跨来源 NxM 的分母；历史参考矩阵 36/38 也不替代它。详见[数据覆盖](Dataset-Coverage)。
 
 ## 调度规则
 
@@ -26,6 +26,6 @@
 
 原有执行、资源与 CPU 队列组件已用于真实实验，但完整 DAG 自动派发尚未闭合。数据目录存在、源码存在、审查通过或任务已派发都不能代替可启动配置及实际启动证据。
 
-本轮已启动四个新增任务，但持续接续尚未闭合。下一优先级是把hard/skills与Typed完整准备包绑定真实释放资源并接续，同时保留 PT2 的关键接续，不将整个覆盖计划串行挂在最终资格审查后。
+截至 2026-11-04 09:52 UTC，七个新增固定基座任务与 PT2 共占用八卡。现有 successor 队列只在真实释放后准备配置并生成审查请求，不会自动启动 NPU；因此不能称为完整自动执行队列。下一步提前完成 Typed 四任务的静态准备与资源接续配置，补齐 skills9B，建立预先审查的启动合同与真实释放后的原子占卡、一次性派发；CPU 评分和结果验收独立执行。
 
 [当前结论](Current-Conclusions) · [CPU 数值评分](CPU-Parallel-Numeric-Scoring) · [工程约束](https://github.com/chaosxingxc-orion/nga/blob/main/tools/EXPERIMENT-ENGINEERING.md)

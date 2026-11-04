@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前运行状态核验：2026-11-04 09:47 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+当前运行状态核验：2026-11-04 09:52 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
 [BEV counterfactual](BEV-Counterfactual-Public-TEST)四规模结果已完成全量独立重建，共同已接受Qwen Base结果增至BEV三个面板／协议×四规模（12单元，同一来源族）。[hard四规模](BEV-Hard-Skills-Public-TEST)已在175 chip0/1/2/4运行，skills三规模在chip5/6/7运行，PT2继续chip3；八卡均已有任务，不能据容器状态宣称持续满载。具名Astra审查仍未取得实际报告。
 
@@ -68,6 +68,6 @@
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | 配置化调度、CPU 异步消费；已有真实接续；完整 DAG 自动派发仍未部署 | 需增加可执行队列深度 |
 
-当前无需新增业务决策。最高优先级是补充独立固定基座公开 TEST 的可执行队列：counterfactual、hard、skills、Typed Decisions 各四规模，逐面板完成配置后独立启动，不等待 PT2。并行补齐 PT2 的正式 DEV 结果与成员资格，再在同一锁定 TEST 上验证训练收益。已定位并正在修复两项衔接缺口：真实训练恢复证据的成员接口，以及完整 DEV 裁决到最终资格／选择证据的转换；8/9 绑定不等于完整 campaign 已通过。最终异步源码与 CPU 运行环境已在 175 验证可见，尚未部署最终 TEST 计划。
+当前无需新增业务决策。最高优先级是保证运行中的 hard 四规格与 skills 三规格持续执行，提前准备 skills9B、Typed 四规格的可启动接续。counterfactual 四规格已验收，不重复运行。近期六面板清单共 24 单元：12 已验收、7 运行、5 未启动；完整跨来源 NxM 仍未完成。固定基座公开 TEST 不等待 PT2。并行补齐 PT2 的正式 DEV 结果与成员资格，再在同一锁定 TEST 上验证训练收益。已定位并正在修复两项衔接缺口：真实训练恢复证据的成员接口，以及完整 DEV 裁决到最终资格／选择证据的转换；8/9 绑定不等于完整 campaign 已通过。最终异步源码与 CPU 运行环境已在 175 验证可见，尚未部署最终 TEST 计划。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
