@@ -1,19 +1,24 @@
-# 4B 固定基座完整原生公共面板
+# 4B 固定基座完整原生公共 TEST
 
-2026-11-03 前瞻登记草稿，未启动，待独立执行审查。S1工程基座的同任务模型规模扩展，关联defect 4和测量完整性；不证明业务泛化或训练收益。公开标签记忆是无约束退化最优，因此只作为固定开源基座参考，不作为学习有效性结论。
+更新：2026-11-04。固定基座结果已独立重建并允许报告；不代表训练收益或整场科学验收。
 
-固定Qwen3.5-4B-Base，avbiswas/bev-decision default TEST全部24,386行/46,320问；choice18,808、yes_no17,572、score9,940，保留9重复请求及原序号。原生Transformers full-label、batch1、fp32、HF32关闭、max8192、无截断。与0.8B完整面板人口和报告公式相同，和既有6518问numeric_temporal六种驱动来源的TEST是不同面板。
+| 指标 | 正确 / 总数 | 准确率 |
+| --- | ---: | ---: |
+| one_forward 总体 | 30552 / 46320 | 65.958549% |
+| choice | 12391 / 18808 | 65.881540% |
+| yes_no | 13992 / 17572 | 79.626679% |
+| score 精确匹配 | 4169 / 9940 | 41.941650% |
 
-启动顺序：独立审查4B合成长DEV执行包→在chip5运行4097/5296/8192三长度×reference/reference_repeat/adapter九forward→独立重建全248320词表fp32操作数、输入/掩码、标签log-softmax、argmax及margin，要求精确一致→冻结同一模型/runner/native/loader协议绑定的接受凭据→另行审查完整公共面板并启动。0.8B长DEV接受不能替代4B验证。
+与同一人口、同协议 2B 相比增加 3770 个正确决策、8.139033 个百分点。这是模型规模比较；adaptive 未评测，不报告本次 score MAE。类型分层是 NGA 自定义补充统计。
 
-完整运行按原序号逐item持久化、缺项恢复、detached保留容器、Ceph终态与claim/release；成功释放NPU后自动CPU无gold推理结果与gold按ordinal/request hash严格join。主指标one_forward correct/46320，按类型correct/denominator为NGA自定义补充分层，adaptive NOT_EVALUATED。参考vLLM top20/H100/Tacit训练权重单列，上游确切发布revision lineage仍未知。固定基座公共TEST不授权训练候选TEST。
+**设置与可比性。** Qwen3.5-4B-Base；avbiswas/bev-decision default 公共 TEST，24386 行、46320 问。Transformers full-label、FP32、HF32 off、batch1、max8192、无截断；保留九个语义重复及 44 条超过4096的输入。与原生0.8B/2B人口一致；与6518问 numeric_temporal、文献 vLLM top20/H100/Tacit 训练权重分列，上游发布运行的确切 revision lineage 仍未知。对应 defect 4 与测量完整性；公开标签记忆是退化最优，此结果不能证明学习有效性或业务泛化。
 
-4B与0.8B tokenizer.json/tokenizer_config.json字节相同；仍逐题重渲染全部人口。实际4B长上下文显存、吞吐、数值等价尚未测量，不外推0.8B结果。当前loader实际根据模型配置加载；新固定脚本配置门只扩展三个明确Base成员和双本地镜像，禁止Instruct/adapter/任意路径。既有冻结0.8B运行文件保持不变。
+**证据与边界。** 全部记录、身份、顺序、已保存的 selected-label FP32 操作数、预测及CPU报告独立重建，185391项检查通过，最大算术误差0；主会话另行核对43个依赖指纹。生产未保存完整词表向量，其有限性属于推理时验证，不能宣称从产物独立重放完整词表。520个极端qid、622个低样本qid，合计625个不同qid被标记；lookaround/inventory完美组为常量gold，另有offered_remedy大样本完美组。分布审计保留，不能把完美组直接解释成鉴别能力。
 
-长DEV工程准入已通过独立102项检查、9项拒绝检查及13测试；真实host preflight成功。仅fresh attempt1，计划SHA `35226e28435455c85feadb1f8ad954b27eb603d7cedae7cae8bd6e75130c2b30`，凭据 `b2b4848984cfecf63aa23b4b32a7440f1a829d17ec13267882d8ba7dbf165e26`。实际4B长DEV数值验收后才另审完整面板，不复用2B结果。
+**执行。** 单卡chip5，reserved/peak 20.544921875 GiB。前置独立执行审查时间11月3日07:01:17，实际启动07:05:39；12:32:26退出0，真实释放事件12:32:30.277019 UTC。runtime、host、CPU与独立重建终态均0。没有独立PREREG草稿文件，预运行绑定证据为当时的独立执行审查，不补写成运行前文件。
 
-长DEV真实验收（2026-11-03）：容器2297370807b4于06:50:15启动、06:51:16退出0，06:51:19原claim对应释放chip5。9份完整248320维fp32操作数、输入/掩码、标签算术及typed结果精确相同，单卡reserved/peak20.41796875GiB。独立67项证据已核对；接受凭据SHA `7ffda822bc7f41f914bb938b7e7fb21697a326896904b6dd8deceac28d91c126`。完整公共面板正在另行精确审查，尚未启动；无准确率或训练收益结论。
+**证据指纹。** HOST-PLAN `1caf25e63794c7d641e9244952c05ae1645404aa217a4144bcf9426c2476eb01`；CPU summary `49d84a5a4979ba8fbc8594fac37118a1f6ed91cdda7da77a69de9e987c206405`；独立结果回执 `7516e0a745ea95ce4cbd3835273c01461f6efd78c8c94b1243488c479ce94096`。可查询路径与逐模型信息见[仓库结论记录](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BEV-NATIVE-INCREMENT-2026-11-03.json)。
 
-完整面板执行包独立324项检查、13测试及20生命周期反例通过；真实host preflight/approval成功，错误2B长DEV凭据被拒。允许chip5 fresh attempt1，精确凭据SHA `5d6bf1a7e1c4942fbd968c76446103de98cdd0c244fe768a55ca9fc880c84f2e`。完整人口和4B数值绑定保持；当前没有完整面板指标，终态后须CPU独立重建。
+更正（2026-11-04）：旧页面的待启动/运行状态已被实际终态及结果替代，历史保留在Git。原始回执中“ordinary / not Astra”身份描述不作为模型事实；默认子智能体继承主模型，部署身份未独立核实。本次仅接受固定基座公共TEST结果报告，不授权训练候选TEST。
 
-实际启动：07:07:24 UTC按启动收据核实容器`51834190157fbfbdc47d154532ba9a3daddd167ef4595cbab63d068d0deb8b3b`running，chip5、镜像、命令、保留容器均匹配。Docker StartedAt07:05:39，host supervisor PID1771635。后续监控交给脚本日志/心跳/终态摘要；成功释放后自动CPU评分。当前尚无完整质量指标。
+[实验总账](Current-Conclusions) · [同协议2B](Native-2B-Full-Panel)
