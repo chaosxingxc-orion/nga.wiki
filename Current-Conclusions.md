@@ -2,7 +2,7 @@
 
 当前状态更新：2026-11-04 12:04 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
-已明确的近期32格为原24格加非BEV8格，均已实际启动；其中24格结果已接受（原24格中的22格，加HelpSteer2两格），其余仍在运行或验收。该32格不是完整跨来源NxM分母。Typed四规格已全部接受；HelpSteer2小模型低于常数对照，正在诊断，不能宣称广泛收益。PT2 DEV仍在运行；具名Astra仍未产出实际报告。
+已明确的近期32格为原24格加非BEV8格，均已实际启动；其中29格结果已接受（原24格中的23格，加非BEV六格），其余仍在运行或验收。该32格不是完整跨来源NxM分母。Typed四规格已全部接受；HelpSteer2小模型低于常数对照，正在诊断，不能宣称广泛收益。PT2 DEV仍在运行；具名Astra仍未产出实际报告。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -30,6 +30,7 @@
 | **BEV hard TEST · hard-label** | 0.8B | 5677/14479 | 39.208509% | — | 已独立验收 |
 | **BEV hard TEST · hard-label** | 2B | 7688/14479 | 53.097590% | — | 已独立验收 |
 | **BEV hard TEST · hard-label** | 4B | 8748/14479 | 60.418537% | — | 已独立验收 |
+| **BEV hard TEST · hard-label** | 9B | 9701/14479 | 67.000483% | — | 已独立验收 |
 
 三组 BEV 的样本范围或统计协议不同，不能跨表比较收益。各组仅用于固定基座规模比较；typed-exact 准确率随规模上升但 score MAE 不单调，原生 full-label 的 4B 比 2B 高 8.139033 pp，9B 比 4B 低 0.187824 pp。所有结果均不等于训练收益；文献 vLLM/top20/Tacit 的统计口径另列。
 
@@ -85,7 +86,7 @@
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | Typed自动派发已实际启动0.8B／2B；静态准备已前移；CPU消费异步；完整DAG与足够队列深度仍未闭合 | 需前移静态准备并增加可执行队列深度 |
 
-近期六面板／协议×四规格共24格：22格结果已验收、1格推理完成待验收、1格运行、0格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。下一波现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格静态包已完成，其中HelpSteer2四规模和STS-B2B已实际启动，其余三项STS-B按真实释放接续；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
+近期六面板／协议×四规格共24格：23格结果已验收、0格推理完成待验收、1格运行、0格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。下一波现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格静态包已完成，其中HelpSteer2四规模和STS-B2B已实际启动，其余三项STS-B按真实释放接续；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
 
