@@ -1,13 +1,13 @@
 # 实验队列与依赖
 
-当前结论：**可执行队列供给不足，完整模型×任务矩阵未完成。** 2026-11-04 08:25 UTC 硬件核查显示，175 只有 chip3 执行 PT2 DEV（AICore 91%）；其余 7 卡 AICore 0 且无计算进程。该快照不代表持续满载，后续状态以脚本摘要及真实运行证据更新。
+当前结论：**完整模型×任务矩阵未完成，已增加四个真实运行的固定基座TEST任务。** 2026-11-04 09:10 UTC核验：counterfactual四模型容器已在chip0/1/2/4运行，PT2继续chip3。运行容器不等于AICore持续满载；chip5/6/7尚未新增任务。
 
 | 工作 | 当前状态 | 依赖／下一步 |
 | --- | --- | --- |
 | PT seed2 DEV，0.8B Instruct＋LoRA | 175 chip3 正在运行；容器 a559581c351b，完整指标尚未生成 | 完整推理终态及物理释放后 CPU 评分 |
 | PT2 CPU 报告与证据收集 | 报告队列已启动；修正版 collector v2 已部署，等待推理 | 600 秒检查；按真实成功 attempt 收集，8 线程校验；独立结果审查与成员裁决另行进行 |
 | 正式 DEV 资格 | 8/9 已绑定，缺 PT2 | 恢复训练证据接口适配、实际 PT2 结果、新代路径迁移、完整 campaign 裁决 |
-| [BEV counterfactual](BEV-Counterfactual-Public-TEST) × 四规模固定基座 | v5 0.8B已运行、2B已有启动回执、4B启动确认中、9B待核查 | 新版配置化人口合同、源与指标核验、精确运行配置审查 |
+| [BEV counterfactual](BEV-Counterfactual-Public-TEST) × 四规模固定基座 | v5 四规模真实运行中；chip0/1/2/4 | 等待真实推理终态与CPU独立评分 |
 | BEV hard／skills × 四规模 | CPU 数据与指标合同准备中，尚未启动 | 每个面板独立准入，复用已验证推理实现 |
 | Typed Decisions × 四规模固定基座 | 数据／指标与 readout 适配检查中，尚未启动 | 保留原生完整分布指标；不能直接套用不同语义的读出 |
 | 最终训练候选同 TEST 评测 | 尚未启动 | 九成员裁决、真实最终选择、资格证据转换、精确计划及具名 Astra 审查 |
@@ -26,6 +26,6 @@
 
 原有执行、资源与 CPU 队列组件已用于真实实验，但完整 DAG 自动派发尚未闭合。数据目录存在、源码存在、审查通过或任务已派发都不能代替可启动配置及实际启动证据。
 
-当前空闲的原因是独立任务准备与队列补充滞后。下一优先级是逐面板交付配置并启动空闲卡，同时保留 PT2 的关键接续，不将整个覆盖计划串行挂在最终资格审查后。
+本轮已启动四个新增任务，但持续接续尚未闭合。下一优先级是把hard/skills与Typed完整准备包绑定真实释放资源并接续，同时保留 PT2 的关键接续，不将整个覆盖计划串行挂在最终资格审查后。
 
 [当前结论](Current-Conclusions) · [CPU 数值评分](CPU-Parallel-Numeric-Scoring) · [工程约束](https://github.com/chaosxingxc-orion/nga/blob/main/tools/EXPERIMENT-ENGINEERING.md)
