@@ -2,7 +2,7 @@
 
 当前状态更新：2026-11-04。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
-近期固定基座扩展集合为52个模型×面板单元：47项已验收（包含新完成复核的SMS／MNLI八项），skills9B推理／评分完成待结果复核，ARC四项推理/评分完成待独立结果复核。该集合不是完整跨来源NxM，历史36/38也不是笛卡尔积。PT2 DEV结果及异常指标独立审查已完成；成员消费者与完整资格裁决仍待完成；正式资格仍8/9，同TEST训练收益未验证。
+近期四规模×13面板共52格，现已全部验收，包含新增ARC四格与skills9B。该集合不是完整跨来源NxM，历史36/38也不是笛卡尔积。StrategyQA八格及ordinal十二格独立推进，不能把准备或启动计作结果。PT2 DEV与异常指标审查已完成，真实完整成员消费者通过；九成员整体资格与最终同TEST训练收益尚未完成。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -27,6 +27,7 @@
 | **BEV skills TEST · hard-label** | [0.8B](BEV-Hard-Skills-Public-TEST) | 4960/10316 | 48.080651% | — | 已独立验收 |
 | **BEV skills TEST · hard-label** | 2B | 6224/10316 | 60.333463% | — | 已独立验收 |
 | **BEV skills TEST · hard-label** | 4B | 7221/10316 | 69.998061% | — | 已独立验收 |
+| **BEV skills TEST · hard-label** | 9B | 7358/10316 | 71.326095% | — | 已独立验收；软目标概率质量未评价 |
 | **BEV hard TEST · hard-label** | 0.8B | 5677/14479 | 39.208509% | — | 已独立验收 |
 | **BEV hard TEST · hard-label** | 2B | 7688/14479 | 53.097590% | — | 已独立验收 |
 | **BEV hard TEST · hard-label** | 4B | 8748/14479 | 60.418537% | — | 已独立验收 |
@@ -97,7 +98,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | SMS／MNLI已完成；ARC四项完成；StrategyQA八项均已启动；SST5四规格及Yelp5 0.8B于13:48 UTC实际启动，后继准备／审查异步 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
 
-近期六面板／协议×四规格共24格：23格结果已验收、1格推理及评分完成待验收、0格运行、0格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
+近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
 
@@ -115,3 +116,9 @@ PAWS2B's higher total accuracy coexists with lower Yes recall (46.53% versus85.1
 | [MNLI](Jev-Bench-SMS-MNLI-ARC-Public-TEST) accuracy | 35.9% | 64.2% | 78.5% | 81.2% |
 
 八格已完成全量独立复算，主智能体再次核验14662份证据。MNLI0.8B有999/1000个entailment预测、另两类召回零，已核查映射和保存logit，不是成功能力声明；因果诊断仍需独立DEV探针。SMS总分需结合spam召回；always-ham为85.625%描述性对照。派生发布TEST、已知重叠与端点限制见[精确结果](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SMS-MNLI-INCREMENT-2026-11-04.json)，不代表训练收益。
+
+| ARC derived-release TEST | 0.8B Base | 2B Base | 4B Base | 9B Base |
+| --- | ---: | ---: | ---: | ---: |
+| Accuracy（各1000题） | 57.1% | 77.5% | 91.1% | 93.5% |
+
+ARC四格及skills9B已完成独立重建，主复核28812证据指纹一致。ARC候选数3/5的子组仅4/3题；skills完美qid中的一个n30单元为常量gold，均不作泛化或一致性成功声明。[精确结果及限制](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-ARC-SKILLS-COMPLETION-2026-11-04.json)。
