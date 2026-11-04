@@ -1,6 +1,6 @@
 # QO seed2 正式 DEV：独立数据依赖与资源释放依赖
 
-前瞻登记：2026-11-04。新执行包已独立审查通过，尚未占卡或启动。
+当前状态（2026-11-04 02:15 UTC核验）：新执行包已独立审查通过，QO DEV已在chip3实际启动；独立CPU watcher已启动等待消费，尚无完整已验收指标。目的与协议已在启动前登记。
 
 任务及评测人口沿用原 QO 正式 DEV 登记：Qwen3.5-0.8B-Base 加 QO seed2 自身训练 adapter，DEV/calibration，Track K/T，rightpad FP32、HF32 off、token budget16384、record-grade，单卡chip3。任务定义、指标、阈值、数据拆分与原预注册保持一致；不读取候选TEST。
 
