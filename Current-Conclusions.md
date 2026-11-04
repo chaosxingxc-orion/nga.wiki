@@ -1,6 +1,6 @@
 # 当前实验结论
 
-状态核验截至：2026-11-04 04:37 UTC。**S1 工程基座锁定｜正式 DEV 资格 7/9｜同 TEST 训练收益尚未验证。**
+运行状态核验截至：2026-11-04 04:37 UTC；9B 结果验收截至：04:46 UTC。**S1 工程基座锁定｜正式 DEV 资格 7/9｜同 TEST 训练收益尚未验证。**
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -17,9 +17,9 @@
 | **BEV 原生完整 TEST · full-label** | [0.8B](Native-Full-Panel) | 24329/46320 | 52.523748% | — | 已验收 |
 | 同上 | [2B](Native-2B-Full-Panel) | 26782/46320 | 57.819516% | — | 已验收 |
 | 同上 | [4B](Native-4B-Full-Panel) | 30552/46320 | 65.958549% | — | 已验收 |
-| 同上 | [9B](Native-9B-Full-Panel-Recovery) | — / 46320 | — | — | 待最终验收 |
+| 同上 | [9B](Native-9B-Full-Panel-Recovery) | 30465 / 46320 | 65.770725% | — | 已验收（固定基座 TEST；不代表训练收益） |
 
-这两组 BEV 使用不同样本范围与统计协议，不能跨表项相减推导收益。各组内结果用于固定基座规模比较；本地 typed-exact 总准确率随规模上升，但 score MAE 不单调。原生 4B 相对 2B 增加 8.139033 个百分点。上述结果均不等于训练收益；文献 vLLM/top20/Tacit 权重与口径仍单列。
+这两组 BEV 使用不同样本范围与统计协议，不能跨表项相减推导收益。各组内结果用于固定基座规模比较；本地 typed-exact 总准确率随规模上升，但 score MAE 不单调。原生 4B 相对 2B 增加 8.139033 个百分点；9B 相对 4B 减少 0.187824 个百分点，规模收益不单调。上述结果均不等于训练收益；文献 vLLM/top20/Tacit 权重与口径仍单列。
 
 ## 训练与 DEV 对照
 
@@ -49,7 +49,7 @@
 | 0.8B | [精确一致 · 已验收](Native-DEV72-Equivalence) | [精确一致 · 已验收](Native-DEV72-Shard-Validation) | [配置复用已验收](Native-08B-Configuration-Reuse-DEV) | — |
 | 2B | [精确一致 · 已验收](Native-2B-DEV72-Reference) | [精确一致 · 已验收](Native-2B-DEV72-Shards) | — | [6516 问 · 运行中](Native-2B-Matched-Performance) |
 | 4B | [精确一致 · 已验收](Native-4B-DEV72-Reference) | — | — | — |
-| 9B | [待独立验收](Native-9B-DEV72-Reference) | — | [精确一致 · 已验收](Native-9B-Long-DEV) | — |
+| 9B | [精确一致 · 已验收](Native-9B-DEV72-Reference) | — | [精确一致 · 已验收](Native-9B-Long-DEV) | — |
 
 参考等价每模型 216 次新 forward，比较 reference/repeat/adapter 完整操作数；分片每模型 72 次新计算，仅验证单卡等价。长上下文为三长度×三路径，9B 支持 8192 长度；不代表全基座迁移或完整面板性能。2B 同负载比较尚无已验收计时。以上均不构成跨卡加速或训练收益；“—”表示本页暂无结论。
 

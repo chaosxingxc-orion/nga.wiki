@@ -1,9 +1,13 @@
 # 9B完整公共TEST恢复
 
-前瞻恢复登记：原native_9b_panel_config_20261103_v6容器退出1，runtime EXIT缺失；2026-11-04 01:45:35 UTC已独立审查并通过原资源接口真实释放chip0，host终态注明retained-container-exit。失败历史不变。
+当前结论：Qwen3.5-9B-Base 在 BEV default public TEST、原生 full-label 协议下完成固定基座结果验收。
 
-恢复目标是原Qwen3.5-9B-Base、default公共TEST的46320问，原FP32/full-label/batch1/max8192/HF32 off协议、模型、输入顺序与contract不变。已提交30808条已逐条生产算术验证，复制到新run并记录逐文件来源，不重算；后续仅补15512条。没有训练收益或候选TEST授权。
+| 模型 | 正确数／题数 | 准确率 | Choice | Yes/no | Score exact | Adaptive |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Qwen3.5-9B-Base | 30465/46320 | 65.770725% | 12404/18808，65.950659% | 13756/17572，78.283633% | 4305/9940，43.309859% | NOT_EVALUATED |
 
-新run native_9b_panel_resume_20261104_v1，chip0 fresh attempt1；计划SHA847343a8e8e843f5b60d855539dda1979583c9d775d479cebae3ea64ac52cc5d。资源规则锁内复核真实失败释放代次与优先级，完成后先释放NPU，再自动CPU评分全部46320问。独立最终结果重建后才发布质量指标。
+独立重建与生产 CPU summary 逐字节一致；记录 30,808 条导入、15,512 条新计算，固定测试协议、输入顺序和模型身份保持不变。相对 4B 少 87 个正确决策（-0.187824 个百分点），这是固定基座模型规模比较，不是训练收益或显著性结论。
 
-截至2026-11-04 04:37 UTC，脚本摘要确认全部46320问推理及CPU汇总完成、chip0已真实释放；完整质量指标仍待独立审查收尾。启动前14项原测试、6项独立CPU消费测试及来源核查通过。严格不改原冻结包、不补造缺失runtime终态、不直接重启旧attempt2。与6518问及文献vLLM/Tacit口径分列。
+限制：完整词表 finite 性在推理阶段有记录，但保存结果只有 selected-label logits，独立审查不能从保存向量重放完整词表检查。vLLM top20/H100/Tacit 训练权重属于不同协议；本结果不授予候选选择、科学 campaign 或训练收益权限。
+
+证据：独立验收收据及 summary 的路径／哈希见精确结果记录；精确结果记录见 [REFERENCE-BEV-NATIVE-INCREMENT-2026-11-03.json](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BEV-NATIVE-INCREMENT-2026-11-03.json)。历史恢复过程保留在本地/Ceph，不作为当前事实。
