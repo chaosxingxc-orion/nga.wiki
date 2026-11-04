@@ -6,7 +6,7 @@
 
 | 问题 / 要求 | 当前证据 | 处置与完成标准 |
 | --- | --- | --- |
-| P0：失败生命周期未闭合 | 三项保留容器退出1；9B已真实释放并注明host失败来源，diffchip/PT2尚缺终态/释放 | 绑定实际容器、claim、命令、代次，经原资源事务真实释放；重建host失败来源明确，不制造runtime成功 |
+| P0：失败生命周期未闭合 | 三项保留容器退出1；9B已真实释放并注明host失败来源，diffchip/PT2亦已完成审查后真实释放 | 绑定实际容器、claim、命令、代次，经原资源事务真实释放；重建host失败来源明确，不制造runtime成功 |
 | P1：QO错误调度依赖 | QO已有自身训练产物，旧guard仍要求PT2 attempt1成功 | 新配置区分数据成功依赖与物理释放依赖；前驱失败但释放允许独立工作，未释放/错误代次拒绝 |
 | P1：队列尚非完整执行图 | 冻结图74节点/110边；NPU action仍为空 | 把候补逐项转成已审配置、真实派发和自动接续；候补数不能当可执行深度 |
 | P1：正式收益缺口 | DEV资格6/9；缺diffchip、QO/PT seed2与campaign裁决 | 补齐实际成员和完整campaign，冻结候选TEST配置，运行同TEST基线与候选后独立重建 |
@@ -15,7 +15,7 @@
 
 已完成的实质交叉核验：decision-v7 train/calibration/DEV为15576/1148/1264，三组group_id及原始输入hash两两交集均0；这不证明跨来源语义无重叠或基座预训练无污染。4B全部46320项独立重建证据已复用，另抽查原始操作数与预测；类型分母及正确数加总一致。其30552/46320=65.958549%只支持固定基座报告，文献vLLM/top20/H100/Tacit与6518问协议继续单列。
 
-当前实际并行：chip5的4B DEV72已启动；9B失败释放已审查并执行，准备续跑包；开发diffchip/PT2失败收口；独立验收PT3/R0。9B已有30808个连续提交，hash和代次一致，但恢复还要核验算术与新配置。旧runner要求缺失runtime EXIT，旧资源guard只认原longDEV释放；**原attempt2不能直接启动**，须新版本恢复适配器保留真实失败来源和已有提交。
+当前实际并行：4B DEV72已执行完成并释放chip5，独立结果验收待办；9B失败释放已审查并执行，准备续跑包；diffchip/PT2失败收口已完成，准备恢复配置；独立验收PT3/R0。9B已有30808个连续提交，hash和代次一致，但恢复还要核验算术与新配置。旧runner要求缺失runtime EXIT，旧资源guard只认原longDEV释放；**原attempt2不能直接启动**，须新版本恢复适配器保留真实失败来源和已有提交。
 
 ## 可复用的非功能约束
 
@@ -36,3 +36,5 @@
 [实验总账](Current-Conclusions) · [研究状态](Research-Status-and-Plan) · [恢复现状](Runtime-Recovery)
 
 恢复里程碑（2026-11-04）：9B物理释放与失败来源已验证，独立审查11项原测试及6项原资源事务反例通过；实现提交d092c41。release SHA256 `05b2802bd31aaa2cf78560739fc9ee9322d93c974ddb0923f575aeb8df1cd60d`。旧runtime EXIT缺失保持原状，不直接重启旧attempt2。
+
+失败生命周期收口（2026-11-04）：diffchip与PT2恢复实现经13项功能测试、14项独立真实资源事务测试，已提交e0c417e并执行。两项host终态明确来源retained-container-exit且exit1，不冒充原runtime完成；SUPER-VISOR_DONE记录重建来源。对应release SHA为diffchip `590b40f27f115a1b1d8158d68c86a6394f212b7fbc470222fb322754fae4078f`、PT2 `5ebb108c58f5d7d3a9bdf32826b51152b3709c318a34a998b9fb8d6d2596453b`。物理释放不自动授权续跑。
