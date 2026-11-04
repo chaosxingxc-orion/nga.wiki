@@ -9,7 +9,7 @@
 | 正式 DEV 资格 | 8/9 已绑定，缺 PT2 | 恢复训练证据接口适配、实际 PT2 结果、新代路径迁移、完整 campaign 裁决 |
 | [BEV counterfactual](BEV-Counterfactual-Public-TEST) × 四规模固定基座 | 四规模推理/评分/释放完成，已全量独立验收 | 结果已核验，已接受12个BEV模型×协议单元，仍非跨来源全矩阵 |
 | [BEV hard／skills](BEV-Hard-Skills-Public-TEST) × 四规模 | hard四规模和skills三规模运行，skills9B等待后继释放 | 每个面板独立准入，复用已验证推理实现 |
-| Typed Decisions × 四规模固定基座 | v2 代码与四个完整输入包已独立验收；尚未启动 | 资源策略仍待实际绑定；保留 accuracy／KL／Brier／ECE10，明确单问题协议 |
+| [Typed Decisions](Typed-Decisions-Qwen-Public-TEST) × 四规模固定基座 | v2 代码与四个完整输入包已独立验收；尚未启动 | 资源策略仍待实际绑定；保留 accuracy／KL／Brier／ECE10，明确单问题协议 |
 | 最终训练候选同 TEST 评测 | 尚未启动 | 九成员裁决、真实最终选择、资格证据转换、精确计划及具名 Astra 审查 |
 
 当前有限工作清单为六个面板／协议 × 四规格，共 24 个单元：12 个结果已验收、7 个运行中、5 个尚未启动（skills9B 与 Typed 四规格）。这 24 个单元不是完整跨来源 NxM 的分母；历史参考矩阵 36/38 也不替代它。详见[数据覆盖](Dataset-Coverage)。
