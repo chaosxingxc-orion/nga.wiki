@@ -1,6 +1,6 @@
 # Jev-bench SMS Spam, MNLI and ARC Challenge fixed-base released TEST
 
-Status: prospective protocol published in20bb25a before inference. Static source review passed for12cells; exact execution review passed for SMS four sizes, all verified running on175 at12:50 UTC on2026-11-04. MNLI/ARC remain future successors requiring exact review. Results are pending.
+Status: prospective protocol published in20bb25a before inference. Static source review passed for12cells; exact execution review passed for SMS four sizes, all verified running on175 at12:50 UTC on2026-11-04. MNLI four sizes subsequently passed their own exact reviews and were verified running; ARC remains a future successor requiring exact review. Results are pending.
 
 Purpose: extend Qwen3.5 Base 0.8B/2B/4B/9B common-model coverage using existing mirrored tasks and the unchanged full-label runtime. Report SMS spam (800 rows), MNLI (1,000 rows) and ARC Challenge (1,000 rows) separately. These are the `Praveenrajus/jev-bench` released TEST subsets, not automatically original upstream TEST or leaderboard populations. Original upstream split lineage is not independently reconstructed. No few-shot or task-specific training is added. No PT2 DEV qualification dependency applies to these fixed-base tasks.
 
@@ -21,7 +21,7 @@ Acceptance: independently verify all2,800 original records and11,200 mapped mode
 | Released TEST | Qwen0.8B Base | Qwen2B Base | Qwen4B Base | Qwen9B Base |
 | --- | --- | --- | --- | --- |
 | SMS Spam | Running, chip5 | Running, chip1 | Running, chip6 | Running, chip7 |
-| MNLI | Prepared; follows SMS | Prepared; follows SMS | Prepared; follows SMS | Prepared; follows SMS |
+| MNLI | Started13:00 UTC, chip5 | Started13:00 UTC, chip1 | Started13:01 UTC, chip6 | Started13:07 UTC, chip7 |
 | ARC Challenge | Prepared; follows MNLI | Prepared; follows MNLI | Prepared; follows MNLI | Prepared; follows MNLI |
 
 The eight successor preparation nodes, independent CPU review waiters and trusted-review dispatcher are deployed separately. Preparation and review do not themselves claim a chip or establish a result. Automatic event relaying across these components remains under development;600-second script checks remain the fallback.

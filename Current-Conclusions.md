@@ -106,6 +106,6 @@ HelpSteer2 verbosity已接受0.8B／2B：accuracy16.7%／15.5%，argmax MAE1.091
 | Released TEST / local full-label | Qwen0.8B Base | Qwen2B Base | Qwen4B Base | Qwen9B Base |
 | --- | --- | --- | --- | --- |
 | [PAWS](Jev-Bench-PAWS-BoolQ-Public-TEST) | 68.4%, accepted | 74.4%, accepted | 82.6%, accepted | 82.5%, accepted |
-| [BoolQ](Jev-Bench-PAWS-BoolQ-Public-TEST) | 67.6%, accepted | 79.6%, accepted | Running | Running |
+| [BoolQ](Jev-Bench-PAWS-BoolQ-Public-TEST) | 67.6%, accepted | 79.6%, accepted | 82.7%, accepted | 86.2%, accepted |
 
 PAWS2B's higher total accuracy coexists with lower Yes recall (46.53% versus85.19%); not uniform class-wise improvement. Released-subset lineage and local endpoint limits remain binding.
