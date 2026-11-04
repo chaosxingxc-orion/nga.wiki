@@ -2,7 +2,7 @@
 
 当前状态更新：2026-11-04。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 成员证据 9/9；整体资格待裁决｜同 TEST 训练收益尚未验证。**
 
-近期Qwen四规格×18面板共72格推理和评分完成，其中64格主验收；Yelp5／Helpfulness八格独立复算与异常诊断已完成，待主验收发布。该集合及历史36/38均不代表完整NxM。175在14:30:57 UTC快照中八卡均无NPU进程，主瓶颈为可执行后继供给不足；MMLU非TEST数值probe已批准执行，FEVER静态供给并行准备。PT2成员通过；整体资格修复仍在独立审查，新预检在active boolean floor的void状态处阻塞，最终同TEST训练收益未完成。
+近期Qwen四规格×18面板共72格均已完成推理、评分和主验收，新增Yelp5／Helpfulness八格；该集合及历史36/38均不代表完整NxM。FEVER四规格已在175卡4/5/6/7实际启动；MMLU四规格非TEST探针72次forward数值复核通过，正式TEST接续准备中。PT2成员通过；first-K1资格阻塞经冻结规范审查确认为诊断误作否决的实现问题，版本化修复及独立代码审查中，最终同TEST训练收益未完成。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -96,7 +96,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [CPU 数值评分并行](CPU-Parallel-Numeric-Scoring) | 46320 条读数结果精确一致；消费者测量区间 1441.01→248.71 秒，本次观察比 5.79× | 全量基准已验收；hard/skills已绑定4线程评分，生产加速待实测 |
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期72格推理/评分完成，64格主验收；八卡空闲快照已确认；MMLU probe与FEVER供给推进中 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期72格全部主验收；FEVER四规格已实际启动；MMLU探针数值通过，正式TEST接续中 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
 
 近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 
@@ -130,3 +130,20 @@ ARC四格及skills9B已完成独立重建，主复核28812证据指纹一致。A
 | SST5 accuracy／argmax MAE | 18.2%／1.923 | 31.5%／1.074 | 52.3%／0.565 | 53.0%／0.540 |
 
 十二格已独立验收。StrategyQA提供证据后的读数更高，但不是训练收益或配对一致性；closed表现不随规模单调提高。SST5 0.8B的974/1000预测集中于最高等级，前三等级召回零，已完整核查映射和算术，仍属能力负面结果。[完整指标与限制](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-STRATEGYQA-SST5-INCREMENT-2026-11-04.json)。
+
+## Yelp5／HelpSteer helpfulness：固定基座 TEST
+
+每格1000题；本地ordinal口径，非发布者原生端点复现、非训练收益。精确数据见[主仓结果](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-YELP-HELPFULNESS-INCREMENT-2026-11-04.json)。
+
+| 任务／指标 | 0.8B | 2B | 4B | 9B |
+| --- | ---: | ---: | ---: | ---: |
+| Yelp5 accuracy | 25.1% | 52.5% | 62.7% | 60.8% |
+| Yelp5 argmax MAE | 1.658 | 0.594 | 0.410 | 0.438 |
+| Yelp5 expected MAE | 1.251373 | 0.529634 | 0.441932 | 0.514208 |
+| Yelp5 RPS | 0.234082 | 0.085530 | 0.075226 | 0.084412 |
+| Helpfulness accuracy | 38.9% | 38.9% | 37.7% | 37.7% |
+| Helpfulness argmax MAE | 1.064 | 1.074 | 0.940 | 0.956 |
+| Helpfulness expected MAE | 0.969857 | 0.998699 | 0.960818 | 0.922211 |
+| Helpfulness RPS | 0.171084 | 0.175266 | 0.159068 | 0.156607 |
+
+Yelp5的4B优于9B四项读数。Helpfulness四模型accuracy均低于该TEST人口常量最高等级41.8%；0.8B只预测两个最高等级。映射与保存logits算术已独立复核，类别塌缩作为负结果保留，不作checkpoint/prompt因果归因。常量是描述性对照，不是训练所得留出基线。
