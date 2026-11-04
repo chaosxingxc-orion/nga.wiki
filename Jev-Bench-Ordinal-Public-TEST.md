@@ -1,6 +1,6 @@
 # Jev-bench ordinal 公共 TEST：Qwen 固定基座
 
-状态：配置与CPU准备，不代表NPU启动或模型结果。固定Qwen3.5 Base 0.8B/2B/4B/9B，在已镜像Praveenrajus/jev-bench的HelpSteer2 verbosity、STS-B各1000个public TEST上进行直接驱动比较。
+状态更新（2026-11-04 11:36 UTC）：HelpSteer2 verbosity 0.8B／2B已分别于11:32:36、11:32:57在175 chip5／chip1启动，未产生已验收模型结果。其余六包静态准备已完成，资源绑定与独立执行审查继续进行。固定Qwen3.5 Base 0.8B/2B/4B/9B，在已镜像Praveenrajus/jev-bench的HelpSteer2 verbosity、STS-B各1000个public TEST上进行直接驱动比较。
 
 ## 目的、假设与边界
 
@@ -29,7 +29,7 @@ Gold是hard label，无soft target。本地consumer首先用已接受的compact 
 
 | 面板 | 0.8B Base | 2B Base | 4B Base | 9B Base |
 | --- | --- | --- | --- | --- |
-| HelpSteer2 verbosity | 准备中 | 准备中 | 准备中 | 准备中 |
-| STS-B | 准备中 | 准备中 | 准备中 | 准备中 |
+| HelpSteer2 verbosity | chip5运行 | chip1运行 | 静态包完成，待资源绑定／审查 | 静态包完成，待资源绑定／审查 |
+| STS-B | 静态包完成 | 静态包完成，资源绑定中 | 静态包完成 | 静态包完成 |
 
-本页须在NPU启动前发布/固定。独立精确执行审查、原始来源身份和目标175可见性核验通过后，父智能体方可使用已有启动器；资源绑定不是占卡，不是结果接受。
+预注册原版于NPU启动前以Wiki提交d6fdd54发布；本次仅原位更新执行状态，冻结公式和人口不变。独立精确执行审查、原始来源身份和目标175可见性核验通过后，父智能体方可使用已有启动器；资源绑定不是占卡，不是结果接受。

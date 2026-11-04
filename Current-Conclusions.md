@@ -70,6 +70,6 @@
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | Typed自动派发已实际启动0.8B／2B；静态准备已前移；CPU消费异步；完整DAG与足够队列深度仍未闭合 | 需前移静态准备并增加可执行队列深度 |
 
-近期六面板／协议×四规格共24格：14格结果已验收、5格推理完成待验收、4格运行、1格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。下一波现有非BEV HelpSteer2 verbosity和STS-B共8格正在制作执行包，尚无launch-ready；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
+近期六面板／协议×四规格共24格：14格结果已验收、5格推理完成待验收、4格运行、1格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。下一波现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格静态包已完成，其中HelpSteer2 0.8B／2B已在chip5／1实际启动，其余继续绑定资源与执行审查；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
