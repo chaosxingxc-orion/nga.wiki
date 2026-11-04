@@ -1,6 +1,6 @@
 # 当前实验结论
 
-运行状态核验截至：2026-11-04 04:37 UTC；9B 结果验收截至：04:46 UTC。**S1 工程基座锁定｜正式 DEV 资格 7/9｜同 TEST 训练收益尚未验证。**
+既有结果核验截至：2026-11-04 04:46 UTC；QO 结果、PT2 训练终态及 2B CPU 状态更新：2026-11-04 06:30 UTC。**S1 工程基座锁定｜正式 DEV 资格 7/9｜同 TEST 训练收益尚未验证。**
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -32,8 +32,8 @@
 | **正式 DEV** | [0.8B samechip s2](Formal-Samechip-S2-DEV) | decision 83.148734%；transfer 65.548780% | 已验收、成员已绑定 |
 | **正式 DEV** | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | decision 83.781646%；transfer 64.024390% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B PT s3](PT3-DEV-Qualification) | decision 83.781646%；transfer 65.548780% | 已验收、成员已绑定 |
-| **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | decision 40.110759%；transfer 44.359756%；calibration 41.724739% | 工程结果已独立验收；未采用为成员 |
-| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | 训练尚未完成；DEV 指标待评测 | 排队中（依赖 QO 完成） |
+| **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | drop-input 控制：decision 40.110759%；transfer 44.359756% | 工程结果已独立验收；成员准入待审 |
+| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | 恢复训练已完成；DEV 指标待评测 | 训练终态成功；等待 CPU 后验审查 |
 | [PT3 / R0 对照](PT3-R0-Control) | 0.8B Instruct，PT s3 与重评分 R0 | 20 条 B1 均未通过，10 条 B4 均不准入；仅单种子诊断 | 结果已验收；无训练收益结论 |
 | [K0 身份控制](K0-Current-Identity-Control) | 0.8B Base / Instruct（成对控制） | 10 c32、10 own 通过，10 cross 失败 | 已验收；两个成员已绑定 |
 | **工程 DEV** | 0.8B LoRA，历史 v15 两种子 | decision 平均 +24.9604 pp；transfer +2.5152 pp，90% CI 跨 0 | 已完成；不代表正式 TEST 收益 |
@@ -47,7 +47,7 @@
 | 模型（Qwen3.5 Base） | 原生 DEV72 参考等价 | DEV72 分片 | 长上下文／配置复用 | 同负载性能比较 |
 | --- | --- | --- | --- | --- |
 | 0.8B | [精确一致 · 已验收](Native-DEV72-Equivalence) | [精确一致 · 已验收](Native-DEV72-Shard-Validation) | [配置复用已验收](Native-08B-Configuration-Reuse-DEV) | — |
-| 2B | [精确一致 · 已验收](Native-2B-DEV72-Reference) | [精确一致 · 已验收](Native-2B-DEV72-Shards) | — | [6516 问 · 运行中](Native-2B-Matched-Performance) |
+| 2B | [精确一致 · 已验收](Native-2B-DEV72-Reference) | [精确一致 · 已验收](Native-2B-DEV72-Shards) | — | [6516 问 · CPU 完成、待独立验收](Native-2B-Matched-Performance) |
 | 4B | [精确一致 · 已验收](Native-4B-DEV72-Reference) | — | — | — |
 | 9B | [精确一致 · 已验收](Native-9B-DEV72-Reference) | — | [精确一致 · 已验收](Native-9B-Long-DEV) | — |
 
