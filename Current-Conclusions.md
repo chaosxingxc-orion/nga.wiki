@@ -1,6 +1,6 @@
 # 实验总账
 
-当前状态（2026-11-04）：Ceph已于01:06:59 UTC恢复可读。4B完整TEST的runtime/host/CPU均退出0、释放与原claim匹配，结果已独立重建30552/46320=65.958549%。PT3/R0运行、释放和CPU输出齐全，结果待独立验收。9B、diffchip DEV、PT2训练保留容器均退出1；9B已于01:45:35 UTC经审查恢复host失败终态并真实释放chip0，diffchip与PT2已分别于01:53:33/01:53:38 UTC完成真实释放，host失败终态明确注明重建来源；故障根因未知。01:11只读审计确认free为1/4/5/6/7；这不是瞬时硬件利用率测量。
+当前状态（2026-11-04）：Ceph已于01:06:59 UTC恢复可读。4B完整TEST的runtime/host/CPU均退出0、释放与原claim匹配，结果已独立重建30552/46320=65.958549%。PT3/R0运行、释放、CPU及独立结果验收完成；20条B1均未通过，10条B4均not admissible。9B、diffchip DEV、PT2训练保留容器均退出1；9B已于01:45:35 UTC经审查恢复host失败终态并真实释放chip0，diffchip与PT2已分别于01:53:33/01:53:38 UTC完成真实释放，host失败终态明确注明重建来源；故障根因未知。01:11只读审计确认free为1/4/5/6/7；这不是瞬时硬件利用率测量。
 
 更新时间：2026-11-04；最新接受4B完整TEST结果，历史读数不变。当前状态以本页及各结论页为准，过程记录留在本地与Git历史。
 
@@ -15,7 +15,7 @@
 | 正式 0.8B / 四角色训练 | 4/4 成功退出，训练来源独立核验完成 | primary_s2/s3、samechip_s2、diffchip_s2；尚无正式收益裁决 | 各用单卡；四角色 handoff 已 exit0，三项 DEV 已完成、diffchip_s2容器退出1，不能将训练结束算作评测结束 |
 | 正式四角色 DEV | 3/4已有完成证据，diffchip_s2容器退出1 | primary_s2 独立重建通过：decision 82.911392%、transfer 64.481707%；primary_s3 独立重建通过：decision 81.882911%、transfer 65.853659%；samechip_s2 独立重建及严格成员消费通过：decision 83.148734%、transfer 65.548780%；diffchip_s2在chip2异常退出，待恢复 | chip1：samechip_s2 已释放；chip2：diffchip_s2曾自动接续，现异常退出；[primary_s3](Formal-Primary-S3-DEV)。历史约 5.7 小时/项，diffchip剩余量待恢复读取已提交进度；[详情](Formal-Primary-S2-DEV) |
 | PT seed3 正式控制 | 训练、完整 DEV、CPU 报告完成 | 独立重建通过：decision 83.781646%、transfer 65.548780%；科学接受仍为 false | chip4 已释放；DEV 约 5 小时 40 分钟；[详情](PT3-DEV-Qualification) |
-| PT3 / R0 B-4 对照 | 运行/释放/CPU终态均0，结果待独立验收 | CPU B-4报告已产生、十个source/type行均not admissible，待独立结果验收；原R0基线已重建 | chip4，307962条读出；独立于first-K1 DEV资格；[详情](PT3-R0-Control) |
+| PT3 / R0 B-4 对照 | 运行/释放/CPU与独立结果验收完成 | 独立重建两边614924读出，20条B1均失败、十条B4均not admissible；仅单种子诊断 | chip4，307962条读出；独立于first-K1 DEV资格；[详情](PT3-R0-Control) |
 | QO seed2 / PT seed2 正式控制 | QO训练、独立postrun及CPU binder完成；两项DEV尚未完成 | PT2在chip3于13:39:17退出1，QO DEV未启动；QO受保护DEV包独立79项测试/256项检查通过 | QO包历史12:09 armed，旧guard现已不存在；PT2成功条件尚未满足；如恢复代次变化须重新绑定 |
 | 9B 工程 DEV / seed2、seed3 | 两种子均完成并独立重建 | decision 均 87.420886%；transfer 分别 82.926829% / 81.097561%；描述性均值相对 K0 +8.069620 / +8.079268 pp | 两种子描述性 DEV，非正式 TEST 收益；decision 有 56 题预测不同；[对比与边界](9B-Two-Seed-Engineering-DEV) |
 | 当前 K0 身份控制 | v7 NPU 与 v2 无设备 CPU 恢复均完成；真实结果独立接受 | 640 样本、1280 own/cross 评估及 c32/恢复矩阵；10 c32、10 own 通过，10 cross 失败；两个 K0 完整成员已绑定 v9 | chip0 于 07:15:05 释放；原 CPU 退出 1 保留，恢复不重跑 NPU；[定义与结果](K0-Current-Identity-Control) |
@@ -40,7 +40,7 @@
 
 BEV 四规模使用同一 3329 行/6518 问公共 TEST，保留 24 条重复请求，是一个任务的四个模型面板，与历史 38 单元单列。基座比较、历史 DEV 改善、训练来源核验均不等于正式训练后 TEST 收益。primary_s2 与 PT3 各有 B2 5 fail/1 pass/4 void：这是 selection 诊断，不是自动否决 first-K1 的额外门槛；完整控制与资格裁决仍缺。本轮继承模型独立核验按实际范围计入；模型身份与完整审查覆盖分别记录，不要求另走API。
 
-下一阶段按可执行依赖并行推进：4B DEV72已完成216forward、释放chip5且CPU比较结束，待独立结果验收；9B已完成失败生命周期收口；三项失败生命周期已收口，下一步审查逐item/检查点恢复；独立消费PT3/R0结果；QO后继改为绑定自身成功训练及PT2真实物理释放，新适配器审查后部署。全系统审查并行进行，不阻塞无关已准入实验。正式资格仍为6/9，完整campaign与同TEST训练收益尚未完成。
+下一阶段按可执行依赖并行推进：4B DEV72已完成216forward、释放chip5且CPU比较结束，待独立结果验收；9B已完成失败生命周期收口；三项失败生命周期已收口，下一步审查逐item/检查点恢复；PT3/R0诊断结果已独立接受并发布；QO后继改为绑定自身成功训练及PT2真实物理释放，新适配器审查后部署。全系统审查并行进行，不阻塞无关已准入实验。正式资格仍为6/9，完整campaign与同TEST训练收益尚未完成。
 
 [端到端审查与整改](System-Review) · [详细研究状态、四维结论、决策事项与计划](Research-Status-and-Plan) · [完整参考指标](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [评测效率](Evaluation-Efficiency)
 
