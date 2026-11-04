@@ -1,17 +1,17 @@
 # PT seed2 训练恢复
 
-当前状态（2026-11-04 06:30 UTC 核验）：恢复训练已完成，真实 TRAIN_EXIT、attempt EXIT、RELEASE 与 SUPERVISOR_DONE 均为 exit 0。新增 716 步，最终 step3116；训练墙钟 2166.29 秒（约 36.1 分钟），1 卡，峰值 reserved 6.69140625 GiB。CPU 接续服务已部署，独立后验审查、DEV 与成员准入尚未完成。
+当前状态（2026-11-04 07:10 UTC 核验）：恢复训练已完成，真实 TRAIN_EXIT、attempt EXIT、RELEASE 与 SUPERVISOR_DONE 均为 exit 0。新增 716 步，最终 step3116；训练墙钟 2166.29 秒（约 36.1 分钟），1 卡，峰值 reserved 6.69140625 GiB。独立后验审查已通过，DEV 方案已生成；DEV 执行和成员准入尚未完成。
 
 目的与假设：补齐已登记 PT seed2 控制，在不改变训练方法的前提下延续中断训练，随后按原 DEV/calibration 口径评测。恢复成功不代表训练收益；训练候选 TEST 仍按原资格条件控制。
 
 | 实验 | 模型／变体 | 设置 | 状态 |
 | --- | --- | --- | --- |
-| PT seed2 断点续训 | Qwen3.5-0.8B Instruct + LoRA | r16、alpha32、dropout0.05；bf16基座/FP32 LoRA；AdamW/OneCycleLR，原两轮数据与增强 | 训练已完成；后验审查待完成 |
+| PT seed2 断点续训 | Qwen3.5-0.8B Instruct + LoRA | r16、alpha32、dropout0.05；bf16基座/FP32 LoRA；AdamW/OneCycleLR，原两轮数据与增强 | 训练与后验审查完成；DEV 尚未启动 |
 
 方法保持原训练源码和配方，仅新建输出目录，导入step2400检查点及对应前2400条loss。CPU重建核对372个训练参数的名称、顺序、形状，以及优化器和调度器状态；按原逐步种子和数据游标恢复。继承原有有界重启数值验证，不宣称已测得step2400起长程逐位等价。
 
 资源计划保持原chip3身份，在精确QO DEV容器实际释放后接续。QO科学结果不是PT训练的数据依赖；原失败、原检查点及冻结包保持不变。训练结束后的完整DEV、独立结果验收和成员接入均仍需完成。
 
-事前登记：2026-11-04。实际执行包 `formal_pt2_training_resume_20261104_v2`，计划身份 `e92020f83cb93177a15bc493626798b1db36713d49213654da0bc28dd8d41c96`。v2 已通过独立执行审查；QO 释放后于 05:49 UTC 自动开始，06:25 UTC 训练成功退出。CPU 服务按 600 秒周期采集终态、参数及资源证据，须在独立后验审查后准备 DEV。当前不能据训练成功宣称 DEV 通过或训练收益。
+事前登记：2026-11-04。实际执行包 `formal_pt2_training_resume_20261104_v2`，计划身份 `e92020f83cb93177a15bc493626798b1db36713d49213654da0bc28dd8d41c96`。v2 已通过独立执行审查；QO 释放后于 05:49 UTC 自动开始，06:25 UTC 训练成功退出。实际训练终态、参数及资源证据已完成独立后验审查；准备脚本临时语义替换的恢复问题已修复，真实 DEV 方案已生成，方案 SHA256 为 `681650b16837b07eee63c2d34c57e6de1d036f75333f44b607d4f6d74fdfe253`。后续仍需完成精确执行配置并启动。当前不能据训练成功宣称 DEV 通过或训练收益。
 
 [当前结论](Current-Conclusions) · [QO DEV](QO-Seed2-Release-Only-DEV)

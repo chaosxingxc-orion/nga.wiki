@@ -1,6 +1,6 @@
 # 当前实验结论
 
-既有结果核验截至：2026-11-04 04:46 UTC；QO 结果、PT2 训练终态及 2B 同负载结果更新：2026-11-04 06:40 UTC。**S1 工程基座锁定｜正式 DEV 资格 7/9｜同 TEST 训练收益尚未验证。**
+当前资格与准备状态核验：2026-11-04 07:10 UTC。**S1 工程基座锁定｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -32,15 +32,15 @@
 | **正式 DEV** | [0.8B samechip s2](Formal-Samechip-S2-DEV) | decision 83.148734%；transfer 65.548780% | 已验收、成员已绑定 |
 | **正式 DEV** | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | decision 83.781646%；transfer 64.024390% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B PT s3](PT3-DEV-Qualification) | decision 83.781646%；transfer 65.548780% | 已验收、成员已绑定 |
-| **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | drop-input 控制：decision 40.110759%；transfer 44.359756% | 工程结果已独立验收；成员准入待审 |
-| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | 恢复训练已完成；DEV 指标待评测 | 训练终态成功；等待 CPU 后验审查 |
+| **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | drop-input 控制：decision 40.110759%；transfer 44.359756% | 已独立验收、成员已绑定 |
+| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | 恢复训练已完成；DEV 指标待评测 | 后验审查通过、DEV 方案已生成；尚未启动 |
 | [PT3 / R0 对照](PT3-R0-Control) | 0.8B Instruct，PT s3 与重评分 R0 | 20 条 B1 均未通过，10 条 B4 均不准入；仅单种子诊断 | 结果已验收；无训练收益结论 |
 | [K0 身份控制](K0-Current-Identity-Control) | 0.8B Base / Instruct（成对控制） | 10 c32、10 own 通过，10 cross 失败 | 已验收；两个成员已绑定 |
 | **工程 DEV** | 0.8B LoRA，历史 v15 两种子 | decision 平均 +24.9604 pp；transfer +2.5152 pp，90% CI 跨 0 | 已完成；不代表正式 TEST 收益 |
 | **工程 DEV** | [9B LoRA，seed2](9B-Two-Seed-Engineering-DEV) | decision 87.420886%；transfer 82.926829% | 已验收；描述性 DEV |
 | **工程 DEV** | 9B LoRA，seed3 | decision 87.420886%；transfer 81.097561% | 已验收；描述性 DEV |
 
-正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s3、K0 Base/Instruct，共 **7/9**；QO s2、PT s2、完整 campaign 裁决和最终候选 TEST 尚缺。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
+正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s3、QO s2、K0 Base/Instruct，共 **8/9**；PT s2、完整 campaign 裁决和最终候选 TEST 尚缺。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
 
 ## 工程验证与效率
 
@@ -51,7 +51,7 @@
 | 4B | [精确一致 · 已验收](Native-4B-DEV72-Reference) | — | — | — |
 | 9B | [精确一致 · 已验收](Native-9B-DEV72-Reference) | — | [精确一致 · 已验收](Native-9B-Long-DEV) | — |
 
-参考等价每模型 216 次新 forward；分片每模型 72 次新计算，仅验证单卡数值等价。长上下文三长度×三路径的结论仅适用于 0.8B 和 9B 链接，9B 覆盖 8192 长度。2B 同负载计时尚未验收；以上均不构成跨卡加速或训练收益；“—”表示本页暂无结论。
+参考等价每模型 216 次新 forward；分片每模型 72 次新计算，仅验证单卡数值等价。长上下文三长度×三路径的结论仅适用于 0.8B 和 9B 链接，9B 覆盖 8192 长度。2B 同负载数值等价与描述性计时已验收，但两组计算时间比方向不一致，不能认定稳定生产提速；以上均不构成跨卡加速或训练收益；“—”表示本页暂无结论。
 
 | 能力／测量 | 当前结论 | 状态 |
 | --- | --- | --- |
