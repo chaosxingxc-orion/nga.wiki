@@ -51,6 +51,7 @@
 | 长上下文与配置复用 | [0.8B](Native-08B-Configuration-Reuse-DEV) / [9B](Native-9B-Long-DEV) | 三长度×三路径验证完成；配置复用路径有真实数值证据 | 已验收；不等于全基座迁移完成 |
 | [评测 profiling](DEV-Evaluation-Profile) | 1024 问、单卡 | 5.133668 问/秒/卡（1 卡，reserved 7.810547 GiB）；同步 trace 解析有显著额外开销 | 已测量；开销比不作提速比 |
 | [异步解析与具名 forward](DEV-Named-Forward-Profile) | CPU/NPU 分离 | 已验证释放后 CPU 消费与逐 forward 归属 | 已验收；端到端提速仍待同负载实测 |
+| [原生同负载性能比较](Native-2B-Matched-Performance) | 2B Base，reference / adapter | 真实6516问输入与执行包已准备；尚无计时结果 | 独立审查中 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针 | 编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [失败恢复](Runtime-Recovery) | 9B / diffchip / PT2 | 三项失败均已真实释放，失败来源保留；9B、diffchip 已续跑 | PT2 恢复待完成；故障根因未证实 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | 配置化调度、CPU 异步消费 | 已有真实接续；完整 DAG 自动派发仍未部署 | 需增加可执行队列深度 |
