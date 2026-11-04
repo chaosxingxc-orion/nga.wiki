@@ -40,7 +40,7 @@
 
 BEV 四规模使用同一 3329 行/6518 问公共 TEST，保留 24 条重复请求，是一个任务的四个模型面板，与历史 38 单元单列。基座比较、历史 DEV 改善、训练来源核验均不等于正式训练后 TEST 收益。primary_s2 与 PT3 各有 B2 5 fail/1 pass/4 void：这是 selection 诊断，不是自动否决 first-K1 的额外门槛；完整控制与资格裁决仍缺。本轮继承模型独立核验按实际范围计入；模型身份与完整审查覆盖分别记录，不要求另走API。
 
-下一阶段按可执行依赖并行推进：chip5的4B DEV72已于01:31:51 UTC实际启动，后续CPU独立消费；9B已完成失败生命周期收口；精确核验diffchip/PT2代次，通过既有资源接口补齐真实失败生命周期，再审查逐item/检查点恢复；独立消费PT3/R0结果；PT2成功后按新代次重新绑定QO后继。全系统审查并行进行，不阻塞无关已准入实验。正式资格仍为6/9，完整campaign与同TEST训练收益尚未完成。
+下一阶段按可执行依赖并行推进：chip5的4B DEV72已于01:31:51 UTC实际启动，后续CPU独立消费；9B已完成失败生命周期收口；精确核验diffchip/PT2代次，通过既有资源接口补齐真实失败生命周期，再审查逐item/检查点恢复；独立消费PT3/R0结果；QO后继改为绑定自身成功训练及PT2真实物理释放，新适配器审查后部署。全系统审查并行进行，不阻塞无关已准入实验。正式资格仍为6/9，完整campaign与同TEST训练收益尚未完成。
 
 [端到端审查与整改](System-Review) · [详细研究状态、四维结论、决策事项与计划](Research-Status-and-Plan) · [完整参考指标](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [评测效率](Evaluation-Efficiency)
 
