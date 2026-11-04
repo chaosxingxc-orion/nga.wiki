@@ -36,6 +36,6 @@ Scorer SHA256 `6854ef67b8cff64ebc71e5b47d0f44e78f92124fc0d62f539095cab5625844f8`
 
 完整代码与输入验收不授予NPU启动资格。后继依据真实执行终态、物理退出及锁内资源领取启动；推理释放后CPU评分异步。固定基座公共TEST不等待PT2训练候选。结果需保存读数全量重建与独立核验后更新本表。
 
-预注册已于推理前保存在本地 Wiki 工作副本；远程发布目前受GitHub SSH认证失败阻断，不能描述为远程已发布。
+预注册已于推理前提交并推送至远程 Wiki（bbfdfa6）；尚无模型推理结果。
 
 [当前结论](Current-Conclusions) · [队列与依赖](Experiment-Queue-and-Dependencies) · [参考指标](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md)
