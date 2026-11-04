@@ -9,7 +9,9 @@ lookup.
 
 - Organize results by experiment/dataset and evaluation protocol; put model and variant in
   separate columns. Expand models as rows within that group instead of embedding model names
-  into unrelated experiment headings.
+  into unrelated experiment headings. Independently reportable models each get their own row,
+  including engineering validation; keep genuinely paired comparisons together without
+  attributing their joint metric to either model individually.
 - Keep only current conclusions, metrics, limitations that affect interpretation, and current
   status. Link to a focused conclusion page for settings and evidence.
 - Update each existing experiment × protocol × model/variant row in place. Add a row only for
