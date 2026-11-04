@@ -115,7 +115,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [大候选协议探针](Large-Candidate-Protocol-DEV) | 四模型短204次、长36次forward均完成，独立完整词表重建精确一致 | 探针不是TEST成绩；正式结果另列 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期107格主验收；本批20格全部启动、18格NPU及CPU终态成功、15格主验收；2格CPU复算通过，待完整验收 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期108格主验收；本批20格全部完成并独立复算、16格主验收；监控v3已部署 | 60阶段done、0running；下一批ready供给尚缺，不声称持续满载 |
 
 近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills每模型1280条软标签题的概率质量已完成独立CPU复算，按choice/Noul/score列为事后描述性补充，不新增推理格。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续具名实质审查和冻结候选同TEST收益评价。
 
