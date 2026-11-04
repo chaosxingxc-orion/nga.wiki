@@ -2,7 +2,7 @@
 
 当前状态更新：2026-11-04。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 整体资格通过；first-K1已选择，最终TEST未执行｜同 TEST 训练收益尚未验证。**
 
-近期Qwen四规格×19面板共76格已完成推理、评分和主验收；该集合及历史36/38均不代表完整NxM。FEVER四规格已完成独立验收（52.8%/85.9%/93.2%/94.5%）；MMLU四规格于15:25 UTC在175卡0–3启动，现四份runtime EXIT0，结果尚未验收。软标签12份配置及18,396条映射检查完成，组件已独立审核；ChaosNLI卡4–7、CivilComments卡0–3八个正式容器已启动，MeasuringHateSpeech四项后继接入中。九成员完整DEV资格ELIGIBLE/EXIT0，17项检查通过；七成员campaign实际组装、first-K1选择已完成，最终桥接与同TEST训练收益待完成。
+近期Qwen四规格×20面板共80格已完成推理、评分和主验收；该集合及历史36/38均不代表完整NxM。FEVER四规格已完成独立验收（52.8%/85.9%/93.2%/94.5%）；MMLU四规格已全量独立复算并主验收（37.4%/52.7%/70.7%/74.9%），重复A/D样本按冻结gold计错。软标签12份配置及18,396条映射检查完成，组件已独立审核；ChaosNLI卡4–7、CivilComments卡0–3八个正式容器已启动，MeasuringHateSpeech四项后继接入中。九成员完整DEV资格ELIGIBLE/EXIT0，17项检查通过；七成员campaign实际组装、first-K1选择已完成，最终桥接完整重放已EXIT0，175最终计划材料化及执行审查中；同TEST训练收益待完成。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -96,7 +96,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [CPU 数值评分并行](CPU-Parallel-Numeric-Scoring) | 46320 条读数结果精确一致；消费者测量区间 1441.01→248.71 秒，本次观察比 5.79× | 全量基准已验收；hard/skills已绑定4线程评分，生产加速待实测 |
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期76格主验收；MMLU四格runtime EXIT0待结果验收；软标签八容器实际启动，另四项接续中 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期80格主验收（含MMLU四格）；软标签八容器实际启动，另四项接续中 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
 
 近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续最终桥接和冻结候选同TEST收益评价。
 
@@ -161,3 +161,16 @@ FEVER evidence四规格完整独立复算通过，均1000/1000有效；本地gol
 0.8B有970/1000个support预测，refute召回仅28/498；映射及保存logits已核验，保留为能力负结果。常量support为50.2%描述性对照。源发布TEST与其train/validation无精确重叠，但原始上游split与预训练不重叠尚未证实。NEI未覆盖。
 
 [协议与完整结论](Jev-Bench-FEVER-Public-TEST)。
+
+## MMLU positioned released TEST
+
+MMLU四规格共4000条完整独立复算通过，均1000/1000有效；本地positioned-candidate released TEST，不等于上游完整MMLU或发布者原生端点。待主验收后发布。
+
+| 指标 | 0.8B | 2B | 4B | 9B |
+| --- | ---: | ---: | ---: | ---: |
+| Accuracy | 37.4% | 52.7% | 70.7% | 74.9% |
+| A位置预测数/1000 | 682 | 512 | 224 | 190 |
+
+重复描述A/D题保留，gold D，四模型都选A，按冻结指标计错。57个学科中52个n<30，全部极端0/1分组也属小样本，不作泛化结论。没有精确release train/validation请求重叠，但有1条validation同state异问题。无训练收益声明。
+
+[完整协议与结果](Jev-Bench-MMLU-Public-TEST)。

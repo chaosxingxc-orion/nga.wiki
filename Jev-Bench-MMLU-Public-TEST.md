@@ -19,3 +19,16 @@ The separate synthetic numerical experiment has now actually completed72forwards
 The earlier draft's sentence that controls “must distinguish positions” cannot be presented as a model-quality pass. Functional preservation of distinct candidate probabilities and labels is supported by source review and injected-vector discrimination, and real-model instruction accuracy is a separate adverse diagnostic. This clarification does not change any TEST label, denominator, score formula or frozen synthetic tolerance. Parent disposition dated 2026-11-04: retain the failed behavioral hypothesis and unchanged numerical tolerances; authorize evaluation of the fixed models under the stated TEST protocol after actual independent numerical and exact execution checks. The frozen DEV plan explicitly states that failure does not silently alter the TEST protocol. No all-controls-correct quality criterion is claimed to have passed.
 
 The new runtime also undergoes actual4097/5296/8192 long-context numerical validation for each model through the existing admission interface. Only genuine completed9forward/model evidence can back that compatibility receipt; the72short forwards cannot be relabeled.
+
+## Accepted results, 2026-11-04
+
+MMLU四规格共4000条完整独立复算通过，均1000/1000有效；本地positioned-candidate released TEST，不等于上游完整MMLU或发布者原生端点。待主验收后发布。
+
+| 指标 | 0.8B | 2B | 4B | 9B |
+| --- | ---: | ---: | ---: | ---: |
+| Accuracy | 37.4% | 52.7% | 70.7% | 74.9% |
+| A位置预测数/1000 | 682 | 512 | 224 | 190 |
+
+重复描述A/D题保留，gold D，四模型都选A，按冻结指标计错。57个学科中52个n<30，全部极端0/1分组也属小样本，不作泛化结论。没有精确release train/validation请求重叠，但有1条validation同state异问题。无训练收益声明。
+
+[Exact results and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-MMLU-INCREMENT-2026-11-04.json).
