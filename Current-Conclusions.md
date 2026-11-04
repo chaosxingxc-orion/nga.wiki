@@ -1,6 +1,6 @@
 # 当前实验结论
 
-更新：2026-11-04 02:15 UTC。当前处于 **S1 工程基座锁定**：参考基线持续补齐，正式 DEV 资格为 **6/9**；训练候选在相同 TEST 上的收益尚未完成验证。9B 原生 TEST 续跑和 QO 正式 DEV 已分别在 chip0、chip3 启动。
+更新：2026-11-04 02:37 UTC。当前处于 **S1 工程基座锁定**：参考基线持续补齐，正式 DEV 资格为 **6/9**；训练候选在相同 TEST 上的收益尚未完成验证。9B 原生 TEST、diffchip 正式 DEV 恢复、QO 正式 DEV 已分别在 chip0、chip2、chip3 启动。
 
 本页只维护最新结论与状态，后续更新原位替换。实验设置、证据和异常分析见详情链接，历史版本由 Git 保留。“已验收”指该行结果已独立复核，不代表整场科学验收。
 
@@ -30,7 +30,7 @@
 | **正式 DEV** | [0.8B primary s2](Formal-Primary-S2-DEV) | decision 82.911392%；transfer 64.481707% | 已验收、成员已绑定 |
 | 同上 | [0.8B primary s3](Formal-Primary-S3-DEV) | decision 81.882911%；transfer 65.853659% | 已验收、成员已绑定 |
 | 同上 | [0.8B samechip s2](Formal-Samechip-S2-DEV) | decision 83.148734%；transfer 65.548780% | 已验收、成员已绑定 |
-| 同上 | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | 完整指标待恢复评测后验收 | 续跑包已准备，待独立审查 |
+| 同上 | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | 完整指标待恢复评测后验收 | **恢复评测中 · chip2** |
 | **正式控制 DEV** | [0.8B PT s3](PT3-DEV-Qualification) | decision 83.781646%；transfer 65.548780% | 已验收、成员已绑定 |
 | 同上 | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | 训练已完成；DEV 指标待汇总 | **评测中 · chip3** |
 | 同上 | 0.8B PT s2 | 训练尚未完成；DEV 指标待评测 | 续训待准入；DEV 未完成 |
@@ -52,12 +52,12 @@
 | [评测 profiling](DEV-Evaluation-Profile) | 1024 问、单卡 | 5.133668 问/秒/卡（1 卡，reserved 7.810547 GiB）；同步 trace 解析有显著额外开销 | 已测量；开销比不作提速比 |
 | [异步解析与具名 forward](DEV-Named-Forward-Profile) | CPU/NPU 分离 | 已验证释放后 CPU 消费与逐 forward 归属 | 已验收；端到端提速仍待同负载实测 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针 | 编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
-| [失败恢复](Runtime-Recovery) | 9B / diffchip / PT2 | 三项失败均已真实释放，失败来源保留；9B 已续跑 | diffchip/PT2 恢复待完成；故障根因未证实 |
+| [失败恢复](Runtime-Recovery) | 9B / diffchip / PT2 | 三项失败均已真实释放，失败来源保留；9B、diffchip 已续跑 | PT2 恢复待完成；故障根因未证实 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | 配置化调度、CPU 异步消费 | 已有真实接续；完整 DAG 自动派发仍未部署 | 需增加可执行队列深度 |
 
 ## 下一步与决策
 
-优先完成正在运行的 9B 完整 TEST 和 QO DEV，推进 diffchip 续跑与 PT2 续训；CPU 同步消费结果、补齐正式成员，随后完成 campaign 和同 TEST 训练收益验证。监控由脚本按事件／600 秒执行。
+优先完成正在运行的 9B 完整 TEST、QO 和 diffchip DEV，推进 PT2 续训；CPU 同步消费结果、补齐正式成员，随后完成 campaign 和同 TEST 训练收益验证。监控由脚本按事件／600 秒执行。
 
 当前无需新增业务决策。LoRA 保持单卡；新增多卡推理遵循已确认的空闲资源与队列条件。
 
