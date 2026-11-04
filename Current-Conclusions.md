@@ -49,7 +49,7 @@
 | **原生 DEV72 参考等价** | [0.8B](Native-DEV72-Equivalence) | 216 次新 forward；reference/repeat/adapter 完整操作数精确一致 | 已验收 |
 | 同上 | [2B](Native-2B-DEV72-Reference) | 216 次新 forward；reference/repeat/adapter 完整操作数精确一致 | 已验收 |
 | 同上 | [4B](Native-4B-DEV72-Reference) | 216 次新 forward；reference/repeat/adapter 完整操作数精确一致 | 已验收 |
-| 同上 | 9B | 尚无结果；CPU 配置接续服务已启动 | 执行配置已绑定；NPU 尚未启动 |
+| 同上 | [9B](Native-9B-DEV72-Reference) | 尚无结果 | 执行包已审；NPU 尚未启动 |
 | **DEV72 分片验证** | [0.8B](Native-DEV72-Shard-Validation) | 72 次新计算；单卡分片与参考精确一致 | 已验收；无跨卡或加速结论 |
 | 同上 | [2B](Native-2B-DEV72-Shards) | 72 次新计算；单卡分片与参考精确一致 | 已验收；无跨卡或加速结论 |
 | **长上下文与配置复用** | [0.8B](Native-08B-Configuration-Reuse-DEV) | 三长度×三路径验证完成；配置复用有数值证据 | 已验收；不等于全基座迁移完成 |
