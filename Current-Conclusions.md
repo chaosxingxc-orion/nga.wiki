@@ -62,6 +62,6 @@
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | 配置化调度、CPU 异步消费；已有真实接续；完整 DAG 自动派发仍未部署 | 需增加可执行队列深度 |
 
-当前无需新增业务决策。下一验收目标：补齐正式 DEV 资格，再在同一锁定 TEST 上验证训练收益。
+当前无需新增业务决策。下一验收目标：补齐 PT2 的正式 DEV 结果与成员资格，再在同一锁定 TEST 上验证训练收益。已定位并正在修复两项衔接缺口：真实训练恢复证据的成员接口，以及完整 DEV 裁决到最终资格／选择证据的转换；8/9 绑定不等于完整 campaign 已通过。最终异步源码与 CPU 运行环境已在 175 验证可见，尚未部署最终 TEST 计划。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
