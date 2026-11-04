@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前状态更新：2026-11-04。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+当前状态更新：2026-11-04。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 成员证据 9/9；整体资格待裁决｜同 TEST 训练收益尚未验证。**
 
 近期四规模×13面板共52格，现已全部验收，包含新增ARC四格与skills9B。该集合不是完整跨来源NxM，历史36/38也不是笛卡尔积。StrategyQA八格及ordinal十二格独立推进，不能把准备或启动计作结果。PT2 DEV与异常指标审查已完成，真实完整成员消费者通过；九成员整体资格与最终同TEST训练收益尚未完成。
 
@@ -69,14 +69,14 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | **正式 DEV** | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | decision 83.781646%；transfer 64.024390% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B PT s3](PT3-DEV-Qualification) | decision 83.781646%；transfer 65.548780% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | drop-input 控制：decision 40.110759%；transfer 44.359756% | 已独立验收、成员已绑定 |
-| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | decision 83.860759%；transfer 65.701220%；ordinal控制存在近全拒答 | DEV结果独立审查通过，成员消费者待完成 |
+| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | decision 83.860759%；transfer 65.701220%；ordinal控制存在近全拒答 | DEV结果审查及完整成员消费者通过；整体资格待裁决 |
 | [PT3 / R0 对照](PT3-R0-Control) | 0.8B Instruct，PT s3 与重评分 R0 | 20 条 B1 均未通过，10 条 B4 均不准入；仅单种子诊断 | 结果已验收；无训练收益结论 |
 | [K0 身份控制](K0-Current-Identity-Control) | 0.8B Base / Instruct（成对控制） | 10 c32、10 own 通过，10 cross 失败 | 已验收；两个成员已绑定 |
 | **工程 DEV** | 0.8B LoRA，历史 v15 两种子 | decision 平均 +24.9604 pp；transfer +2.5152 pp，90% CI 跨 0 | 已完成；不代表正式 TEST 收益 |
 | **工程 DEV** | [9B LoRA，seed2](9B-Two-Seed-Engineering-DEV) | decision 87.420886%；transfer 82.926829% | 已验收；描述性 DEV |
 | **工程 DEV** | 9B LoRA，seed3 | decision 87.420886%；transfer 81.097561% | 已验收；描述性 DEV |
 
-正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s3、QO s2、K0 Base/Instruct，共 **8/9**；PT s2、完整 campaign 裁决和最终候选 TEST 尚缺。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
+正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整 campaign 资格裁决和最终候选 TEST 尚缺。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
 
 ## 工程验证与效率
 
@@ -96,7 +96,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [CPU 数值评分并行](CPU-Parallel-Numeric-Scoring) | 46320 条读数结果精确一致；消费者测量区间 1441.01→248.71 秒，本次观察比 5.79× | 全量基准已验收；hard/skills已绑定4线程评分，生产加速待实测 |
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | SMS／MNLI已完成；ARC四项完成；StrategyQA八项均已启动；SST5四规格及Yelp5 0.8B于13:48 UTC实际启动，后继准备／审查异步 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | SMS／MNLI已完成；ARC四项完成；StrategyQA八项、SST5／Yelp5／Helpfulness共十二项全部真实启动；结果复核异步 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
 
 近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 
