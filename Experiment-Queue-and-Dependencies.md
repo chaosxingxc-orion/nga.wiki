@@ -1,6 +1,6 @@
 # 实验队列与依赖
 
-当前结论（2026-11-04 12:34 UTC）：近期32格已验收31格、skills9B仍运行。新增PAWS四规格及BoolQ0.8B／2B六项已通过独立执行审查并真实启动；加上PT2 DEV和skills9B，八卡均已分配运行任务，不等于持续满载证明。BoolQ4B／9B准备脚本等待对应PAWS真实释放；后继仍需自己的具体执行审查。CPU分析和准备并行，监控保持脚本600秒。
+当前结论（2026-11-04 12:50 UTC）：近期原32格已验收31格，另PAWS四规格与BoolQ0.8B／2B已接受。SMS四规格及BoolQ4B／9B已通过具体审查并真实启动；PT2 DEV和skills9B继续各自流程。MNLI／ARC八项后继的准备队列、独立审查等待器及可信审查派发器均已部署，但不是八项已获启动批准。CPU分析/准备异步，监控脚本600秒；事件自动转发尚待完成。
 
 | 工作 | 当前状态 | 依赖／下一步 |
 | --- | --- | --- |
@@ -11,7 +11,8 @@
 | [BEV hard／skills](BEV-Hard-Skills-Public-TEST) × 四规模 | hard四规格、skills0.8B／2B／4B已验收；skills9B在chip4运行 | 完成剩余skills9B后独立复算；软标签概率评价仍缺 |
 | [Typed Decisions](Typed-Decisions-Qwen-Public-TEST) × 四规模固定基座 | 四规格均已全量独立验收 | 保留accuracy／KL／Brier／ECE10，单问推理不同于发布者五问端点 |
 | [HelpSteer2 verbosity／STS-B](Jev-Bench-Ordinal-Public-TEST) × 四规模 | 八格均已独立验收 | 本地ordinal口径；低分诊断的后续优化仅在DEV进行 |
-| [PAWS／BoolQ](Jev-Bench-PAWS-BoolQ-Public-TEST) × 四规格 | PAWS四格与BoolQ两格已实际启动；另外两格后继准备队列已部署 | 完成真实资源绑定及独立审查后接续；结果需含分类别和常数诊断 |
+| [PAWS／BoolQ](Jev-Bench-PAWS-BoolQ-Public-TEST) × 四规格 | 八格均已实际启动；PAWS四规格与BoolQ0.8B／2B结果已接受，BoolQ4B／9B当前运行 | 完成真实资源绑定及独立审查后接续；结果需含分类别和常数诊断 |
+| [SMS／MNLI／ARC](Jev-Bench-SMS-MNLI-ARC-Public-TEST) × 四规格 | SMS四格实际运行；MNLI／ARC八格后继准备及审查服务已部署 | 等真实释放/绑定和独立PASS后可信派发；不等待无关CPU结果验收 |
 | 最终训练候选同 TEST 评测 | 尚未启动 | 九成员裁决、真实最终选择、资格证据转换、精确计划及具名 Astra 审查 |
 
 近期六面板／协议×四规格共24格：23格结果已验收、1格推理运行；非BEV八格均验收，合计31/32。此为近期子矩阵，不是全局跨来源NxM分母，历史参考36/38亦不能替代。详见[数据覆盖](Dataset-Coverage)。
@@ -32,6 +33,6 @@
 
 实际改进：Typed静态输入与模型校验已前移，0.8B和2B通过已审查计划自动派发器真实启动。2B首次派发因审查引用本机文件在175不可见而拒绝；补齐两份逐字节只读证据并在175核验全部99项依赖后，于11:07:33启动。此故障说明审查接受须包含目标服务器可见性。
 
-剩余瓶颈：释放后精确执行审查仍需人工衔接；原六张空卡已补上PAWS/BoolQ首发实验，但更深的ready后继仍不足。下一批SMS spam／MNLI／ARC Challenge静态包已委派准备，尚未接受或启动；planned／prepared不计入可消费深度。短任务完成后不能只靠补一个任务维持满载。CPU评分和结果接受不阻塞无关NPU后继。
+剩余瓶颈：释放后精确执行审查仍需人工衔接；原六张空卡已补上PAWS/BoolQ首发实验，但更深的ready后继仍不足。SMS四规格已启动，MNLI／ARC静态包已审但后继具体执行审批仍待真实资源绑定；planned／prepared不计入可消费深度。短任务完成后不能只靠补一个任务维持满载。CPU评分和结果接受不阻塞无关NPU后继。
 
 [当前结论](Current-Conclusions) · [CPU 数值评分](CPU-Parallel-Numeric-Scoring) · [工程约束](https://github.com/chaosxingxc-orion/nga/blob/main/tools/EXPERIMENT-ENGINEERING.md)

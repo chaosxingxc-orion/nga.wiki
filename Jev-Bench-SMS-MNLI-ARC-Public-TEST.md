@@ -1,6 +1,6 @@
 # Jev-bench SMS Spam, MNLI and ARC Challenge fixed-base released TEST
 
-Status: prospective preregistration, published before inference; independent source/protocol/execution review remains pending. No NPU launch is authorized by this document.
+Status: prospective protocol published in20bb25a before inference. Static source review passed for12cells; exact execution review passed for SMS four sizes, all verified running on175 at12:50 UTC on2026-11-04. MNLI/ARC remain future successors requiring exact review. Results are pending.
 
 Purpose: extend Qwen3.5 Base 0.8B/2B/4B/9B common-model coverage using existing mirrored tasks and the unchanged full-label runtime. Report SMS spam (800 rows), MNLI (1,000 rows) and ARC Challenge (1,000 rows) separately. These are the `Praveenrajus/jev-bench` released TEST subsets, not automatically original upstream TEST or leaderboard populations. Original upstream split lineage is not independently reconstructed. No few-shot or task-specific training is added. No PT2 DEV qualification dependency applies to these fixed-base tasks.
 
@@ -17,3 +17,11 @@ Frozen population overlaps: SMS retains13 excess duplicate requests,79 TEST requ
 Source manifest declarations: SMS `ucirvine/sms_spam`, plain_text, license unknown/public per release; MNLI `nyu-mll/glue`, mnli, research-use declaration; ARC `allenai/ai2_arc`, ARC-Challenge, CC-BY-SA-4.0. These are dataset release declarations, not a separate legal audit. The input source manifest and file bytes are authoritative for this reproduction scope.
 
 Acceptance: independently verify all2,800 original records and11,200 mapped model records, ordered definitions/labels, no gold in model requests, complete populations and no truncation; check model-specific numerical/runtime admission; bind real free resource generations and lock-protected claims; use retained detached containers, durable Ceph logs/heartbeat/terminal/relaunch and item-resumable receipts. Publish results only after full saved-result reconstruction and per-class/constant diagnostics. Existing TEST readings are unchanged. This is direct-drive coverage, not a training gain or candidate final TEST selection.
+
+| Released TEST | Qwen0.8B Base | Qwen2B Base | Qwen4B Base | Qwen9B Base |
+| --- | --- | --- | --- | --- |
+| SMS Spam | Running, chip5 | Running, chip1 | Running, chip6 | Running, chip7 |
+| MNLI | Prepared; follows SMS | Prepared; follows SMS | Prepared; follows SMS | Prepared; follows SMS |
+| ARC Challenge | Prepared; follows MNLI | Prepared; follows MNLI | Prepared; follows MNLI | Prepared; follows MNLI |
+
+The eight successor preparation nodes, independent CPU review waiters and trusted-review dispatcher are deployed separately. Preparation and review do not themselves claim a chip or establish a result. Automatic event relaying across these components remains under development;600-second script checks remain the fallback.

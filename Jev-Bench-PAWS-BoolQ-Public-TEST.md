@@ -1,6 +1,6 @@
 # Jev-bench PAWS and BoolQ fixed-base public TEST
 
-Status: preregistered before inference in Wiki commit 38e125b. Independent source review and exact execution review passed for the first six cells; their retained containers were verified running on server175 on 2026-11-04 at 12:34 UTC. Results are pending. BoolQ4B/9B remain future successors requiring their own exact execution reviews.
+Status: preregistered before inference in Wiki commit 38e125b. Independent source review and exact execution review passed for the first six cells; their retained containers were verified running on server175 on 2026-11-04 at 12:34 UTC. Results are pending. BoolQ4B/9B subsequently passed their own exact resource-bound reviews and were verified running at12:50 UTC; all eight cells have now actually launched.
 
 Purpose: extend the existing Qwen3.5 Base 0.8B/2B/4B/9B common-model matrix to semantic discrimination and evidence-grounded binary questions. These are the released `Praveenrajus/jev-bench` TEST panels, 1,000 questions per source per model. TEST names refer to this derived release; original upstream split provenance has not been independently verified. In particular, this does not claim evaluation on the original BoolQ hidden TEST. They are not the full original PAWS/BoolQ populations, and the Jevify inference endpoint is not reproduced.
 
@@ -20,9 +20,11 @@ Acceptance: exact source mapping of all 2,000 rows, no exclusion or truncation; 
 
 | Panel | 0.8B Base | 2B Base | 4B Base | 9B Base |
 | --- | --- | --- | --- | --- |
-| PAWS released TEST | Accepted: 684/1000, 68.4% | Accepted: 744/1000, 74.4% | Result pending acceptance | Result pending acceptance |
-| BoolQ released TEST | Running, chip6 | Running, chip7 | Prepared; waits for PAWS4B release | Prepared; waits for PAWS9B release |
+| PAWS released TEST | Accepted: 684/1000, 68.4% | Accepted: 744/1000, 74.4% | Accepted: 826/1000, 82.6% | Accepted: 825/1000, 82.5% |
+| BoolQ released TEST | Accepted: 676/1000, 67.6% | Accepted: 796/1000, 79.6% | Running, chip2 | Running, chip0 |
 
 Six starts were verified against actual retained Docker identities and plan-bound launch receipts. Status reflects that observation window, not continuous utilization. Each run uses one chip; throughput and reserved memory will come from script heartbeats. CPU scoring follows NPU release asynchronously.
 
 Accepted PAWS0.8B/2B results: Yes recall368/432 (85.185185%) versus201/432 (46.527778%); No recall316/568 (55.633803%) versus543/568 (95.598592%). Thus the2B overall gain is accompanied by lower Yes recall. Always-No56.8% is a descriptive TEST-population comparator, not a learned held-out predictor. Both complete populations passed independent saved-logit/source/lifecycle reconstruction and4,075-file hash verification. No training gain or named Astra review is claimed.
+
+PAWS4B/9B Yes recall78.47%/82.87%, No recall85.74%/82.22%; their overall scores differ by one correct answer, without a statistical-equivalence claim. BoolQ0.8B/2B Yes recall95.38%/80.25%, No recall20.70%/78.49%. BoolQ0.8B total67.6% is4.8 percentage points above descriptive always-Yes62.8%; the class breakdown exposes its bias. Four additional populations passed full reconstruction and8,142-file hash verification.

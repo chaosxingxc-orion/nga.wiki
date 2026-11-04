@@ -95,7 +95,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [CPU 数值评分并行](CPU-Parallel-Numeric-Scoring) | 46320 条读数结果精确一致；消费者测量区间 1441.01→248.71 秒，本次观察比 5.79× | 全量基准已验收；hard/skills已绑定4线程评分，生产加速待实测 |
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | PAWS四规格与BoolQ两规格已真实启动；BoolQ另外两项后继准备脚本已部署；CPU消费异步；完整DAG和队列深度仍未闭合 | 12:34 UTC八卡均分配任务；继续提前补后继 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | SMS四规格与BoolQ4B／9B已真实启动；MNLI／ARC八项后继准备/审查/可信派发服务已部署；跨组件自动事件链仍未闭合 | 12:50 UTC新六项运行；继续提前补后继 |
 
 近期六面板／协议×四规格共24格：23格结果已验收、0格推理完成待验收、1格运行、0格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 
@@ -105,6 +105,7 @@ HelpSteer2 verbosity已接受0.8B／2B：accuracy16.7%／15.5%，argmax MAE1.091
 
 | Released TEST / local full-label | Qwen0.8B Base | Qwen2B Base | Qwen4B Base | Qwen9B Base |
 | --- | --- | --- | --- | --- |
-| [PAWS](Jev-Bench-PAWS-BoolQ-Public-TEST) | 68.4%, accepted | 74.4%, accepted | Pending result acceptance | Pending result acceptance |
+| [PAWS](Jev-Bench-PAWS-BoolQ-Public-TEST) | 68.4%, accepted | 74.4%, accepted | 82.6%, accepted | 82.5%, accepted |
+| [BoolQ](Jev-Bench-PAWS-BoolQ-Public-TEST) | 67.6%, accepted | 79.6%, accepted | Running | Running |
 
 PAWS2B's higher total accuracy coexists with lower Yes recall (46.53% versus85.19%); not uniform class-wise improvement. Released-subset lineage and local endpoint limits remain binding.
