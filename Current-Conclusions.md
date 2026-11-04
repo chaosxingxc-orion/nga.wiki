@@ -1,8 +1,8 @@
 # 当前实验结论
 
-当前运行状态核验：2026-11-04 09:34 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+当前运行状态核验：2026-11-04 09:47 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
-[BEV counterfactual](BEV-Counterfactual-Public-TEST)四规模推理与CPU评分已完成并释放，结果待独立重建。[hard 0.8B](BEV-Hard-Skills-Public-TEST)已在175 chip0接续运行，PT2继续chip3；skills三模型已在chip5/6/7运行，其他hard任务已由脚本按真实释放准备，待精确执行核查。新增未验收读数不并入已接受矩阵，当前共同已接受Qwen Base结果仍为BEV两面板／协议×四规模。完整自动派发与持续满载尚未实现。
+[BEV counterfactual](BEV-Counterfactual-Public-TEST)四规模结果已完成全量独立重建，共同已接受Qwen Base结果增至BEV三个面板／协议×四规模（12单元，同一来源族）。[hard四规模](BEV-Hard-Skills-Public-TEST)已在175 chip0/1/2/4运行，skills三规模在chip5/6/7运行，PT2继续chip3；八卡均已有任务，不能据容器状态宣称持续满载。具名Astra审查仍未取得实际报告。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -20,8 +20,12 @@
 | **BEV 原生完整 TEST · full-label** | [2B](Native-2B-Full-Panel) | 26782/46320 | 57.819516% | — | 已验收 |
 | **BEV 原生完整 TEST · full-label** | [4B](Native-4B-Full-Panel) | 30552/46320 | 65.958549% | — | 已验收 |
 | **BEV 原生完整 TEST · full-label** | [9B](Native-9B-Full-Panel-Recovery) | 30465 / 46320 | 65.770725% | — | 已验收（固定基座 TEST；不代表训练收益） |
+| **BEV counterfactual TEST · full-label** | [0.8B](BEV-Counterfactual-Public-TEST) | 1229/2386 | 51.508801% | — | 已独立验收 |
+| **BEV counterfactual TEST · full-label** | 2B | 1538/2386 | 64.459346% | — | 已独立验收 |
+| **BEV counterfactual TEST · full-label** | 4B | 2123/2386 | 88.977368% | — | 已独立验收 |
+| **BEV counterfactual TEST · full-label** | 9B | 2173/2386 | 91.072925% | — | 已独立验收 |
 
-两组 BEV 的样本范围和统计协议不同，不能跨表比较收益。各组仅用于固定基座规模比较；typed-exact 准确率随规模上升但 score MAE 不单调，原生 full-label 的 4B 比 2B 高 8.139033 pp，9B 比 4B 低 0.187824 pp。所有结果均不等于训练收益；文献 vLLM/top20/Tacit 的统计口径另列。
+三组 BEV 的样本范围或统计协议不同，不能跨表比较收益。各组仅用于固定基座规模比较；typed-exact 准确率随规模上升但 score MAE 不单调，原生 full-label 的 4B 比 2B 高 8.139033 pp，9B 比 4B 低 0.187824 pp。所有结果均不等于训练收益；文献 vLLM/top20/Tacit 的统计口径另列。
 
 ## 训练与 DEV 对照
 
