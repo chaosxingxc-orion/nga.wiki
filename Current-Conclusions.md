@@ -102,3 +102,9 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
 
 HelpSteer2 verbosity已接受0.8B／2B：accuracy16.7%／15.5%，argmax MAE1.091／1.119，低于常数grade2的61.9%／0.463；坏例因果诊断未完成，不据此宣称训练收益或修改TEST协议。[详细本地指标](Jev-Bench-Ordinal-Public-TEST)。
+
+| Released TEST / local full-label | Qwen0.8B Base | Qwen2B Base | Qwen4B Base | Qwen9B Base |
+| --- | --- | --- | --- | --- |
+| [PAWS](Jev-Bench-PAWS-BoolQ-Public-TEST) | 68.4%, accepted | 74.4%, accepted | Pending result acceptance | Pending result acceptance |
+
+PAWS2B's higher total accuracy coexists with lower Yes recall (46.53% versus85.19%); not uniform class-wise improvement. Released-subset lineage and local endpoint limits remain binding.

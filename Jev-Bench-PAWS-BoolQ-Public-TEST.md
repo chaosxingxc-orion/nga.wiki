@@ -20,7 +20,9 @@ Acceptance: exact source mapping of all 2,000 rows, no exclusion or truncation; 
 
 | Panel | 0.8B Base | 2B Base | 4B Base | 9B Base |
 | --- | --- | --- | --- | --- |
-| PAWS released TEST | Running, chip5 | Running, chip1 | Running, chip2 | Running, chip0 |
+| PAWS released TEST | Accepted: 684/1000, 68.4% | Accepted: 744/1000, 74.4% | Result pending acceptance | Result pending acceptance |
 | BoolQ released TEST | Running, chip6 | Running, chip7 | Prepared; waits for PAWS4B release | Prepared; waits for PAWS9B release |
 
 Six starts were verified against actual retained Docker identities and plan-bound launch receipts. Status reflects that observation window, not continuous utilization. Each run uses one chip; throughput and reserved memory will come from script heartbeats. CPU scoring follows NPU release asynchronously.
+
+Accepted PAWS0.8B/2B results: Yes recall368/432 (85.185185%) versus201/432 (46.527778%); No recall316/568 (55.633803%) versus543/568 (95.598592%). Thus the2B overall gain is accompanied by lower Yes recall. Always-No56.8% is a descriptive TEST-population comparator, not a learned held-out predictor. Both complete populations passed independent saved-logit/source/lifecycle reconstruction and4,075-file hash verification. No training gain or named Astra review is claimed.
