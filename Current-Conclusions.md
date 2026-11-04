@@ -1,6 +1,6 @@
 # 当前实验结论
 
-状态核验：运行摘要截至 2026-11-04 04:29 UTC；9B DEV72 启动于 04:30 UTC 核验。**S1 工程基座锁定｜正式 DEV 资格 7/9｜同 TEST 训练收益尚未验证。**
+状态核验截至：2026-11-04 04:37 UTC。**S1 工程基座锁定｜正式 DEV 资格 7/9｜同 TEST 训练收益尚未验证。**
 
 本页只维护最新结论与状态，后续更新原位替换。实验设置、证据和异常分析见详情链接，历史版本由 Git 保留。“已验收”指该行结果已独立复核，不代表整场科学验收。
 
@@ -17,7 +17,7 @@
 | **BEV 原生完整 TEST · full-label**，46320 问 | [Qwen3.5-0.8B-Base](Native-Full-Panel) | 24329/46320，52.523748% | 已验收 |
 | 同上 | [Qwen3.5-2B-Base](Native-2B-Full-Panel) | 26782/46320，57.819516% | 已验收 |
 | 同上 | [Qwen3.5-4B-Base](Native-4B-Full-Panel) | 30552/46320，65.958549% | 已验收 |
-| 同上 | [Qwen3.5-9B-Base](Native-9B-Full-Panel-Recovery) | 46320 问推理完成；完整指标待验收 | **设备已释放，CPU 汇总中** |
+| 同上 | [Qwen3.5-9B-Base](Native-9B-Full-Panel-Recovery) | 46320 问推理与 CPU 汇总完成；指标待最终验收 | **设备已释放，独立审查收尾** |
 
 这两组 BEV 使用不同样本范围与统计协议，不能跨表项相减推导收益。各组内结果用于固定基座规模比较；本地 typed-exact 总准确率随规模上升，但 score MAE 不单调。原生 4B 相对 2B 增加 8.139033 个百分点。上述结果均不等于训练收益；文献 vLLM/top20/Tacit 权重与口径仍单列。
 
@@ -49,7 +49,7 @@
 | **原生 DEV72 参考等价** | [0.8B](Native-DEV72-Equivalence) | 216 次新 forward；reference/repeat/adapter 完整操作数精确一致 | 已验收 |
 | 同上 | [2B](Native-2B-DEV72-Reference) | 216 次新 forward；reference/repeat/adapter 完整操作数精确一致 | 已验收 |
 | 同上 | [4B](Native-4B-DEV72-Reference) | 216 次新 forward；reference/repeat/adapter 完整操作数精确一致 | 已验收 |
-| 同上 | [9B](Native-9B-DEV72-Reference) | 尚无已验收数值结果 | **运行中 · chip0** |
+| 同上 | [9B](Native-9B-DEV72-Reference) | 推理与 CPU 比较完成；数值待独立验收 | **设备已释放，结果审查中** |
 | **DEV72 分片验证** | [0.8B](Native-DEV72-Shard-Validation) | 72 次新计算；单卡分片与参考精确一致 | 已验收；无跨卡或加速结论 |
 | 同上 | [2B](Native-2B-DEV72-Shards) | 72 次新计算；单卡分片与参考精确一致 | 已验收；无跨卡或加速结论 |
 | **长上下文与配置复用** | [0.8B](Native-08B-Configuration-Reuse-DEV) | 三长度×三路径验证完成；配置复用有数值证据 | 已验收；不等于全基座迁移完成 |
