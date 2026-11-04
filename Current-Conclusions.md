@@ -1,8 +1,8 @@
 # 当前实验结论
 
-当前运行状态核验：2026-11-04 09:10 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+当前运行状态核验：2026-11-04 09:28 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
-175新增[BEV counterfactual](BEV-Counterfactual-Public-TEST)四个真实运行任务：Qwen Base0.8B/2B/4B/9B分别在chip0/1/2/4；PT2继续chip3。尚无新增已接受模型指标。此前七卡空闲的任务供应缺口已部分改善，仍需补后续可执行队列；不能宣称持续满载。共同已接受Qwen Base结果仍为BEV两面板／协议×四规模。详见[队列与依赖](Experiment-Queue-and-Dependencies)。
+[BEV counterfactual](BEV-Counterfactual-Public-TEST)四规模推理与CPU评分已完成并释放，结果待独立重建。[hard 0.8B](BEV-Hard-Skills-Public-TEST)已在175 chip0接续运行，PT2继续chip3；skills三模型计划chip5/6/7，其他hard任务由脚本按真实释放准备。新增未验收读数不并入已接受矩阵，当前共同已接受Qwen Base结果仍为BEV两面板／协议×四规模。完整自动派发与持续满载尚未实现。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
