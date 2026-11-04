@@ -19,6 +19,9 @@ Traceability: Ceph `r3_runs/large_candidate_probe_supply_20261104_v1/ACTUAL-STAR
 
 Publication timing: the local/Ceph synthetic scope and activation were fixed before the probes; this Wiki summary was published after execution. It must not be described as a pre-launch remote publication. Subsequent formal TEST protocols require prospective registration and exact admission.
 
-## Prospective long-context follow-up
+## Long-context follow-up: preregistered setup and completed result
 
 Before launch, register four models × three newly synthesized inputs of exactly4097/5296/8192 tokens, with28/77/151 candidates and requested first/middle/last names. Each uses reference/repeat/adapter paths:9 forwards/model,36 total. Settings remain fp32, HF32 off, batch1, max8192. Full-vocabulary and input operands must match exactly (tolerance0); behavioral correctness is reported separately and is not an admission threshold. No TEST text/gold is used. Proposed cards4–7 require live resource checks at claim; plans and code are pinned in Ceph `large_candidate_long_supply_20261104_v1`. This numerical prerequisite does not authorize formal TEST or inherit publisher-native equivalence.
+
+
+Result update 2026-11-04 17:15 UTC: all four long probes completed with matched host/runtime/container success. The detached CPU consumer returned EXIT0 and reconstructed all36 full-vocabulary operands; reference/repeat/adapter differences are exactly0. Parent rechecked78 operand/artifact hashes. Behavioral correct counts are0/3,1/3,2/3,2/3, so numerical equivalence does not establish reliable name-following. Short-probe acceptance independently bound413 operand/artifact hashes. Numerical results are in Ceph `large_candidate_long_review_20261104_v1/NUMERICAL-RESULT.json`. Both short and long checks support only the stated new local protocol; formal TEST still requires its own prospective registration, reviewed source/metric contract and exact resource binding.
