@@ -1,6 +1,6 @@
 # 实验队列与依赖
 
-当前结论（2026-11-04 12:04 UTC）：**近期32格均已实际启动，24格结果已接受；全局模型×数据集矩阵仍未完成。** 其中STS-B4B／9B已接续chip2／0，skills9B已接续chip4，PT2仍运行。CPU结果重建、低分诊断与后继准备并行，监控保持脚本600秒。
+当前结论（2026-11-04）：**近期32格均已实际启动，31格结果已接受；全局模型×数据集矩阵仍未完成。** 固定基座仅skills9B尚在chip4运行；PT2 DEV在chip3运行。上一波非BEV八格均完成，后继任务供给不足仍需解决。CPU结果重建、低分诊断与后继准备并行，监控保持脚本600秒。
 
 | 工作 | 当前状态 | 依赖／下一步 |
 | --- | --- | --- |
@@ -8,11 +8,12 @@
 | PT2 CPU 报告与证据收集 | 报告队列、collector v2与独立审查通过的report replay v2已部署，等待推理 | 600 秒检查；按真实成功 attempt 收集，8 线程校验；独立结果审查与成员裁决另行进行 |
 | 正式 DEV 资格 | 8/9 已绑定，缺 PT2 | 恢复训练证据接口适配、实际 PT2 结果、新代路径迁移、完整 campaign 裁决 |
 | [BEV counterfactual](BEV-Counterfactual-Public-TEST) × 四规模固定基座 | 四规模推理/评分/释放完成，已全量独立验收 | 结果已核验，已接受12个BEV模型×协议单元，仍非跨来源全矩阵 |
-| [BEV hard／skills](BEV-Hard-Skills-Public-TEST) × 四规模 | skills0.8B／2B已验收；hard0.8B／2B、skills4B完成待验收；hard4B／9B运行，skills9B待接续 | 每个面板独立准入，复用已验证推理实现 |
-| [Typed Decisions](Typed-Decisions-Qwen-Public-TEST) × 四规模固定基座 | 0.8B推理完成；2B运行；9B在chip0运行；4B等待释放 | 资源策略仍待实际绑定；保留 accuracy／KL／Brier／ECE10，明确单问题协议 |
+| [BEV hard／skills](BEV-Hard-Skills-Public-TEST) × 四规模 | hard四规格、skills0.8B／2B／4B已验收；skills9B在chip4运行 | 完成剩余skills9B后独立复算；软标签概率评价仍缺 |
+| [Typed Decisions](Typed-Decisions-Qwen-Public-TEST) × 四规模固定基座 | 四规格均已全量独立验收 | 保留accuracy／KL／Brier／ECE10，单问推理不同于发布者五问端点 |
+| [HelpSteer2 verbosity／STS-B](Jev-Bench-Ordinal-Public-TEST) × 四规模 | 八格均已独立验收 | 本地ordinal口径；低分诊断的后续优化仅在DEV进行 |
 | 最终训练候选同 TEST 评测 | 尚未启动 | 九成员裁决、真实最终选择、资格证据转换、精确计划及具名 Astra 审查 |
 
-截至2026-11-04 11:26 UTC，近期六面板／协议×四规格共24格：22格结果已验收、1格推理完成待结果验收、1格推理运行、0格尚未启动。此为近期子矩阵，不是全局跨来源NxM分母。 历史参考矩阵36/38也不替代它。详见[数据覆盖](Dataset-Coverage)。
+近期六面板／协议×四规格共24格：23格结果已验收、1格推理运行；非BEV八格均验收，合计31/32。此为近期子矩阵，不是全局跨来源NxM分母，历史参考36/38亦不能替代。详见[数据覆盖](Dataset-Coverage)。
 
 ## 调度规则
 
@@ -30,6 +31,6 @@
 
 实际改进：Typed静态输入与模型校验已前移，0.8B和2B通过已审查计划自动派发器真实启动。2B首次派发因审查引用本机文件在175不可见而拒绝；补齐两份逐字节只读证据并在175核验全部99项依赖后，于11:07:33启动。此故障说明审查接受须包含目标服务器可见性。
 
-剩余瓶颈：释放后精确执行审查仍需人工衔接；chip1／5缺少下一波ready任务。下一步准备既有非BEV数据的共同模型配置，目标至少一整波后继；planned／prepared不计入可消费深度。短任务完成后不能只靠补一个任务维持满载。CPU评分和结果接受不阻塞无关NPU后继。
+剩余瓶颈：释放后精确执行审查仍需人工衔接；除运行中的chip3／4外，其他六卡的下一波ready任务不足。既有首批非BEV八格已经消费完成，下一步须提前准备下一整波通过准入的后继；planned／prepared不计入可消费深度。短任务完成后不能只靠补一个任务维持满载。CPU评分和结果接受不阻塞无关NPU后继。
 
 [当前结论](Current-Conclusions) · [CPU 数值评分](CPU-Parallel-Numeric-Scoring) · [工程约束](https://github.com/chaosxingxc-orion/nga/blob/main/tools/EXPERIMENT-ENGINEERING.md)

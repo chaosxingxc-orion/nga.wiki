@@ -12,7 +12,7 @@ BEV `numeric_temporal` 公共 `test` 已完成四个固定基座规模的同口�
 
 ## 当前判断
 
-截至2026-11-04 12:04 UTC，已明确近期32格（原24格加既有非BEV8格）均已实际启动，29格结果已接受。原24格中23格已验收、skills9B已运行；非BEV中HelpSteer2四格与STS-B两格已接受、STS-B4B／9B待复核。Typed四规格已完成，非BEV最后STS-B4B／9B已在chip2／0启动。这些是明确任务清单，不能作为全局跨来源NxM完成率；历史36/38也不是全笛卡尔积。固定Base公共TEST不依赖PT2。
+截至2026-11-04，已明确近期32格（原24格加既有非BEV8格）均已实际启动，31格结果已接受。原24格中23格已验收、skills9B运行；非BEV中HelpSteer2和STS-B各四格均已接受。该有限任务清单不能作为全局跨来源NxM完成率；历史36/38也不是全笛卡尔积。固定Base公共TEST不依赖PT2。
 
 现有实际评测范围偏窄，尚不足以证明 Jev 训练方案在业务目标下的广泛收益。D1 的 **38 个模型×数据集单元，36 个有结果、2 个 blocked/null** 保持不变；它不是 38 个独立数据集，也不是完整 NxM。
 
@@ -47,7 +47,7 @@ BEV `numeric_temporal` 的本地 typed adapter、scorer、公开 TEST 固定入�
 
 已核实的限制会直接影响实验设计：发布者的 28/172 计算类型与呈现组合留出不是规则族留出；公开 schema 缺少来源/规则族映射和可用 pair ID。`counterfactual_15k` 虽声称包含配对，公开 Parquet 也省略了 pair ID，不能直接报告决策级配对一致性。
 
-AnyJev 原生 mapper 与 summarise 已在发布人口上重放：default 为 24,386 行、46,320 问；numeric_temporal 为 3,329 行、6,518 问，实际均无过滤，分别保留 9/24 个重复。原生标签 token logits 读出与本地候选分支评分不同，不能把本地成绩改名为原生复现。default 原生 NPU loader、生命周期、数值验证和四规模全人口推理均已完成并独立验收：0.8B/2B/4B/9B 各 46,320 问。counterfactual 四规格已完成全量独立验收；hard、skills 尚未完成四规格结果验收，不能由 default 完成外推；缺失 Jevals Decision Score 公式仅阻塞该综合分复算，不阻塞其他已定义协议。
+AnyJev 原生 mapper 与 summarise 已在发布人口上重放：default 为 24,386 行、46,320 问；numeric_temporal 为 3,329 行、6,518 问，实际均无过滤，分别保留 9/24 个重复。原生标签 token logits 读出与本地候选分支评分不同，不能把本地成绩改名为原生复现。default 原生 NPU loader、生命周期、数值验证和四规模全人口推理均已完成并独立验收：0.8B/2B/4B/9B 各 46,320 问。counterfactual 四规格已完成全量独立验收；hard四规格已验收，skills仅9B尚未完成结果验收，不能由 default 完成外推；缺失 Jevals Decision Score 公式仅阻塞该综合分复算，不阻塞其他已定义协议。
 
 9B CPU 报告 SHA256 为 `a8b0e3adc00714e58364c747f21c3a9c59405c1510a224014e1b635ffeb7f8a2`；详见[公共 TEST 9B](BEV-9B-Public-TEST)与[完整参考表](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md)。四规模面板构成一个新增任务的模型对比，不表示其他能力缺口已经补齐。
 ## 接下来三个可验收里程碑

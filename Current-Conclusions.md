@@ -1,8 +1,8 @@
 # 当前实验结论
 
-当前状态更新：2026-11-04 12:04 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+当前状态更新：2026-11-04。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
-已明确的近期32格为原24格加非BEV8格，均已实际启动；其中29格结果已接受（原24格中的23格，加非BEV六格），其余仍在运行或验收。该32格不是完整跨来源NxM分母。Typed四规格已全部接受；HelpSteer2小模型低于常数对照，正在诊断，不能宣称广泛收益。PT2 DEV仍在运行；具名Astra仍未产出实际报告。
+已明确的近期32格为原24格加非BEV8格，均已实际启动；其中31格结果已接受（原24格中的23格，加非BEV八格），skills9B仍在运行。该32格不是完整跨来源NxM分母。Typed四规格已全部接受；HelpSteer2四规格accuracy／argmax MAE均弱于常数对照；STS-B四规格已验收，4B／9B两项均优于描述性常数对照，仍不能宣称训练收益。PT2 DEV仍在运行；具名Astra仍未产出实际报告。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -45,6 +45,17 @@
 
 每模型400states／2000questions。评分公式已逐条核对发布者实现；单问full-label推理不同于发布者五问端点。2B总体指标更优，但score子类准确率34.0%→32.5%；不是训练收益。[协议与详细结果](Typed-Decisions-Qwen-Public-TEST)。
 
+## 非 BEV ordinal 公共 TEST：固定基座
+
+下表每格依次为accuracy／argmax MAE；每模型、每面板1000条，八格均已验收。
+
+| 面板 | 0.8B Base | 2B Base | 4B Base | 9B Base |
+| --- | --- | --- | --- | --- |
+| HelpSteer2 verbosity | 16.7%／1.091 | 15.5%／1.119 | 31.6%／1.212 | 35.0%／0.966 |
+| STS-B | 23.6%／1.616 | 21.6%／1.620 | 42.4%／0.782 | 43.8%／0.678 |
+
+HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B／9B优于常数grade3（20.3%／1.322）。常数是TEST人口诊断，不是学习得到的留出结果。STS-B 9B的expected-index MAE仍比4B差；完整概率指标与限制见[面板结果](Jev-Bench-Ordinal-Public-TEST)。本地ordinal口径不等于Jevify原生端点／scorer；没有训练收益声明。
+
 ## 训练与 DEV 对照
 
 下表 decision / transfer 为各自 DEV 准确率。不同控制与评测协议不合并成一个总分。
@@ -86,7 +97,7 @@
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | Typed自动派发已实际启动0.8B／2B；静态准备已前移；CPU消费异步；完整DAG与足够队列深度仍未闭合 | 需前移静态准备并增加可执行队列深度 |
 
-近期六面板／协议×四规格共24格：23格结果已验收、0格推理完成待验收、1格运行、0格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。下一波现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格静态包已完成，其中HelpSteer2四规模和STS-B2B已实际启动，其余三项STS-B按真实释放接续；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
+近期六面板／协议×四规格共24格：23格结果已验收、0格推理完成待验收、1格运行、0格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
 

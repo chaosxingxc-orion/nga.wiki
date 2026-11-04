@@ -1,6 +1,6 @@
 # Jev-bench ordinal 公共 TEST：Qwen 固定基座
 
-状态更新（2026-11-04 12:04 UTC）：HelpSteer2 verbosity与STS-B各四规格、共八项均已实际启动。HelpSteer2四规格和STS-B0.8B／2B保存结果已独立验收，STS-B4B／9B待复核；STS-B4B／9B于12:00:47／12:01:35在chip2／0接续。推理启动不等于结果验收。固定Qwen3.5 Base 0.8B/2B/4B/9B，在已镜像Praveenrajus/jev-bench的HelpSteer2 verbosity、STS-B各1000个public TEST上进行直接驱动比较。
+状态更新（2026-11-04）：HelpSteer2 verbosity与STS-B各四规格、共八项固定基座公共TEST结果均已完成独立全量保存读数复算与证据核验。固定Qwen3.5 Base 0.8B/2B/4B/9B，在已镜像Praveenrajus/jev-bench的两个面板各1000个public TEST上进行直接驱动比较。协议为下述本地ordinal统计，不是训练收益或Jevify端点等价。
 
 ## 目的、假设与边界
 
@@ -30,7 +30,7 @@ Gold是hard label，无soft target。本地consumer首先用已接受的compact 
 | 面板 | 0.8B Base | 2B Base | 4B Base | 9B Base |
 | --- | --- | --- | --- | --- |
 | HelpSteer2 verbosity | 已验收，16.7% | 已验收，15.5% | 已验收，31.6% | 已验收，35.0% |
-| STS-B | 已验收，23.6% | 已验收，21.6% | 已启动，待验收 | 已启动，待验收 |
+| STS-B | 已验收，23.6% | 已验收，21.6% | 已验收，42.4% | 已验收，43.8% |
 
 预注册原版于NPU启动前以Wiki提交d6fdd54发布；本次仅原位更新执行状态，冻结公式和人口不变。独立精确执行审查、原始来源身份和目标175可见性核验通过后，父智能体方可使用已有启动器；资源绑定不是占卡，不是结果接受。
 
@@ -44,7 +44,7 @@ Gold是hard label，无soft target。本地consumer首先用已接受的compact 
 | 9B Base | 35.0% | 0.966 | 0.597090074 | 0.117272213 |
 | 常数grade2描述性对照 | 61.9% | 0.463 | — | — |
 
-两模型明显低于常数对照，预测集中grade3。完整原始映射、保存读数算术与生命周期复核未发现差异，但不能因此将原因直接归于模型能力；CPU坏例诊断正在分析等级语义、驱动和读出偏置。常数来自当前TEST人口诊断，不是训练得到的留出成绩。冻结协议不改，后续优化需独立DEV设计与预注册；不声称训练收益。
+四模型的accuracy和argmax MAE均弱于常数对照；0.8B／2B预测集中grade3。完整原始映射、保存读数算术与生命周期复核未发现差异，但不能因此将原因直接归于模型能力；CPU坏例诊断结论见下节。常数来自当前TEST人口诊断，不是训练得到的留出成绩。冻结协议不改，后续优化需独立DEV设计与预注册；不声称训练收益。
 
 ## 当前诊断结论与下一验证（2026-11-04）
 
@@ -58,6 +58,8 @@ Gold是hard label，无soft target。本地consumer首先用已接受的compact 
 | --- | ---: | ---: | ---: | ---: |
 | 0.8B | 23.6% | 1.616 | 1.378102318 | 0.210381312 |
 | 2B | 21.6% | 1.620 | 1.049575596 | 0.170985528 |
+| 4B | 42.4% | 0.782 | 0.667237347 | 0.094263911 |
+| 9B | 43.8% | 0.678 | 0.715295479 | 0.093595116 |
 | 常数grade3描述性对照 | 20.3% | 1.322 | — | — |
 
-两个模型准确率高于常数对照，但argmax MAE更差，不能只用accuracy宣称综合收益。保留发布人口及split重叠；未宣称训练收益、原生端点等价或因果诊断完成。
+0.8B／2B准确率高于常数对照，但argmax MAE更差；4B／9B两项均优于该描述性对照。9B的accuracy、argmax MAE和RPS优于4B，而expected-index MAE更差，不能将规模收益概括为所有指标单调改善。常数来自TEST人口，不是学习得到的留出预测器。保留四条train、两条validation exact-state重叠和一个TEST重复。最后两格独立复算2000条保存记录，发布复核4082个远程与1个本地证据hash；[精确结果](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-STSB-COMPLETION-2026-11-04.json)。未宣称训练收益、原生端点等价或具名Astra审查。
