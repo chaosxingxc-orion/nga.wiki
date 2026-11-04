@@ -10,7 +10,7 @@
 
 准备期更正：原family prepare错误假设旧panel LAUNCH_RECEIPT含attempt/scientific_acceptance，导致在创建目标包之前KeyError。失败记录保留。新v2只对固定旧4B source schema读取exact命令中的attempt，拒绝重复flag、错误source/attempt和额外授权字段；原receipt与原冻结源码保持原字节。新执行包已获得独立精确审查；旧能力审查未被用来代替v2接受。
 
-不读取候选TEST；无性能、质量、科学接受结论。实际结果将在独立验收后更新。
+不读取候选TEST；无性能、质量、科学接受结论。实际数值等价结果已独立验收，见本页结果与边界。
 
 执行包：HOST-PLAN SHA256 01cdc50f284c6486a6457f2c61342e8ee41d96d8440464be8a85920a999bf816；目标主机只读预检已通过，最终独立审查已通过并实际启动。继承既定DEV72工程缺陷定位与原候选判别；不新增任务质量假设。
 
