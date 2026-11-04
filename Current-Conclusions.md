@@ -1,6 +1,6 @@
 # 当前实验结论
 
-状态核验：运行摘要截至 2026-11-04 04:19 UTC；正式成员绑定于 04:21 UTC 完成验证。**S1 工程基座锁定｜正式 DEV 资格 7/9｜同 TEST 训练收益尚未验证。**
+状态核验：运行摘要截至 2026-11-04 04:29 UTC；9B DEV72 启动于 04:30 UTC 核验。**S1 工程基座锁定｜正式 DEV 资格 7/9｜同 TEST 训练收益尚未验证。**
 
 本页只维护最新结论与状态，后续更新原位替换。实验设置、证据和异常分析见详情链接，历史版本由 Git 保留。“已验收”指该行结果已独立复核，不代表整场科学验收。
 
@@ -49,7 +49,7 @@
 | **原生 DEV72 参考等价** | [0.8B](Native-DEV72-Equivalence) | 216 次新 forward；reference/repeat/adapter 完整操作数精确一致 | 已验收 |
 | 同上 | [2B](Native-2B-DEV72-Reference) | 216 次新 forward；reference/repeat/adapter 完整操作数精确一致 | 已验收 |
 | 同上 | [4B](Native-4B-DEV72-Reference) | 216 次新 forward；reference/repeat/adapter 完整操作数精确一致 | 已验收 |
-| 同上 | [9B](Native-9B-DEV72-Reference) | 尚无结果 | 执行包已审；NPU 尚未启动 |
+| 同上 | [9B](Native-9B-DEV72-Reference) | 尚无已验收数值结果 | **运行中 · chip0** |
 | **DEV72 分片验证** | [0.8B](Native-DEV72-Shard-Validation) | 72 次新计算；单卡分片与参考精确一致 | 已验收；无跨卡或加速结论 |
 | 同上 | [2B](Native-2B-DEV72-Shards) | 72 次新计算；单卡分片与参考精确一致 | 已验收；无跨卡或加速结论 |
 | **长上下文与配置复用** | [0.8B](Native-08B-Configuration-Reuse-DEV) | 三长度×三路径验证完成；配置复用有数值证据 | 已验收；不等于全基座迁移完成 |
