@@ -95,7 +95,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [CPU 数值评分并行](CPU-Parallel-Numeric-Scoring) | 46320 条读数结果精确一致；消费者测量区间 1441.01→248.71 秒，本次观察比 5.79× | 全量基准已验收；hard/skills已绑定4线程评分，生产加速待实测 |
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | SMS／MNLI已完成；ARC四项完成；StrategyQA六项于13:33–13:34 UTC真实启动，已登记600秒脚本监控；剩余两格和ordinal后继准备中 | 六项启动及549证据指纹已核实；启动不等于持续满载 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | SMS／MNLI已完成；ARC四项完成；StrategyQA八项均已启动；SST5四规格及Yelp5 0.8B于13:48 UTC实际启动，后继准备／审查异步 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
 
 近期六面板／协议×四规格共24格：23格结果已验收、0格推理完成待验收、1格运行、0格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 

@@ -1,6 +1,6 @@
 # SST5, Yelp5 and HelpSteer2 helpfulness — fixed-base ordinal released TEST
 
-Prospective registration draft. No NPU launch or independent acceptance is granted by this document.
+Pre-registration published before inference (Wiki9d0a341). Current execution: SST5 four sizes on chips0/1/2/3 and Yelp5 0.8B on chip6 actually started at13:48UTC on2026-11-04, after exact execution reviews. Other cells continue through preparation/review/dispatch. No result acceptance or training gain is claimed.
 
 Purpose: extend the four Qwen3.5 Base models (0.8B, 2B, 4B, 9B) to three existing Praveenrajus/jev-bench release panels: SST5 sentiment, Yelp5 review stars, and HelpSteer2 helpfulness. Each contains 1,000 released TEST rows with five ordered levels. Source manifest, physical JSONL order, IDs, complete state, instruction, exact ordered level descriptions and integer gold index 0–4 are frozen in SOURCE-MAPPING.json and each package PLAN. Preserve all rows, including duplicate requests and release split overlaps; report them explicitly. These derived-release populations are not automatically the original upstream hidden TEST or native endpoint benchmark.
 
