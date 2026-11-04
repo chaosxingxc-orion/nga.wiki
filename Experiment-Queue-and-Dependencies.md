@@ -7,7 +7,7 @@
 | PT seed2 DEV，0.8B Instruct＋LoRA | 175 chip3 正在运行；容器 a559581c351b，完整指标尚未生成 | 完整推理终态及物理释放后 CPU 评分 |
 | PT2 CPU 报告与证据收集 | 报告队列已启动；修正版 collector v2 已部署，等待推理 | 600 秒检查；按真实成功 attempt 收集，8 线程校验；独立结果审查与成员裁决另行进行 |
 | 正式 DEV 资格 | 8/9 已绑定，缺 PT2 | 恢复训练证据接口适配、实际 PT2 结果、新代路径迁移、完整 campaign 裁决 |
-| [BEV counterfactual](BEV-Counterfactual-Public-TEST) × 四规模固定基座 | v3 四配置已生成，尚未启动 | 新版配置化人口合同、源与指标核验、精确运行配置审查 |
+| [BEV counterfactual](BEV-Counterfactual-Public-TEST) × 四规模固定基座 | v4 四配置已生成，尚未启动 | 新版配置化人口合同、源与指标核验、精确运行配置审查 |
 | BEV hard／skills × 四规模 | CPU 数据与指标合同准备中，尚未启动 | 每个面板独立准入，复用已验证推理实现 |
 | Typed Decisions × 四规模固定基座 | 数据／指标与 readout 适配检查中，尚未启动 | 保留原生完整分布指标；不能直接套用不同语义的读出 |
 | 最终训练候选同 TEST 评测 | 尚未启动 | 九成员裁决、真实最终选择、资格证据转换、精确计划及具名 Astra 审查 |
