@@ -32,7 +32,7 @@
 | **正式 DEV** | [0.8B samechip s2](Formal-Samechip-S2-DEV) | decision 83.148734%；transfer 65.548780% | 已验收、成员已绑定 |
 | **正式 DEV** | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | decision 83.781646%；transfer 64.024390% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B PT s3](PT3-DEV-Qualification) | decision 83.781646%；transfer 65.548780% | 已验收、成员已绑定 |
-| **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | 训练已完成；DEV 指标待汇总 | 评测中 |
+| **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | decision 40.110759%；transfer 44.359756%；calibration 41.724739% | 工程结果已独立验收；未采用为成员 |
 | **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | 训练尚未完成；DEV 指标待评测 | 排队中（依赖 QO 完成） |
 | [PT3 / R0 对照](PT3-R0-Control) | 0.8B Instruct，PT s3 与重评分 R0 | 20 条 B1 均未通过，10 条 B4 均不准入；仅单种子诊断 | 结果已验收；无训练收益结论 |
 | [K0 身份控制](K0-Current-Identity-Control) | 0.8B Base / Instruct（成对控制） | 10 c32、10 own 通过，10 cross 失败 | 已验收；两个成员已绑定 |
