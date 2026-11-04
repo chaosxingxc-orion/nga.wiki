@@ -1,6 +1,6 @@
 # Jev-bench ordinal 公共 TEST：Qwen 固定基座
 
-状态更新（2026-11-04 11:36 UTC）：HelpSteer2 verbosity 0.8B／2B已分别于11:32:36、11:32:57在175 chip5／chip1启动，未产生已验收模型结果。其余六包静态准备已完成，资源绑定与独立执行审查继续进行。固定Qwen3.5 Base 0.8B/2B/4B/9B，在已镜像Praveenrajus/jev-bench的HelpSteer2 verbosity、STS-B各1000个public TEST上进行直接驱动比较。
+状态更新（2026-11-04 11:46 UTC）：HelpSteer2四规格均已实际启动，0.8B／2B于11:32、4B／9B于11:43分别使用chip5／1／2／0；STS-B2B于11:43在chip6启动。其余三项STS-B由CPU准备队列等待各自真实前任释放后生成资源包；暂无已验收模型指标。固定Qwen3.5 Base 0.8B/2B/4B/9B，在已镜像Praveenrajus/jev-bench的HelpSteer2 verbosity、STS-B各1000个public TEST上进行直接驱动比较。
 
 ## 目的、假设与边界
 
@@ -29,7 +29,7 @@ Gold是hard label，无soft target。本地consumer首先用已接受的compact 
 
 | 面板 | 0.8B Base | 2B Base | 4B Base | 9B Base |
 | --- | --- | --- | --- | --- |
-| HelpSteer2 verbosity | chip5运行 | chip1运行 | 静态包完成，待资源绑定／审查 | 静态包完成，待资源绑定／审查 |
-| STS-B | 静态包完成 | 静态包完成，资源绑定中 | 静态包完成 | 静态包完成 |
+| HelpSteer2 verbosity | 已启动，结果待验收 | 已启动，结果待验收 | chip2运行 | chip0运行 |
+| STS-B | 等前任真实释放后接续 | chip6运行 | 等前任真实释放后接续 | 等前任真实释放后接续 |
 
 预注册原版于NPU启动前以Wiki提交d6fdd54发布；本次仅原位更新执行状态，冻结公式和人口不变。独立精确执行审查、原始来源身份和目标175可见性核验通过后，父智能体方可使用已有启动器；资源绑定不是占卡，不是结果接受。

@@ -1,11 +1,11 @@
 # 实验队列与依赖
 
-当前结论（2026-11-04 11:26 UTC）：**完整模型×任务矩阵未完成，可消费后继仍不足。** hard9B、Typed4B、PT2 DEV运行；hard4B／Typed9B已完成待验收。skills4B已释放，Typed4B已实际启动；chip5／1已启动HelpSteer2 0.8B／2B；非BEV八格静态包全部完成，其余资源绑定与审查继续推进。
+当前结论（2026-11-04 11:26 UTC）：**完整模型×任务矩阵未完成，可消费后继仍不足。** hard9B、Typed4B、PT2 DEV运行；hard4B／Typed9B已完成待验收。skills4B已释放，Typed4B已实际启动；HelpSteer2四规模及STS-B2B已启动；其余三项STS-B由175 CPU准备队列按真实释放接续。
 
 | 工作 | 当前状态 | 依赖／下一步 |
 | --- | --- | --- |
 | PT seed2 DEV，0.8B Instruct＋LoRA | 175 chip3 正在运行；容器 a559581c351b，完整指标尚未生成 | 完整推理终态及物理释放后 CPU 评分 |
-| PT2 CPU 报告与证据收集 | 报告队列已启动；修正版 collector v2 已部署，等待推理 | 600 秒检查；按真实成功 attempt 收集，8 线程校验；独立结果审查与成员裁决另行进行 |
+| PT2 CPU 报告与证据收集 | 报告队列、collector v2与独立审查通过的report replay v2已部署，等待推理 | 600 秒检查；按真实成功 attempt 收集，8 线程校验；独立结果审查与成员裁决另行进行 |
 | 正式 DEV 资格 | 8/9 已绑定，缺 PT2 | 恢复训练证据接口适配、实际 PT2 结果、新代路径迁移、完整 campaign 裁决 |
 | [BEV counterfactual](BEV-Counterfactual-Public-TEST) × 四规模固定基座 | 四规模推理/评分/释放完成，已全量独立验收 | 结果已核验，已接受12个BEV模型×协议单元，仍非跨来源全矩阵 |
 | [BEV hard／skills](BEV-Hard-Skills-Public-TEST) × 四规模 | skills0.8B／2B已验收；hard0.8B／2B、skills4B完成待验收；hard4B／9B运行，skills9B待接续 | 每个面板独立准入，复用已验证推理实现 |
