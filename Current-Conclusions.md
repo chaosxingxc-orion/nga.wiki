@@ -2,7 +2,7 @@
 
 当前状态更新：2026-11-04。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 整体资格通过；first-K1已选择，最终TEST未执行｜同 TEST 训练收益尚未验证。**
 
-近期Qwen四规格×22面板共88格已完成推理、评分和主验收；该集合及历史36/38均不代表完整NxM。FEVER四规格已完成独立验收（52.8%/85.9%/93.2%/94.5%）；MMLU四规格已全量独立复算并主验收（37.4%/52.7%/70.7%/74.9%），重复A/D样本按冻结gold计错。ChaosNLI/CivilComments八格硬标签和软目标指标均已独立验收；MeasuringHateSpeech四项接续空转已恢复，卡4–7实际容器启动，尚未验收。九成员完整DEV资格ELIGIBLE/EXIT0，17项检查通过；七成员campaign实际组装、first-K1选择已完成，最终桥接完整重放已EXIT0，175七最终计划已实际材料化及静态预检，独立精确组件审查通过；具名Astra实质审查仍缺；同TEST训练收益待完成。
+近期Qwen四规格×23面板共92格已完成推理、评分和主验收；该集合及历史36/38均不代表完整NxM。FEVER四规格已完成独立验收（52.8%/85.9%/93.2%/94.5%）；MMLU四规格已全量独立复算并主验收（37.4%/52.7%/70.7%/74.9%），重复A/D样本按冻结gold计错。ChaosNLI/CivilComments八格硬标签和软目标指标均已独立验收；MeasuringHateSpeech四格硬/软/ordinal完整复算并主验收；已盘点28面板×4共112格中仍有大候选集20格未推理。175在16:24 UTC快照八卡空闲，下一批可执行库存不足。九成员完整DEV资格ELIGIBLE/EXIT0，17项检查通过；七成员campaign实际组装、first-K1选择已完成，最终桥接完整重放已EXIT0，175七最终计划已实际材料化及静态预检，独立精确组件审查通过；具名Astra实质审查仍缺；同TEST训练收益待完成。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -76,7 +76,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | **工程 DEV** | [9B LoRA，seed2](9B-Two-Seed-Engineering-DEV) | decision 87.420886%；transfer 82.926829% | 已验收；描述性 DEV |
 | **工程 DEV** | 9B LoRA，seed3 | decision 87.420886%；transfer 81.097561% | 已验收；描述性 DEV |
 
-正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、精确执行审查及候选TEST尚缺。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
+正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、175材料化预检及独立精确组件审查已完成；具名Astra实质审查和候选TEST尚缺。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
 
 ## 工程验证与效率
 
@@ -96,9 +96,9 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [CPU 数值评分并行](CPU-Parallel-Numeric-Scoring) | 46320 条读数结果精确一致；消费者测量区间 1441.01→248.71 秒，本次观察比 5.79× | 全量基准已验收；hard/skills已绑定4线程评分，生产加速待实测 |
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期88格主验收；MeasuringHateSpeech四容器实际启动，尚未验收 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期92格主验收；16:24 UTC八卡空闲，大候选20格未推理 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
 
-近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续最终桥接和冻结候选同TEST收益评价。
+近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续具名实质审查和冻结候选同TEST收益评价。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
 
@@ -198,4 +198,24 @@ TEST mean-human distributions are descriptive oracle baselines. ChaosNLI TVD bas
 
 Civil has 3 exact TEST requests overlapping release train, none with validation. ChaosNLI train/validation are not published; overlap is unassessed, not zero. No internal duplicate full requests. Upstream lineage/pretraining disjointness unestablished. No training gain, original ChaosNLI JS, Civil AUROC, AURC, consistency or unknown-handling claim.
 
-Recent four-size coverage is **88 accepted cells across 22 panels/protocols**, still not global NxM. [Exact metrics, bins and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SOFTLABEL-INCREMENT-2026-11-04.json).
+Current four-size coverage is **92 accepted cells across 23 panels/protocols**, still not global NxM. [Exact metrics, bins and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SOFTLABEL-INCREMENT-2026-11-04.json).
+
+## Measuring Hate Speech released TEST — accepted, 2026-11-04
+
+Four 1,000-item cells were independently reconstructed with hard, soft-label and ordinal metrics; parent checked 8,620 evidence and delivery pins without mismatch. This is the Jev-bench three-level derivative, not the original continuous-scale publisher endpoint.
+
+| Metric | Qwen3.5-0.8B Base | 2B Base | 4B Base | 9B Base |
+| --- | ---: | ---: | ---: | ---: |
+| Accuracy | 26.5% | 27.9% | 44.9% | 29.7% |
+| Argmax MAE | 1.421000000 | 1.393000000 | 0.898000000 | 0.812000000 |
+| Expected MAE | 1.274756431 | 1.175263448 | 0.883842974 | 0.856993902 |
+| TVD human | 0.608189135 | 0.569669295 | 0.477129528 | 0.549525650 |
+| Soft Brier vector | 0.848328821 | 0.718086091 | 0.514462330 | 0.578949954 |
+| Soft CE nats | 1.580016790 | 1.466452244 | 1.310475258 | 1.338569811 |
+| Hard RPS normalized | 0.517458684 | 0.451768063 | 0.318639757 | 0.281880351 |
+| Soft RPS normalized | 0.413067450 | 0.347626743 | 0.223327055 | 0.192792267 |
+| ECE15 | 0.575925317 | 0.500561566 | 0.255161377 | 0.303460712 |
+
+All four hard accuracies are below the descriptive constant no_hate 68.6%, and argmax MAE is worse than its 0.579. The 0.8B model predicts hate for all 1,000 items; 2B never predicts borderline. All saved score vectors, class ordering and zero/one recalls were checked. 4B leads accuracy/TVD; 9B leads MAE/RPS, so model-size benefit depends on the target metric. TEST mean-human controls are oracle diagnostics, not deployable baselines. Release train/validation exact request overlaps are zero; upstream and pretraining disjointness remain unknown. No training gain is claimed.
+
+[Exact results, confusion matrices and limitations](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-MEASURING-INCREMENT-2026-11-04.json).
