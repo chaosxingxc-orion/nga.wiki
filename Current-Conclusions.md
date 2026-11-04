@@ -28,7 +28,7 @@
 | 0.8B DEV72真实分片 | 72新计算、0复用，1662项独立检查通过 | 全词表logits/input/mask/读出精确全等，稀疏源序号与顺序不变 | chip7于11:04:52 UTC释放后CPU验收；两个36问顺序分片，非多卡或加速；[结论](Native-DEV72-Shard-Validation) |
 | 具名forward DEV32 | 21forward、3trace范围、7阶段操作数全等 | 38329设备任务：38310归属forward、18外部、1未归属；原56文件不变 | chip1于11:07:58释放，CPU于11:08:24启动；1卡reserved7.05078125GiB；[结论](DEV-Named-Forward-Profile) |
 | 2B DEV72模型参考 | 216新forward完成并独立接受，3264项检查通过 | 72问×reference/repeat/adapter；144组全词表比较精确全等 | chip6实际面板release是前驱，不等待TEST CPU质量接受；[预登记与结果](Native-2B-DEV72-Reference) |
-| 4B DEV72模型参考 | 216新forward完成，01:34:17 UTC释放chip5，runtime/host/CPU均exit0 | CPU比较144组完整操作数报告零差异，待独立结果验收 | 1卡reserved17.037109375GiB；无提速或科学接受结论；[状态](Native-4B-DEV72-Reference) |
+| 4B DEV72模型参考 | 216新forward完成，01:34:17 UTC释放chip5，runtime/host/CPU均exit0 | 3710项独立检查、144组完整操作数比较零差异通过 | 1卡reserved17.037109375GiB；无提速或科学接受结论；[状态](Native-4B-DEV72-Reference) |
 | 2B DEV72双身份分片 | 72新计算、0复用，1893项独立检查通过 | 每条248320维FP32 logits/input/mask/读出精确全等；原稀疏顺序与HOST/operand双身份分别验证 | chip6实际容器11:56:02退出0，真实release及host终态先于CPU；单卡顺序分片，无跨卡或加速结论 |
 | AnyJev原生读出 | 0.8B DEV72三遍216项真实NPU完成，独立完整操作数复核通过，chip7已释放 | 248320维完整logits与typed输出全等；1卡reserved3.457031GiB；没有质量或吞吐结论 | [结果与边界](Native-DEV72-Equivalence)；default46320公开面板中0.8B/2B/4B已独立接受，9B待恢复 |
 | 编码复用 / 长度分桶探针 | 两项探针已有结论 | 编码复用耗时减少 1.6253%，一轮更慢；分桶零容差失败，0/6 计时完成 | 未形成稳定生产提速；保留失败结果，下一步按分段实测优化 |
@@ -40,7 +40,7 @@
 
 BEV 四规模使用同一 3329 行/6518 问公共 TEST，保留 24 条重复请求，是一个任务的四个模型面板，与历史 38 单元单列。基座比较、历史 DEV 改善、训练来源核验均不等于正式训练后 TEST 收益。primary_s2 与 PT3 各有 B2 5 fail/1 pass/4 void：这是 selection 诊断，不是自动否决 first-K1 的额外门槛；完整控制与资格裁决仍缺。本轮继承模型独立核验按实际范围计入；模型身份与完整审查覆盖分别记录，不要求另走API。
 
-下一阶段按可执行依赖并行推进：4B DEV72已完成216forward、释放chip5且CPU比较结束，待独立结果验收；9B已完成失败生命周期收口；三项失败生命周期已收口，下一步审查逐item/检查点恢复；PT3/R0诊断结果已独立接受并发布；QO后继改为绑定自身成功训练及PT2真实物理释放，新适配器审查后部署。全系统审查并行进行，不阻塞无关已准入实验。正式资格仍为6/9，完整campaign与同TEST训练收益尚未完成。
+下一阶段按可执行依赖并行推进：4B DEV72已完成216forward、释放chip5且独立结果接受通过；9B已完成失败生命周期收口；三项失败生命周期已收口，下一步审查逐item/检查点恢复；PT3/R0诊断结果已独立接受并发布；QO后继改为绑定自身成功训练及PT2真实物理释放，新适配器审查后部署。全系统审查并行进行，不阻塞无关已准入实验。正式资格仍为6/9，完整campaign与同TEST训练收益尚未完成。
 
 [端到端审查与整改](System-Review) · [详细研究状态、四维结论、决策事项与计划](Research-Status-and-Plan) · [完整参考指标](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [评测效率](Evaluation-Efficiency)
 
