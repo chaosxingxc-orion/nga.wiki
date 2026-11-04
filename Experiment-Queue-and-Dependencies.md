@@ -1,6 +1,6 @@
 # 实验队列与依赖
 
-当前结论（2026-11-04 11:16 UTC（常规任务摘要11:09，Typed9B实际启动11:14））：**完整模型×任务矩阵未完成，可消费后继任务不足。** 当前六个NPU实验已启动且未观察到终态：hard4B／9B、skills4B、Typed2B／9B、PT2 DEV。Typed9B已在chip0运行；chip1／5已完成前任但尚无ready后继。
+当前结论（2026-11-04 11:21 UTC）：**完整模型×任务矩阵未完成，可消费后继仍不足。** hard4B／9B、Typed2B／9B、PT2 DEV运行。skills4B已释放，Typed4B实际包待执行审查；chip1／5缺少ready后继，非BEV八格正在制作执行包。
 
 | 工作 | 当前状态 | 依赖／下一步 |
 | --- | --- | --- |
@@ -8,11 +8,11 @@
 | PT2 CPU 报告与证据收集 | 报告队列已启动；修正版 collector v2 已部署，等待推理 | 600 秒检查；按真实成功 attempt 收集，8 线程校验；独立结果审查与成员裁决另行进行 |
 | 正式 DEV 资格 | 8/9 已绑定，缺 PT2 | 恢复训练证据接口适配、实际 PT2 结果、新代路径迁移、完整 campaign 裁决 |
 | [BEV counterfactual](BEV-Counterfactual-Public-TEST) × 四规模固定基座 | 四规模推理/评分/释放完成，已全量独立验收 | 结果已核验，已接受12个BEV模型×协议单元，仍非跨来源全矩阵 |
-| [BEV hard／skills](BEV-Hard-Skills-Public-TEST) × 四规模 | hard0.8B／2B及skills0.8B／2B完成待验收；hard4B／9B及skills4B运行，skills9B待接续 | 每个面板独立准入，复用已验证推理实现 |
+| [BEV hard／skills](BEV-Hard-Skills-Public-TEST) × 四规模 | skills0.8B／2B已验收；hard0.8B／2B、skills4B完成待验收；hard4B／9B运行，skills9B待接续 | 每个面板独立准入，复用已验证推理实现 |
 | [Typed Decisions](Typed-Decisions-Qwen-Public-TEST) × 四规模固定基座 | 0.8B推理完成；2B运行；9B在chip0运行；4B等待释放 | 资源策略仍待实际绑定；保留 accuracy／KL／Brier／ECE10，明确单问题协议 |
 | 最终训练候选同 TEST 评测 | 尚未启动 | 九成员裁决、真实最终选择、资格证据转换、精确计划及具名 Astra 审查 |
 
-截至2026-11-04 11:16 UTC（常规任务摘要11:09，Typed9B实际启动11:14），近期六面板／协议×四规格共24格：12格结果已验收、5格推理完成待结果验收、5格推理运行、2格尚未启动。此为近期子矩阵，不是全局跨来源NxM分母。 历史参考矩阵36/38也不替代它。详见[数据覆盖](Dataset-Coverage)。
+截至2026-11-04 11:21 UTC，近期六面板／协议×四规格共24格：14格结果已验收、4格推理完成待结果验收、4格推理运行、2格尚未启动。此为近期子矩阵，不是全局跨来源NxM分母。 历史参考矩阵36/38也不替代它。详见[数据覆盖](Dataset-Coverage)。
 
 ## 调度规则
 

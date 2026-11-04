@@ -1,8 +1,8 @@
 # 当前实验结论
 
-当前运行状态核验：2026-11-04 11:16 UTC（常规任务摘要11:09，Typed9B实际启动11:14）。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+当前运行状态核验：2026-11-04 11:21 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
-共同Qwen Base已接受12格，均来自BEV同一来源族的三个面板。hard 0.8B／2B、skills 0.8B／2B与Typed 0.8B推理已完成，尚未接受其新指标；hard 4B／9B、skills 4B、Typed 2B与PT2 DEV正在运行。Typed9B已在chip0运行，chip1／5缺少可立即消费的后继，不能宣称八卡满载。具名Astra审查仍未取得实际报告。
+共同Qwen Base已接受14格：BEV三个完整面板×四规模，加skills 0.8B／2B，仍来自同一来源族。hard 0.8B／2B、skills 4B和Typed 0.8B完成待结果验收；hard 4B／9B、Typed 2B／9B及PT2 DEV运行。Typed4B实际包已准备待执行审查；skills9B待后继。具名Astra调用仍只返回确认语，没有实际审查报告。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -24,6 +24,8 @@
 | **BEV counterfactual TEST · full-label** | 2B | 1538/2386 | 64.459346% | — | 已独立验收 |
 | **BEV counterfactual TEST · full-label** | 4B | 2123/2386 | 88.977368% | — | 已独立验收 |
 | **BEV counterfactual TEST · full-label** | 9B | 2173/2386 | 91.072925% | — | 已独立验收 |
+| **BEV skills TEST · hard-label** | [0.8B](BEV-Hard-Skills-Public-TEST) | 4960/10316 | 48.080651% | — | 已独立验收 |
+| **BEV skills TEST · hard-label** | 2B | 6224/10316 | 60.333463% | — | 已独立验收 |
 
 三组 BEV 的样本范围或统计协议不同，不能跨表比较收益。各组仅用于固定基座规模比较；typed-exact 准确率随规模上升但 score MAE 不单调，原生 full-label 的 4B 比 2B 高 8.139033 pp，9B 比 4B 低 0.187824 pp。所有结果均不等于训练收益；文献 vLLM/top20/Tacit 的统计口径另列。
 
@@ -68,6 +70,6 @@
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | Typed自动派发已实际启动0.8B／2B；静态准备已前移；CPU消费异步；完整DAG与足够队列深度仍未闭合 | 需前移静态准备并增加可执行队列深度 |
 
-截至2026-11-04 11:16 UTC（常规任务摘要11:09，Typed9B实际启动11:14），近期六面板／协议×四规格共24格：12格结果已验收、5格推理完成待结果验收、5格推理运行、2格尚未启动。此为近期子矩阵，不是全局跨来源NxM分母。 当前无需新增业务决策。优先完成Typed9B激活、Typed4B与skills9B接续，并为已释放的chip1／5准备现有非BEV来源的真实可启动任务。CPU评分与结果验收异步，固定基座公开TEST不等待PT2；PT2正式DEV、九成员裁决与真实候选选择完成后，进入同锁定TEST训练收益评价。历史36/38是异构参考登记，不能作为完整笛卡尔积完成率。
+近期六面板／协议×四规格共24格：14格结果已验收、4格推理完成待验收、4格运行、2格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。下一波现有非BEV HelpSteer2 verbosity和STS-B共8格正在制作执行包，尚无launch-ready；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
