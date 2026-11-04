@@ -27,7 +27,7 @@
 | **BEV skills TEST · hard-label** | [0.8B](BEV-Hard-Skills-Public-TEST) | 4960/10316 | 48.080651% | — | 已独立验收 |
 | **BEV skills TEST · hard-label** | 2B | 6224/10316 | 60.333463% | — | 已独立验收 |
 | **BEV skills TEST · hard-label** | 4B | 7221/10316 | 69.998061% | — | 已独立验收 |
-| **BEV skills TEST · hard-label** | 9B | 7358/10316 | 71.326095% | — | 已独立验收；软目标概率质量未评价 |
+| **BEV skills TEST · hard-label** | 9B | 7358/10316 | 71.326095% | — | 已独立验收；软目标见事后描述性补充 |
 | **BEV hard TEST · hard-label** | 0.8B | 5677/14479 | 39.208509% | — | 已独立验收 |
 | **BEV hard TEST · hard-label** | 2B | 7688/14479 | 53.097590% | — | 已独立验收 |
 | **BEV hard TEST · hard-label** | 4B | 8748/14479 | 60.418537% | — | 已独立验收 |
@@ -99,7 +99,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [大候选协议探针](Large-Candidate-Protocol-DEV) | 四模型204次forward真实完成exit0；独立数值结果待复算 | 不是TEST成绩，正式20格尚未准入 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期92格主验收；四个大候选非TEST探针已完成，正式20格未推理 | 沿用已审执行器及600秒脚本监控；不据启动数声称持续满载 |
 
-近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续具名实质审查和冻结候选同TEST收益评价。
+近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills每模型1280条软标签题的概率质量已完成独立CPU复算，按choice/Noul/score列为事后描述性补充，不新增推理格。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续具名实质审查和冻结候选同TEST收益评价。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
 
@@ -220,3 +220,27 @@ Four 1,000-item cells were independently reconstructed with hard, soft-label and
 All four hard accuracies are below the descriptive constant no_hate 68.6%, and argmax MAE is worse than its 0.579. The 0.8B model predicts hate for all 1,000 items; 2B never predicts borderline. All saved score vectors, class ordering and zero/one recalls were checked. 4B leads accuracy/TVD; 9B leads MAE/RPS, so model-size benefit depends on the target metric. TEST mean-human controls are oracle diagnostics, not deployable baselines. Release train/validation exact request overlaps are zero; upstream and pretraining disjointness remain unknown. No training gain is claimed.
 
 [Exact results, confusion matrices and limitations](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-MEASURING-INCREMENT-2026-11-04.json).
+
+## BEV skills soft targets — descriptive supplement, 2026-11-04
+
+This is a post-inference descriptive supplement, not retrospective preregistration or a selection signal. All41,264 existing saved records were independently audited; each model has exactly1,280 source soft targets (choice280, Noul659, score341). Parent rehashed82,579 evidence files. No NPU inference was repeated, hard-label metrics changed or inference cells added.
+
+| Type / metric | 0.8B Base | 2B Base | 4B Base | 9B Base |
+| --- | ---: | ---: | ---: | ---: |
+| choice TVD | 0.588671451 | 0.374661008 | 0.354847645 | 0.381284810 |
+| choice Soft Brier vector | 0.513868496 | 0.276242487 | 0.280899689 | 0.304140470 |
+| choice Soft CE nats | 1.901516824 | 1.397824523 | 1.480636981 | 1.486961149 |
+| noul TVD | 0.262084125 | 0.243557489 | 0.184752505 | 0.174146939 |
+| noul Soft Brier vector | 0.174980548 | 0.163492967 | 0.135013715 | 0.124743900 |
+| noul Soft CE nats | 0.619612490 | 0.604589577 | 0.592360390 | 0.564888551 |
+| noul Soft Brier scalar | 0.087490274 | 0.081746483 | 0.067506858 | 0.062371950 |
+| score TVD | 0.592788632 | 0.571100856 | 0.462679719 | 0.469017145 |
+| score Soft Brier vector | 0.551540409 | 0.582594084 | 0.414799388 | 0.391320995 |
+| score Soft CE nats | 1.618246304 | 1.584629303 | 1.354282549 | 1.288605623 |
+| score Soft RPS normalized | 0.231233146 | 0.229331544 | 0.132425493 | 0.117335822 |
+
+Means are question-weighted within type; no pooled cross-type headline. Source targets are not renormalized (maximum sum deviation about1e-6). Noul scalar and vector Brier are separately named; score RPS divides cumulative squared errors by K−1. Choice4B→9B hard accuracy improves while TVD/Brier/CE worsen; score9B improves Brier/CE/RPS but worsens TVD. Larger models do not improve every metric monotonically.
+
+0.8B predicts No on650/659 soft Noul questions and index0 on226/280 soft choice questions. All reconstructed probability vectors are distinct within each type/model; constant-index strata are retained and diagnosed, without assigning a semantic cause. Original74 duplicate full-panel requests remain. No training gain, significance, decision consistency or publisher-native probability endpoint claim follows.
+
+[Exact results, formulas, strata and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SKILLS-SOFT-SUPPLEMENT-2026-11-04.json).
