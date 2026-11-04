@@ -1,25 +1,20 @@
 # 实验队列与依赖
 
-当前结论（2026-11-04 14:55 UTC）：**完整笛卡尔积和全部评价未完成；可执行后继供给不足，持续满载未达标。** 175（100.100.135.175，8×Ascend910B3）14:30:57 UTC快照八卡均无NPU进程、AICore为0%。这不是全天空闲率。
+当前结论（2026-11-04 15:36 UTC）：**完整笛卡尔积和全部评价未完成，可执行后继库存不足，持续满载未达标。** 175（100.100.135.175，8×Ascend910B3）15:16:07 UTC快照八卡无NPU进程、AICore为0%；此后MMLU四规格于15:25在卡0–3启动，现四份runtime EXIT0。该快照不是全天空闲率，启动数也不证明持续满载。
 
-| 范围 | 当前结论 | 剩余 |
+| 范围 | 当前状态 | 下一依赖 |
 | --- | --- | --- |
-| 近期Qwen四规格×18面板 | 72格推理/评分及主验收完成 | 全局矩阵及部分评价口径仍缺 |
-| 历史参考登记范围 | 36/38有结果，非完整笛卡尔积 | 2个Open-Jev×JEVal数值准入阻塞；跨模型适用性仍有缺项 |
-| 已盘点Jev-bench22面板 | 12×4推理完成 | 10×4＝40格未完成，非全项目剩余分母 |
-| MMLU四规格 | 4000条映射独立检查通过，保留重复描述候选 | 四模型72次非TEST forward实际完成，数值复核通过；正式TEST接续准备中 |
-| FEVER evidence | 独立4000映射/数值复用与exact审查通过，卡4/5/6/7真实启动 | 推理后异步CPU评分与独立结果验收 |
-| 大候选集与软标签 | 已识别共同功能缺口 | Banking77/CLINC150/MASSIVE/LEDGAR/GoEmotions及其余软标签面板 |
-| 同TEST训练收益 | 尚未验证；9/9成员证据已接入 | 已确定firstK1诊断误作全局否决的实现缺陷，版本化修复/代码审查中；未获最终准入 |
+| 近期Qwen四规格×18面板/协议 | 72格推理、评分和主验收完成 | 不代表全局NxM或全部统计口径 |
+| 历史参考登记范围 | 36/38有结果，非完整笛卡尔积 | 两格数值准入阻塞，跨模型适用性待逐格闭合 |
+| Jev-bench22×4局部88格 | 48格已验收；FEVER4格待验收；MMLU4格runtime完成；32格未推理 | 不是全项目分母，与近期72格重叠，不能相加 |
+| FEVER evidence×4 | 推理与CPU完成，设备释放 | 独立保存读数复算与发布 |
+| MMLU×4 | 全1000题/模型实际推理EXIT0；重复描述样本保留 | CPU结果与独立验收 |
+| ChaosNLI/CivilComments/MeasuringHateSpeech×4 | 12份配置包、18,396条gold-free映射检查完成 | 软目标消费者独立审查、前瞻发布、资源绑定与实际启动 |
+| 大候选集五面板×4 | 20格尚未推理 | >26候选共用适配，GoEmotions同时需软目标 |
+| 同TEST训练收益 | 九成员DEV资格通过；七成员campaign及first-K1选择完成 | 完整桥接、最终精确方案及实质对抗审查、同TEST执行与独立复算 |
 
-## 空闲原因与纠正
+CPU评分已异步；当前空卡主因是前端适配、构包、审查与实际启动供给跟不上短任务消费。准备完的任务不自动等于可运行库存。按预计卡时管理ready队列：若八卡补给周期为H小时，至少需8H卡时并留余量。此为目标，尚未证明达标。
 
-上一波StrategyQA8项及ordinal12项已消费，缺少可立即执行的后继；已完成节点不能算队列储备。1000题短面板纯推理通常数分钟，CPU前端的适配、构包和逐次启动准备跟不上。固定卡/前驱绑定也限制灵活派发。已有事件接续能执行准备好的任务，但无法凭空产生合格输入。CPU评分已经异步，本次空卡主因不在评分占用设备。
+配置化队列应区分planned/prepared/ready/running/inferred/scored/accepted/blocked；仅真正科学依赖等待结果，资源释放不应绑定无关分析。已审核后继按资源兼容性领取，事件触发加600秒脚本兜底。监控读日志、心跳与终态，智能体不轮询raw logs。不得靠截断类别、删除样本或重复已完成实验填卡。
 
-先补MMLU/FEVER及共同适配器功能，再以配置批量铺开。独立基座推理不等待训练资格或无关CPU结果验收。队列目标是一波可执行任务加一波静态准备，按预计卡时衡量；脚本区分prepared、ready、running、inferred、scored、accepted、blocked，并统计release→ready与ready→start。目标尚未达标，不声称已实现全局DAG或持续满载。
-
-合成probe设置：Qwen3.5 Base 0.8/2/4/9B，拟用卡0/1/2/3；每模型六条人工控制×reference/repeat/adapter共18次forward，fp32、HF32关闭、batch1、最大8192，保存全词表向量。72次forward已实际完成且CPU数值复核PASS，reference/repeat/adapter全词表差值均0。模型答对数为3/6、5/6、4/6、4/6，不代表行为全部正确。用途是验证位置身份与数值实现，非TEST指标、非训练收益。
-
-监控由脚本读日志、心跳和终态，事件触发加600秒兜底。已有授权足够，无需新增用户决策。缺失适配不能靠截断类别、删除样本或重复已完成实验绕过。
-
-[当前结论](Current-Conclusions) · [数据覆盖](Dataset-Coverage) · [参考基线](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md)
+[当前结论](Current-Conclusions) · [研究状态与计划](Research-Status-and-Plan) · [参考基线](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md)
