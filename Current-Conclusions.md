@@ -2,7 +2,7 @@
 
 当前状态更新：2026-11-04。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
-近期固定基座扩展集合为52个模型×面板单元：39项已验收，SMS／MNLI八项推理与CPU评分完成待独立复核，skills9B仍运行，ARC派发摘要为三项运行、一项启动已提交（13:20 UTC）。该集合不是完整跨来源NxM，历史36/38也不是笛卡尔积。PT2 DEV已释放NPU，进入独立CPU结果链；正式资格仍8/9，同TEST训练收益未验证。
+近期固定基座扩展集合为52个模型×面板单元：47项已验收（包含新完成复核的SMS／MNLI八项），skills9B仍运行，ARC派发摘要为三项运行、一项启动已提交（13:20 UTC）。该集合不是完整跨来源NxM，历史36/38也不是笛卡尔积。PT2 DEV已释放NPU，进入独立CPU结果链；正式资格仍8/9，同TEST训练收益未验证。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -107,3 +107,11 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [BoolQ](Jev-Bench-PAWS-BoolQ-Public-TEST) | 67.6%, accepted | 79.6%, accepted | 82.7%, accepted | 86.2%, accepted |
 
 PAWS2B's higher total accuracy coexists with lower Yes recall (46.53% versus85.19%); not uniform class-wise improvement. Released-subset lineage and local endpoint limits remain binding.
+
+| Released TEST / local full-label | Qwen0.8B Base | Qwen2B Base | Qwen4B Base | Qwen9B Base |
+| --- | --- | --- | --- | --- |
+| [SMS Spam](Jev-Bench-SMS-MNLI-ARC-Public-TEST) accuracy | 85.5% | 74.75% | 94.375% | 96.375% |
+| SMS spam recall | 2/115 | 99/115 | 80/115 | 91/115 |
+| [MNLI](Jev-Bench-SMS-MNLI-ARC-Public-TEST) accuracy | 35.9% | 64.2% | 78.5% | 81.2% |
+
+八格已完成全量独立复算，主智能体再次核验14662份证据。MNLI0.8B有999/1000个entailment预测、另两类召回零，已核查映射和保存logit，不是成功能力声明；因果诊断仍需独立DEV探针。SMS总分需结合spam召回；always-ham为85.625%描述性对照。派生发布TEST、已知重叠与端点限制见[精确结果](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SMS-MNLI-INCREMENT-2026-11-04.json)，不代表训练收益。
