@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前资格与准备状态核验：2026-11-04 07:10 UTC。**S1 工程基座锁定｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+当前资格与运行状态核验：2026-11-04 07:27 UTC。**S1 工程基座锁定｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -33,7 +33,7 @@
 | **正式 DEV** | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | decision 83.781646%；transfer 64.024390% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B PT s3](PT3-DEV-Qualification) | decision 83.781646%；transfer 65.548780% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | drop-input 控制：decision 40.110759%；transfer 44.359756% | 已独立验收、成员已绑定 |
-| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | 恢复训练已完成；DEV 指标待评测 | 后验审查通过、DEV 方案已生成；尚未启动 |
+| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | 恢复训练已完成；DEV 指标待评测 | DEV 已在 175 chip3 启动；指标待产出 |
 | [PT3 / R0 对照](PT3-R0-Control) | 0.8B Instruct，PT s3 与重评分 R0 | 20 条 B1 均未通过，10 条 B4 均不准入；仅单种子诊断 | 结果已验收；无训练收益结论 |
 | [K0 身份控制](K0-Current-Identity-Control) | 0.8B Base / Instruct（成对控制） | 10 c32、10 own 通过，10 cross 失败 | 已验收；两个成员已绑定 |
 | **工程 DEV** | 0.8B LoRA，历史 v15 两种子 | decision 平均 +24.9604 pp；transfer +2.5152 pp，90% CI 跨 0 | 已完成；不代表正式 TEST 收益 |
