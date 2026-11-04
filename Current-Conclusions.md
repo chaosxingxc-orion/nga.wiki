@@ -2,7 +2,7 @@
 
 当前状态更新：2026-11-04。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
-已明确的近期32格为原24格加非BEV8格，均已实际启动；其中31格结果已接受（原24格中的23格，加非BEV八格），skills9B仍在运行。该32格不是完整跨来源NxM分母。Typed四规格已全部接受；HelpSteer2四规格accuracy／argmax MAE均弱于常数对照；STS-B四规格已验收，4B／9B两项均优于描述性常数对照，仍不能宣称训练收益。PT2 DEV仍在运行；具名Astra仍未产出实际报告。
+近期固定基座扩展集合为52个模型×面板单元：39项已验收，SMS／MNLI八项推理与CPU评分完成待独立复核，skills9B仍运行，ARC派发摘要为三项运行、一项启动已提交（13:20 UTC）。该集合不是完整跨来源NxM，历史36/38也不是笛卡尔积。PT2 DEV已释放NPU，进入独立CPU结果链；正式资格仍8/9，同TEST训练收益未验证。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -68,7 +68,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | **正式 DEV** | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | decision 83.781646%；transfer 64.024390% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B PT s3](PT3-DEV-Qualification) | decision 83.781646%；transfer 65.548780% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | drop-input 控制：decision 40.110759%；transfer 44.359756% | 已独立验收、成员已绑定 |
-| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | 恢复训练已完成；DEV 指标待评测 | DEV 已在 175 chip3 启动；指标待产出 |
+| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | 恢复训练已完成；DEV 指标待评测 | NPU已释放，CPU评分／证据复核待完成 |
 | [PT3 / R0 对照](PT3-R0-Control) | 0.8B Instruct，PT s3 与重评分 R0 | 20 条 B1 均未通过，10 条 B4 均不准入；仅单种子诊断 | 结果已验收；无训练收益结论 |
 | [K0 身份控制](K0-Current-Identity-Control) | 0.8B Base / Instruct（成对控制） | 10 c32、10 own 通过，10 cross 失败 | 已验收；两个成员已绑定 |
 | **工程 DEV** | 0.8B LoRA，历史 v15 两种子 | decision 平均 +24.9604 pp；transfer +2.5152 pp，90% CI 跨 0 | 已完成；不代表正式 TEST 收益 |
@@ -95,13 +95,11 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [CPU 数值评分并行](CPU-Parallel-Numeric-Scoring) | 46320 条读数结果精确一致；消费者测量区间 1441.01→248.71 秒，本次观察比 5.79× | 全量基准已验收；hard/skills已绑定4线程评分，生产加速待实测 |
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | SMS四规格与BoolQ4B／9B已真实启动；MNLI／ARC八项后继准备/审查/可信派发服务已部署；跨组件自动事件链仍未闭合 | 12:50 UTC新六项运行；继续提前补后继 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | SMS／MNLI已完成；ARC的12项事件转发已送达，派发器三项running、一项launch_submitted；后继储备不足 | 13:14硬件采样卡0／2／3／7无NPU进程；补下一波并核对实际启动 |
 
 近期六面板／协议×四规格共24格：23格结果已验收、0格推理完成待验收、1格运行、0格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
-
-HelpSteer2 verbosity已接受0.8B／2B：accuracy16.7%／15.5%，argmax MAE1.091／1.119，低于常数grade2的61.9%／0.463；坏例因果诊断未完成，不据此宣称训练收益或修改TEST协议。[详细本地指标](Jev-Bench-Ordinal-Public-TEST)。
 
 | Released TEST / local full-label | Qwen0.8B Base | Qwen2B Base | Qwen4B Base | Qwen9B Base |
 | --- | --- | --- | --- | --- |
