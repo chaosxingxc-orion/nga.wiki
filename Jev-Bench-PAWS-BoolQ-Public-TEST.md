@@ -1,6 +1,6 @@
 # Jev-bench PAWS and BoolQ fixed-base public TEST
 
-Status: prospective preregistration, published before inference; independent source and exact execution review pending. This page is not an execution approval.
+Status: preregistered before inference in Wiki commit 38e125b. Independent source review and exact execution review passed for the first six cells; their retained containers were verified running on server175 on 2026-11-04 at 12:34 UTC. Results are pending. BoolQ4B/9B remain future successors requiring their own exact execution reviews.
 
 Purpose: extend the existing Qwen3.5 Base 0.8B/2B/4B/9B common-model matrix to semantic discrimination and evidence-grounded binary questions. These are the released `Praveenrajus/jev-bench` TEST panels, 1,000 questions per source per model. TEST names refer to this derived release; original upstream split provenance has not been independently verified. In particular, this does not claim evaluation on the original BoolQ hidden TEST. They are not the full original PAWS/BoolQ populations, and the Jevify inference endpoint is not reproduced.
 
@@ -17,3 +17,10 @@ Primary metric: first-argmax hard accuracy = number of correct binary prediction
 Within this release, exact-state/request matches against its train and validation are zero for both panels; this does not prove cross-campaign/source disjointness or lack of pretraining exposure. The source manifest identifies PAWS `google-research-datasets/paws`, config `labeled_final`, license other/research-and-commercial-use, and BoolQ `google/boolq`, config `default`, license CC-BY-SA-3.0. These source declarations remain distinct from a separately audited upstream dataset release.
 
 Acceptance: exact source mapping of all 2,000 rows, no exclusion or truncation; full model and runtime pins; each concrete package independently reviewed; physical resource claim inside the existing lock; detached retained container with logs/heartbeat/terminal/relaunch; complete saved-result CPU reconstruction. Fixed-base public TEST has no dependency on PT2 DEV or trained-candidate qualification. Results do not establish training gains.
+
+| Panel | 0.8B Base | 2B Base | 4B Base | 9B Base |
+| --- | --- | --- | --- | --- |
+| PAWS released TEST | Running, chip5 | Running, chip1 | Running, chip2 | Running, chip0 |
+| BoolQ released TEST | Running, chip6 | Running, chip7 | Prepared; waits for PAWS4B release | Prepared; waits for PAWS9B release |
+
+Six starts were verified against actual retained Docker identities and plan-bound launch receipts. Status reflects that observation window, not continuous utilization. Each run uses one chip; throughput and reserved memory will come from script heartbeats. CPU scoring follows NPU release asynchronously.
