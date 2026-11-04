@@ -1,6 +1,8 @@
 # 当前实验结论
 
-当前资格与运行状态核验：2026-11-04 07:27 UTC。**S1 工程基座锁定｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+当前运行状态核验：2026-11-04 08:25 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+
+175（100.100.135.175，k8s-node1）当次硬件快照：chip3 执行 PT2 DEV，AICore 91%；其余 7 卡 AICore 0、无计算进程。可执行任务供给不足，不能宣称持续满载。共同 Qwen Base 结果仅覆盖 BEV 两面板／协议×四规模；16 个新增组合仍在准备，不计作已排队。详见[队列与依赖](Experiment-Queue-and-Dependencies)。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -62,6 +64,6 @@
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | 配置化调度、CPU 异步消费；已有真实接续；完整 DAG 自动派发仍未部署 | 需增加可执行队列深度 |
 
-当前无需新增业务决策。下一验收目标：补齐 PT2 的正式 DEV 结果与成员资格，再在同一锁定 TEST 上验证训练收益。已定位并正在修复两项衔接缺口：真实训练恢复证据的成员接口，以及完整 DEV 裁决到最终资格／选择证据的转换；8/9 绑定不等于完整 campaign 已通过。最终异步源码与 CPU 运行环境已在 175 验证可见，尚未部署最终 TEST 计划。
+当前无需新增业务决策。最高优先级是补充独立固定基座公开 TEST 的可执行队列：counterfactual、hard、skills、Typed Decisions 各四规模，逐面板完成配置后独立启动，不等待 PT2。并行补齐 PT2 的正式 DEV 结果与成员资格，再在同一锁定 TEST 上验证训练收益。已定位并正在修复两项衔接缺口：真实训练恢复证据的成员接口，以及完整 DEV 裁决到最终资格／选择证据的转换；8/9 绑定不等于完整 campaign 已通过。最终异步源码与 CPU 运行环境已在 175 验证可见，尚未部署最终 TEST 计划。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
