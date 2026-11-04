@@ -1,6 +1,6 @@
 # Typed Decisions：Qwen 固定基座公共 TEST
 
-当前状态：四规格 v2 代码与完整输入包已独立验收，CPU 后继准备脚本已启动；模型推理尚未启动，尚无可发布模型指标。
+当前状态（2026-11-04 11:09 UTC）：0.8B推理已完成待结果验收；2B于11:07:33 UTC在175 chip6真实启动；9B实际资源包已准备待执行审查，4B等待skills4B释放后接续。尚无本页已验收模型指标。
 
 ## 目的、假设与边界
 
@@ -29,13 +29,13 @@ Scorer SHA256 `6854ef67b8cff64ebc71e5b47d0f44e78f92124fc0d62f539095cab5625844f8`
 
 | 模型 | Accuracy | KL | Brier | ECE10 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| Qwen3.5-0.8B-Base | — | — | — | — | 完整输入已验收，等待资源绑定与启动审查 |
-| Qwen3.5-2B-Base | — | — | — | — | 完整输入已验收，等待资源绑定与启动审查 |
+| Qwen3.5-0.8B-Base | — | — | — | — | 推理完成，等待独立结果验收 |
+| Qwen3.5-2B-Base | — | — | — | — | chip6运行中 |
 | Qwen3.5-4B-Base | — | — | — | — | 完整输入已验收，等待资源绑定与启动审查 |
 | Qwen3.5-9B-Base | — | — | — | — | 完整输入已验收，等待资源绑定与启动审查 |
 
 完整代码与输入验收不授予NPU启动资格。后继依据真实执行终态、物理退出及锁内资源领取启动；推理释放后CPU评分异步。固定基座公共TEST不等待PT2训练候选。结果需保存读数全量重建与独立核验后更新本表。
 
-预注册已于推理前提交并推送至远程 Wiki（bbfdfa6）；尚无模型推理结果。
+预注册已于推理前提交并推送至远程 Wiki（bbfdfa6）；首个模型推理完成、第二个模型运行中，尚无已验收指标。
 
 [当前结论](Current-Conclusions) · [队列与依赖](Experiment-Queue-and-Dependencies) · [参考指标](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md)

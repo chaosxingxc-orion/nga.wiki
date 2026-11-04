@@ -1,8 +1,8 @@
 # 当前实验结论
 
-当前运行状态核验：2026-11-04 09:52 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+当前运行状态核验：2026-11-04 11:09 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
-[BEV counterfactual](BEV-Counterfactual-Public-TEST)四规模结果已完成全量独立重建，共同已接受Qwen Base结果增至BEV三个面板／协议×四规模（12单元，同一来源族）。[hard四规模](BEV-Hard-Skills-Public-TEST)已在175 chip0/1/2/4运行，skills三规模在chip5/6/7运行，PT2继续chip3；八卡均已有任务，不能据容器状态宣称持续满载。具名Astra审查仍未取得实际报告。
+共同Qwen Base已接受12格，均来自BEV同一来源族的三个面板。hard 0.8B／2B、skills 0.8B／2B与Typed 0.8B推理已完成，尚未接受其新指标；hard 4B／9B、skills 4B、Typed 2B与PT2 DEV正在运行。chip0等待Typed9B执行审查，chip1／5缺少可立即消费的后继，不能宣称八卡满载。具名Astra审查仍未取得实际报告。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -66,8 +66,8 @@
 | [CPU 数值评分并行](CPU-Parallel-Numeric-Scoring) | 46320 条读数结果精确一致；消费者测量区间 1441.01→248.71 秒，本次观察比 5.79× | 全量基准已验收；hard/skills已绑定4线程评分，生产加速待实测 |
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | Typed已审查后自动派发器已部署，等待实际执行审查；CPU消费异步；完整DAG仍未闭合 | 需前移静态准备并增加可执行队列深度 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | Typed自动派发已实际启动0.8B／2B；静态准备已前移；CPU消费异步；完整DAG与足够队列深度仍未闭合 | 需前移静态准备并增加可执行队列深度 |
 
-当前无需新增业务决策。最高优先级是保证运行中的 hard 四规格与 skills 三规格持续执行，提前准备 skills9B、Typed 四规格的可启动接续。counterfactual 四规格已验收，不重复运行。近期六面板清单共 24 单元：12 已验收、7 运行、5 未启动；完整跨来源 NxM 仍未完成。固定基座公开 TEST 不等待 PT2。并行补齐 PT2 的正式 DEV 结果与成员资格，再在同一锁定 TEST 上验证训练收益。已定位并正在修复两项衔接缺口：真实训练恢复证据的成员接口，以及完整 DEV 裁决到最终资格／选择证据的转换；8/9 绑定不等于完整 campaign 已通过。最终异步源码与 CPU 运行环境已在 175 验证可见，尚未部署最终 TEST 计划。
+截至2026-11-04 11:09 UTC，近期六面板／协议×四规格共24格：12格结果已验收、5格推理完成待结果验收、4格推理运行、3格尚未启动。此为近期子矩阵，不是全局跨来源NxM分母。 当前无需新增业务决策。优先完成Typed9B激活、Typed4B与skills9B接续，并为已释放的chip1／5准备现有非BEV来源的真实可启动任务。CPU评分与结果验收异步，固定基座公开TEST不等待PT2；PT2正式DEV、九成员裁决与真实候选选择完成后，进入同锁定TEST训练收益评价。历史36/38是异构参考登记，不能作为完整笛卡尔积完成率。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)

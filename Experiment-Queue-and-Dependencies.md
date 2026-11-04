@@ -1,6 +1,6 @@
 # 实验队列与依赖
 
-当前结论：**完整模型×任务矩阵未完成，counterfactual四模型结果已独立验收。** hard四规模在chip0/1/2/4运行，skills三模型在chip5/6/7运行，PT2继续chip3。八卡已有任务，后继自动接续和持续利用率仍待完善。
+当前结论（2026-11-04 11:09 UTC）：**完整模型×任务矩阵未完成，可消费后继任务不足。** 当前五个NPU实验运行：hard4B／9B、skills4B、Typed2B、PT2 DEV。chip0等待Typed9B实际审查；chip1／5已完成前任但尚无ready后继。
 
 | 工作 | 当前状态 | 依赖／下一步 |
 | --- | --- | --- |
@@ -8,11 +8,11 @@
 | PT2 CPU 报告与证据收集 | 报告队列已启动；修正版 collector v2 已部署，等待推理 | 600 秒检查；按真实成功 attempt 收集，8 线程校验；独立结果审查与成员裁决另行进行 |
 | 正式 DEV 资格 | 8/9 已绑定，缺 PT2 | 恢复训练证据接口适配、实际 PT2 结果、新代路径迁移、完整 campaign 裁决 |
 | [BEV counterfactual](BEV-Counterfactual-Public-TEST) × 四规模固定基座 | 四规模推理/评分/释放完成，已全量独立验收 | 结果已核验，已接受12个BEV模型×协议单元，仍非跨来源全矩阵 |
-| [BEV hard／skills](BEV-Hard-Skills-Public-TEST) × 四规模 | hard四规模和skills三规模运行，skills9B等待后继释放 | 每个面板独立准入，复用已验证推理实现 |
-| [Typed Decisions](Typed-Decisions-Qwen-Public-TEST) × 四规模固定基座 | v2 代码与四个完整输入包已独立验收；尚未启动 | 资源策略仍待实际绑定；保留 accuracy／KL／Brier／ECE10，明确单问题协议 |
+| [BEV hard／skills](BEV-Hard-Skills-Public-TEST) × 四规模 | hard0.8B／2B及skills0.8B／2B完成待验收；hard4B／9B及skills4B运行，skills9B待接续 | 每个面板独立准入，复用已验证推理实现 |
+| [Typed Decisions](Typed-Decisions-Qwen-Public-TEST) × 四规模固定基座 | 0.8B推理完成；2B运行；9B包已准备待执行审查；4B等待释放 | 资源策略仍待实际绑定；保留 accuracy／KL／Brier／ECE10，明确单问题协议 |
 | 最终训练候选同 TEST 评测 | 尚未启动 | 九成员裁决、真实最终选择、资格证据转换、精确计划及具名 Astra 审查 |
 
-当前有限工作清单为六个面板／协议 × 四规格，共 24 个单元：12 个结果已验收、7 个运行中、5 个尚未启动（skills9B 与 Typed 四规格）。这 24 个单元不是完整跨来源 NxM 的分母；历史参考矩阵 36/38 也不替代它。详见[数据覆盖](Dataset-Coverage)。
+截至2026-11-04 11:09 UTC，近期六面板／协议×四规格共24格：12格结果已验收、5格推理完成待结果验收、4格推理运行、3格尚未启动。此为近期子矩阵，不是全局跨来源NxM分母。 历史参考矩阵36/38也不替代它。详见[数据覆盖](Dataset-Coverage)。
 
 ## 调度规则
 
@@ -28,6 +28,8 @@
 
 执行、资源与 CPU 队列组件已用于真实实验；四个 Typed 后继的已审查计划自动派发器现已部署175。它等待实际资源绑定计划和独立PASS审查，持久化启动意图并防止重复发射，SIGUSR1唤醒、600秒兜底；不自行生成审查。完整DAG与静态工作前置仍未闭合。数据目录存在、源码存在、审查通过或任务已派发都不能代替可启动配置及实际启动证据。
 
-截至 2026-11-04 09:52 UTC，七个新增固定基座任务与 PT2 共占用八卡。现有 successor 准备队列仍在真实释放后才构包；新增独立派发器负责真实审查通过后的自动启动，已部署但还没有Typed实际发射。下一步提前完成 Typed 四任务的静态准备与资源接续配置，补齐 skills9B，建立预先审查的启动合同与真实释放后的原子占卡、一次性派发；CPU 评分和结果验收独立执行。
+实际改进：Typed静态输入与模型校验已前移，0.8B和2B通过已审查计划自动派发器真实启动。2B首次派发因审查引用本机文件在175不可见而拒绝；补齐两份逐字节只读证据并在175核验全部99项依赖后，于11:07:33启动。此故障说明审查接受须包含目标服务器可见性。
+
+剩余瓶颈：释放后精确执行审查仍需人工衔接；chip1／5缺少下一波ready任务。下一步准备既有非BEV数据的共同模型配置，目标至少一整波后继；planned／prepared不计入可消费深度。短任务完成后不能只靠补一个任务维持满载。CPU评分和结果接受不阻塞无关NPU后继。
 
 [当前结论](Current-Conclusions) · [CPU 数值评分](CPU-Parallel-Numeric-Scoring) · [工程约束](https://github.com/chaosxingxc-orion/nga/blob/main/tools/EXPERIMENT-ENGINEERING.md)
