@@ -12,7 +12,7 @@ BEV `numeric_temporal` 公共 `test` 已完成四个固定基座规模的同口�
 
 ## 当前判断
 
-截至2026-11-04 11:21 UTC，近期24格为14格已验收、4格推理完成待验收、4格运行、2格未启动。已验收14格来自BEV三个完整面板四规模及skills两规模，均为同一来源族。Typed0.8B完成待验收、2B／9B运行、4B实际包待执行审查；skills9B待后继。另有既有非BEV HelpSteer2 verbosity／STS-B×四规模8格准备配置，但实际执行包尚未完成，不能计为launch-ready。固定Base公共TEST不依赖PT2。
+截至2026-11-04 11:26 UTC，近期24格为14格已验收、5格推理完成待验收、4格运行、1格未启动。已验收14格来自BEV三个完整面板四规模及skills两规模，均为同一来源族。Typed0.8B／2B完成待验收、4B／9B运行；skills9B待后继。另有既有非BEV HelpSteer2 verbosity／STS-B×四规模8格准备配置，但实际执行包尚未完成，不能计为launch-ready。固定Base公共TEST不依赖PT2。
 
 现有实际评测范围偏窄，尚不足以证明 Jev 训练方案在业务目标下的广泛收益。D1 的 **38 个模型×数据集单元，36 个有结果、2 个 blocked/null** 保持不变；它不是 38 个独立数据集，也不是完整 NxM。
 
