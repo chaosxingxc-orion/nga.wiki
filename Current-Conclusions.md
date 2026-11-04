@@ -2,7 +2,7 @@
 
 当前状态更新：2026-11-04。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 成员证据 9/9；整体资格待裁决｜同 TEST 训练收益尚未验证。**
 
-近期四规模×13面板共52格，现已全部验收，包含新增ARC四格与skills9B。该集合不是完整跨来源NxM，历史36/38也不是笛卡尔积。StrategyQA八格及ordinal十二格独立推进，不能把准备或启动计作结果。PT2 DEV与异常指标审查已完成，真实完整成员消费者通过；九成员整体资格与最终同TEST训练收益尚未完成。
+近期四规模×13面板共52格，现已全部验收，包含新增ARC四格与skills9B。该集合不是完整跨来源NxM，历史36/38也不是笛卡尔积。另StrategyQA八格与SST5四格已验收，累计64格已验收；Yelp5／Helpfulness八格结果复核进行中。PT2 DEV与异常指标审查已完成，真实完整成员消费者通过；九成员整体资格首次执行因scorer身份组装及R0引用闭包失败，修复中；数值资格尚未得出，最终同TEST训练收益未完成。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -122,3 +122,11 @@ PAWS2B's higher total accuracy coexists with lower Yes recall (46.53% versus85.1
 | Accuracy（各1000题） | 57.1% | 77.5% | 91.1% | 93.5% |
 
 ARC四格及skills9B已完成独立重建，主复核28812证据指纹一致。ARC候选数3/5的子组仅4/3题；skills完美qid中的一个n30单元为常量gold，均不作泛化或一致性成功声明。[精确结果及限制](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-ARC-SKILLS-COMPLETION-2026-11-04.json)。
+
+| 新增 released TEST | 0.8B Base | 2B Base | 4B Base | 9B Base |
+| --- | ---: | ---: | ---: | ---: |
+| StrategyQA closed correct/687 | 344 | 407 | 402 | 384 |
+| StrategyQA grounded correct/687 | 414 | 557 | 555 | 547 |
+| SST5 accuracy／argmax MAE | 18.2%／1.923 | 31.5%／1.074 | 52.3%／0.565 | 53.0%／0.540 |
+
+十二格已独立验收。StrategyQA提供证据后的读数更高，但不是训练收益或配对一致性；closed表现不随规模单调提高。SST5 0.8B的974/1000预测集中于最高等级，前三等级召回零，已完整核查映射和算术，仍属能力负面结果。[完整指标与限制](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-STRATEGYQA-SST5-INCREMENT-2026-11-04.json)。
