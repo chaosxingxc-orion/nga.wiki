@@ -42,7 +42,7 @@ BEV 四规模使用同一 3329 行/6518 问公共 TEST，保留 24 条重复请�
 
 下一阶段按可执行依赖并行推进：chip5的4B DEV72已于01:31:51 UTC实际启动，后续CPU独立消费；精确核验三项失败容器代次，通过既有资源接口补齐真实失败生命周期，再审查逐item/检查点恢复；独立消费PT3/R0结果；PT2成功后按新代次重新绑定QO后继。全系统审查并行进行，不阻塞无关已准入实验。正式资格仍为6/9，完整campaign与同TEST训练收益尚未完成。
 
-[详细研究状态、四维结论、决策事项与计划](Research-Status-and-Plan) · [完整参考指标](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [评测效率](Evaluation-Efficiency)
+[端到端审查与整改](System-Review) · [详细研究状态、四维结论、决策事项与计划](Research-Status-and-Plan) · [完整参考指标](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [评测效率](Evaluation-Efficiency)
 
 更正记录（2026-11-03）：9B seed3实际05:44:32退出0、05:44:59释放；旧监控遗漏父级终态而误报running/stalled，结果消费与后继准备延误约40分钟。撤回基于该误报的“七卡运行”。seed3结果现已独立接受，chip5已接4B完整面板；历史指标未改。
 
