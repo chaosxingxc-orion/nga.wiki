@@ -1,8 +1,8 @@
 # 当前实验结论
 
-当前运行状态核验：2026-11-04 11:26 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
+当前运行状态核验：2026-11-04 11:40 UTC。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 资格 8/9｜同 TEST 训练收益尚未验证。**
 
-共同Qwen Base已接受14格：BEV三个完整面板×四规模，加skills 0.8B／2B，仍来自同一来源族。hard 0.8B／2B、skills 4B和Typed 0.8B／2B完成待结果验收；hard 4B／9B、Typed 4B／9B及PT2 DEV运行。Typed4B已于11:24:30在chip7实际启动；skills9B待后继。具名Astra调用仍只返回确认语，没有实际审查报告。
+共同Qwen Base已接受16格：BEV三个完整面板×四规模、skills两规模，加Typed Decisions两规模。hard0.8B／2B／4B、skills4B、Typed9B完成待验收；hard9B、Typed4B、PT2 DEV及HelpSteer2 0.8B／2B仍按运行队列推进。HelpSteer4B／9B与STS-B2B实际包正在独立执行审查。具名Astra仍未产出实际报告。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -28,6 +28,17 @@
 | **BEV skills TEST · hard-label** | 2B | 6224/10316 | 60.333463% | — | 已独立验收 |
 
 三组 BEV 的样本范围或统计协议不同，不能跨表比较收益。各组仅用于固定基座规模比较；typed-exact 准确率随规模上升但 score MAE 不单调，原生 full-label 的 4B 比 2B 高 8.139033 pp，9B 比 4B 低 0.187824 pp。所有结果均不等于训练收益；文献 vLLM/top20/Tacit 的统计口径另列。
+
+## Typed Decisions 公共 TEST
+
+| 模型 | Accuracy | KL(q‖p) | Brier | ECE10 | 状态 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 0.8B Base | 38.4% | 0.639049439 | 0.319158819 | 0.208538028 | 已独立验收 |
+| 2B Base | 46.0% | 0.489223254 | 0.247655881 | 0.123971923 | 已独立验收 |
+| 4B Base | — | — | — | — | 运行 |
+| 9B Base | — | — | — | — | 推理完成待验收 |
+
+每模型400states／2000questions。评分公式已逐条核对发布者实现；单问full-label推理不同于发布者五问端点。2B总体指标更优，但score子类准确率34.0%→32.5%；不是训练收益。[协议与详细结果](Typed-Decisions-Qwen-Public-TEST)。
 
 ## 训练与 DEV 对照
 
@@ -70,6 +81,6 @@
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | Typed自动派发已实际启动0.8B／2B；静态准备已前移；CPU消费异步；完整DAG与足够队列深度仍未闭合 | 需前移静态准备并增加可执行队列深度 |
 
-近期六面板／协议×四规格共24格：14格结果已验收、5格推理完成待验收、4格运行、1格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。下一波现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格静态包已完成，其中HelpSteer2 0.8B／2B已在chip5／1实际启动，其余继续绑定资源与执行审查；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
+近期六面板／协议×四规格共24格：16格结果已验收、5格推理完成待验收、2格运行、1格未启动。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills含1280条软标签题，当前只接受硬标签准确率，不代表概率评价完成。下一波现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格静态包已完成，其中HelpSteer2 0.8B／2B已在chip5／1实际启动，其余继续绑定资源与执行审查；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，PT2完整DEV和九成员裁决后再完成冻结候选的同TEST收益评价。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
