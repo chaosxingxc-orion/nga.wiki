@@ -1,0 +1,15 @@
+# FEVER evidence: fixed-base released TEST
+
+Status: prospectively registered 2026-11-04; independent source review passed for all 4,000 mappings. NPU launch remains conditional on exact-plan/runtime admission and resource verification. No scientific acceptance.
+
+Purpose: fill four registered Jev-bench matrix cells for Qwen3.5 Base 0.8B/2B/4B/9B. The complete 1,000-row released TEST is the Jev-bench derived subset of copenlu/fever_gold_evidence. The source release excludes NOT ENOUGH INFO. This is binary support/refutation with supplied gold evidence, not the original FEVER retrieval pipeline, three-class task or official FEVER score.
+
+Keep every source ID, state and both explicit true/false definitions. Label 1 maps to Yes/index 0 and label 0 to No/index 1. Versioned explicit_noul_protocol_v1 appends the source definitions using the already-used Typed single-question format; it does not replace source false with generic lack of support. Native full-label runtime, Yes/No label tokens and argmax arithmetic are unchanged. No gold appears in model inputs. Original data and all derived requests are pinned before launch; no truncation, deduplication or TEST tuning.
+
+Primary metric is complete-population hard argmax accuracy, with valid/full counts, per-class recall and confusion counts. Constant Yes and No accuracies are descriptive discrimination controls. Undefined statistics are null. Existing four-thread CPU scoring runs after NPU release; independent saved-readout reconstruction precedes published acceptance. Native/source paper metrics remain separately listed when population or formula differs.
+
+Hypothesis: fixed-base readout may distinguish support from refutation under explicit definitions and gold evidence. Unconstrained finite-set optimum is lookup memorization, so TEST accuracy alone does not establish generalization. Both classes are retained for discrimination against constant answers. This is not an invariance target. NGA defect 1/14/17 links are project constructs about definition, evidence and interpretation; this experiment does not establish unknown handling, retrieval quality, system consistency or business gain.
+
+The derived TEST has zero exact request/state overlaps with the release train/validation and zero internal request duplicates. Upstream original split lineage and pretraining disjointness are unestablished. License cc-by-sa-3.0 is the manifest's declaration.
+
+Execution: Transformers fp32, HF32 off, batch 1, maximum 8192 tokens, one forward/no reasoning, original candidate logits and resumable item receipts. Source/mapping review, existing model-specific unchanged-runtime numerical compatibility, prospective publication, exact-plan review and current physical-resource binding are needed before launch. Use retained detached containers, Ceph log/heartbeat/integer terminal and exact relaunch. PT2 and unrelated result analysis are not dependencies.
