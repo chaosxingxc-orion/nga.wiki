@@ -2,7 +2,7 @@
 
 当前状态更新：2026-11-05。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 整体资格通过；first-K1已选择，最终七成员TEST运行中｜同 TEST 训练收益尚未验证。**
 
-近期Qwen四规格112/112格已验收，28完整面板；Jev-bench子集88/88。大候选20格已全部完成推理和独立CPU复算，16格正式接受；GoEmotions四格仍待完整诊断。完整NxM未完成；九成员DEV资格与七成员最终准备通过，最终七成员TEST正在运行，结果与训练收益尚待复核。
+近期Qwen四规格112/112格已验收，28完整面板；Jev-bench子集88/88。大候选20格已全部完成推理和独立CPU复算，20格正式接受，GoEmotions四格诊断完成。完整NxM未完成；九成员DEV资格与七成员最终准备通过，最终七成员TEST正在运行，结果与训练收益尚待复核。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -94,7 +94,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | **工程 DEV** | [9B LoRA，seed2](9B-Two-Seed-Engineering-DEV) | decision 87.420886%；transfer 82.926829% | 已验收；描述性 DEV |
 | **工程 DEV** | 9B LoRA，seed3 | decision 87.420886%；transfer 81.097561% | 已验收；描述性 DEV |
 
-正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、175材料化预检及独立精确组件审查已完成；最终七成员同 TEST 已启动：2026-11-05 UTC 的资源记录显示七个成员分别占用 host 175 的 chip 0–6；完成与结果尚待终态及独立复核。这是独立分支，不是交叉候选接口 DEV 的前置条件。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
+正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、175材料化预检及独立精确组件审查已完成；最终七成员同 TEST 已启动：2026-11-05 约02:30 UTC 观察到七个成员分别运行于 host 175 的 chip 0–6，真实 Astra UID 交接复审 PASS；完成与结果尚待终态及独立复核。这是独立分支，不是交叉候选接口 DEV 的前置条件。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
 
 ## 工程验证与效率
 
@@ -112,11 +112,11 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [评测 profiling](DEV-Evaluation-Profile) | 1024 问、单卡；5.133668 问/秒/卡（1 卡，reserved 7.810547 GiB）；同步 trace 解析有显著额外开销 | 已测量；开销比不作提速比 |
 | [异步解析与具名 forward](DEV-Named-Forward-Profile) | CPU/NPU 分离；已验证释放后 CPU 消费与逐 forward 归属 | 已验收；端到端提速仍待同负载实测 |
 | [CPU 数值评分并行](CPU-Parallel-Numeric-Scoring) | 46320 条读数结果精确一致；消费者测量区间 1441.01→248.71 秒，本次观察比 5.79× | 全量基准已验收；hard/skills已绑定4线程评分，生产加速待实测 |
-| 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
+| 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；最终运行已启动，真实端到端完成与验收待核验 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [大候选协议探针](Large-Candidate-Protocol-DEV) | 四模型短204次、长36次forward均完成，独立完整词表重建精确一致 | 探针不是TEST成绩；正式结果另列 |
-| [交叉候选接口 DEV](Crossed-Candidate-Interface-DEV) | 四模型576份保存数组完整词表精确一致，数值复核通过 | 9B 行为 DEV 的 runtime 和 host 均 EXIT 0，chip 7 已释放；0.8B 后继待精确审查。数值一致及执行完成不代表科学收益 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期112格主验收；本批20格全部完成并独立复算、20格主验收；监控v3已部署 | 历史快照60阶段done、0running；当前队列11项NPU、17项CPU，不声称持续满载 |
+| [交叉候选接口 DEV](Crossed-Candidate-Interface-DEV) | 四模型576份保存数组完整词表精确一致，数值复核通过 | 9B 672/672、runtime/host EXIT 0、chip 7 已释放；受限输出 CPU 重建 PASS，探索结论否定，confirmation 可按原协议作独立诊断；0.8B 已启动，2B/4B 排队。无科学收益结论 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期112格主验收；本批20格全部完成并独立复算、20格主验收；监控v3已部署 | 历史快照60阶段done、0running；新图28节点（11 NPU、17 CPU）仅规划；2B/4B自动接续仅准备，未部署 |
 
 近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills每模型1280条软标签题的概率质量已完成独立CPU复算，按choice/Noul/score列为事后描述性补充，不新增推理格。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续监测冻结候选同 TEST 运行并在终态后复核收益。
 
@@ -184,7 +184,7 @@ FEVER evidence四规格完整独立复算通过，均1000/1000有效；本地gol
 
 ## MMLU positioned released TEST
 
-MMLU四规格共4000条完整独立复算通过，均1000/1000有效；本地positioned-candidate released TEST，不等于上游完整MMLU或发布者原生端点。待主验收后发布。
+MMLU四规格共4000条完整独立复算通过，均1000/1000有效；本地positioned-candidate released TEST，不等于上游完整MMLU或发布者原生端点。验收状态以对应结果页为准。
 
 | 指标 | 0.8B | 2B | 4B | 9B |
 | --- | ---: | ---: | ---: | ---: |
@@ -263,3 +263,5 @@ Means are question-weighted within type; no pooled cross-type headline. Source t
 0.8B predicts No on650/659 soft Noul questions and index0 on226/280 soft choice questions. All reconstructed probability vectors are distinct within each type/model; constant-index strata are retained and diagnosed, without assigning a semantic cause. Original74 duplicate full-panel requests remain. No training gain, significance, decision consistency or publisher-native probability endpoint claim follows.
 
 [Exact results, formulas, strata and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SKILLS-SOFT-SUPPLEMENT-2026-11-04.json).
+
+状态来源：2026-11-05 约 02:30–02:42 UTC 的运行观察、9B CPU 摘要及冻结探索决定；精确 UID 交接 Astra 复审 PASS。过程证据保存在本地与 CephFS。
