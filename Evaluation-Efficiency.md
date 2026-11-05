@@ -120,3 +120,9 @@ P3保留本次分桶失败，不能依据已观察最大误差倒推通过阈值
 - 分桶独立准备审查JSON SHA256：`8339a1692ae63ca5636f547b22a9cbeaaf6ba6fad0661bda4a6adc3ee5c744b8`。
 
 本次新增依据：`.local/reports/single-multi-efficiency-current.md/json`（完整链路）、`bev-batch-v3-failure-current.md/json`（38项指纹及操作数重算）、`early-feedback-independent-current.md/json`（11项CPU测试、101次调用及未覆盖项）。实际独立审查身份为继承模型，不冒称显式Astra。
+
+## Kev 首格交接测量（2026-11-05）
+
+0.8B documents-v1 首格的保留容器从启动到退出为346.732秒；这包含加载和初始化，不是纯forward吞吐。卡0释放后，通用CPU成功终态延迟6.483秒，Kev CPU成功终态延迟274.185秒。两个CPU SERVICE的主机启动tick相差242.690秒（175的CLK_TCK=100）。
+
+watcher在等待主机终态与释放时使用600秒轮询，导致额外发布延迟；NPU已经释放，不把这段等待算成占卡时间。后继采用释放事件触发并保留600秒兜底，仍须验证实际SERVICE、资源释放与CPU消费绑定。此项为下一步优化，尚无优化后的提速结果。原始四阶段成功终态及日志保持不变。
