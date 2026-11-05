@@ -9,7 +9,7 @@
 | CPU评分正确性 | 46,320条保存结果复算与冻结参考逐字节一致 | 不能计为新推理或训练收益 |
 | 评分效率 | 最新六轮基线中位104.064454秒、候选114.599600秒；比值1.1012367395074592，高于事前≤1.10门槛 | **性能未通过**；先诊断内存压力与文件处理，再验证针对性优化 |
 | 推理结果存储 | 8向量Ceph微基准体积减少79.62%，原子发布和损坏拒绝已限定验收 | 未证明端到端提速 |
-| CPU自动流水线 | 实际Docker合成事务、导出后中断恢复与去重已限定验收；真实微型训练产物直接流水线完成两阶段导出/评分 | 服务事务v13已打通真实服务进程→认证上游DAG观察→worker→导出/评分，恰好创建2个容器；重启去重创建0个，HOLD/非法血缘在创建前拒绝。完整46,320条安装诊断路径当前以 `parity mismatch` 失败，基座仍未发布 |
+| CPU自动流水线 | 实际Docker合成事务、导出后中断恢复与去重已限定验收；真实微型训练产物直接流水线完成两阶段导出/评分 | 服务事务v13已打通真实服务进程→认证上游DAG观察→worker→导出/评分，恰好创建2个容器；重启去重创建0个，HOLD/非法血缘在创建前拒绝。完整46,320条安装诊断路径当前以 `parity mismatch` 失败，基座仍未发布；full4虽退出0但使用了full3实测摘要hash作为新期望值，不能视为冻结parity修复 |
 | 配置化调度 | 租约/HOLD、监督器恢复、便携资源包与日志生命周期已有限定验收；v17公共源码集成已补 native/trained 分支 | v17 原生桥接 6/6、训练集成依赖完整环境 5/5；源→导出预测和 contract 精确一致，输入变化与损坏身份拒绝；175 安装资格和真实 Docker/NPU 仍未资格化 |
 | 四规格训练 | Qwen3.5 0.8B/2B/4B/9B拓扑、CPU训练入口、检查点恢复与PEFT发布已有限定验收 | 真实权重/NPU算子、完整数值和吞吐资格未获得 |
 | 数值采集 | CPU梯度/Adam/调度器/检查点采集与准入通过独立审查；流式初版166项检查通过 | v7已由Astra确认CPU限定范围修复：166/166流式案例、10/10增量方法通过，重复解码与尾部校验问题关闭；reader Python预留32MiB且不覆盖原生分配/RSS。生产身份、输入/RNG、完整比较器和NPU传输未完成 |
@@ -41,3 +41,10 @@
 冻结评分汇总为`5809e7cded0944611d701e850639b1c9030d3e5693966a427f2af8c10c677368`。30,465/46,320是既有9B保存结果复现。27B旧镜像四卡短输入探针不转授新基座资格，2/4卡预算保留。历史科学结论不变。
 
 [完整分析与计划](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/27-engineering-optimization-status.md) · [可复用工程契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/28-reusable-engineering-contract.md) · [结构化效率结论](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/ENGINEERING-EFFICIENCY-SUMMARY.json) · [当前实验结论](Current-Conclusions)
+
+
+## 当前发布边界
+
+安装资格仍为 `NO_GO`。full3 是未预注册的 parity 失败：controller exit 1、child exit 137、评分子进程 exit 0；不能把 child 的清理终止解释成 OOM。full4 是改配置后的新执行，预期摘要改成了 full3 实际摘要，只证明该配置可执行。准入候选还修正了 terminal child/controller 身份绑定，但这属于独立候选，未替换生产镜像。
+
+当前并行进行三项 CPU 工程工作：Terra 在隔离目录实现 schema 兼容和准入负例测试，Sol 对固定输入做配对效率测量，Astra 独立复核 v14 证据边界。三项工作均不停止已有实验、不改变共享 Docker daemon、不启动新研究。
