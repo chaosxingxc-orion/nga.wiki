@@ -1,6 +1,6 @@
 # 统一工程基座
 
-更新：2026-11-05 22:02 UTC。**先完成工程功能、稳定性与实测效率验收；新增研究实验HOLD，已有运行保留。整套基座尚未发布。**
+更新：2026-11-05 22:56 UTC。**先完成工程功能、稳定性与实测效率验收；新增研究实验HOLD，已有运行保留。整套基座尚未发布。**
 
 ## 当前结论
 
@@ -11,13 +11,15 @@
 | 推理结果存储 | 8向量Ceph微基准体积减少79.62%，原子发布和损坏拒绝已限定验收 | 未证明端到端提速 |
 | CPU自动流水线 | 实际Docker合成事务、导出后中断恢复与去重已限定验收；真实微型训练产物直接流水线完成两阶段导出/评分 | 服务事务v13已打通真实服务进程→认证上游DAG观察→worker→导出/评分，恰好创建2个容器；重启去重创建0个，HOLD/非法血缘在创建前拒绝。完整46,320条安装诊断路径当前以 `parity mismatch` 失败，基座仍未发布；full4虽退出0但使用了full3实测摘要hash作为新期望值，不能视为冻结parity修复 |
 | v18 controller/admission 候选 | focused integration 3/3 通过；调用 `controller.main()` 的模拟Docker发布前/后故障、staging保留和重复启动路径已纳入候选测试 | Astra v2/v3独立审查均 NO-GO：v3确认审查期间候选字节漂移、receipts_sha256未绑定实际字节、trust root仍为占位符；尚未重建镜像或安装资格 |
-| CPU 配置化启动器 | 9/9 单元测试通过；本地主机Docker smoke两个容器exit 0（本地输出目录），确认 pinned image、9009:9009、只读输入、可写输出、持久日志和 EXIT.json | smoke无NPU设备，未验证175或Ceph输出；只覆盖启动器正常生命周期；真实语义、性能和 NPU 资格待执行 |
+| CPU 配置化启动器 | Astra 有界审查通过；175真实Ceph CPU-only最小 smoke 已完成：固定镜像 `sha256:55e708…6277200`、9009:9009、无设备/无网络，Docker exit 0，`EXIT.json` exit_code 0，输出和 receipts 已持久化 | 仅证明 launcher 生命周期和小脚本输出持久化；不证明 scorer、性能、NPU 或生产迁移；reconciler 仍要求操作侧独立核对 Docker exited 与 marker 一致 |
 | 配置化调度 | 租约/HOLD、监督器恢复、便携资源包与日志生命周期已有限定验收；v17公共源码集成已补 native/trained 分支 | v17 原生桥接 6/6、训练集成依赖完整环境 5/5；源→导出预测和 contract 精确一致，输入变化与损坏身份拒绝；175 安装资格和真实 Docker/NPU 仍未资格化 |
 | 四规格训练 | Qwen3.5 0.8B/2B/4B/9B拓扑、CPU训练入口、检查点恢复与PEFT发布已有限定验收 | 真实权重/NPU算子、完整数值和吞吐资格未获得 |
 | 数值采集 | CPU梯度/Adam/调度器/检查点采集与准入通过独立审查；流式初版166项检查通过 | v7已由Astra确认CPU限定范围修复：166/166流式案例、10/10增量方法通过，重复解码与尾部校验问题关闭；reader Python预留32MiB且不覆盖原生分配/RSS。生产身份、输入/RNG、完整比较器和NPU传输未完成 |
 | 诊断与监控 | 安装后CPU诊断镜像三记录评分及重复拒绝已限定验收，实际OpenBLAS线程数1；脚本读取日志/心跳/终态 | 诊断控制器v13已完成源码级闭环和8项故障注入测试；安装后故障矩阵、全量46,320路径和最终Astra资格仍待完成；事件触发为主、600秒轮询兜底 |
 
 ## 瓶颈与下一步
+
+本轮效率分析已写入 `proposal/30-engineering-base-efficiency-bottleneck-plan-20261105.md`。当前主要可测热点是保存结果消费阶段（旧175剖析约87.615%），但其内部包含重叠计时，不能直接归因到单一 I/O 或 Python 操作。更大的端到端风险是准入准备、CPU交接等待和重复验证。读 ahead 和 `copy=False` 已拒绝；full-label cast 仍需固定 actual175 A/B，不能先验宣称提速。事件驱动为主、600秒轮巡只作兜底，CPU分析和设备队列保持异步。
 
 | 优先级 | 证据 | 行动与验收 |
 | --- | --- | --- |
@@ -61,6 +63,6 @@ Terra实现交付后，Astra独立复审与Sol效率分析使用两个Codex子�
 
 [最新工程执行报告](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/29-engineering-base-bottleneck-execution-status-20261106.md)
 
-启动器候选已补UID/GID、权限预检和配置化argv；本地smoke通过。Astra v3确认启动器v2的fixture边界检查通过；175的真实Ceph、持久化和失败恢复仍待验证。
+启动器候选已补UID/GID、权限预检和配置化argv。Astra 有界审查确认 launcher/cast 快照可进行一次隔离的 actual175 CPU smoke；该 smoke 已完成并留存于 `/mnt/cephfs/xingchao/experiments/jev/engineering-launcher-smoke-20261106-v1/output`。失败/不一致仍按 unknown 处理，不自动重试。它不解锁研究派发。
 
 当前效率判断：优先处理Astra发现的接口/准入返工风险、前置核验/交接等待，以及评分阶段的文件和数值校验成本；返工总耗时未量化，暂不能给出总损失排名。优化顺序固定为接口和恢复正确性 → 阶段化 CPU 测量 → 单因素效率候选 → 安装资格 → 有界真实 NPU 资格；不以填充队列为由提前恢复研究。
