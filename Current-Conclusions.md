@@ -2,7 +2,7 @@
 
 当前状态更新：2026-11-05。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 整体资格通过；first-K1已选择，最终七成员TEST已完成NPU计分，CPU发布受交接缺陷阻塞｜同 TEST 训练收益尚未验证。**
 
-近期Qwen四规格112/112格已验收，28完整面板；Jev-bench子集88/88。大候选20格已全部完成推理和独立CPU复算，20格正式接受，GoEmotions四格诊断完成。完整NxM未完成；九成员DEV资格与七成员最终准备通过，最终七成员TEST的NPU计分终态均成功；资源释放记录缺少CPU接续要求的claim哈希绑定，CPU发布受阻。Astra对追加修复v1判定BLOCKED：历史CPU验证错误要求当前卡持续空闲、验证前执行未固定闭包代码、实际CPU解释器和入口未绑定。v2修复与新任务准备并行，结果与训练收益尚待复核。
+近期Qwen四规格112/112格已验收，28完整面板；Jev-bench子集88/88。大候选20格已全部完成推理和独立CPU复算，20格正式接受，GoEmotions四格诊断完成。完整NxM未完成；九成员DEV资格与七成员最终准备通过，最终七成员TEST的NPU计分终态均成功；资源释放记录缺少CPU接续要求的claim哈希绑定，CPU发布受阻。Astra对追加修复v1判定BLOCKED：历史CPU验证错误要求当前卡持续空闲、验证前执行未固定闭包代码、实际CPU解释器和入口未绑定。端到端修复与新任务准备并行。独立CPU重算已检查63份保存读数、49,448行，headline及冻结概率指标算术一致；原始标签/算子核验与正式发布尚未闭合，Astra结果审查进行中，训练收益仍未验收。
 
 新增Qwen3.8-27B参考分支：本地18个BF16分片与官方固定版本哈希一致，运行配置匹配；现有Ascend镜像的离线配置、分词器、处理器及模型类导入通过。27B资源已授权2/4卡：首轮4卡FP32工程推理，LoRA按4卡准备，2卡依据峰值显存、吞吐及完整租用卡时实测选择。控制器独立审查发现服务器路径、启动入口、恢复与CPU重试等缺陷，正在修复；NPU尚未启动，尚无27B性能指标。下一批矩阵补齐为Qwen3.5四规格×Kev documents-v1/devtools-v1共8格，处于可执行材料准备阶段，不能计作已运行或已验收。
 
@@ -96,7 +96,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | **工程 DEV** | [9B LoRA，seed2](9B-Two-Seed-Engineering-DEV) | decision 87.420886%；transfer 82.926829% | 已验收；描述性 DEV |
 | **工程 DEV** | 9B LoRA，seed3 | decision 87.420886%；transfer 81.097561% | 已验收；描述性 DEV |
 
-正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、175材料化预检及独立精确组件审查已完成；最终七成员同 TEST 已完成NPU计分：截至2026-11-05 03:17 UTC，七个score终态与容器退出码均为0；CPU接续因release记录缺少claim_sha256绑定而被拦截。原始产物保留，修复采用另行版本化的证据核对；尚无已发布CPU结果或独立验收的同TEST训练收益。这是独立分支，不是交叉候选接口 DEV 的前置条件。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
+正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、175材料化预检及独立精确组件审查已完成；最终七成员同 TEST 已完成NPU计分：截至2026-11-05 03:17 UTC，七个score终态与容器退出码均为0；CPU接续因release记录缺少claim_sha256绑定而被拦截。原始产物保留，修复采用另行版本化的证据核对。独立保存读数重算已完成（8个CPU worker，算术及末尾输入复核约29秒）；这不包含完整官方consumer与原始数据核验，尚无正式发布或独立验收的同TEST训练收益。这是独立分支，不是交叉候选接口 DEV 的前置条件。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
 
 ## 工程验证与效率
 
@@ -117,8 +117,8 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；最终运行已启动，真实端到端完成与验收待核验 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [大候选协议探针](Large-Candidate-Protocol-DEV) | 四模型短204次、长36次forward均完成，独立完整词表重建精确一致 | 探针不是TEST成绩；正式结果另列 |
-| [交叉候选接口 DEV](Crossed-Candidate-Interface-DEV) | 四模型576份保存数组完整词表精确一致，数值复核通过 | 9B 672/672、runtime/host EXIT 0、chip 7 已释放；受限输出 CPU 重建 PASS，探索结论否定，confirmation 可按原协议作独立诊断；0.8B 已启动，2B/4B 排队。无科学收益结论 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期112格主验收；本批20格全部完成并独立复算、20格主验收；监控v3已部署 | 历史快照60阶段done、0running；新图28节点（11 NPU、17 CPU）仅规划；2B/4B自动接续仅准备，未部署 |
+| [交叉候选接口 DEV](Crossed-Candidate-Interface-DEV) | 四模型576份保存数组完整词表精确一致，数值复核通过 | 四规格各672请求NPU推理已完成；2B/4B exploration与0.8B诊断confirmation的限定范围CPU复算完成。2B/4B语义探索为负，confirmation保持锁定；0.8B诊断18/18要求失败，9B为17/18失败。不晋级 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期112格主验收；本批20格全部完成并独立复算、20格主验收；监控v3已部署 | 后续图51节点含20个新NPU任务，尚不能视为ready队列；优先修复Kev首个完整执行链并配置化展开8格。规划数、可执行数与完成数分别统计 |
 
 近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills每模型1280条软标签题的概率质量已完成独立CPU复算，按choice/Noul/score列为事后描述性补充，不新增推理格。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续监测冻结候选同 TEST 运行并在终态后复核收益。
 
