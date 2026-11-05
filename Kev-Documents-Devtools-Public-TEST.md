@@ -1,29 +1,43 @@
 # Kev documents/devtools 公共 TEST 基线
 
-首格启动前登记，2026-11-05。目标是补齐 Qwen3.5 Base 0.8B/2B/4B/9B × documents-v1/devtools-v1 共8格；本页当前仅登记已材料化的0.8B documents首格。检验固定模型在来源保真映射后的任务表现，不能将适配协议称为发布者原生端点或训练收益。
+更新：2026-11-05。Qwen3.5 Base四规格×两任务共8格；0.8B两格已通过限定科学验收，其他已执行格等待结果复核。状态原位维护，历史修改见Git；冻结计划和原始证据保留。
 
-首格：175 / k8s-node1，物理卡0，Qwen3.5-0.8B-Base，固定Ascend镜像，FP32、HF32关闭、batch1、最大8192 tokens、不截断。documents-v1完整936个choice问题，原始记录ID与问题键、候选顺序和标签保留；395对不同input/标签的同schema样本用于描述性response-change与both-sides-correct，不作为因果干预或等价类。
+| 公共TEST / 指标 | 0.8B Base | 2B Base | 4B Base | 9B Base |
+| --- | --- | --- | --- | --- |
+| documents，正确数/936 | **606/936** | 936/936已计算，科学验收待完成 | 待执行包 | 待执行包 |
+| documents，accuracy | **64.743590%** | — | — | — |
+| documents，Brier / exact NLL / ECE10 | 0.552300412 / 1.202589362 / 0.162389881 | — | — | — |
+| documents，changed / both-correct（395对） | 301 / 152 | — | — | — |
+| devtools，正确数/1073 | **467/1073** | 四阶段完成，科学验收待完成 | 四阶段完成，科学验收待完成 | 四阶段完成，科学验收待完成 |
+| devtools，accuracy | **43.522833%** | — | — | — |
+| devtools，Brier / exact NLL / ECE10 | 0.676046829 / 1.178862904 / 0.200511448 | — | — | — |
+| devtools，changed / both-correct（454对） | 12 / 1 | — | — | — |
 
-同时报告固定候选概率、accuracy、Brier、ECE及注册的源协议指标，常量首项、uniform和TEST-majority oracle控制单列；oracle不当作可部署基线。数值统计使用CPU脚本；没有新的总体一致性指标。原始labels、join和配对文件仅在CPU侧可见，不挂入推理容器。
+[完整读数、对照、支持数和限制](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/KEV-FIXED-BASE-TEST-2026-11-05.json)。两个0.8B单元的独立算术/来源/配对复核通过，主会话复核4166个不同原始远程文件指纹一致。科学接受范围为固定基座、适配标签读出的有限公共TEST描述；不代表训练收益、原生端点等价或因果一致性。
 
-PLAN SHA256：`da085a6f6a049d5605cf7819c2b5586c624f7a8db3046561ea627f1a938edbde`。CONFIG SHA256：`73e29290626f2f05e2e1bdf4605122a1e78daffee952b9bc7af8b68866580a25`。独立工程审查最终结论：**BLOCKED**，审查SHA256：`e9044aead41271b5590fa5bbc9abd126f06ff7e620294d5c3c7854d06556fef8`。冻结原始源、映射、公式与完整分母由该计划和CPU合同约束，不在运行后改变。
+0.8B devtools的748个布尔预测全部为false，454对只有12对改变且仅1对两边均正确。documents原始574记录无重复；devtools保留位置682/744的重复来源，在配对28/29中按冻结的earliest-unused ordinal规则区分。配对均为同schema、不同input和标签的观察性样本，不是等价类或最小干预。
 
-执行采用保留的分离容器、逐项恢复、持久日志/心跳/终态。主机监督确认退出并释放卡后自动启动通用CPU重建；独立watcher接续Kev评分，600秒/事件监控。NPU释放不等待结果分析。936题/395对合成事务和资源回归已通过，仍不代表模型结果。实际指标与独立科学验收待运行后补充。
-
-纠正（2026-11-05）：前版引用了仍在执行的审查中间产物，不能作为最终放行依据。最终审查在175复现主机包装器扩展PLAN后传入严格CPU配置校验，报`plan object differs`；启动批准和自动CPU交接两处均受影响。当前未启动真实Kev NPU任务，未创建资源claim。正在新一代配置中修复对象边界，保留严格校验和原始包；本页设置保持预登记状态，修复并完成实际入口验证后才启动。
-
-候选设置修订（2026-11-05）：v7修复两处主机到CPU的canonical PLAN边界，严格对象比对保持不变。新PLAN `17b27999fcfd403ebbf89cc993128f6c0631ea5d3f8cc6f5c43a812d08476492`，CONFIG `e51a7305536b16420f98caf53242d7895498806d6897929029bfb1fafe6ca366`。模型、936题/395对、芯片0及统计协议不变；实际主机批准入口和拦截派发的交接测试通过，独立最终审查仍在进行。此登记不声称已启动。
-
-启动前最终验收（2026-11-05）：v7独立工程审查 FINAL PASS，审查SHA256 `2d2d466dfceb0776a300a4d6e3509039b1042e69ffc00563314896b314badb5b`。实际初始主机入口、自动CPU交接/SERVICE、八项拒绝用例及资源检查均通过。首格已通过主会话最终资源检查并启动：175物理卡0，保留容器 `59506733d984528e68a8f556da9a2253ae00c07b49bced5edaff83b26a60943e`，主机监督与watcher SERVICE均已落盘。NPU、主机监督、通用CPU与Kev CPU四阶段均exit0，卡0已于06:36:22 UTC释放。936题/395对已消费；独立结果重建与科学验收待完成，暂不发布数值结论。
-
-0.8B devtools运行前登记（2026-11-05）：175物理卡1，attempt1；完整1073题/454对，保留重复ID对应位置682/744。Qwen3.5-0.8B-Base，FP32、HF32关闭、batch1、最大8192 tokens、不截断；实际最大输入2771 tokens。PLAN `82cc6ef579311b4e607d7ad1dfbe081dd34e949465d56317c339ddccd9fdc1af`，CONFIG `d8857139ac92619be19c6b88edf9f3c06ce568d742838895aa25c90c7fa0d017`。独立工程审查最终PASS，完整host/SERVICE/watcher/CPU合成链1073/454和15项CPU来源隔离均通过。主会话已核对证据并接受这一个精确启动配置；已通过实际资源申请并启动，保留容器 `449f11972eddb5b6397db0b7458a9ecbc3753d875d0de9e6f2881f4363c1b927`，主机监督PID820871、watcher PID820918；监控脚本PID824294，600秒周期。固定基座公共TEST，不涉及候选选择或训练收益。已完成1073/1073题，NPU与主机exit0，卡1在账本中于07:28:48.040821UTC转为空闲，释放凭据于07:28:49.558151UTC完成；通用CPU与Kev评分均exit0。独立科学验收待完成。四阶段完成后的监控脚本已按精确PID退役。
-
-2B/4B/9B devtools运行前登记（2026-11-05）：三个独立精确执行包均获工程PASS及主会话接受，各1073题/454对、保留重复位置682/744，FP32/HF32关闭/batch1/最大8192且不截断，指标与配对协议不变。依次分配2B→物理卡2、4B→卡3、9B→卡0；各自原子申请、保留容器、独立释放后通用CPU及Kev评分。每格完整CPU进程fixture均通过，15项CPU来源隔离和已有同模型数值证据复用通过。
-
-| 模型 | PLAN SHA256 | 状态 |
+| 来源 / 统计口径 | documents | devtools |
 | --- | --- | --- |
-| devtools-v1_2b | `b8c0a38a1135f99f89f8ab17f899df56a95c26f30e68f44c8386d72ad6b6cfc7` | 启动前已验收，实际执行待启动 |
-| devtools-v1_4b | `04022a149f11f335ea1591c6b8468e438bcad7aea40babf7811822e2613ec9b4` | 启动前已验收，实际执行待启动 |
-| devtools-v1_9b | `c0e016984202f2d45261a60acf1e5dfb876a73c488f4737777316c88110dd916` | 启动前已验收，实际执行待启动 |
+| 本地适配完整TEST | 606/936，64.743590% | 467/1073，43.522833% |
+| 本地适配release1071子集（描述性） | 不适用 | 465/1071，43.417367%；不替代完整1073或454对 |
+| 发布者原生Kev（参考上下文） | n936，85.149573%；Brier0.243962854，ECE0.071048121 | n1071，63.678805%；Brier0.442331050，ECE0.084693186 |
 
-Prospective 2B documents v11 launch, 2026-11-05: independent engineering review PASS and parent838input-pin verification completed. PLAN `fab71882ab26472812c3266391712b49470732f1ab541ae0b85c7b19c3c358b6`, review `eeda05cd3d45eb308fbb034223587301dc8c89605fc7b1b6b296536620f504c4`. Frozen936questions/395observational pairs, FP32/HF32off, batch1 and max8192 remain unchanged. Physicalchip1 follows real0.8Bdevtools release; fresh guard and atomic claim precede start. This generation repairs scheduling-authority representation only. No scientific result is yet asserted.
+原生Kev使用训练后的LoRA/pointer head、不同渲染和标签顺序及T=2.3510958125672174；本地Base为choice字母与Yes/No标签读出、T=1。原生TEST逐题向量及NLL在审查证据中缺失，不能做匹配显著性或训练效果推断。devtools原生1071与本地完整1073必须单列。
+
+对照的精确概率、tie规则、schema分组和支持数属于注明日期的描述性补充。常量首项、uniform和TEST-majority全部保留在结果文件；majority使用TEST标签，是oracle，不是可部署基线。devtools oracle有108个schema组、66个单例。uniform硬预测取首项，与随机抽样期望不同。one-hot对照的数学NLL为+∞；发布者概率口径将p截到1e-9，必须另列。documents有3个、devtools有8个零支持类别，recall未定义而非0。小样本、0/1率及标签质量限制均保留。
+
+仅保存候选logits，不能独立重放原始全词表数值；原始硬件执行由绑定回执和生产检查支持，不能据此证明预训练无污染或未来泛化。devtools旧预登记Wiki提交335b212未在本地审查中找到，精确历史措辞不作独立认证。完整限制见结果文件。
+
+共同执行协议：175/k8s-node1，冻结Ascend镜像，FP32、HF32关闭、batch1、最大8192tokens、不截断；原始gold/join/pairs仅CPU可见。逐项恢复、保留分离容器、Ceph日志/心跳/终态，真实释放后异步CPU评分。已有devtools三个大规格四阶段完成；2B documents v11已启动，脚本观察936/936，资源账本记录释放，最终科学结果待核验。4B/9B documents的前驱已释放，后继配置材料化中。
+
+| 已运行单元 | 冻结PLAN SHA256 |
+| --- | --- |
+| documents0.8B v7 | `17b27999fcfd403ebbf89cc993128f6c0631ea5d3f8cc6f5c43a812d08476492` |
+| devtools0.8B v9 | `82cc6ef579311b4e607d7ad1dfbe081dd34e949465d56317c339ddccd9fdc1af` |
+| devtools2B v9 | `b8c0a38a1135f99f89f8ab17f899df56a95c26f30e68f44c8386d72ad6b6cfc7` |
+| devtools4B v9 | `04022a149f11f335ea1591c6b8468e438bcad7aea40babf7811822e2613ec9b4` |
+| devtools9B v9 | `c0e016984202f2d45261a60acf1e5dfb876a73c488f4737777316c88110dd916` |
+| documents2B v11 | `fab71882ab26472812c3266391712b49470732f1ab541ae0b85c7b19c3c358b6` |
+
+纠正日期2026-11-05：早期页面把未完成审查当作放行，最终原代际为BLOCKED；修复后的独立代际才执行。此事实、原始失败与冻结设置保留在Git及本地/Ceph证据中；当前表不沿用旧启动状态。
