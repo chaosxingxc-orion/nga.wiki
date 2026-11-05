@@ -47,8 +47,10 @@ Primary 是 Base 上训练的 s2/s3 均值；PT 是 Instruct 上训练的对照�
 
 Primary 相对自身 Base 准确率提高，但 transfer ECE 变差；相对本地 Kev 参考，Primary 均值仍较低。Primary 与 PT 的配对区间跨零，不能声称 Primary 优于 PT。
 
-保留限制：历史参考 audit 缺少与终态绑定的 audit SHA；当前重新哈希不能补造历史证明。项目侧转换后来源、完整算子及14次唯一模型/任务消费记录已验收；原始参考输入/候选定义/clean-mask 到转换数据的语义等价尚未证明，参考对比仅限已匹配的保存题目和指标。TEST 不用于重新选择后续训练配方。
+保留限制：历史参考 audit 缺少与终态绑定的 audit SHA；当前重新哈希不能补造历史证明。项目侧转换后来源、完整算子及14次唯一模型/任务消费记录已验收；原始参考输入/候选定义/clean-mask 到转换数据的1856题映射已独立核验，支持不同输入输出接口下同源问题的描述性对比。最终提示会去除36个decision输入行、1个transfer输入行及8个transfer候选定义的外层空白；不宣称提示字节、tokenizer、注意力掩码、架构、数值或跨硬件等价。TEST 不用于重新选择后续训练配方。
 
 独立审查还核验了常量、uniform、移除/空输入、配对置换、NOTA 和 C 分支。指标共享部分冻结算子，因此完整算子重建不等于第二套完全独立实现。置换合格配对数为66/35，NOTA父题为72/36；不把总体准确率当一致性指标。
 
 审查结论：`PASS_SCOPED_SAME_TEST_REPORT`。原始消费者文件的 `scientific_acceptance=false` 保持不变，科学接受由独立审查与主会话接受记录提供，不回写历史产物。
+
+参考映射追加验收：`ACCEPT_SCOPED_REFERENCE_TO_CONVERTED_MAPPING`，全部1856题、2204个原始题目mask条目、1616个clean记录输入凭据和7个最终向量通过独立检查；1667项输入绑定复核不变。指标读数不变，历史audit缺少终态SHA绑定的限制不变。
