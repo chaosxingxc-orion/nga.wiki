@@ -10,7 +10,7 @@
 | 评分效率 | 最新六轮基线中位104.064454秒、候选114.599600秒；比值1.1012367395074592，高于事前≤1.10门槛 | **性能未通过**；先诊断内存压力与文件处理，再验证针对性优化 |
 | 推理结果存储 | 8向量Ceph微基准体积减少79.62%，原子发布和损坏拒绝已限定验收 | 未证明端到端提速 |
 | CPU自动流水线 | 实际Docker合成事务、导出后中断恢复与去重已限定验收；真实微型训练产物直接流水线完成两阶段导出/评分 | 服务事务v13已打通真实服务进程→认证上游DAG观察→worker→导出/评分，恰好创建2个容器；重启去重创建0个，HOLD/非法血缘在创建前拒绝。完整46,320条安装诊断路径当前以 `parity mismatch` 失败，基座仍未发布；full4虽退出0但使用了full3实测摘要hash作为新期望值，不能视为冻结parity修复 |
-| v18 controller/admission 候选 | focused integration 3/3 通过；调用 `controller.main()` 的模拟Docker发布前/后故障、staging保留和重复启动路径已纳入候选测试 | 尚未重建镜像、尚未执行安装资格；Astra独立审查已启动但未交付；候选测试通过不等于发布 |
+| v18 controller/admission 候选 | focused integration 3/3 通过；调用 `controller.main()` 的模拟Docker发布前/后故障、staging保留和重复启动路径已纳入候选测试 | Astra独立审查已完成并给出 NO-GO：self-pin、dangling sentinel、summary/receipt独立核验和外部trust root未达标；尚未重建镜像或安装资格 |
 | CPU 配置化启动器 | 9/9 单元测试通过；本地主机Docker smoke两个容器exit 0（本地输出目录），确认 pinned image、9009:9009、只读输入、可写输出、持久日志和 EXIT.json | smoke无NPU设备，未验证175或Ceph输出；只覆盖启动器正常生命周期；真实语义、性能和 NPU 资格待执行 |
 | 配置化调度 | 租约/HOLD、监督器恢复、便携资源包与日志生命周期已有限定验收；v17公共源码集成已补 native/trained 分支 | v17 原生桥接 6/6、训练集成依赖完整环境 5/5；源→导出预测和 contract 精确一致，输入变化与损坏身份拒绝；175 安装资格和真实 Docker/NPU 仍未资格化 |
 | 四规格训练 | Qwen3.5 0.8B/2B/4B/9B拓扑、CPU训练入口、检查点恢复与PEFT发布已有限定验收 | 真实权重/NPU算子、完整数值和吞吐资格未获得 |
