@@ -1,6 +1,6 @@
 # Pre-run record: Qwen3.8-27B four-card FP32 forward
 
-Status: **v10 FINAL PASS for exact four-card first launch**, with parent acceptance completed. Actual model forward and memory fit remain unproven. The tensor-save fix passed real CPU serialization, four-item completion, partial/full resume, malformed-item rejection, atomic durability and actual UID9009 scoring. Physical4–7/logical0–3, four synthetic inputs≤128 tokens, FP32 and56GiB per-device allocator threshold are unchanged. Fresh controller checks and atomic resource claim precede execution.
+Status: **v10 passed exact launch acceptance and the four-card container has actually started** (`43793c49917fcce007274673a598353903cd0426b292e78b9d347b10bcb29b58`). Parent acceptance and atomic group claim are recorded; the latest script digest has not yet established completion. Actual model forward and memory fit remain unproven. The tensor-save fix passed real CPU serialization, four-item completion, partial/full resume, malformed-item rejection, atomic durability and actual UID9009 scoring. Physical4–7/logical0–3, four synthetic inputs≤128 tokens, FP32 and56GiB per-device allocator threshold are unchanged. Fresh controller checks and atomic resource claim precede execution.
 
 Setup: k8s-node1, four leased physical cards 4–7, frozen image and checkpoint manifest, isolated read-only model, no network, no training or generation. Sequence limit is 128 tokens; each input must be tokenized and rejected if over the limit. The four synthetic inputs are:
 
