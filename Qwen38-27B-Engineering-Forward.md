@@ -1,6 +1,6 @@
 # Pre-run record: Qwen3.8-27B four-card FP32 forward
 
-Status: v7 passed exact review and ran on physical cards4–7. Loading-info and readable telemetry were committed; a subsequent rejection produced exit1 at host06:01:46 UTC and release at06:01:52 UTC. Bounded diagnosis is pending. No successful forward or performance result exists; prior failed evidence is preserved.
+Status: v7 ran on physical cards4–7 and failed before forward because the loading guard compared the filtered Transformers report with the unfiltered 15-key MTP difference. The checkpoint/class inventory still has exactly 1199/1184 keys and the frozen 15 MTP extras. CPU reproduction passed22/22, repeated by the parent. No OOM caused this exit; memory headroom remains unmeasured. All four cards were released. A strict raw-plus-filtered diagnostic correction is being prepared; no successful forward or performance result exists.
 
 Setup: k8s-node1, four leased physical cards 4–7, frozen image and checkpoint manifest, isolated read-only model, no network, no training or generation. Sequence limit is 128 tokens; each input must be tokenized and rejected if over the limit. The four synthetic inputs are:
 
