@@ -1,6 +1,6 @@
 # Pre-run record: Qwen3.8-27B four-card FP32 forward
 
-Status: v6 passed exact review and was launched on physical cards 4–7. The probe exited 1; its terminal and four-card release are recorded. Bounded runtime diagnosis is pending; no successful forward or performance result exists. v5 and v6 evidence remain intact.
+Status: v6 passed exact review and was launched on physical cards 4–7. The probe exited 1; its terminal and four-card release are recorded. Diagnosis: actual logical-to-physical mapping passed and model loading returned; loading-report JSON serialization of sets failed before acceptance, placement/memory checks or forward. A separate 0600 telemetry-permission defect prevented controller heartbeat reads. No successful forward or performance result exists. v5 and v6 evidence remain intact.
 
 Setup: k8s-node1, four leased physical cards 4–7, frozen image and checkpoint manifest, isolated read-only model, no network, no training or generation. Sequence limit is 128 tokens; each input must be tokenized and rejected if over the limit. The four synthetic inputs are:
 
@@ -31,3 +31,5 @@ Outcome update, 2026-11-05: retained container `nga-qwen38-inference4-20261105-v
 Prospective successor amendment, 2026-11-05: v6 passed exact independent review and parent acceptance before launch. CONFIG SHA256 `50831d082fd97b5b7930f6b942bf7f1e2dfc43c2820961e7aba4d032187bc2cf`, review SHA256 `9ecd8c224243bf12904b656e81cd016cad7206432acbc6b8d4751b6239989bf8`. Correct the runtime selector to logical `0,1,2,3`; keep physical devices, allocation and required ACL mapping `[4,5,6,7]`. Log count/selector before rejection. Four inputs, 128-token ceiling, FP32, image, model and memory limits are unchanged. Actual mapping and model fit remain to measure; v5 evidence is retained.
 
 v6 outcome, 2026-11-05: retained container `82dcf47c8ba5…` has terminal exit 1 at host 05:35:50 UTC and four-card release at 05:35:55 UTC. Script monitoring identified runtime error pointers; actual visibility and subsequent failure mechanism remain to be diagnosed from bounded evidence. No identical retry was launched.
+
+Diagnosed correction: v7 preparation normalizes set-valued loader-report fields only for JSON output while preserving the original exact loading acceptance checks; atomic telemetry receives mode0644 for the host controller. Eleven CPU regression checks reproduce the failure and preserve rejection cases. This is preparation, not a successful model-forward claim.
