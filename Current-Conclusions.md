@@ -1,8 +1,8 @@
 # 当前实验结论
 
-当前状态更新：2026-11-05。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 整体资格通过；first-K1已选择，最终七成员TEST已完成NPU计分，CPU发布受交接缺陷阻塞｜同 TEST 训练收益尚未验证。**
+当前状态更新：2026-11-05。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜Qwen3.5-0.8B 七成员同 TEST 科学报告已通过限定范围验收。**
 
-近期Qwen四规格112/112格已验收，28完整面板；Jev-bench子集88/88。大候选20格已全部完成推理和独立CPU复算，20格正式接受，GoEmotions四格诊断完成。完整NxM未完成；九成员DEV资格与七成员最终准备通过，最终七成员TEST的NPU计分终态均成功；v7追加修复已通过独立工程审查，394项原始产物绑定保持不变，K0/K1/PT合成完整事务通过。七成员CPU初次接续全部成功，已生成来源核验、完整算子和发布产物；Astra 独立科学审查已通过限定范围的同 TEST 报告（决策1200、迁移656），允许发布该范围的指标和收益，外部参考语义及历史审计限制仍需保留。独立CPU重算及Astra统计复核已完成：63份保存读数、49,448行，12组配对比较/区间和49个概率面板算术一致。该通过仅适用于保存读数及元数据；实际CPU来源/算子重建及产物发布现已完成；限定范围同 TEST 科学报告已通过，外部参考语义及更大任务矩阵仍未闭合。
+近期 Qwen 四规格112/112格及大候选20格已验收，Jev-bench88格为子集。0.8B Primary两种子均值：decision-v7 83.333333%，transfer-v4 67.530488%；相对自身Base提高28.500000/4.725610个百分点，冻结90%配对区间均高于零。七成员实际CPU来源/算子重建和发布完成，559项输入绑定复核通过。[完整结果与限制](Qwen35-Final-Same-TEST)。迁移ECE变差，不能宣称所有指标提升；与PT比较区间跨零，本地Kev参考仍领先。参考原始语义等价及历史audit终态绑定仍有限制。
 
 新增Qwen3.8-27B参考分支：本地18个BF16分片与官方固定版本哈希一致，运行配置匹配；现有Ascend镜像的离线配置、分词器、处理器及模型类导入通过。27B资源已授权2/4卡：首轮4卡FP32工程推理，LoRA按4卡准备，2卡依据峰值显存、吞吐及完整租用卡时实测选择。控制器v5已通过独立精确工程审查；[首轮设置](Qwen38-27B-Engineering-Forward)已预先记录。外层包装已修正，175服务器物理卡4–7的容器实际启动后首轮失败（exit 1），控制器已释放全部四卡；运行时根因分析中，尚无27B性能指标。下一批矩阵补齐为Qwen3.5四规格×Kev documents-v1/devtools-v1共8格，处于可执行材料准备阶段，不能计作已运行或已验收。
 
@@ -96,7 +96,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | **工程 DEV** | [9B LoRA，seed2](9B-Two-Seed-Engineering-DEV) | decision 87.420886%；transfer 82.926829% | 已验收；描述性 DEV |
 | **工程 DEV** | 9B LoRA，seed3 | decision 87.420886%；transfer 81.097561% | 已验收；描述性 DEV |
 
-正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、175材料化预检及独立精确组件审查已完成；最终七成员同 TEST 已完成NPU计分：截至2026-11-05 03:17 UTC，七个score终态与容器退出码均为0；CPU接续的追加证据修复v7已独立审查通过并完成主会话接受，七个初次CPU接续均exit 0且publication_complete=true；原始产物保持不变，独立科学验收进行中。独立保存读数重算已完成（8个CPU worker，算术及末尾输入复核约29秒）；该独立重算与随后完成的官方consumer是不同证据层；官方产物现已发布，但同TEST训练收益尚未独立验收。这是独立分支，不是交叉候选接口 DEV 的前置条件。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
+九成员DEV资格及first-K1预先选择保持不变。七成员同 TEST 计分和CPU发布均成功，14个唯一模型/任务消费记录已核验；独立科学审查接受冻结范围内的准确率、配对对比、T=1概率及完整诊断字段。详见[同 TEST 结果](Qwen35-Final-Same-TEST)。不据 TEST 更换模型、种子、阈值或训练方案。
 
 ## 工程验证与效率
 
@@ -120,7 +120,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [交叉候选接口 DEV](Crossed-Candidate-Interface-DEV) | 四模型576份保存数组完整词表精确一致，数值复核通过 | 四规格各672请求NPU推理已完成；2B/4B exploration与0.8B诊断confirmation的限定范围CPU复算完成。2B/4B语义探索为负，confirmation保持锁定；0.8B诊断18/18要求失败，9B为17/18失败。不晋级 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期112格主验收；本批20格全部完成并独立复算、20格主验收；监控v3已部署 | 后续图51节点含20个新NPU任务，尚不能视为ready队列；优先修复Kev首个完整执行链并配置化展开8格。规划数、可执行数与完成数分别统计 |
 
-近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills每模型1280条软标签题的概率质量已完成独立CPU复算，按choice/Noul/score列为事后描述性补充，不新增推理格。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续监测冻结候选同 TEST 运行并在终态后复核收益。
+近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills每模型1280条软标签题的概率质量已完成独立CPU复算，按choice/Noul/score列为事后描述性补充，不新增推理格。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；冻结候选同 TEST 收益已限定范围验收，继续补齐任务矩阵与参考语义证据。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
 
