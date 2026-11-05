@@ -48,3 +48,5 @@
 安装资格仍为 `NO_GO`。full3 是未预注册的 parity 失败：controller exit 1、child exit 137、评分子进程 exit 0；不能把 child 的清理终止解释成 OOM。full4 是改配置后的新执行，预期摘要改成了 full3 实际摘要，只证明该配置可执行。准入候选还修正了 terminal child/controller 身份绑定，但这属于独立候选，未替换生产镜像。
 
 当前并行进行三项 CPU 工程工作：Terra 在隔离目录实现 schema 兼容和准入负例测试，Sol 对固定输入做配对效率测量，Astra 独立复核 v14 证据边界。三项工作均不停止已有实验、不改变共享 Docker daemon、不启动新研究。
+
+本轮结果已落盘：Terra 候选在隔离目录 14/14 测试通过，兼容性 receipt 明确 `historical_byte_parity:false`，尚未安装或替换。Sol 对固定的 1,024 条只读记录做 24 次配对试验，读 ahead/并行候选相对当前路径的 wall 中位数在 1/2/4/8 worker 分别为 +11.85%、+5.78%、+1.96%、+2.47%，CPU 时间也未下降，因此拒绝接入。记录阶段仍是主要热点；下一轮先测量重复 hash/文件打开和事件交接，不盲目增加 worker。
