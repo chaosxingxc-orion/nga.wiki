@@ -1,8 +1,8 @@
 # 当前实验结论
 
-当前状态更新：2026-11-05。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 整体资格通过；first-K1已选择，最终TEST未执行｜同 TEST 训练收益尚未验证。**
+当前状态更新：2026-11-05。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 整体资格通过；first-K1已选择，最终七成员TEST运行中｜同 TEST 训练收益尚未验证。**
 
-近期Qwen四规格112/112格已验收，28完整面板；Jev-bench子集88/88。大候选20格已全部完成推理和独立CPU复算，16格正式接受；GoEmotions四格仍待完整诊断。完整NxM未完成；九成员DEV资格与七成员最终准备通过，具名Astra实质审查和最终训练候选TEST仍缺。
+近期Qwen四规格112/112格已验收，28完整面板；Jev-bench子集88/88。大候选20格已全部完成推理和独立CPU复算，16格正式接受；GoEmotions四格仍待完整诊断。完整NxM未完成；九成员DEV资格与七成员最终准备通过，最终七成员TEST正在运行，结果与训练收益尚待复核。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -87,14 +87,14 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | **正式 DEV** | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | decision 83.781646%；transfer 64.024390% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B PT s3](PT3-DEV-Qualification) | decision 83.781646%；transfer 65.548780% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | drop-input 控制：decision 40.110759%；transfer 44.359756% | 已独立验收、成员已绑定 |
-| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | decision 83.860759%；transfer 65.701220%；ordinal控制存在近全拒答 | 完整成员及九成员整体资格通过；最终TEST待执行 |
+| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | decision 83.860759%；transfer 65.701220%；ordinal控制存在近全拒答 | 完整成员及九成员整体资格通过；最终TEST运行中 |
 | [PT3 / R0 对照](PT3-R0-Control) | 0.8B Instruct，PT s3 与重评分 R0 | 20 条 B1 均未通过，10 条 B4 均不准入；仅单种子诊断 | 结果已验收；无训练收益结论 |
 | [K0 身份控制](K0-Current-Identity-Control) | 0.8B Base / Instruct（成对控制） | 10 c32、10 own 通过，10 cross 失败 | 已验收；两个成员已绑定 |
 | **工程 DEV** | 0.8B LoRA，历史 v15 两种子 | decision 平均 +24.9604 pp；transfer +2.5152 pp，90% CI 跨 0 | 已完成；不代表正式 TEST 收益 |
 | **工程 DEV** | [9B LoRA，seed2](9B-Two-Seed-Engineering-DEV) | decision 87.420886%；transfer 82.926829% | 已验收；描述性 DEV |
 | **工程 DEV** | 9B LoRA，seed3 | decision 87.420886%；transfer 81.097561% | 已验收；描述性 DEV |
 
-正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、175材料化预检及独立精确组件审查已完成；具名Astra实质审查和候选TEST尚缺。最终七成员 TEST 受 B1 共享权限问题阻塞；这是独立分支，不是交叉候选接口 DEV 的前置条件。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
+正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、175材料化预检及独立精确组件审查已完成；最终七成员同 TEST 已启动：2026-11-05 UTC 的资源记录显示七个成员分别占用 host 175 的 chip 0–6；完成与结果尚待终态及独立复核。这是独立分支，不是交叉候选接口 DEV 的前置条件。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
 
 ## 工程验证与效率
 
@@ -115,10 +115,10 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；待最终计划集成及真实端到端验证 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [大候选协议探针](Large-Candidate-Protocol-DEV) | 四模型短204次、长36次forward均完成，独立完整词表重建精确一致 | 探针不是TEST成绩；正式结果另列 |
-| [交叉候选接口 DEV](Crossed-Candidate-Interface-DEV) | 四模型576份保存数组完整词表精确一致，数值复核通过 | 行为实验尚未启动；数值一致不代表科学收益 |
+| [交叉候选接口 DEV](Crossed-Candidate-Interface-DEV) | 四模型576份保存数组完整词表精确一致，数值复核通过 | 9B 行为 DEV 的 runtime 和 host 均 EXIT 0，chip 7 已释放；0.8B 后继待精确审查。数值一致及执行完成不代表科学收益 |
 | [自动队列与接续](Experiment-Queue-and-Dependencies) | 近期112格主验收；本批20格全部完成并独立复算、20格主验收；监控v3已部署 | 历史快照60阶段done、0running；当前队列11项NPU、17项CPU，不声称持续满载 |
 
-近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills每模型1280条软标签题的概率质量已完成独立CPU复算，按choice/Noul/score列为事后描述性补充，不新增推理格。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续具名实质审查和冻结候选同TEST收益评价。
+近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills每模型1280条软标签题的概率质量已完成独立CPU复算，按choice/Noul/score列为事后描述性补充，不新增推理格。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；继续监测冻结候选同 TEST 运行并在终态后复核收益。
 
 [详细指标与协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [数据覆盖](Dataset-Coverage) · [端到端审查](System-Review) · [研究状态与计划](Research-Status-and-Plan)
 
