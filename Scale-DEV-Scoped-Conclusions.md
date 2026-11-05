@@ -23,4 +23,4 @@
 
 读取边界缺陷与历史失败记录保留，不追溯声称数据从未被访问。修复不重复训练、Track K重建或bootstrap。六适配器记录的配方一致性不等于物理训练历史已认证；未授予正式历史训练、候选晋级或TEST资格。
 
-[固定复用范围](Scale-Prospective-Reuse) · [运行前记录](Scale-Retained-DEV-Reconstruction) · [当前结论](Current-Conclusions)
+[机器可读结论](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/SCALE-DEV-SCOPED-RESULTS-2026-11-05.json) · [固定复用范围](Scale-Prospective-Reuse) · [运行前记录](Scale-Retained-DEV-Reconstruction) · [当前结论](Current-Conclusions)

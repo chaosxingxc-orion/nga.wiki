@@ -8,8 +8,8 @@
 
 | 范围 | 当前结论与状态 | 下一步 |
 | --- | --- | --- |
-| [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 本地18个BF16分片与固定官方版本哈希一致。2/4卡预算已授权；最近实际四卡尝试在有效前向前失败并释放，尚无性能指标。v9完整CPU执行检查发现首条张量临时文件名被torch.save拒绝，未放行；v10定点修复已排队。 | 审查通过后，物理4–7卡运行四输入FP32工程探针；LoRA四卡能力仍待实现验证。 |
-| [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B documents的936题/395对执行及两路CPU完成，资源已释放；独立结果重建已完成，科学验收待审。0.8B devtools已在175卡1启动1073题/454对；其余六格待独立执行包验收。 | devtools运行后自动CPU评分；继续材料化2B/4B/9B后继，CPU结果验收与NPU队列异步。 |
+| [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 本地18个BF16分片与固定官方版本哈希一致。2/4卡预算已授权；最近实际四卡尝试在有效前向前失败并释放，尚无性能指标。v9张量写盘问题已在v10修复；完整CPU四项写入/恢复与评分测试完成，独立审查中，仍无实际有效前向。 | 审查通过后，物理4–7卡运行四输入FP32工程探针；LoRA四卡能力仍待实现验证。 |
+| [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B documents的936题/395对执行及两路CPU完成，资源已释放；独立结果重建已完成，科学验收待审。0.8B devtools已完成1073题，NPU/主机/通用CPU成功，卡1释放；Kev评分及科学验收待终态。其余六格待执行包验收。 | 2B/4B/9B devtools执行包已生成，独立审查中；documents后继按资源依赖补给，CPU验收异步。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
 | [统一Docker工程基座](Engineering-Base) | 已固定一个版本化镜像、配置入口与推理/LoRA/CPU评分验收要求；首轮仅交付盘点，未完成镜像构建；已退回补做实际镜像和容器内CPU验证。 | 构建与CPU回归→独立审查→实际能力验收；已有实验继续使用已接受的冻结执行包。 |
 
