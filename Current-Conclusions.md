@@ -9,9 +9,9 @@
 | 范围 | 当前结论与状态 | 下一步 |
 | --- | --- | --- |
 | [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 尚无公共TEST、长上下文、两卡容量或训练能力结论；统一镜像迁移另行验证。 |
-| [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B两格已限定科学验收：documents606/936（64.743590%），devtools467/1073（43.522833%）；后者748个布尔预测全部false，454对仅1对均正确。2B/4B/9B devtools四阶段完成，科学验收待完成；2B documents已计算936/936。 | 补齐4B/9B documents，异步复核其他读数；原生不同分母/端点单列，无训练收益声明。 |
+| [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B两格已限定科学验收：documents606/936（64.743590%），devtools467/1073（43.522833%）；后者748个布尔预测全部false，454对仅1对均正确。2B/4B/9B devtools四阶段完成，科学验收待完成；2B documents已计算936/936。 | 4B/9B documents已启动，异步复核其他读数；原生不同分母/端点单列，无训练收益声明。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
-| [统一Docker工程基座](Engineering-Base) | v4镜像已在175完成46320条保存结果CPU复算，汇总与冻结参考字节一致，6项容器功能测试通过；独立审查中。推理/训练仍待集成与NPU验证。 | 修复训练恢复测试，集成配置入口、运行协议并验证实际NPU能力；既有任务继续执行。 |
+| [统一Docker工程基座](Engineering-Base) | v4镜像已在175完成46320条保存结果CPU复算，汇总与冻结参考字节一致，独立整面板复算及7200条后中断恢复通过，限定CPU能力已验收。推理/训练仍待集成与NPU验证。 | 修复训练恢复测试，集成配置入口、运行协议并验证实际NPU能力；既有任务继续执行。 |
 
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
