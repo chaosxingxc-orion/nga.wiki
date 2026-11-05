@@ -10,7 +10,7 @@
 | 中断恢复 | 7200/46320处SIGKILL，exit137无运行终态；新容器重新计算全部，结果一致 | 已验收手动全量重放，不是逐项缓存恢复或自动协调 |
 | 配置 / 类型 / 来源校验 | 闭合schema、重复字段拒绝、记录与来源join、错误身份/布尔索引/伪造算术拒绝 | 新panel分支已验收，旧单样本分支缺陷未自动修复 |
 | 依赖环境 | 固定CANN路径、恶意外部PYTHONPATH拒绝，镜像TBE可用 | CPU导入和隔离已验收 |
-| 推理组件 | 二进制完整向量、原子提交、恢复前验证已实现；175候选镜像内9项存储测试通过 | 新 population contract 到实际评分的三类型端到端测试尚未闭环；未验收真实NPU |
+| 推理组件 | 二进制完整向量、原子提交、恢复前验证已实现；175候选镜像内9项存储测试通过 | 本地三类型完整评分桥接已通过5项集成+9项存储测试；独立审查/新镜像资格仍待完成，未验收真实NPU |
 | LoRA / 训练恢复 | 真实训练器解析和CPU辅助测试存在；组件测试发现清单与临时写盘错误 | 正在修复，未验收实际训练与恢复 |
 | 自动运行协议 | 实际资源租约组件已有；独立审查发现后继哈希、授权时效、跨账本身份、symlink journal四项缺陷，正在修复 | 通用Docker包装器与实际DAG集成待完成，保持HOLD |
 | 监控分类 | 零失败计数不再误报；真实错误、重复字段、极小非零值、极端指数和可疑指标保持报警；252项回归及独立审查通过 | 代码修复已推送 main；不自动替换既有运行 |
@@ -28,3 +28,5 @@
 [规范与验收要求](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/25-stable-config-engineering-base.md) · [任务队列](Experiment-Queue-and-Dependencies) · [当前结论](Current-Conclusions)
 
 当前优化优先级：打通实际执行与资源交接；以完成事件触发CPU消费者、600秒轮询仅作兜底；减少重复权重校验；将新推理完整logit的JSON存储改为精确二进制；完善评分恢复。八向量Ceph微基准文件体积减少79.62%，该数字不代表端到端实验提速。实际资源组件未通过审查，候选镜像构建成功不能解除HOLD。
+
+[中文效率分析、当前进度与下一阶段计划](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/27-engineering-optimization-status.md) · [详细效率审计及发布条件](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/26-engineering-efficiency-and-release-plan.md) · [结论统计JSON](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/ENGINEERING-EFFICIENCY-SUMMARY.json)。冻结统计已独立复核：6项统计测试、快照精确重放、99份结构化凭据的63项核对。优化排序是工程行动优先级，不是各项可节省耗时的已测排序。
