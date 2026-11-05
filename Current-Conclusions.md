@@ -9,7 +9,7 @@
 | 范围 | 当前结论与状态 | 下一步 |
 | --- | --- | --- |
 | [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 尚无公共TEST、长上下文、两卡容量或训练能力结论；统一镜像迁移另行验证。 |
-| [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B两格已限定科学验收：documents606/936（64.743590%），devtools467/1073（43.522833%）；后者748个布尔预测全部false，454对仅1对均正确。2B/4B/9B devtools完成；documents的4B已四阶段exit0，9B推理/host/通用CPU exit0并释放卡，Kev专项CPU终态待核实。其余六格科学验收待完成。 | 补齐Instruct四尺寸×两测试集8格：目前2格CPU启动包已物化、0格可启动；正在补精确权重数值验证与资源释放格式兼容。原生不同分母/端点单列。 |
+| [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B两格已限定科学验收：documents606/936（64.743590%），devtools467/1073（43.522833%）；后者748个布尔预测全部false，454对仅1对均正确。2B/4B/9B devtools完成；documents的4B已四阶段exit0，9B推理/host/通用CPU exit0并释放卡，Kev专项CPU终态待核实。其余六格科学验收待完成。 | 补齐Instruct四尺寸×两测试集8格：8格启动包已物化；0.8B/2B/9B合成DEV验证已实际运行并exit0，独立数值验收进行中；4B待当前资源核验完成。TEST尚未启动，两个documents资源绑定需刷新。原生不同分母/端点单列。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
 | [统一Docker工程基座](Engineering-Base) | v4镜像已在175完成46320条保存结果CPU复算，汇总与冻结参考字节一致，独立整面板复算及7200条后中断恢复通过，限定CPU能力已验收。推理/训练仍待集成与NPU验证。 | 修复训练恢复测试，集成配置入口、运行协议并验证实际NPU能力；既有任务继续执行。 |
 
@@ -276,4 +276,4 @@ Means are question-weighted within type; no pooled cross-type headline. Source t
 
 [Exact results, formulas, strata and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SKILLS-SOFT-SUPPLEMENT-2026-11-04.json).
 
-运行状态截至2026-11-05约09:16 UTC：175最近设备观察为8卡无驻留计算进程；下一批Instruct任务仍在准备，不能计为已运行。历史指标及各项验收范围以对应结果页为准，过程证据保存在本地与CephFS。
+运行状态截至2026-11-05约09:37 UTC：175新增Instruct 0.8B、2B、9B合成DEV任务已实际运行并exit0；这不是公共TEST完成或数值验收通过。8格TEST包继续核验与交接，尚未实现八卡持续满载。历史指标及各项验收范围以对应结果页为准，过程证据保存在本地与CephFS。
