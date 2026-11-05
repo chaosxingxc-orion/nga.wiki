@@ -1,6 +1,6 @@
 # Pre-run record: Qwen3.8-27B four-card FP32 forward
 
-Status: v5 independent engineering delta review PASS and parent acceptance recorded. The corrected outer wrapper launched the four-card container on host175; its first probe exited 1 and all four cards were released. Runtime diagnosis is in progress. No successful forward or performance result is available. Goal: measure whether the unchanged checkpoint loads and runs a four-card FP32 single-pass forward under the specified engineering guardrails. Hypothesis: the checkpoint and runtime can load and produce finite output for each input; failure, including insufficient memory or unsupported operations, is informative. This is an engineering feasibility check, not a scientific gain claim.
+Status: v6 passed exact review and was launched on physical cards 4–7. The probe exited 1; its terminal and four-card release are recorded. Bounded runtime diagnosis is pending; no successful forward or performance result exists. v5 and v6 evidence remain intact.
 
 Setup: k8s-node1, four leased physical cards 4–7, frozen image and checkpoint manifest, isolated read-only model, no network, no training or generation. Sequence limit is 128 tokens; each input must be tokenized and rejected if over the limit. The four synthetic inputs are:
 
@@ -29,3 +29,5 @@ Resource decision, 2026-11-05: the 27B branch has a 2–4-card budget for both i
 Outcome update, 2026-11-05: retained container `nga-qwen38-inference4-20261105-v5` (`a13d0ee2c57ff…`) started at host timestamp 05:10:54 UTC; bound terminal records exit 1 at 05:11:24 UTC and release records all physical cards 4–7 returned at 05:11:30 UTC. Root cause is pending bounded runtime-log diagnosis. Failed outputs and package remain intact; no automatic retry or CPU success scoring. These host timestamps are reported as recorded.
 
 Prospective successor amendment, 2026-11-05: v6 passed exact independent review and parent acceptance before launch. CONFIG SHA256 `50831d082fd97b5b7930f6b942bf7f1e2dfc43c2820961e7aba4d032187bc2cf`, review SHA256 `9ecd8c224243bf12904b656e81cd016cad7206432acbc6b8d4751b6239989bf8`. Correct the runtime selector to logical `0,1,2,3`; keep physical devices, allocation and required ACL mapping `[4,5,6,7]`. Log count/selector before rejection. Four inputs, 128-token ceiling, FP32, image, model and memory limits are unchanged. Actual mapping and model fit remain to measure; v5 evidence is retained.
+
+v6 outcome, 2026-11-05: retained container `82dcf47c8ba5…` has terminal exit 1 at host 05:35:50 UTC and four-card release at 05:35:55 UTC. Script monitoring identified runtime error pointers; actual visibility and subsequent failure mechanism remain to be diagnosed from bounded evidence. No identical retry was launched.
