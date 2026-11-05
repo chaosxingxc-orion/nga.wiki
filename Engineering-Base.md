@@ -45,8 +45,16 @@
 
 ## 当前发布边界
 
-安装资格仍为 `NO_GO`。full3 是未预注册的 parity 失败：controller exit 1、child exit 137、评分子进程 exit 0；不能把 child 的清理终止解释成 OOM。full4 是改配置后的新执行，预期摘要改成了 full3 实际摘要，只证明该配置可执行。准入候选还修正了 terminal child/controller 身份绑定，但这属于独立候选，未替换生产镜像。
+安装资格仍为 `NO_GO`。full3 是意外 parity 失败：controller exit 1、child exit 137、scorer exit 0。full4 使用 full3 实际摘要作为新预期值，只证明修改配置后执行成功。
 
-当前并行进行三项 CPU 工程工作：Terra 在隔离目录实现 schema 兼容和准入负例测试，Sol 对固定输入做配对效率测量，Astra 独立复核 v14 证据边界。三项工作均不停止已有实验、不改变共享 Docker daemon、不启动新研究。
+| 当前工程项 | 结论 | 后续条件 |
+| --- | --- | --- |
+| v15 准入 | Astra 拒绝；发现输入树/源码信任/child 状态绑定缺口及无效 finalization 测试 | v17 修复候选有 15 项通过、1 项恢复跳过，独立复核中 |
+| v16 控制器 | 显式 schema 兼容候选，默认保留冻结 parity；6/6 CPU 测试 | 与准入器配套接入、重建镜像、安装重验；尚未发布 |
+| 读 ahead 候选 | 1,024 条、24 次本地配对试验，所有 worker 数均更慢；不采用 | 保留当前有序分块路径 |
+| 当前评分热点 | loader 每条两个文件各读一次；主要 CPU 组件为 canonical JSON、数值校验、路径检查和类型转换 | 本地插桩 wall 扰动约42%，不作为175提速证据 |
+| float32 冗余拷贝 | `copy=False` 待验候选 | 先等价测试，再175 CPU六对单因素比较；未改生产 |
 
-本轮结果已落盘：Terra 候选在隔离目录 14/14 测试通过，兼容性 receipt 明确 `historical_byte_parity:false`，尚未安装或替换。Sol 对固定的 1,024 条只读记录做 24 次配对试验，读 ahead/并行候选相对当前路径的 wall 中位数在 1/2/4/8 worker 分别为 +11.85%、+5.78%、+1.96%、+2.47%，CPU 时间也未下降，因此拒绝接入。记录阶段仍是主要热点；下一轮先测量重复 hash/文件打开和事件交接，不盲目增加 worker。
+现有实验保留，新研究 HOLD；用户已授权在基座通过资格后按持久化边界迁移，无需重复请求许可。过程证据本地保留，当前结论在此原位维护。
+
+[最新工程执行报告](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/29-engineering-base-bottleneck-execution-status-20261106.md)
