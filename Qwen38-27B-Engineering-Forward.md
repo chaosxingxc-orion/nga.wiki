@@ -1,6 +1,6 @@
 # Pre-run record: Qwen3.8-27B four-card FP32 forward
 
-Status: **v9 FINAL BLOCKED before launch.** Prior v8 loading/import/heartbeat/meta-report issues are fixed, but whole-worker CPU execution with the actual matching torch serializer fails on item1: torch.save rejects the hidden `.tensor-*` temporary filename. No item or completion is published. A narrowly scoped v10 save-path correction and exact review are queued. Previous actual four-card runs released their resources; no successful forward, memory-fit or performance result exists. Failed evidence is retained.
+Status: **v10 FINAL PASS for exact four-card first launch**, with parent acceptance completed. Actual model forward and memory fit remain unproven. The tensor-save fix passed real CPU serialization, four-item completion, partial/full resume, malformed-item rejection, atomic durability and actual UID9009 scoring. Physical4–7/logical0–3, four synthetic inputs≤128 tokens, FP32 and56GiB per-device allocator threshold are unchanged. Fresh controller checks and atomic resource claim precede execution.
 
 Setup: k8s-node1, four leased physical cards 4–7, frozen image and checkpoint manifest, isolated read-only model, no network, no training or generation. Sequence limit is 128 tokens; each input must be tokenized and rejected if over the limit. The four synthetic inputs are:
 
@@ -15,7 +15,7 @@ Exact prospective bindings:
 
 - Model: `Qwen/Qwen3.8-27B`, upstream revision `1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0`.
 - Container image: `sha256:8190b3ec51929baca2388452039ccf05d681c01b7c91cc55dd1e7ac5570a76b7`.
-- Current v9 candidate CONFIG SHA256: `2c37e0d6cc8c53576f7803ba1560e775787e77151a17239b99832d1b1af2bf46` (independent acceptance pending).
+- Current accepted v10 CONFIG SHA256: `92e7c82f9c1d714ed9431a3f21e17bb12e609f2cd6d0f857a607017bb9adb5ed`; review `10a6b14a30ff771f58e27040e4a9703fece16a88228344f098ea76abe1544733`.
 - WORKLOAD.json SHA256: `430c825747b662bd1580f5dc3594b54a9f8dc5d2cf91139fbaccfa5afcb776d7`.
 - MODEL-PINS.json SHA256: `df172369f57cdac2cb5a5c3a4d93116c9704621d13b07a98ff4d14ff9a4f72eb`.
 - PROFILES.json SHA256: `8509bde10098035f6e4880a865652fedc651b8ec1c8cf576ec4d80b3b3a92168`.
@@ -37,3 +37,5 @@ Diagnosed correction: v7 preparation normalizes set-valued loader-report fields 
 Prospective v7 amendment, 2026-11-05: exact independent engineering review and parent acceptance passed. CONFIG `1c290318606d595fb24a5771ce5625efc25d5727c4ec54b216a19f686bb96a0f`, review `f3d00d4e467df2b5dd9f75c0648b3569eb53ede344c4f8d39f59416ff0e0878d`. The only runtime changes are deterministic set-to-list loading-report serialization and atomic0644 receipt permissions. Original loader rejection rules, logical0–3/physical4–7 mapping, four inputs, FP32 and memory limits remain unchanged. Fresh resource checks precede launch; no successful forward is asserted.
 
 Prospective v9 correction, 2026-11-05: pinned sibling import uses an explicit importlib path under Python safe-path mode while preserving CANN environment. Loader inventory uses a separate variable from heartbeat state. The direct-config meta fixture proves architecture/state-shape equality, with334FP32 and850BF16 entries; it does not prove all-FP32 loaded weights. Original mixed-dtype failures remain evidence. The actual from_pretrained FP32 constructor and strict15-MTP accounting checks remain unchanged. Producer CPU tests report23 boundary,21 accounting and32 lifecycle cases; actual safe-path host probe and stubbed loader-to-heartbeat/controller/completion fixture pass. These do not establish NPU execution. Exact independent review and fresh atomic claim still precede any run.
+
+V10 prelaunch decision,2026-11-05: exact review and parent acceptance cover save-to-open-binary-file with0644, flush/file-fsync, atomic replace and directory-fsync. Preserved failed V9 evidence remains. Reviewer accidentally replaced one producer synthetic-fixture SCORER receipt; its original hash/stat and replacement are disclosed locally, and the acceptance relies on fresh independent whole-worker and UID9009 scoring evidence. Production packages/results are unchanged. Detached outer launch performs full model verification before controller resource claim. No valid NPU forward is yet reported.
