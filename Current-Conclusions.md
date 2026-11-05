@@ -1,8 +1,10 @@
 # 当前实验结论
 
-当前状态更新：2026-11-05。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 整体资格通过；first-K1已选择，最终七成员TEST运行中｜同 TEST 训练收益尚未验证。**
+当前状态更新：2026-11-05。**S1 工程基座锁定中｜完整模型×任务矩阵未完成｜正式 DEV 整体资格通过；first-K1已选择，最终七成员TEST已完成NPU计分，CPU发布受交接缺陷阻塞｜同 TEST 训练收益尚未验证。**
 
-近期Qwen四规格112/112格已验收，28完整面板；Jev-bench子集88/88。大候选20格已全部完成推理和独立CPU复算，20格正式接受，GoEmotions四格诊断完成。完整NxM未完成；九成员DEV资格与七成员最终准备通过，最终七成员TEST正在运行，结果与训练收益尚待复核。
+近期Qwen四规格112/112格已验收，28完整面板；Jev-bench子集88/88。大候选20格已全部完成推理和独立CPU复算，20格正式接受，GoEmotions四格诊断完成。完整NxM未完成；九成员DEV资格与七成员最终准备通过，最终七成员TEST的NPU计分终态均成功；资源释放记录缺少CPU接续要求的claim哈希绑定，CPU发布受阻。修复与新任务准备并行，结果与训练收益尚待复核。
+
+新增Qwen3.8-27B参考分支：本地18个BF16分片与官方固定版本哈希一致，运行配置匹配；现有Ascend镜像的离线配置、分词器、处理器及模型类导入通过。27B尚未完成NPU加载与推理准入，尚无性能指标。下一批矩阵补齐为Qwen3.5四规格×Kev documents-v1/devtools-v1共8格，处于可执行材料准备阶段，不能计作已运行或已验收。
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
@@ -87,14 +89,14 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | **正式 DEV** | [0.8B diffchip s2](Formal-Diffchip-S2-DEV) | decision 83.781646%；transfer 64.024390% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B PT s3](PT3-DEV-Qualification) | decision 83.781646%；transfer 65.548780% | 已验收、成员已绑定 |
 | **正式控制 DEV** | [0.8B QO s2](QO-Seed2-Release-Only-DEV) | drop-input 控制：decision 40.110759%；transfer 44.359756% | 已独立验收、成员已绑定 |
-| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | decision 83.860759%；transfer 65.701220%；ordinal控制存在近全拒答 | 完整成员及九成员整体资格通过；最终TEST运行中 |
+| **正式控制 DEV** | [0.8B PT s2](PT-Seed2-Training-Recovery) | decision 83.860759%；transfer 65.701220%；ordinal控制存在近全拒答 | 完整成员及九成员整体资格通过；最终TEST计分完成，待CPU重建与独立审查 |
 | [PT3 / R0 对照](PT3-R0-Control) | 0.8B Instruct，PT s3 与重评分 R0 | 20 条 B1 均未通过，10 条 B4 均不准入；仅单种子诊断 | 结果已验收；无训练收益结论 |
 | [K0 身份控制](K0-Current-Identity-Control) | 0.8B Base / Instruct（成对控制） | 10 c32、10 own 通过，10 cross 失败 | 已验收；两个成员已绑定 |
 | **工程 DEV** | 0.8B LoRA，历史 v15 两种子 | decision 平均 +24.9604 pp；transfer +2.5152 pp，90% CI 跨 0 | 已完成；不代表正式 TEST 收益 |
 | **工程 DEV** | [9B LoRA，seed2](9B-Two-Seed-Engineering-DEV) | decision 87.420886%；transfer 82.926829% | 已验收；描述性 DEV |
 | **工程 DEV** | 9B LoRA，seed3 | decision 87.420886%；transfer 81.097561% | 已验收；描述性 DEV |
 
-正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、175材料化预检及独立精确组件审查已完成；最终七成员同 TEST 已启动：2026-11-05 约02:30 UTC 观察到七个成员分别运行于 host 175 的 chip 0–6，真实 Astra UID 交接复审 PASS；完成与结果尚待终态及独立复核。这是独立分支，不是交叉候选接口 DEV 的前置条件。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
+正式资格绑定 primary s2/s3、samechip s2、diffchip s2、PT s2/s3、QO s2、K0 Base/Instruct，共 **9/9成员证据已接入**；完整资格已通过，七成员campaign和独立first-K1选择已完成；最终桥接、175材料化预检及独立精确组件审查已完成；最终七成员同 TEST 已完成NPU计分：截至2026-11-05 03:17 UTC，七个score终态与容器退出码均为0；CPU接续因release记录缺少claim_sha256绑定而被拦截。原始产物保留，修复采用另行版本化的证据核对；尚无已发布CPU结果或独立验收的同TEST训练收益。这是独立分支，不是交叉候选接口 DEV 的前置条件。B2/B4 控制诊断不新增为 first-K1 的全局否决门槛。
 
 ## 工程验证与效率
 
