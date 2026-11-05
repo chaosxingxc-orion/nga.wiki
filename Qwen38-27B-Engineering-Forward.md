@@ -1,6 +1,6 @@
 # Pre-run record: Qwen3.8-27B four-card FP32 forward
 
-Status: v7 ran on physical cards4–7 and failed before forward because the loading guard compared the filtered Transformers report with the unfiltered 15-key MTP difference. The checkpoint/class inventory still has exactly 1199/1184 keys and the frozen 15 MTP extras. CPU reproduction passed22/22, repeated by the parent. No OOM caused this exit; memory headroom remains unmeasured. All four cards were released. V8 raw-plus-filtered correction was independently reviewed and BLOCKED before launch: safe-path sibling import, heartbeat state overwrite, and contradicted meta-check evidence. A narrow v9 repair is queued. No successful forward or performance result exists.
+Status: v7 ran on physical cards4–7 and failed before forward because the loading guard compared the filtered Transformers report with the unfiltered 15-key MTP difference. The checkpoint/class inventory still has exactly 1199/1184 keys and the frozen 15 MTP extras. CPU reproduction passed22/22, repeated by the parent. No OOM caused this exit; memory headroom remains unmeasured. All four cards were released. V8 raw-plus-filtered correction was independently reviewed and BLOCKED before launch: safe-path sibling import, heartbeat state overwrite, and contradicted meta-check evidence. The v9 repair is delivered and undergoing independent exact review. Parent rehashed all14 package files plus CONFIG successfully; no activation is granted by those identity checks. No successful forward or performance result exists.
 
 Setup: k8s-node1, four leased physical cards 4–7, frozen image and checkpoint manifest, isolated read-only model, no network, no training or generation. Sequence limit is 128 tokens; each input must be tokenized and rejected if over the limit. The four synthetic inputs are:
 
@@ -9,13 +9,13 @@ Setup: k8s-node1, four leased physical cards 4–7, frozen image and checkpoint 
 3. A document has no stated return period. Is the refund request eligible? Answer yes, no, or unknown.
 4. A package arrived damaged and the policy permits replacement for damaged goods. Is replacement eligible? Answer yes or no.
 
-Measurements: loading outcome, exact placement, finite logits, token count, per-chip allocator peaks and timed forward durations. The 56 GiB allocator peak threshold is checked after load and forward; it is not a continuous physical memory cap. Report claim-intent to release-intent/receipt cardsecond accounting separately from timed forward cardseconds; these timestamps do not establish physical occupancy bounds. CPU scoring follows release and must be independently retryable. The v5 implementation passed independent engineering review; token counts and actual physical mapping still require measurement at runtime.
+Measurements: loading outcome, exact placement, finite logits, token count, per-chip allocator peaks and timed forward durations. The 56 GiB allocator peak threshold is checked after load and forward; it is not a continuous physical memory cap. Report claim-intent to release-intent/receipt cardsecond accounting separately from timed forward cardseconds; these timestamps do not establish physical occupancy bounds. CPU scoring follows release and must be independently retryable. Prior v5 implementation acceptance does not cover this v9 generation; actual valid forward, memory and timing remain unmeasured.
 
 Exact prospective bindings:
 
 - Model: `Qwen/Qwen3.8-27B`, upstream revision `1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0`.
 - Container image: `sha256:8190b3ec51929baca2388452039ccf05d681c01b7c91cc55dd1e7ac5570a76b7`.
-- v5 CONFIG SHA256: `9b93cd649786ff834017ffa55b2718e61f10bc9bbadd9d50f830f73fc084fc31`.
+- Current v9 candidate CONFIG SHA256: `2c37e0d6cc8c53576f7803ba1560e775787e77151a17239b99832d1b1af2bf46` (independent acceptance pending).
 - WORKLOAD.json SHA256: `430c825747b662bd1580f5dc3594b54a9f8dc5d2cf91139fbaccfa5afcb776d7`.
 - MODEL-PINS.json SHA256: `df172369f57cdac2cb5a5c3a4d93116c9704621d13b07a98ff4d14ff9a4f72eb`.
 - PROFILES.json SHA256: `8509bde10098035f6e4880a865652fedc651b8ec1c8cf576ec4d80b3b3a92168`.
@@ -35,3 +35,5 @@ v6 outcome, 2026-11-05: retained container `82dcf47c8ba5…` has terminal exit 1
 Diagnosed correction: v7 preparation normalizes set-valued loader-report fields only for JSON output while preserving the original exact loading acceptance checks; atomic telemetry receives mode0644 for the host controller. Eleven CPU regression checks reproduce the failure and preserve rejection cases. This is preparation, not a successful model-forward claim.
 
 Prospective v7 amendment, 2026-11-05: exact independent engineering review and parent acceptance passed. CONFIG `1c290318606d595fb24a5771ce5625efc25d5727c4ec54b216a19f686bb96a0f`, review `f3d00d4e467df2b5dd9f75c0648b3569eb53ede344c4f8d39f59416ff0e0878d`. The only runtime changes are deterministic set-to-list loading-report serialization and atomic0644 receipt permissions. Original loader rejection rules, logical0–3/physical4–7 mapping, four inputs, FP32 and memory limits remain unchanged. Fresh resource checks precede launch; no successful forward is asserted.
+
+Prospective v9 correction, 2026-11-05: pinned sibling import uses an explicit importlib path under Python safe-path mode while preserving CANN environment. Loader inventory uses a separate variable from heartbeat state. The direct-config meta fixture proves architecture/state-shape equality, with334FP32 and850BF16 entries; it does not prove all-FP32 loaded weights. Original mixed-dtype failures remain evidence. The actual from_pretrained FP32 constructor and strict15-MTP accounting checks remain unchanged. Producer CPU tests report23 boundary,21 accounting and32 lifecycle cases; actual safe-path host probe and stubbed loader-to-heartbeat/controller/completion fixture pass. These do not establish NPU execution. Exact independent review and fresh atomic claim still precede any run.
