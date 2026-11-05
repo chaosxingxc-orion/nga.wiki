@@ -61,4 +61,6 @@
 
 [最新工程执行报告](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/29-engineering-base-bottleneck-execution-status-20261106.md)
 
-启动器新增已确认问题：175 上 CPU 对照因 Ceph 目录 `9009:9009/0700` 对容器用户不可读而在评分前退出；另有 Docker mount 语法和硬编码重试路径缺陷。没有175性能结果。正在把 UID/GID、权限预检、digest镜像、argv、持久日志和终态固化为配置化启动器，并完成 controller/admission 配套集成。
+启动器历史问题（Ceph 目录权限、Docker mount 语法、硬编码重试路径）已由配置化启动器候选覆盖；保留 smoke 仍无 NPU 设备。没有新的175性能结果。下一步是冻结 v18 候选、重建镜像、执行安装资格和 Astra 独立审查。
+
+当前效率判断：最大损失来自验收失败后的返工、前置核验/交接等待，以及评分阶段的文件和数值校验成本。优化顺序固定为接口和恢复正确性 → 阶段化 CPU 测量 → 单因素效率候选 → 安装资格 → 有界真实 NPU 资格；不以填充队列为由提前恢复研究。
