@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前状态更新：2026-11-06。**按最新决定恢复配置化实验执行：工程达到可运行即可，停止重复加固。175 四规格×两种子的8路训练已完成，十二项同TEST推理及释放链已完成；CPU汇总仍有接口错误，尚未验收本轮TEST成绩；完整模型×任务矩阵仍未完成，已验收指标保持不变。**
+当前状态更新：2026-11-06。**按最新决定恢复配置化实验执行：工程达到可运行即可，停止重复加固。175 四规格×两种子的8路训练已完成，十二项同TEST推理及释放链已完成；CPU汇总已完成，独立数值审查进行中，尚未验收本轮TEST成绩；完整模型×任务矩阵仍未完成，已验收指标保持不变。**
 
 继续使用固定 `engineering-base-rc1`。八路训练均完成3116步并exit0；当前运行状态与已验收指标分开维护：
 
@@ -11,11 +11,11 @@
 | 9B，两seed | 两路均完成3116步、exit0；八路训练全部完成 | 完整DEV及自身Base配对收益已验收；两路TEST推理及释放链完成 |
 | 四个同环境Base对照 | 不训练 | 四路K0推理、评分均exit0，最后一路于15:26 UTC完成 |
 | 27B四卡DEV | 不适用本次推理 | 五条DEV×三条件全部完成并独立限定验收，723次候选前向；full 2/5、blank 0/5、question-only 0/5。保存logits的CPU归约通过固定容差；exit0且四卡已释放，非公共TEST结论 |
-| 本轮12成员同TEST | — | 12项推理及释放链完成，实际包访问已独立验收。CPU消费者22:53 UTC返回partial：参考对齐complete，但12成员统一报identity接口错误，8个自身Base比较单元暂不可用；正在CPU侧修复，不重跑推理。尚未发布本轮TEST收益 |
+| 本轮12成员同TEST | — | 12项推理及释放链完成，实际包访问已独立验收。身份接口修复通过独立审查后，CPU重算退出0：12成员重建、8个自身Base比较单元及参考对齐均complete，耗时20.555秒、CPU workers2。实际数值分析与独立科学审查进行中，尚未发布本轮TEST收益 |
 
 **独立效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)在完成CPU准备、独立集成复核和预注册后，于175主机20:24:58 UTC在卡4启动。仅使用既定9B seed2 DEV子集；尚无数值等价或速度收益结论，不改变现有TEST评分口径，也不占用27B的0–3卡组。
 
-**异步执行**：CPU准备完成后才允许NPU领卡；执行结束释放资源，CPU评分、分析及发布独立推进。固定rc1和已验收输入复用。H1已规划两个单卡训练及各自DEV推理，训练当前仅待断点续接功能补齐和最终配置验收；不等待当前TEST报告或下游评分修复。ready库存仍不足，未宣称持续满载。[队列与依赖](Experiment-Queue-and-Dependencies) · [执行约定](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/RC1-CPU-NPU-EXECUTION.md)。
+**异步执行**：CPU准备完成后才允许NPU领卡；执行结束释放资源，CPU评分、分析及发布独立推进。固定rc1和已验收输入复用。H1已规划两个单卡训练及各自DEV推理，断点续接实现已交付并在独立审查，训练待最终配置验收；不等待当前TEST报告或下游评分修复。ready库存仍不足，未宣称持续满载。[队列与依赖](Experiment-Queue-and-Dependencies) · [执行约定](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/RC1-CPU-NPU-EXECUTION.md)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
