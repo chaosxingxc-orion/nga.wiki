@@ -37,6 +37,6 @@
 
 [27B技术方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)已纳入参考推理、四卡LoRA、DEV及同TEST比较，以及后续业务任务与系统级学习。[依赖图](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/qwen38-27b-plan.json)区分正在准备、计划和阻塞状态；计划节点不等于可执行任务。
 
-CPU正在准备实际任务读出配置和可训练分片路径。先对齐decision-v7/transfer-v4，再扩展已准入公共任务；任务mask、指标和接口预先固定。当前175八路小模型训练继续；27B任务就绪后，指定卡在完成当前任务后汇集四卡资源组，其余卡继续消费队列。两卡保留为实测后选项。当前没有27B公共TEST或LoRA训练结果。
+实际任务候选续文评分器及分离运行启动器已实现，主会话复跑5项CPU测试通过；首个五条DEV×三种输入条件、最长1033token的四卡试跑配置已冻结，正在独立审查，尚未启动NPU。LoRA可训练分片路径仍待实现和实测。先对齐decision-v7/transfer-v4，再扩展已准入公共任务；任务mask、指标和接口预先固定。当前175八路小模型训练继续；27B任务就绪后，指定卡在完成当前任务后汇集四卡资源组，其余卡继续消费队列。两卡保留为实测后选项。当前没有27B公共TEST或LoRA训练结果。
 
 此发布checkpoint经过后训练，“基座”仅表示本项目优化起点。与Qwen3.5 Base对比不属于纯参数规模实验；27B优化收益对照它自身起点。保持唯一engineering-base-rc1，配置化接入，只修运行和结果正确性问题，不增加反复加固门槛。
