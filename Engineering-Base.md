@@ -1,6 +1,6 @@
 # 统一工程基座
 
-更新：2026-11-05 23:32 UTC。**先完成工程功能、稳定性与实测效率验收；新增研究实验HOLD，已有运行保留。整套基座尚未发布。**
+更新：2026-11-06 00:52 UTC。**先完成工程功能、稳定性与实测效率验收；新增研究实验HOLD，已有运行保留。整套基座尚未发布。**
 
 ## 当前结论
 
@@ -46,6 +46,10 @@ Terra实现交付后，Astra独立复审与Sol效率分析使用两个Codex子�
 
 [完整分析与计划](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/27-engineering-optimization-status.md) · [可复用工程契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/28-reusable-engineering-contract.md) · [结构化效率结论](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/ENGINEERING-EFFICIENCY-SUMMARY.json) · [当前实验结论](Current-Conclusions)
 
+
+## 最新审查状态
+
+v21 controller/admission 已获 Astra 有限 PASS，可进入 installed CPU qualification，但尚未安装。v23 在真实 Docker inspect 顶层 `Path`/`Args` 和历史 evidence path 修复后通过有限 Astra 复审；历史摘要为 46,320 条、digest `5163259a0d14fad45545b6a3cd9ebab9102cc98594a185041f11bcdc710c02dc`，未执行全量重哈希。benchmark driver v1 被 Astra 拒绝运行资格，v2 正在被 v3 修复：资源/终态原始 witness、completion deadline、prediction digest、phase endpoint 和 v4 schema 必须真实绑定。暂无 actual175 full-panel timing，研究训练继续 HOLD。
 
 ## 当前发布边界
 
