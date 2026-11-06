@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 0.8B、2B，各两seed | 四路均完成3116步、exit0 | 完整DEV与CPU评分完成；同环境Base对比已验收，见下文 |
 | 4B，两seed | 两路均完成3116步、exit0 | 完整DEV推理与CPU评分完成；成员准入通过，两路TEST在卡4／5运行（17:49 UTC复核） |
-| 9B，两seed | 两路均完成3116步、exit0；八路训练全部完成 | 完整DEV推理及CPU评分完成；自身DEV凭据独立验收，19:27 UTC已在卡6／7接续TEST，配对DEV指标分析独立进行 |
+| 9B，两seed | 两路均完成3116步、exit0；八路训练全部完成 | 完整DEV推理及CPU评分完成；自身DEV凭据独立验收，19:27 UTC已在卡6／7接续TEST，配对DEV指标已独立验收 |
 | 四个同环境Base对照 | 不训练 | 四路K0推理、评分均exit0，最后一路于15:26 UTC完成 |
 | 27B四卡DEV | 不适用本次推理 | 五条DEV×三条件全部完成并独立限定验收，723次候选前向；full 2/5、blank 0/5、question-only 0/5。保存logits的CPU归约通过固定容差；exit0且四卡已释放，非公共TEST结论 |
 | 本轮12成员同TEST | — | 19:27 UTC快照：0.8B与2B的Base／seed2/3共6成员执行完成并释放；4B／9B Base及两规格seed2/3共6路运行。12成员均已完成准备和自身DEV准入；[参考人口对齐](RC1-TEST-Reference-Alignment)已独立验收，完整数值比较和科学验收仍待完成 |
@@ -17,7 +17,7 @@
 
 27B原先的环境脚本失败及本次模型运行失败均保留。心跳文件权限导致的监控UNKNOWN已定点修正，实际退出原因已由固定镜像CPU复现：PyTorch拒绝无扩展名的临时文件名；`.pt`后缀修复不改变模型、精度或评分方法。DEV消费者的首次结果发布竞态修复已部署；现有监控维持600秒脚本节奏。8份参考元数据已校验，27B修复重试已exit0并于16:41:21释放卡0–3；正式TEST已接续六路，剩余成员按自身前置证据及资源推进。运行状态不等于持续满载。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
-[小模型DEV结论](RC1-Small-DEV-Conclusions)及同环境自身Base配对收益已独立验收：0.8B固定两seed平均decision/transfer为82.52%/64.41%，相对Base为+24.13/+3.89 pp；2B为84.97%/72.03%，相对Base为+20.89/+8.92 pp。这些是DEV描述性结果，不是本轮TEST成绩。0.8B迁移NLL均值和两个seed的ECE变差，PAWS等子任务退化；NOTA双侧正确仅15–18/36等负面诊断继续保留。[4B同环境配对DEV](RC1-4B-DEV-Conclusions)已独立验收：两seed平均decision 86.9462%、transfer 80.4878%，相对自身Base +8.860759／+10.365854 pp；两seed PAWS均从67/80降到62/80。9B完整DEV仍待完成。
+[小模型DEV结论](RC1-Small-DEV-Conclusions)及同环境自身Base配对收益已独立验收：0.8B固定两seed平均decision/transfer为82.52%/64.41%，相对Base为+24.13/+3.89 pp；2B为84.97%/72.03%，相对Base为+20.89/+8.92 pp。这些是DEV描述性结果，不是本轮TEST成绩。0.8B迁移NLL均值和两个seed的ECE变差，PAWS等子任务退化；NOTA双侧正确仅15–18/36等负面诊断继续保留。[4B同环境配对DEV](RC1-4B-DEV-Conclusions)已独立验收：两seed平均decision 86.9462%、transfer 80.4878%，相对自身Base +8.860759／+10.365854 pp；两seed PAWS均从67/80降到62/80。[9B同环境配对DEV](RC1-9B-DEV-Conclusions)已独立验收：两seed平均decision 87.3813%、transfer 81.7073%，相对自身Base +8.030063／+7.774390 pp；两seed emotion和PAWS退步。四规格DEV均已验收，当前TEST仍在运行。
 
 近期 Qwen 四规格112/112格及大候选20格已验收，Jev-bench88格为子集。0.8B Primary两种子均值：decision-v7 83.333333%，transfer-v4 67.530488%；相对自身Base提高28.500000/4.725610个百分点，冻结90%配对区间均高于零。七成员实际CPU来源/算子重建和发布完成，559项输入绑定复核通过。[完整结果与限制](Qwen35-Final-Same-TEST)。迁移ECE变差，不能宣称所有指标提升；与PT比较区间跨零，本地Kev参考仍领先。1856题原始参考到转换数据的字段映射已独立验收；不同接口、外层空白差异及历史audit终态绑定缺失仍保留。
 

@@ -36,6 +36,8 @@ All twelve roles have accepted own-DEV evidence and completed CPU preparation. S
 
 ## Accepted DEV and historical TEST
 
+[9B matched DEV](RC1-9B-DEV-Conclusions) is independently accepted: fixed two-seed decision87.3813% and transfer81.7073%, own-Base differences+8.030063/+7.774390 pp. Emotion and PAWS regressions remain visible. All four size-specific DEV comparisons now have scoped acceptance; current TEST results remain pending.
+
 The matched current-runtime small-model DEV comparison is independently accepted and descriptive. Fixed two-seed mean accuracies for decision/transfer are 82.52%/64.41% for 0.8B, versus own Base gains of +24.13/+3.89 percentage points; 2B is 84.97%/72.03%, with +20.89/+8.92 points. The 0.8B transfer mean NLL and both seed ECEs worsen; PAWS and other subtask regressions and NOTA control weaknesses remain. These are DEV results, not current TEST results. [Details](RC1-Small-DEV-Conclusions).
 
 The matched 4B DEV comparison is also independently accepted: fixed two-seed decision/transfer means are 86.9462%/80.4878%, with own-Base gains +8.860759/+10.365854 points. Both seeds regress on PAWS (62/80 versus 67/80). Probability metrics improve in aggregate, but neither universal transfer nor current TEST success follows. [4B results and controls](RC1-4B-DEV-Conclusions).
