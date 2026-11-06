@@ -1,6 +1,6 @@
 # Qwen3.8-27B first-update fixture
 
-**CPU preparation complete; original gate handed off and controller claimed chips0–3. Container receipt and training update remain pending in the21:15:32 UTC snapshot.** Independent review closed the renderer false-success bug and the preclaim source-binding/purpose corrections. Actual tokenizer, custom dataset, sampler and loader reproduced the first two batches for four simulated ranks. No actual27B backward/update/save or resume equivalence has yet been demonstrated.
+**First actual attempt failed.** The21:19:24 UTC script digest reports phase1 exit1 at21:16:10 and controller/gate exit1 at21:16:34. Bounded diagnosis and release reconciliation are in progress; no backward/update/checkpoint success is established. The other TEST and DEV diagnostic jobs continue independently.
 
 The bounded run will use four chips on175, existing image8190, FSDP2/bf16 and LoRA r8/alpha16, batch4/micro1, length256, learning rate1e-5. Horizon remains2; this first phase saves and stops after step1. The historical4096-row engineering SFT fixture is not decision-v7 TRAIN. Sampler seed0 differs from engine seed42; seven of eight reference prompts truncate, while complete answers/EOS survive. These mechanics are frozen, not silently corrected.
 
