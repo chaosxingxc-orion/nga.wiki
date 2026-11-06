@@ -1,6 +1,6 @@
 # RC1 functional training campaign
 
-Status observed **2026-11-06 20:10:55 UTC (175 host clock)**. All eight adapters completed training and full DEV, and all four matched Base DEV runs completed. All twelve TEST roles are admitted. Nine execution/release chains are verified (0.8B/2B/4B Base and seeds2/3), including the bounded4B Base release-chain verification using20:23 UTC metadata. Only9B Base/seed2/seed3 remain running. The completed twelve-role packet and scientific comparison remain absent. DEV acceptance and actual clean reference-population alignment do not establish current TEST gains.
+Status combines the21:12:22 progress snapshot and21:15:32 UTC bounded9B Base/27B handoff observation. All eight adapters completed training and full DEV; all four Base DEV runs completed. Ten TEST execution/release chains are now verified, including9B Base. Only9B seed2/seed3 remain without complete TEST terminals. The complete twelve-role packet and scientific comparison remain pending; DEV results do not establish current TEST gains.
 
 ## Fixed setup and protocol
 
@@ -30,9 +30,9 @@ The training-chip column records a **past** assignment. TEST assignments reflect
 | 0.8B | Inference and CPU scoring exit 0 | TEST inference/CPU exit 0; released |
 | 2B | Inference and CPU scoring exit 0 | TEST inference/CPU exit0; released |
 | 4B | Inference and CPU scoring exit 0 | TEST exit0 and release chain verified |
-| 9B | Inference and CPU scoring exit 0 | Running on chip 3 |
+| 9B | Inference and CPU scoring exit 0 | TEST exit0 and release chain verified |
 
-All twelve roles have accepted own-DEV evidence and completed CPU preparation. Nine TEST lifecycle chains are verified; three9B roles were live in the latest TEST snapshot. The20:10 ledger listed0,1,2,4,5 free. A separately verified shared-prefix DEV diagnostic started on chip4 at20:24:58 UTC; its20:25:16 launch observation is not a fresh global census. The27B group still awaits9B Base on chip3. No metric analysis or publication holds a card.
+All twelve roles are admitted. Ten TEST lifecycle chains are verified. The original27B controller claimed chips0–3 at21:15:11 UTC after9B Base released chip3; no container receipt or training result existed at the21:15:32 snapshot. The independent shared-prefix DEV diagnostic continues on chip4. CPU result consumption and publication hold no card; no full-utilization claim is made.
 
 ## Accepted DEV and historical TEST
 
