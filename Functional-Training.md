@@ -1,6 +1,6 @@
 # RC1 functional training campaign
 
-Status observed **2026-11-06 18:24 UTC** for TEST completion and handoff. All eight Qwen3.5 Base adapters completed 3116 training steps with exit code 0. Six adapter DEV runs and all four matched Base DEV runs completed inference and CPU scoring; the two 9B DEV runs remain pending (17:59 script digest). The first four TEST roles, 0.8B Base and seed3 plus 2B seeds2/3, have zero inference/CPU terminal markers and verified resource release. Seed2 has taken chip 0. The complete twelve-role score packet and scientific review remain incomplete.
+Status observed **2026-11-06 18:37 UTC** for TEST completion and handoff. All eight Qwen3.5 Base adapters completed 3116 training steps with exit code 0. Six adapter DEV runs and all four matched Base DEV runs completed inference and CPU scoring; the two 9B DEV runs remain pending (17:59 script digest). The first five TEST roles, 0.8B Base and seeds2/3 plus 2B seeds2/3, have zero inference/CPU terminal markers and verified resource release. The actual population export is complete; CPU reference alignment is proceeding. Chip0 is released. The complete twelve-role score packet and scientific review remain incomplete.
 
 ## Fixed setup and protocol
 
@@ -12,11 +12,11 @@ The [same-TEST contract](https://github.com/chaosxingxc-orion/nga/blob/main/expe
 
 ## Actual campaign state
 
-The training-chip column records a **past** assignment. TEST assignments reflect the 18:24 UTC completion snapshot; these are not promises of later occupancy. The two 9B DEV containers were running at 17:46.
+The training-chip column records a **past** assignment. TEST assignments reflect the 18:37 UTC completion snapshot; these are not promises of later occupancy. The two 9B DEV containers were running at 17:46.
 
-| Model / seed | Past training chip and result | Own DEV | Same-TEST role at 18:24 UTC |
+| Model / seed | Past training chip and result | Own DEV | Same-TEST role at 18:37 UTC |
 | --- | --- | --- | --- |
-| 0.8B / 2 | 0; 3116, exit 0 | Complete | Running on chip 0 |
+| 0.8B / 2 | 0; 3116, exit 0 | Complete | TEST inference/CPU exit0; population exported; released |
 | 0.8B / 3 | 1; 3116, exit 0 | Complete | TEST inference/CPU exit 0; released |
 | 2B / 2 | 2; 3116, exit 0 | Complete | TEST inference/CPU exit 0; released |
 | 2B / 3 | 3; 3116, exit 0 | Complete | TEST inference/CPU exit 0; released |
@@ -25,14 +25,14 @@ The training-chip column records a **past** assignment. TEST assignments reflect
 | 9B / 2 | 6; 3116, exit 0 | Running at 17:46 on chip 6 | Awaiting own DEV admission |
 | 9B / 3 | 7; 3116, exit 0 | Running at 17:46 on chip 7 | Awaiting own DEV admission |
 
-| Own-size Base | Matched K0 DEV | Same-TEST role at 18:24 UTC |
+| Own-size Base | Matched K0 DEV | Same-TEST role at 18:37 UTC |
 | --- | --- | --- |
 | 0.8B | Inference and CPU scoring exit 0 | TEST inference/CPU exit 0; released |
 | 2B | Inference and CPU scoring exit 0 | Running on chip 1 |
 | 4B | Inference and CPU scoring exit 0 | Running on chip 2 |
 | 9B | Inference and CPU scoring exit 0 | Running on chip 3 |
 
-Ten roles have accepted own-DEV evidence and completed CPU preparation: six adapters and four Bases. Four TEST members completed execution, six were running, no original prepared waiter remained, and two 9B adapters awaited their own DEV evidence. The chip-1 successor started naturally at 18:03:12; no runtime mutation was needed. The new 4B pair started on chips 4/5 at 17:45 after independent member decisions; the original eight reviews and four TEST containers were preserved. Resource release and container state are distinct from utilization measurements.
+Ten roles have accepted own-DEV evidence and completed CPU preparation: six adapters and four Bases. Five TEST members completed execution, five were running, no original prepared waiter remained, and two 9B adapters awaited their own DEV evidence. The chip-1 successor started naturally at 18:03:12; no runtime mutation was needed. The new 4B pair started on chips 4/5 at 17:45 after independent member decisions; the original eight reviews and four TEST containers were preserved. Resource release and container state are distinct from utilization measurements.
 
 ## Accepted DEV and historical TEST
 
