@@ -4,7 +4,7 @@
 
 继续使用固定 `engineering-base-rc1`。0.8B、2B四路训练及完整DEV推理、CPU评分均exit0；4B/9B四路训练继续。**四个同环境Base对照已于14:15 UTC在卡0–3实际启动，14:16核验四个容器运行；卡4–7继续训练。随后0.8B/2B K0已完成，卡0、1再次等待四卡后继集齐，当前不再是八卡均运行。** 这是运行状态，不等于持续100%利用率。卡号与前序依赖已改为配置输入，CPU消费者使用同一资源配置；原始数值方法不变。
 
-27B首次真实DEV启动在加载Ascend环境脚本时因`ZSH_VERSION`未定义退出，未进入模型评分；四卡已释放，失败保留。最小shell修复在相同镜像的无NPU检查中通过，正在独立复核，后续排在K0释放之后。TEST配置生成器及结果收集器已恢复并整合到既有600秒循环，实际4/12角色就绪；参考元数据接入与新资源回调继续补齐。正式TEST尚未启动，本轮完整DEV／TEST收益尚未验收，历史指标不变。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
+27B首次真实DEV启动在加载Ascend环境脚本时因`ZSH_VERSION`未定义退出，未进入模型评分；四卡已释放，失败保留。最小shell修复已通过相同镜像无NPU验证和独立复核；修正后的等待队列已实际启动，进程存活及源文件摘要已核验；K0推理释放后自动接续27B，尚未启动重试模型容器。TEST配置生成器与结果收集器沿用600秒循环，14:49 UTC已有6/12角色的前序输入就绪；8份参考元数据全部校验通过，资源依赖已实际接入：卡0–3等待K0及27B重试释放，卡4–7等待各自训练与DEV完成。正式TEST尚未启动，6/12不是TEST完成数；本轮完整DEV／TEST收益尚未验收，历史指标不变。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
 本轮新增：[小模型DEV结论](RC1-Small-DEV-Conclusions)已限定验收。0.8B两seed平均decision/transfer为82.52%/64.41%，2B为84.97%/72.03%；这是DEV读数，尚非相对Base训练收益。tweet-offensive与PAWS局部弱于控制、Transfer NOTA双侧正确仅15–18/36等负面结果完整保留。0.8B/2B K0推理与评分已于14:31/14:36完成，配对分析进行中；4B/9B K0继续。
 
@@ -14,7 +14,7 @@
 
 | 范围 | 当前结论与状态 | 下一步 |
 | --- | --- | --- |
-| [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向首次启动已尝试，但Ascend环境脚本报未定义变量后退出；未进入模型评分。shell最小修复已完成同镜像无NPU验证，独立复核后排在四路K0推理释放之后。LoRA分片路径待实现。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
+| [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向首次启动已尝试，但Ascend环境脚本报未定义变量后退出；未进入模型评分。shell最小修复与队列有限复核已通过，等待进程已实际启动，排在四路K0推理释放之后。LoRA分片路径待实现。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
 | [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B两格已限定科学验收：documents606/936（64.743590%），devtools467/1073（43.522833%）；后者748个布尔预测全部false，454对仅1对均正确。2B/4B/9B devtools完成；documents的4B已四阶段exit0，9B推理/host/通用CPU exit0并释放卡，Kev专项CPU终态待核实。其余六格科学验收待完成。 | 补齐Instruct四尺寸×两测试集8格：8格启动包已物化；0.8B/2B/9B合成DEV验证已实际运行并exit0，独立数值验收进行中；4B待当前资源核验完成。TEST尚未启动；原工程优先暂停已取消，逐项核实真实资源和科学准入后排队。原生不同分母/端点单列。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
 | [统一Docker工程基座](Engineering-Base) | 固定rc1镜像已实际完成四规格×两种子的8个训练冒烟，并启动全部续训；现有CPU评分和恢复的限定验收保持有效。 | 正式release尚未完成，但不阻塞正常实验。只优先修复运行、恢复或结果正确性问题；接续DEV、异步评分和缺失参考单元排队，扩展加固后置。 |
