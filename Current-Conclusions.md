@@ -127,6 +127,8 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 
 ## 工程验证与效率
 
+本轮rc1 TEST的早期calibration计时已限定复核：0.8B Base／0.8B seed3／2B seed2为2.828／2.541／1.822问题条件/秒/卡，均1卡，reserved为5.504／5.584／10.063GiB/卡。计时包含加载、CPU及NPU同步工作；不是纯算子吞吐，也不支持整轮ETA。整组资源回调阻塞已修复，见[当前状态与效率](Research-Status-and-Plan)。
+
 | 模型（Qwen3.5 Base） | 原生 DEV72 参考等价 | DEV72 分片 | 长上下文／配置复用 | 同负载性能比较 |
 | --- | --- | --- | --- | --- |
 | 0.8B | [精确一致 · 已验收](Native-DEV72-Equivalence) | [精确一致 · 已验收](Native-DEV72-Shard-Validation) | [配置复用已验收](Native-08B-Configuration-Reuse-DEV) | — |
