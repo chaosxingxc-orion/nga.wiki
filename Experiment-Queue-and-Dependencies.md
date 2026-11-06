@@ -7,7 +7,7 @@
 | NPU：训练 | Qwen3.5 Base 0.8B / 2B / 4B / 9B，各 seed2/3 | 8/8 已完成 3,116 steps；不重复训练填卡 |
 | NPU：冻结 TEST | 四规格 × Base/seed2/seed3，共 12 个成员 | 10 个执行及释放链已核验；9B seed2/3 在卡6/7继续，question-only 各 1,200/1,200，后续组未全部完成 |
 | NPU：效率诊断 | 9B seed2，共享前缀与 right-padding 固定 DEV 对照 | 卡4运行；shared-prefix warmup 64/192。尚无加速结论，不自动替换 TEST 实现 |
-| CPU：27B重试准备 | Qwen3.8-27B FSDP2 集合兼容修复 | 配置及文件已就绪，针对改动的审查进行中；尚未 ready/占卡。通过后使用现有控制器申请0–3四卡 |
+| CPU：27B重试准备 | Qwen3.8-27B FSDP2 集合兼容修复 | 配置及改动审查已完成，ready；独立启动进程已接续，使用现有控制器申请0–3四卡，实际容器启动待回执 |
 | CPU：结果消费 | TEST 数值、参考对齐、共享前缀结果分析 | 与 NPU 异步；共享前缀自动消费者已部署，等待终态；完整 TEST 包尚未产生 |
 
 ## 执行约束
@@ -20,7 +20,7 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 
 ## 库存与监控
 
-分开统计 planned、CPU-preparing、ready、running、terminal，以及 ready 工作预计卡时。当前没有等待资源的 ready 后继任务；27B 重试仍属 CPU-preparing，因此不能宣称持续满载。优先完成这项具体修复，再补充有科学用途的独立后继，不用重复评测充数。
+分开统计 planned、CPU-preparing、ready、running、terminal，以及 ready 工作预计卡时。当前27B重试已 ready 并交给启动进程，其余后继库存仍不足，不能宣称持续满载。接续这项具体修复，再补充有科学用途的独立后继，不用重复评测充数。
 
 监控由脚本读日志、心跳和终态，采用完成事件及约600秒轮询。分析进程只消费摘要与必要异常切片。过程证据留在本地/Ceph，远程结论原位更新。
 
