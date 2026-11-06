@@ -8,11 +8,11 @@ Purpose: verify runnable fixed-image training and produce reproducible adapters 
 
 Config inputs and executable queue: local fixed rc1 configuration; remote /mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/functional-20261106. Docker retained detached, logs and actual exit markers, checkpoints per existing trainer, monitor600s. Model/data checked by existing trainer at load; no admin-resistant custody claim. No claim of formal release.
 
-Current status (script digest 2026-11-06 12:09:35 UTC): 8/8 two-step smoke exits0; all eight continuation containers running without log error flags. This is execution status, not training completion or scientific acceptance. All eight lanes are progressing: 0.8B2370/2470,2B2300/2300,4B1200/1190,9B1056/1064 steps of3116. Sampled reserved memory is approximately6.7/10.4/20.1/31.4GiB per chip respectively. Early sampled rates are not steady-state performance or utilization claims.
+Current status (script digest 2026-11-06 12:42:12 UTC): 8/8 two-step smoke exits0. Qwen3.5 Base0.8B seed3 completed3116 and exited0 with its terminal marker. Other progress: 0.8B seed2 2990;2B2910/2910;4B1510/1490;9B1330/1336 of3116, all running without training error flags. This is not full device-utilization evidence. The first DEV successor failed before inference: published adapter directory is owned by root with mode0700, while the host dispatcher runs as uid9009. PUBLICATION.json is unreadable to that dispatcher. The queue remains alive, but the failed lane does not retry automatically. Minimal publication-access repair and explicit lane recovery are the immediate priority; neither is yet applied. Existing training continues. No new DEV or TEST result is accepted.
 
 | NPU chips on175 | Qwen3.5 Base | Seeds | Active work | Prepared successors per seed |
 | --- | --- | --- | --- | --- |
-| 0–1 | 0.8B | 2,3 | Resume training to3116steps | decision-v7 DEV → transfer-v4 DEV |
+| 0–1 | 0.8B | 2,3 | Seed2 training; seed3 train complete, DEV blocked on publication permissions | decision-v7 DEV → transfer-v4 DEV |
 | 2–3 | 2B | 2,3 | Resume training to3116steps | decision-v7 DEV → transfer-v4 DEV |
 | 4–5 | 4B | 2,3 | Resume training to3116steps | decision-v7 DEV → transfer-v4 DEV |
 | 6–7 | 9B | 2,3 | Resume training to3116steps | decision-v7 DEV → transfer-v4 DEV |
