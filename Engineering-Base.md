@@ -1,16 +1,16 @@
 # 统一工程基座
 
-更新：2026-11-06 00:52 UTC。**先完成工程功能、稳定性与实测效率验收；新增研究实验HOLD，已有运行保留。整套基座尚未发布。**
+更新：2026-11-06 01:18 UTC。**先完成工程功能、稳定性与实测效率验收；新增研究实验HOLD，已有运行保留。整套基座尚未发布。**
 
 ## 当前结论
 
 | 维度 | 已确认 | 尚未完成 |
 | --- | --- | --- |
-| CPU评分正确性 | 46,320条保存结果复算与冻结参考逐字节一致 | 不能计为新推理或训练收益 |
+| CPU评分正确性 | 旧9B六轮各含46,320条保存结果，summary bytes一致（5809e7…）；这是历史保存结果数值复现 | 不能计为新推理或训练收益；不转授新2B候选。2B当前A/B须匹配合同固定的observed summary（2994474a…）；原始历史字节一致性尚未建立或修复 |
 | 评分效率 | 最新六轮基线中位104.064454秒、候选114.599600秒；比值1.1012367395074592，高于事前≤1.10门槛 | **性能未通过**；先诊断内存压力与文件处理，再验证针对性优化 |
 | 推理结果存储 | 8向量Ceph微基准体积减少79.62%，原子发布和损坏拒绝已限定验收 | 未证明端到端提速 |
 | CPU自动流水线 | 实际Docker合成事务、导出后中断恢复与去重已限定验收；真实微型训练产物直接流水线完成两阶段导出/评分 | 服务事务v13已打通真实服务进程→认证上游DAG观察→worker→导出/评分，恰好创建2个容器；重启去重创建0个，HOLD/非法血缘在创建前拒绝。完整46,320条安装诊断路径当前以 `parity mismatch` 失败，基座仍未发布；full4虽退出0但使用了full3实测摘要hash作为新期望值，不能视为冻结parity修复 |
-| controller/admission | v19冻结快照通过收据独立计算、摘要字节、身份/路径和不完整标记检查 | Astra候选NO_GO：兼容模式接纳同加于两份摘要的未登记元数据；v20修复候选9项集成测试通过并冻结，Astra独立复审中。发布信任配置仍占位，未安装资格 |
+| controller/admission v23 | 独立冻结快照审查4项历史测试、12项集成测试及反例通过；Docker顶层Path/Args和历史证据路径已修正 | 原文为 `ELIGIBLE_FOR_REVIEW`，发布 `NO_GO`；仍需具体镜像、配置、容器与策略绑定及安装验证 |
 | CPU 配置化启动器 | v3修复Docker/marker一致性和文件/目录fsync；Astra有界审查通过，真实175 Ceph最小CPU smoke完成，Docker exited/exit0与EXIT0一致，9009:9009、无设备/网络 | 仅小脚本生命周期证据，非scorer/性能/NPU/重启恢复/发布资格；畸形inspect数据仍可能抛异常，扩大使用前需处理 |
 | 配置化调度 | 租约/HOLD、监督器恢复、便携资源包与日志生命周期已有限定验收；v17公共源码集成已补 native/trained 分支 | v17 原生桥接 6/6、训练集成依赖完整环境 5/5；源→导出预测和 contract 精确一致，输入变化与损坏身份拒绝；175 安装资格和真实 Docker/NPU 仍未资格化 |
 | 四规格训练 | Qwen3.5 0.8B/2B/4B/9B拓扑、CPU训练入口、检查点恢复与PEFT发布已有限定验收 | 真实权重/NPU算子、完整数值和吞吐资格未获得 |
@@ -19,7 +19,7 @@
 
 ## 瓶颈与下一步
 
-本轮效率分析已写入 `proposal/30-engineering-base-efficiency-bottleneck-plan-20261105.md`。当前主要可测热点是保存结果消费阶段（旧175剖析约87.615%），但其内部包含重叠计时，不能直接归因到单一 I/O 或 Python 操作。更大的端到端风险是准入准备、CPU交接等待和重复验证。读 ahead 和 `copy=False` 已拒绝；full-label cast 的统计合同/分析器已冻结，12项合成测试通过；合同独立审查与测量驱动开发并行进行，尚无 actual175 A/B 性能数据。事件驱动为主、600秒轮巡只作兜底，CPU分析和设备队列保持异步。
+本轮效率分析已写入 `proposal/30-engineering-base-efficiency-bottleneck-plan-20261105.md`。当前主要可测热点是保存结果消费阶段（旧175剖析约87.615%），但其内部包含重叠计时，不能直接归因到单一 I/O 或 Python 操作。更大的端到端风险是准入准备、CPU交接等待和重复验证。读 ahead 和 `copy=False` 已拒绝；full-label cast 尚无 actual175 A/B 性能数据。测量驱动v2被独立审查拒绝，v3交付仍禁用正常路径；现拆为三个可独立执行的组件，并要求真实正向测试。事件驱动为主、600秒轮巡只作兜底，CPU分析和设备队列保持异步。
 
 | 优先级 | 证据 | 行动与验收 |
 | --- | --- | --- |
@@ -47,26 +47,28 @@ Terra实现交付后，Astra独立复审与Sol效率分析使用两个Codex子�
 [完整分析与计划](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/27-engineering-optimization-status.md) · [可复用工程契约](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/28-reusable-engineering-contract.md) · [结构化效率结论](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/ENGINEERING-EFFICIENCY-SUMMARY.json) · [当前实验结论](Current-Conclusions)
 
 
-## 最新审查状态
+## 当前交付与恢复研究条件
 
-v21 controller/admission 已获 Astra 有限 PASS，可进入 installed CPU qualification，但尚未安装。v23 在真实 Docker inspect 顶层 `Path`/`Args` 和历史 evidence path 修复后通过有限 Astra 复审；历史摘要为 46,320 条、digest `5163259a0d14fad45545b6a3cd9ebab9102cc98594a185041f11bcdc710c02dc`，未执行全量重哈希。benchmark driver v1 被 Astra 拒绝运行资格，v2 正在被 v3 修复：资源/终态原始 witness、completion deadline、prediction digest、phase endpoint 和 v4 schema 必须真实绑定。暂无 actual175 full-panel timing，研究训练继续 HOLD。
-
-## 当前发布边界
-
-安装资格仍为 `NO_GO`。full3 是意外 parity 失败：controller exit 1、child exit 137、scorer exit 0。full4 使用 full3 实际摘要作为新预期值，只证明修改配置后执行成功。
-
-| 当前工程项 | 结论 | 后续条件 |
+| 项目 | 当前状态 | 下一步 |
 | --- | --- | --- |
-| v15 准入 | Astra 拒绝；发现输入树/源码信任/child 状态绑定缺口及无效 finalization 测试 | v17 最终16项通过、1项恢复跳过；限定候选审查GO，sentinel/生成器/直接摘要验证仍待补齐 |
-| v16 控制器 | 显式 schema 兼容候选，默认保留冻结 parity；6/6 CPU 测试 | 与准入器配套接入、重建镜像、安装重验；尚未发布 |
-| 读 ahead 候选 | 1,024 条、24 次本地配对试验，所有 worker 数均更慢；不采用 | 保留当前有序分块路径 |
-| 当前评分热点 | loader 每条两个文件各读一次；主要 CPU 组件为 canonical JSON、数值校验、路径检查和类型转换 | 本地插桩 wall 扰动约42%，不作为175提速证据 |
-| float32 冗余拷贝 | `copy=False` 因并发 alias 使决策改变而拒绝 | 未进入性能测量，生产代码未变 |
+| 测量驱动 | v1部分交付；v2被Astra拒绝（12项篡改探针9项错误接纳）；v3仍无条件阻断正常执行 | 不把“全部拒绝”的测试当功能完成；先补齐可运行组件 |
+| 真实评分组件 | 已交付：自测3次真实评分子进程、5类负向检查；独立审查中 | 3条/3类型实际评分；保存参与聚合的有序预测；有无插桩摘要一致 |
+| 原始资源证据组件 | Sol子进程开发中 | 从proc/cgroup原始字节推导身份和资源；本地正向案例与字段篡改拒绝；本地通过不等于175资格 |
+| 安装配置绑定组件 | 离线合成验证已交付，独立审查中；已有真实小样本路径，新镜像待构建 | 固定源码→镜像→配置→Docker创建身份→策略→复审→启动；解决manifest与summary同名冲突 |
+| 运行监控 | 专用watchdog进程身份已核对；600秒脚本轮询 | 智能体仅消费有界摘要/终态；独立CPU任务继续并行 |
+| 性能候选 | full-label cast有限算术等价性通过，无全量测速 | 小闭环合格后进行8槽ABBA/BAAB；≤1.10非退化，≤0.98、4对至少3对更快且候选scorer耗时中位数≤150秒才采用（均不四舍五入） |
 
-现有实验保留，新研究 HOLD；用户已授权在基座通过资格后按持久化边界迁移，无需重复请求许可。过程证据本地保留，当前结论在此原位维护。
+顺序为：**可运行组件 → 冻结集成与独立审查 → 175三条真实评分 → 全量CPU效率 → 恢复及真实NPU资格 → 持久边界迁移 → 恢复研究矩阵**。研究HOLD不阻止必要的工程资格测试。用户已授权通过资格后迁移，无需重复批准；此前保留旧运行、镜像、配置和输出。
+
+下一次诊断重点是内存计费/回收与记录处理：旧六轮前四轮接近12GiB上限且有memory PSI/max事件，后两轮该压力消失。它证明资源状态变化，尚不能单独归因到Ceph、page cache或GIL。前置核验代理区间约11.35分钟与六轮评分约12.23分钟同量级；只优化算术不足以解决交付效率。以完整工作流及阶段时间分别验收，不混加重叠CPU/墙钟时间。
+
+## 科学与发布边界
+
+- full3的历史parity失败仍保留。full4改用full3实测摘要作为期望，只证明改配置后完成；不修复原始历史一致性。
+- 2B、46,320条历史有序收据摘要为 `5163259a0d14fad45545b6a3cd9ebab9102cc98594a185041f11bcdc710c02dc`；9B六轮摘要为上表对应历史结果，两个panel不混用。
+- launcher v3真实175 smoke完成9项核验；输出在 `/mnt/cephfs/xingchao/experiments/jev/engineering-launcher-smoke-20261106-v3/output`。它仅证明最小CPU生命周期与持久输出，没有证明scorer、性能、NPU或重启耐久性。
+- 整套工程基座尚未发布，当前没有可宣布的新训练收益。无当前主机利用率证据，不把历史空闲观察表述为实时状态。
+
+已接续v23最小镜像构建与源码核对任务；仅准备工程资格镜像，不启动研究实验。当前不需要用户补充决策。完成时刻待小闭环实测后更新；8槽性能运行的40分钟超时预算不等于整体交付时间。“效率完成”指主要阶段可测、重大瓶颈得到解释或修复、固定负载及异步恢复验收合格，不声称证明全局最优。
 
 [最新工程执行报告](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/30-engineering-base-efficiency-bottleneck-plan-20261105.md)
-
-启动器v3固定镜像 `sha256:55e7084617b30b2e0439ebfe8457885ddb3eb1e60456fe5cc492253af2627720` 的实际smoke输出位于 `/mnt/cephfs/xingchao/experiments/jev/engineering-launcher-smoke-20261106-v3/output`。终态与实际容器退出一致；9项主会话核验通过。未停止旧实验，新增研究仍HOLD。
-
-当前效率判断：优先处理Astra发现的接口/准入返工风险、前置核验/交接等待，以及评分阶段的文件和数值校验成本；返工总耗时未量化，暂不能给出总损失排名。优化顺序固定为接口和恢复正确性 → 阶段化 CPU 测量 → 单因素效率候选 → 安装资格 → 有界真实 NPU 资格；不以填充队列为由提前恢复研究。
