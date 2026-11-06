@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前状态更新：2026-11-06。**按最新决定恢复配置化实验执行：工程达到可运行即可，停止重复加固。175 四规格×两种子的8路训练已完成，十二项同TEST推理及释放链已完成；CPU汇总已完成，独立数值审查进行中，尚未验收本轮TEST成绩；完整模型×任务矩阵仍未完成，已验收指标保持不变。**
+当前状态更新：2026-11-06。**按最新决定恢复配置化实验执行：工程达到可运行即可，停止重复加固。175 四规格×两种子的8路训练已完成，十二项同TEST推理及释放链已完成；完整十二成员、八个自身Base单元的数值结果已独立限定验收；完整模型×任务矩阵仍未完成，已验收指标保持不变。**
 
 继续使用固定 `engineering-base-rc1`。八路训练均完成3116步并exit0；当前运行状态与已验收指标分开维护：
 
@@ -11,17 +11,20 @@
 | 9B，两seed | 两路均完成3116步、exit0；八路训练全部完成 | 完整DEV及自身Base配对收益已验收；两路TEST推理及释放链完成 |
 | 四个同环境Base对照 | 不训练 | 四路K0推理、评分均exit0，最后一路于15:26 UTC完成 |
 | 27B四卡DEV | 不适用本次推理 | 五条DEV×三条件全部完成并独立限定验收，723次候选前向；full 2/5、blank 0/5、question-only 0/5。保存logits的CPU归约通过固定容差；exit0且四卡已释放，非公共TEST结论 |
-| 本轮12成员同TEST | — | 12项推理及释放链完成，实际包访问已独立验收。身份接口修复通过独立审查后，CPU重算退出0：12成员重建、8个自身Base比较单元及参考对齐均complete，耗时20.555秒、CPU workers2。实际数值分析与独立科学审查进行中，尚未发布本轮TEST收益 |
+| 本轮12成员同TEST | — | 12项推理及释放链完成，实际包访问已独立验收。身份接口修复通过独立审查后，CPU重算退出0：12成员重建、8个自身Base比较单元及参考对齐均complete，耗时20.555秒、CPU workers2。完整数值分析及独立科学审查已通过，见[十二成员结果](RC1-Full-Family-Same-TEST) |
 
 **独立效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)在完成CPU准备、独立集成复核和预注册后，于175主机20:24:58 UTC在卡4启动。仅使用既定9B seed2 DEV子集；尚无数值等价或速度收益结论，不改变现有TEST评分口径，也不占用27B的0–3卡组。
 
-**异步执行**：CPU准备完成后才允许NPU领卡；执行结束释放资源，CPU评分、分析及发布独立推进。固定rc1和已验收输入复用。H1已规划两个单卡训练及各自DEV推理，H1两路于23:28 UTC启动：seed2在卡0已推进20/3116步、约1092 tokens/s/卡；seed3在卡1启动后RuntimeError退出1，未报告训练步数，正在定点诊断。历史前驱释放接口修复已通过审查；不等待当前TEST报告或下游评分修复。ready库存仍不足，未宣称持续满载。[队列与依赖](Experiment-Queue-and-Dependencies) · [执行约定](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/RC1-CPU-NPU-EXECUTION.md)。
+**异步执行**：CPU准备完成后才领卡，执行后先释放卡再做CPU评分；TEST发布不阻塞后继。23:39:14 UTC摘要：H1 seed2卡0运行200/3116步，747.394 tokens/s/卡，单卡reserved 7,155,482,624字节；seed3原任务在任何优化器更新前失败并释放，物理卡1映射逻辑卡0的全新重试已准备供独立复核，尚未领卡或启动。共享前缀卡4 rep2/shared_prefix 64/192仍运行。H1 DEV集成复核进行中，尚无实际DEV启动。固定rc1；没有待用户决策事项，不宣称持续满载。[队列与依赖](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
-[小模型DEV结论](RC1-Small-DEV-Conclusions)及同环境自身Base配对收益已独立验收：0.8B固定两seed平均decision/transfer为82.52%/64.41%，相对Base为+24.13/+3.89 pp；2B为84.97%/72.03%，相对Base为+20.89/+8.92 pp。这些是DEV描述性结果，不是本轮TEST成绩。0.8B迁移NLL均值和两个seed的ECE变差，PAWS等子任务退化；NOTA双侧正确仅15–18/36等负面诊断继续保留。[4B同环境配对DEV](RC1-4B-DEV-Conclusions)已独立验收：两seed平均decision 86.9462%、transfer 80.4878%，相对自身Base +8.860759／+10.365854 pp；两seed PAWS均从67/80降到62/80。[9B同环境配对DEV](RC1-9B-DEV-Conclusions)已独立验收：两seed平均decision 87.3813%、transfer 81.7073%，相对自身Base +8.030063／+7.774390 pp；两seed emotion和PAWS退步。四规格DEV均已验收；当前TEST推理完成，数值汇总尚未通过。
+[小模型DEV结论](RC1-Small-DEV-Conclusions)及同环境自身Base配对收益已独立验收：0.8B固定两seed平均decision/transfer为82.52%/64.41%，相对Base为+24.13/+3.89 pp；2B为84.97%/72.03%，相对Base为+20.89/+8.92 pp。这些是DEV描述性结果，不是本轮TEST成绩。0.8B迁移NLL均值和两个seed的ECE变差，PAWS等子任务退化；NOTA双侧正确仅15–18/36等负面诊断继续保留。[4B同环境配对DEV](RC1-4B-DEV-Conclusions)已独立验收：两seed平均decision 86.9462%、transfer 80.4878%，相对自身Base +8.860759／+10.365854 pp；两seed PAWS均从67/80降到62/80。[9B同环境配对DEV](RC1-9B-DEV-Conclusions)已独立验收：两seed平均decision 87.3813%、transfer 81.7073%，相对自身Base +8.030063／+7.774390 pp；两seed emotion和PAWS退步。四规格DEV均已验收；当前十二成员TEST结果已独立限定验收，详见[完整结果](RC1-Full-Family-Same-TEST)。
 
-近期 Qwen 四规格112/112格及大候选20格已验收，Jev-bench88格为子集。0.8B Primary两种子均值：decision-v7 83.333333%，transfer-v4 67.530488%；相对自身Base提高28.500000/4.725610个百分点，冻结90%配对区间均高于零。七成员实际CPU来源/算子重建和发布完成，559项输入绑定复核通过。[完整结果与限制](Qwen35-Final-Same-TEST)。迁移ECE变差，不能宣称所有指标提升；与PT比较区间跨零，本地Kev参考仍领先。1856题原始参考到转换数据的字段映射已独立验收；不同接口、外层空白差异及历史audit终态绑定缺失仍保留。
+历史七成员结果：近期 Qwen 四规格112/112格及大候选20格已验收，Jev-bench88格为子集。0.8B Primary两种子均值：decision-v7 83.333333%，transfer-v4 67.530488%；相对自身Base提高28.500000/4.725610个百分点，冻结90%配对区间均高于零。七成员实际CPU来源/算子重建和发布完成，559项输入绑定复核通过。[完整结果与限制](Qwen35-Final-Same-TEST)。迁移ECE变差，不能宣称所有指标提升；与PT比较区间跨零，本地Kev参考仍领先。1856题原始参考到转换数据的字段映射已独立验收；不同接口、外层空白差异及历史audit终态绑定缺失仍保留。
+
+
+**本轮十二成员同TEST**：四尺寸×Base/seed2/seed3与两任务共八个自身Base比较已独立限定验收。两seed平均相对自身Base，decision/transfer依次为0.8B +28.583333/+4.801829、2B +21.375000/+10.518293、4B +10.541667/+4.573171、9B +7.708333/+6.097561个百分点；90%条件问题bootstrap区间均大于零。43项来源控制达到或超过clean，0.8B和4B迁移ECE及4B seed3迁移NLL存在退化。准确率不是一致性；不据此宣称门禁、选型或业务就绪。[任务／模型矩阵、全部数值与限制](RC1-Full-Family-Same-TEST)。
 
 新增参考分支与补齐任务：
 
@@ -297,4 +300,4 @@ Means are question-weighted within type; no pooled cross-type headline. Source t
 
 [Exact results, formulas, strata and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SKILLS-SOFT-SUPPLEMENT-2026-11-04.json).
 
-运行状态截至2026-11-05约09:37 UTC：175新增Instruct 0.8B、2B、9B合成DEV任务已实际运行并exit0；这不是公共TEST完成或数值验收通过。8格TEST包继续核验与交接，尚未实现八卡持续满载。历史指标及各项验收范围以对应结果页为准，过程证据保存在本地与CephFS。
+历史运行状态截至2026-11-05约09:37 UTC：175新增Instruct 0.8B、2B、9B合成DEV任务已实际运行并exit0；这不是公共TEST完成或数值验收通过。8格TEST包继续核验与交接，尚未实现八卡持续满载。历史指标及各项验收范围以对应结果页为准，过程证据保存在本地与CephFS。
