@@ -10,12 +10,12 @@
 | 4B，两seed | 两路均完成3116步、exit0 | 15:39 UTC脚本摘要显示完整DEV在卡4／5运行 |
 | 9B，两seed | 两路均完成3116步、exit0；八路训练全部完成 | 16:19 UTC脚本摘要显示完整DEV在卡6／7运行 |
 | 四个同环境Base对照 | 不训练 | 四路K0推理、评分均exit0，最后一路于15:26 UTC完成 |
-| 27B四卡DEV | 不适用本次推理 | 参考保存修复已独立验收；新重试于16:11:47 UTC在卡0–3启动，16:15独立核实容器运行，尚无终态或成功结论 |
+| 27B四卡DEV | 不适用本次推理 | 参考保存修复已独立验收；新重试16:11–16:41 UTC运行，终态exit0；四卡已释放。完整输出与参考数值的CPU分析／独立验收待完成 |
 | 本轮12成员同TEST | — | 尚未启动。CPU消费者已校验8／12角色DEV；这不是TEST完成数 |
 
 **异步调度调整**：CPU在领卡前完成输入复用、配置和准备；NPU释放后立即允许下一任务领取，评分、全家族分析和wiki更新异步开展。核心候选通过20项功能测试及7064行生成样本新旧数值对比；按成员自身DEV就绪启动的设计获准实施，完整包仍在集成，尚未部署。不把计划任务当作ready任务，也不把容器运行等同100%硬件利用率。[执行约定](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/RC1-CPU-NPU-EXECUTION.md)。
 
-27B原先的环境脚本失败及本次模型运行失败均保留。心跳文件权限导致的监控UNKNOWN已定点修正，实际退出原因已由固定镜像CPU复现：PyTorch拒绝无扩展名的临时文件名；`.pt`后缀修复不改变模型、精度或评分方法。DEV消费者的首次结果发布竞态修复已部署；现有监控维持600秒脚本节奏。8份参考元数据已校验，27B修复重试已重新正常领取卡0–3，TEST会通过现有互斥检查等待其释放；正式TEST仍需完成实际模型身份和各成员自己的前置准备。运行状态不等于持续满载。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
+27B原先的环境脚本失败及本次模型运行失败均保留。心跳文件权限导致的监控UNKNOWN已定点修正，实际退出原因已由固定镜像CPU复现：PyTorch拒绝无扩展名的临时文件名；`.pt`后缀修复不改变模型、精度或评分方法。DEV消费者的首次结果发布竞态修复已部署；现有监控维持600秒脚本节奏。8份参考元数据已校验，27B修复重试已exit0并于16:41:21释放卡0–3；正式TEST尚未接续；正式TEST仍需完成实际模型身份和各成员自己的前置准备。运行状态不等于持续满载。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
 [小模型DEV结论](RC1-Small-DEV-Conclusions)及同环境自身Base配对收益已独立验收：0.8B固定两seed平均decision/transfer为82.52%/64.41%，相对Base为+24.13/+3.89 pp；2B为84.97%/72.03%，相对Base为+20.89/+8.92 pp。这些是DEV描述性结果，不是本轮TEST成绩。0.8B迁移NLL均值和两个seed的ECE变差，PAWS等子任务退化；NOTA双侧正确仅15–18/36等负面诊断继续保留。4B/9B尚待完整结果。
 
@@ -25,7 +25,7 @@
 
 | 范围 | 当前结论与状态 | 下一步 |
 | --- | --- | --- |
-| [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向的环境修复重试已实际启动，完成3／15项后exit1；该次四卡已释放；文件名最小修复获独立验收，新重试16:11 UTC已启动并核实运行，完整结果待完成。LoRA分片路径待实现。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
+| [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向的环境修复重试已实际启动，完成3／15项后exit1；该次四卡已释放；文件名最小修复获独立验收，新重试16:41 UTC已exit0并释放四卡；完整结果与参考数值检查的独立验收待完成。LoRA分片路径待实现。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
 | [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B两格已限定科学验收：documents606/936（64.743590%），devtools467/1073（43.522833%）；后者748个布尔预测全部false，454对仅1对均正确。2B/4B/9B devtools完成；documents的4B已四阶段exit0，9B推理/host/通用CPU exit0并释放卡，Kev专项CPU终态待核实。其余六格科学验收待完成。 | 补齐Instruct四尺寸×两测试集8格：8格启动包已物化；0.8B/2B/9B合成DEV验证已实际运行并exit0，独立数值验收进行中；4B待当前资源核验完成。TEST尚未启动；原工程优先暂停已取消，逐项核实真实资源和科学准入后排队。原生不同分母/端点单列。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
 | [统一Docker工程基座](Engineering-Base) | 固定rc1镜像已实际完成四规格×两种子的8个训练冒烟，并启动全部续训；现有CPU评分和恢复的限定验收保持有效。 | 正式release尚未完成，但不阻塞正常实验。只优先修复运行、恢复或结果正确性问题；接续DEV、异步评分和缺失参考单元排队，扩展加固后置。 |
