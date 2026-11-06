@@ -298,4 +298,3 @@ Means are question-weighted within type; no pooled cross-type headline. Source t
 [Exact results, formulas, strata and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SKILLS-SOFT-SUPPLEMENT-2026-11-04.json).
 
 运行状态截至2026-11-05约09:37 UTC：175新增Instruct 0.8B、2B、9B合成DEV任务已实际运行并exit0；这不是公共TEST完成或数值验收通过。8格TEST包继续核验与交接，尚未实现八卡持续满载。历史指标及各项验收范围以对应结果页为准，过程证据保存在本地与CephFS。
-
