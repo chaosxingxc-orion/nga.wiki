@@ -1,6 +1,6 @@
 # RC1 4B matched DEV conclusions
 
-Accepted 2026-11-06 after independent Astra numerical review and main replay. This is descriptive DEV evidence for Qwen3.5-4B Base plus fixed LoRA seeds 2/3, terminal step 3116, against its own untrained Base in the same image/runtime. It is not current TEST performance, a model-selection rule, a scaling result or a causal training-mechanism claim. The 9B comparison is still pending.
+Accepted 2026-11-06 after independent Astra numerical review and main replay. This is descriptive DEV evidence for Qwen3.5-4B Base plus fixed LoRA seeds 2/3, terminal step 3116, against its own untrained Base in the same image/runtime. It is not current TEST performance, a model-selection rule, a scaling result or a causal training-mechanism claim. The [9B comparison](RC1-9B-DEV-Conclusions) has also been independently accepted.
 
 ## Matched accuracy
 

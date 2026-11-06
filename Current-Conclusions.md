@@ -11,7 +11,7 @@
 | 9B，两seed | 两路均完成3116步、exit0；八路训练全部完成 | 完整DEV推理及CPU评分完成；自身DEV凭据独立验收，19:27 UTC已在卡6／7接续TEST，配对DEV指标已独立验收 |
 | 四个同环境Base对照 | 不训练 | 四路K0推理、评分均exit0，最后一路于15:26 UTC完成 |
 | 27B四卡DEV | 不适用本次推理 | 五条DEV×三条件全部完成并独立限定验收，723次候选前向；full 2/5、blank 0/5、question-only 0/5。保存logits的CPU归约通过固定容差；exit0且四卡已释放，非公共TEST结论 |
-| 本轮12成员同TEST | — | 21:15 UTC新增核验：0.8B／2B／4B各Base和seed2/3及9B Base，共10成员执行及释放链通过；两个9B adapter仍待完整终态。完整结果包及科学比较未完成；27B首次更新在FSDP2集合校验处退出1，四卡已核实释放；最小兼容修复准备中，无更新成功结论 |
+| 本轮12成员同TEST | — | 21:15 UTC新增核验：0.8B／2B／4B各Base和seed2/3及9B Base，共10成员执行及释放链通过；两个9B adapter仍待完整终态。完整结果包及科学比较未完成；27B首次更新在FSDP2集合校验处退出1，四卡已核实释放；兼容修复独立审查通过，四卡重试已于21:47:24启动并核实，尚无更新成功结论 |
 
 **独立效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)在完成CPU准备、独立集成复核和预注册后，于175主机20:24:58 UTC在卡4启动。仅使用既定9B seed2 DEV子集；尚无数值等价或速度收益结论，不改变现有TEST评分口径，也不占用27B的0–3卡组。
 
@@ -27,7 +27,7 @@
 
 | 范围 | 当前结论与状态 | 下一步 |
 | --- | --- | --- |
-| [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向的修复重试已完成并独立限定验收；full 2/5、两种控制均0/5，控制预测相同但数组均不同。单个保存logits的CPU归约通过固定容差，非独立模型前向；四卡已释放。LoRA分片路径待实现。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
+| [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向的修复重试已完成并独立限定验收；full 2/5、两种控制均0/5，控制预测相同但数组均不同。单个保存logits的CPU归约通过固定容差，非独立模型前向；四卡已释放。四卡LoRA首次更新的兼容修复重试已启动，实际更新及检查点待验证。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
 | [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B两格已限定科学验收：documents606/936（64.743590%），devtools467/1073（43.522833%）；后者748个布尔预测全部false，454对仅1对均正确。2B/4B/9B devtools完成；documents的4B已四阶段exit0，9B推理/host/通用CPU exit0并释放卡，Kev专项CPU终态待核实。其余六格科学验收待完成。 | 补齐Instruct四尺寸×两测试集8格：8格启动包已物化；0.8B/2B/9B合成DEV验证已实际运行并exit0，独立数值验收进行中；4B待当前资源核验完成。TEST尚未启动；原工程优先暂停已取消，逐项核实真实资源和科学准入后排队。原生不同分母/端点单列。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
 | [统一Docker工程基座](Engineering-Base) | 固定rc1镜像已实际完成四规格×两种子的8个训练冒烟，并启动全部续训；现有CPU评分和恢复的限定验收保持有效。 | 正式release尚未完成，但不阻塞正常实验。只优先修复运行、恢复或结果正确性问题；接续DEV、异步评分和缺失参考单元排队，扩展加固后置。 |
