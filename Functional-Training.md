@@ -1,6 +1,6 @@
 # RC1 functional training campaign
 
-Status observed **2026-11-06 17:24 UTC** for TEST containers; the last cited DEV script observation is **16:59 UTC**. All eight Qwen3.5 Base adapters completed 3116 training steps with exit code 0. Four small-model DEV runs and all four matched current-runtime Base (K0) DEV runs completed inference and CPU scoring. Four 4B/9B adapter DEV runs were still running at the last observation. The fixed twelve-role same-TEST campaign has started; its actual score packet and scientific review remain incomplete.
+Status observed **2026-11-06 17:46 UTC** for six TEST and two 9B DEV containers; the new 4B TEST pair was reverified at **17:49 UTC**. All eight Qwen3.5 Base adapters completed 3116 training steps with exit code 0. Six adapter DEV runs (0.8B/2B/4B) and all four matched current-runtime Base DEV runs completed inference and CPU scoring. Two 9B adapter DEV runs remain running. The fixed twelve-role same-TEST campaign has six actual running members; its score packet and scientific review remain incomplete.
 
 ## Fixed setup and protocol
 
@@ -12,27 +12,27 @@ The [same-TEST contract](https://github.com/chaosxingxc-orion/nga/blob/main/expe
 
 ## Actual campaign state
 
-The training-chip column records a **past** assignment. TEST assignments are the independently verified snapshot at 17:24 UTC, not a promise of later occupancy. Four large-model DEV runs were observed on their former training chips at 16:59; no later terminal is asserted here.
+The training-chip column records a **past** assignment. TEST assignments reflect the 17:46 UTC continuation snapshot, with the new 4B pair reverified at 17:49; these are not promises of later occupancy. The two 9B DEV containers were running at 17:46.
 
-| Model / seed | Past training chip and result | Own DEV | Same-TEST role at 17:24 UTC |
+| Model / seed | Past training chip and result | Own DEV | Same-TEST role at 17:46 UTC |
 | --- | --- | --- | --- |
 | 0.8B / 2 | 0; 3116, exit 0 | Complete | CPU prepared; waiting for resource |
 | 0.8B / 3 | 1; 3116, exit 0 | Complete | Running on chip 1 |
 | 2B / 2 | 2; 3116, exit 0 | Complete | Running on chip 2 |
 | 2B / 3 | 3; 3116, exit 0 | Complete | Running on chip 3 |
-| 4B / 2 | 4; 3116, exit 0 | Running at 16:59 on chip 4 | Awaiting own DEV admission |
-| 4B / 3 | 5; 3116, exit 0 | Running at 16:59 on chip 5 | Awaiting own DEV admission |
-| 9B / 2 | 6; 3116, exit 0 | Running at 16:59 on chip 6 | Awaiting own DEV admission |
-| 9B / 3 | 7; 3116, exit 0 | Running at 16:59 on chip 7 | Awaiting own DEV admission |
+| 4B / 2 | 4; 3116, exit 0 | Inference and CPU scoring exit 0 | Running on chip 4 |
+| 4B / 3 | 5; 3116, exit 0 | Inference and CPU scoring exit 0 | Running on chip 5 |
+| 9B / 2 | 6; 3116, exit 0 | Running at 17:46 on chip 6 | Awaiting own DEV admission |
+| 9B / 3 | 7; 3116, exit 0 | Running at 17:46 on chip 7 | Awaiting own DEV admission |
 
-| Own-size Base | Matched K0 DEV | Same-TEST role at 17:24 UTC |
+| Own-size Base | Matched K0 DEV | Same-TEST role at 17:46 UTC |
 | --- | --- | --- |
 | 0.8B | Inference and CPU scoring exit 0 | Running on chip 0 |
 | 2B | Inference and CPU scoring exit 0 | CPU prepared; waiting for resource |
 | 4B | Inference and CPU scoring exit 0 | CPU prepared; waiting for resource |
 | 9B | Inference and CPU scoring exit 0 | CPU prepared; waiting for resource |
 
-Eight roles have accepted own-DEV evidence and completed CPU preparation: the four small adapters and four Bases. Four were actually running and the other four were awaiting resources; four large adapters still require their own DEV evidence and acceptance. The former 27B callback incorrectly required all four chips to be free after release; the owner verified the historical release and corrected the operational callback mapping. The fourth TEST member then started on chip 3. Resource release and container state are distinct from utilization measurements.
+Ten roles have accepted own-DEV evidence and completed CPU preparation: six adapters and four Bases. Six TEST members were running, four prepared members awaited resources, and two 9B adapters awaited their own DEV evidence. The new 4B pair started on chips 4/5 at 17:45 after independent member decisions; the original eight reviews and four TEST containers were preserved. Resource release and container state are distinct from utilization measurements.
 
 ## Accepted DEV and historical TEST
 
@@ -44,4 +44,4 @@ The earlier, separately accepted 0.8B same-TEST Primary result was decision 83.3
 
 Qwen3.8-27B's bounded actual DEV probe completed five inputs × full/blank/question-only: 15 records, 723 candidate forwards. Independent analysis and review accepted the 359-assertion analysis and 142 additional checks. Full was correct on 2/5 and each control on 0/5. A saved-logit CPU reduction passed its tolerance; it was not an independent model forward. The four chips were released at 16:41 UTC. This post-trained multimodal model's text probe is not a size-only comparison to Qwen3.5 Base; no 27B training or public TEST result exists. Four-card LoRA CPU preparation continues in parallel. [27B scope](Qwen38-27B-Engineering-Forward).
 
-CPU preparation happens before an executable member enters the NPU ready queue. On verified release, a ready successor can claim a chip while CPU scoring and analysis proceed asynchronously; reuse fixed rc1 configuration and accepted receipts, invalidating only changed inputs. Scripts monitor events and terminal markers with a 600-second fallback. Priority is continued resource handoff and admission of the four pending adapters, then completion of TEST, CPU reconstruction and reference alignment, Astra review and publication. A complete actual score packet and population binding are required; source/fixture acceptance alone does not supply them. No new user decision is required. Timing will use the live efficiency analysis when available; no whole-campaign finish time is established.
+CPU preparation happens before an executable member enters the NPU ready queue. On verified release, a ready successor can claim a chip while CPU scoring and analysis proceed asynchronously; reuse fixed rc1 configuration and accepted receipts, invalidating only changed inputs. Scripts monitor events and terminal markers with a 600-second fallback. Priority is continued resource handoff and admission of the two pending 9B adapters, then completion of TEST, CPU reconstruction and reference alignment, Astra review and publication. A complete actual score packet and population binding are required; source/fixture acceptance alone does not supply them. No new user decision is required. Timing will use the live efficiency analysis when available; no whole-campaign finish time is established.
