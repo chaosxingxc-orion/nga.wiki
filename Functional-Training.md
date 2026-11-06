@@ -1,6 +1,6 @@
 # RC1 functional training campaign
 
-Status observed **2026-11-06 19:27:43 UTC (175 host clock)**. All eight adapters completed 3116 training steps and full DEV inference/CPU scoring; all four matched Base DEV runs also completed. All twelve TEST roles have accepted member evidence and completed CPU preparation. Six roles (0.8B and 2B Base/seed2/seed3) completed execution with verified release; six are running on chips2–7. The two9B adapters started on chips6/7 at19:27:11/19:27:22 after independent own-DEV completion decisions, without waiting for numerical DEV analysis. The complete twelve-role TEST score packet and scientific review remain incomplete. Actual clean-population reference alignment is accepted; it is not acceptance of current TEST gains.
+Status observed **2026-11-06 20:10:55 UTC (175 host clock)**. All eight adapters completed training and full DEV, and all four matched Base DEV runs completed. All twelve TEST roles are admitted. Eight execution/release chains are verified (0.8B/2B Base and seeds2/3, plus4B seeds2/3). The4B Base has newly observed zero inference/host terminals and an exited container; its full release-chain review remains pending. Only9B Base/seed2/seed3 remain running. The completed twelve-role packet and scientific comparison remain absent. DEV acceptance and actual clean reference-population alignment do not establish current TEST gains.
 
 ## Fixed setup and protocol
 
@@ -12,27 +12,27 @@ The [same-TEST contract](https://github.com/chaosxingxc-orion/nga/blob/main/expe
 
 ## Actual campaign state
 
-The training-chip column records a **past** assignment. TEST assignments reflect the19:27:43 host snapshot; these are not promises of later occupancy.
+The training-chip column records a **past** assignment. TEST assignments reflect the20:10:55 host snapshot; these are not promises of later occupancy.
 
-| Model / seed | Past training chip and result | Own DEV | Same-TEST role at19:27 host UTC |
+| Model / seed | Past training chip and result | Own DEV | Same-TEST role at20:10 host UTC |
 | --- | --- | --- | --- |
 | 0.8B / 2 | 0; 3116, exit 0 | Complete | TEST inference/CPU exit0; population exported; released |
 | 0.8B / 3 | 1; 3116, exit 0 | Complete | TEST inference/CPU exit 0; released |
 | 2B / 2 | 2; 3116, exit 0 | Complete | TEST inference/CPU exit 0; released |
 | 2B / 3 | 3; 3116, exit 0 | Complete | TEST inference/CPU exit 0; released |
-| 4B / 2 | 4; 3116, exit 0 | Inference and CPU scoring exit 0 | Running on chip 4 |
-| 4B / 3 | 5; 3116, exit 0 | Inference and CPU scoring exit 0 | Running on chip 5 |
+| 4B / 2 | 4; 3116, exit 0 | Inference and CPU scoring exit 0 | TEST exit0 and release chain verified |
+| 4B / 3 | 5; 3116, exit 0 | Inference and CPU scoring exit 0 | TEST exit0 and release chain verified |
 | 9B / 2 | 6; 3116, exit 0 | Complete; member evidence accepted | Running on chip6 |
 | 9B / 3 | 7; 3116, exit 0 | Complete; member evidence accepted | Running on chip7 |
 
-| Own-size Base | Matched K0 DEV | Same-TEST role at19:27 host UTC |
+| Own-size Base | Matched K0 DEV | Same-TEST role at20:10 host UTC |
 | --- | --- | --- |
 | 0.8B | Inference and CPU scoring exit 0 | TEST inference/CPU exit 0; released |
 | 2B | Inference and CPU scoring exit 0 | TEST inference/CPU exit0; released |
-| 4B | Inference and CPU scoring exit 0 | Running on chip 2 |
+| 4B | Inference and CPU scoring exit 0 | New zero inference/host terminal; full release chain pending |
 | 9B | Inference and CPU scoring exit 0 | Running on chip 3 |
 
-All twelve roles have accepted own-DEV evidence and completed CPU preparation. Six TEST members completed execution and six were running. Existing ten member reviews and active runs were preserved when the new9B decisions woke the original dispatcher. No DEV gain threshold was used. Resource release and container state are distinct from utilization measurements; chips0/1 remain available while the separate27B group waits for chips2/3.
+All twelve roles have accepted own-DEV evidence and completed CPU preparation. Eight TEST lifecycle chains are verified; the4B Base has an additional metadata-only terminal and three9B roles remain live. The latest ledger lists0,1,2,4,5 free, which is not a fresh global device census. The27B group still awaits9B Base on chip3. New single-chip diagnostics should prefer4/5 after their actual dispatch-time resource check, preserving the27B group. No metric analysis or publication holds a card.
 
 ## Accepted DEV and historical TEST
 
