@@ -15,7 +15,7 @@
 
 **独立效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)在完成CPU准备、独立集成复核和预注册后，于175主机20:24:58 UTC在卡4启动。仅使用既定9B seed2 DEV子集；尚无数值等价或速度收益结论，不改变现有TEST评分口径，也不占用27B的0–3卡组。
 
-**异步执行**：CPU准备完成后才允许NPU领卡；执行结束释放资源，CPU评分、分析及发布独立推进。固定rc1和已验收输入复用。H1已规划两个单卡训练及各自DEV推理，断点续接实现已交付并在独立审查，训练待最终配置验收；不等待当前TEST报告或下游评分修复。ready库存仍不足，未宣称持续满载。[队列与依赖](Experiment-Queue-and-Dependencies) · [执行约定](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/RC1-CPU-NPU-EXECUTION.md)。
+**异步执行**：CPU准备完成后才允许NPU领卡；执行结束释放资源，CPU评分、分析及发布独立推进。固定rc1和已验收输入复用。H1已规划两个单卡训练及各自DEV推理，断点续接与两个种子的配置已通过审查；当前启动阻塞是已释放27B任务的历史凭据格式与资源校验器不兼容，正在定点修复；不等待当前TEST报告或下游评分修复。ready库存仍不足，未宣称持续满载。[队列与依赖](Experiment-Queue-and-Dependencies) · [执行约定](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/RC1-CPU-NPU-EXECUTION.md)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
