@@ -10,7 +10,7 @@
 
 | 范围 | 当前结论与状态 | 下一步 |
 | --- | --- | --- |
-| [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 尚无公共TEST、长上下文、两卡容量或训练能力结论；统一镜像迁移另行验证。 |
+| [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST，CPU准备并行启动。当前小模型训练不停；可执行后汇集四卡。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
 | [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B两格已限定科学验收：documents606/936（64.743590%），devtools467/1073（43.522833%）；后者748个布尔预测全部false，454对仅1对均正确。2B/4B/9B devtools完成；documents的4B已四阶段exit0，9B推理/host/通用CPU exit0并释放卡，Kev专项CPU终态待核实。其余六格科学验收待完成。 | 补齐Instruct四尺寸×两测试集8格：8格启动包已物化；0.8B/2B/9B合成DEV验证已实际运行并exit0，独立数值验收进行中；4B待当前资源核验完成。TEST尚未启动；原工程优先暂停已取消，逐项核实真实资源和科学准入后排队。原生不同分母/端点单列。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
 | [统一Docker工程基座](Engineering-Base) | 固定rc1镜像已实际完成四规格×两种子的8个训练冒烟，并启动全部续训；现有CPU评分和恢复的限定验收保持有效。 | 正式release尚未完成，但不阻塞正常实验。只优先修复运行、恢复或结果正确性问题；接续DEV、异步评分和缺失参考单元排队，扩展加固后置。 |
