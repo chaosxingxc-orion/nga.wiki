@@ -2,6 +2,12 @@
 
 更新：2026-11-06 07:38 UTC。**工程基座优先；新增研究实验 HOLD，现有运行保留，基座尚未发布。** 本页原位维护结论与状态，过程、失败证据及审查记录保留在本地。历史科学读数不因工程测试改变。
 
+## 固定发布候选
+
+**engineering-base-rc1 — stabilizing，尚未release。** 后续问题在这一个候选内修复，不再每次新增版本。三个在途工作包完成后归入候选；原编号只作历史追溯。RC-01～RC-06管理完整执行链、采集、快照、实机效率、NPU验证和最终发布六项阻塞，非阻塞优化进入backlog。
+
+[候选清单](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/engineering-release-candidate.json) · [发布策略](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/engineering-release-policy.json)。正式发布冻结代码提交、源码清单、镜像digest、配置和独立审查；候选锁定不等于验收通过。旧镜像及证据保留，合格后按可恢复边界迁移。
+
 ## 当前资格
 
 | 组成部分 | 已确认结论 | 剩余条件 |
