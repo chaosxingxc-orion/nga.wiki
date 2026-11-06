@@ -24,3 +24,9 @@ All four same-size K0 DEV comparison inputs were located and validated by369CPU 
 The bounded reference inventory confirms no missing cells in the accepted28-panel ×4-size subset. Historical Open-Jev2B/9B ×JEVal remain blocked by candidate-batch numerical admission; accepted baseline cells will not be rerun to create device occupancy. New adapters remain distinct from historical adapters even with identical size/seed names.
 
 Monitoring reads logs, heartbeats and actual exit markers through scripts: Docker phase events plus600-second fallback. CPU scoring/analysis runs asynchronously. Optional custody/UID/resource hardening is deferred and does not block dispatch. Historical metrics remain unchanged.
+
+## Frozen next same-TEST scope
+
+The [RC1 same-TEST contract](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-FUNCTIONAL-TEST.md) now fixes all eight actual terminal3116 adapters and four own-size Base comparison roles before new DEV results. This is a descriptive inventory; adverse DEV behavior never removes a seed or size. Track K alone covers decision-v7 TEST1200, transfer-v4 TEST656, controls, T1 probability diagnostics and the fixed paired90% estimator. Track T and legacy report stage are excluded. Exact available publication/config/access evidence must still be attached before execution. No actual DEV acceptance or TEST launch is implied. Historical results and adoption verdicts remain unchanged.
+
+Historical final admission hardcodes the old image and seven-member0.8B roster. A current-campaign compatibility implementation is being prepared around existing inference, access/resume and CPU reporting components; draft command generation alone was not accepted as an executable pipeline. Numerical analysis found no applicable accepted8190-to4726 continuation-score receipt in its bounded search. Astra is evaluating the minimal bridge or matched-runtime Base acquisition needed; no blanket public-baseline rerun is scheduled.
