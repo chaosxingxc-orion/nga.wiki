@@ -15,9 +15,9 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 04:40:12 UTC心跳为seed2 188/3116、seed3 174/3116。尚无H2完整训练或DEV收益结论。
+**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 05:02:11 UTC观察的心跳为seed2 203/3116、seed3 192/3116。尚无H2完整训练或DEV收益结论。
 
-**异步执行与效率**：H1两seed的DEV推理及CPU评分均exit0，资源释放已核对，完整配对比较正在CPU消费。H2 scalar seed2重复基线超出全部预注册数值上限，Astra确认结果不可判定，不能接受提速；seed3待消费。下一顺序为单卡可重复性诊断→隔离micro_tokens16k→满足随机状态协议后再做world2。卡4后继被资源凭据大小写兼容缺陷阻塞，已安排定点修复；没有持续满载声明。[当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
+**异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较和Astra审查完成：五项合取为false/false/false/false/true，不支持整体收益。transfer均值ΔNLL -0.007475339、ΔECE -0.005689674未达到注册要求，ΔBrier +0.015134635恶化。H2 scalar两seed CPU消费均完成并报告baseline超限，新增seed3数值复核继续；不接受提速。资源兼容核心修复已限定审查通过，重试扩展未接受；最小重复性诊断需修复实际入口、心跳、seed失败及CPU交接等缺陷后启动。现有训练保持运行，没有持续满载声明。[当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 

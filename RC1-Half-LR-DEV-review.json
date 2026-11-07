@@ -1,0 +1,55 @@
+{
+  "schema": "h1-completed-dev-adversarial-review-v1",
+  "verdict": "ACCEPT_SCOPED_NEGATIVE_DEV_PUBLICATION",
+  "status": "REVIEW_COMPLETE",
+  "scientific_acceptance": false,
+  "bounded_improvement_supported": false,
+  "publication_scope": "RC1 H1 half-learning-rate DEV only; original negative flags and limitations retained",
+  "publication_authorized": true,
+  "full_operand_certification": false,
+  "full_operand_certification_gap": "Accepted workflow inherited model/checkpoint payload custody; payload bytes were not rehashed by this review. Publication metadata, terminal3116 receipts, adapter identity, saved score stores, source pins, and runtime bindings were independently checked.",
+  "five_conjuncts": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": true
+  },
+  "independent_check_count": 305,
+  "same_seed_k1_transfer_mean_deltas": {
+    "nll": -0.007475338698430756,
+    "ece10": -0.005689673851603266,
+    "brier_sum": 0.015134635367141935
+  },
+  "controls": {
+    "no_new_forward": true,
+    "test_access": false,
+    "npu_action": false,
+    "source_mutation": false,
+    "threshold_changes": false,
+    "dev_ci": false,
+    "h2_used_to_invalidate_h1": false
+  },
+  "evidence": {
+    "checks": "CHECKS.json",
+    "review": "REVIEW.md",
+    "remote_manifest": "evidence/remote-manifest.json",
+    "live_inspections": "evidence/live-inspections.json",
+    "producer_result": "../h1-completed-dev-analysis-20261107/RESULT.json",
+    "producer_comparison": "../h1-completed-dev-analysis-20261107/comparison.json",
+    "producer_summary": "../h1-completed-dev-analysis-20261107/comparison-summary.json",
+    "hashes": "evidence/review-hashes.json"
+  },
+  "limitations": [
+    "DEV-only exploratory conclusion",
+    "does not prove an overtraining mechanism",
+    "does not generalize beyond frozen DEV populations",
+    "model/checkpoint payload bytes were not rehashed by review",
+    "Constant-control fit retained, not independently refitted on TRAIN.",
+    "Baseline NOTA/permutation inherited from pinned accepted archive.",
+    "Adapter checkpoint hash override is a receipt substitution, not independent checkpoint verification.",
+    "Derived command receipts encode logical plan; original issued commands and exact mapped mounts separately verified."
+  ],
+  "adapter_general_equivalence_accepted": false,
+  "preserve_original_flags": true
+}
