@@ -15,7 +15,16 @@
 
 两容器保留，Ceph日志、心跳和终态由脚本监控，600秒兜底。H1 DEV两seed推理及CPU评分已exit0且释放，H2效率诊断两seed的CPU消费已exit0。该数值诊断的两 seed 均出现重复基线超限：loss/gradient/moment/parameter 的 baseline 最大归一化差异分别为 seed2 `0.029147981/0.860240673/1.175716144/1.999027181`、seed3 `0.042721082/0.938794998/0.750546188/1.998944189`，均超过注册绝对上限 `0.001/0.001/0.001/0.0001`。candidate≤2N的次级规则不能覆盖基线或绝对上限失败；每 seed 只有一个 candidate repeat，也未满足两次要求。因此不接受 scalar、timing 或 speed claim。Astra限定审查通过，可发布为负工程结果；dropout/RNG仍是待诊断假说，不是根因结论。
 
-重复性诊断修复包当前仍 `NOT_READY`：实际 detached host/entry 生命周期、严格CPU交接、心跳集成和资源前驱锁定尚未全部通过。不要据此启动卡5。
+**接续状态：尚未完整就绪。** 以下均取自进程退出后的最终审查，不使用中间草案：
+
+| 组件 | 最终状态 | 剩余工作 |
+| --- | --- | --- |
+| H2推理／CPU评分驱动 | 限定组件审查通过 | 不代表完整启动或数值结果通过 |
+| 重复性诊断CPU比较器 | 限定组件审查通过，47项审查条件通过 | 与host的PROCESS记录、真实配置及释放交接组合验证 |
+| H2生命周期测试 | CHANGES_REQUIRED | 修复真实publication/command校验被fixture替换、语义拒绝覆盖不足、状态转换断言缺失三项问题 |
+| H2真实结果采集器 | CHANGES_REQUIRED | 修复14项源码导入、原始数据schema、身份/终态交叉绑定、报告重建及缺失输出分类问题 |
+
+原有H2训练继续。重复性诊断与H2结果采集修复并行；前者不以无关的H2采集器为前置。最小诊断尚未新增NPU启动，必须先完成自身配置、host与比较器组合及最终审查。H2训练结束不等于自动接续已就绪。完整修复和真实配置接续仍待完成。[最终组件审查证据](https://raw.githubusercontent.com/wiki/chaosxingxc-orion/nga/RC1-H2-Readiness-Review.json)。
 
 [当前结论](Current-Conclusions) · [队列与依赖](Experiment-Queue-and-Dependencies)
 

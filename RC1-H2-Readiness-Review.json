@@ -1,0 +1,348 @@
+{
+  "schema": "h2-final-component-review-summary-v1",
+  "complete_pipeline_ready": false,
+  "scientific_acceptance": false,
+  "reviews": [
+    {
+      "component": "H2推理与CPU评分驱动",
+      "verdict": "ACCEPT_SCOPED_COMPONENT",
+      "source": ".local/releases/engineering-base-rc1/tasks/science/h2-dev-phase-drivers-review-20261107/VERDICT.json",
+      "review_exit": {
+        "exit_code": 0,
+        "finished_utc": "2026-11-07T05:34:30.720592+00:00"
+      },
+      "review": {
+        "blocking_changes": [],
+        "checks": {
+          "cpu_score_no_device_max_four_workers_blas1": "NO_DEVICE; CPU_QUOTA_LE_4; BLAS1; WORKER_POOL_NOT_ASSERTED",
+          "detached_retained_docker_create_start_reconcile_terminal_release_handoff": "STATIC_NORMAL_AND_EXISTING_CONTAINER_PATHS; CREATED_STATE_RECOVERY_WITHHELD",
+          "h2_identity_and_no_h1_masquerade": "PASS",
+          "immutable_outputs_and_relaunch": "PASS",
+          "no_historical_receipts_fabricated": "PASS",
+          "no_npu_or_lease_authority": "PASS",
+          "numerical_consumer_binding": "CONTRACT_ONLY",
+          "once_only_prepare_and_pending_boundary": "SEPARATE_PREPARATION; MATERIALIZER_EXIT_2; BUILDER_FAILS_CLOSED",
+          "physical_chip_to_logical_device_zero": "PASS",
+          "seed_objective_step_3116_and_publication_custody_binding": "PASS",
+          "source_mapping_and_snapshot_permissions": "PASS"
+        },
+        "evidence": {
+          "consumer_contract": "../../execution/h2-dev-phase-drivers-20261107/CONSUMER-CONTRACT.md",
+          "h2_runtime_ready": "../../execution/h2-dev-complete-runtime-20261107/READY.json",
+          "handoff": "../../execution/h2-dev-phase-drivers-20261107/HANDOFF.md",
+          "local_file_hashes_match_result": true,
+          "publication_observation": {
+            "each_seed_missing": [
+              ".host-v1/terminal.json",
+              ".host-v1/cpu-handoff.json",
+              "result/adapter/PUBLICATION.json",
+              "result/ckpt/step_003116.pt"
+            ],
+            "host": "175",
+            "method": "read-only Python 3.12 metadata and small-source hash inspection over SSH",
+            "production_materializer_vendor_accepted_config_wrapper_hashes": "MATCH",
+            "seeds": [
+              2,
+              3
+            ],
+            "stage": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-reviewed-training-fixes-3065900",
+            "utc": "2026-11-07T05:32:30.078454+00:00"
+          },
+          "result": "../../execution/h2-dev-phase-drivers-20261107/RESULT.json",
+          "source_pins": {
+            "accepted_config_sha256": "4a42e3e66f92091fdd4d15a8ff14d4381f7c0e33b68bf403b70207281da71cee",
+            "image": "sha256:472672563b30226fbc012c3c15d3d35f2c74dac88775d4970c8fea834d10605d",
+            "materializer_sha256": "6f9c4b3e5b2a396848f899ce430fca1aa42a2e44e58110914c0c1513a1d8f8d9",
+            "production_config_sha256": "a83e8186696c3bde9024460ecb18f25dd37b81159815d0e66bb575320ae23f99",
+            "reviewed_command_source_sha256": "1c192df411bb97dcbcc652b941aa5bc4028bfa90af2601ae89e7bc33558de610"
+          }
+        },
+        "launch_status": "NOT_READY",
+        "lease_authority_issued": false,
+        "npu_action": false,
+        "reviewed_task": "execution/h2-dev-phase-drivers-20261107",
+        "reviewer": "Astra",
+        "schema": "h2-dev-phase-drivers-review-v1",
+        "scientific_acceptance": false,
+        "scope": "H2 task-local inference phase, CPU handoff, and retained CPU score driver functional component only",
+        "tests": {
+          "command": "python3 -B .local/releases/engineering-base-rc1/tasks/execution/h2-dev-phase-drivers-20261107/test_drivers.py",
+          "compile": "passed",
+          "exit_code": 0,
+          "interpretation": "The three tests cover in-process parsing/refusal checks and physical/logical command assertions. They do not establish the exact production CLI or persistent fake-Docker lifecycle.",
+          "passed": 3
+        },
+        "verdict": "ACCEPT_SCOPED_COMPONENT",
+        "withheld_acceptance": [
+          "Production-shaped H2 materializer fixture was not built or run.",
+          "Persistent fake-Docker CLI end-to-end create/start/reconcile/exit/release/CPU-score execution was not run.",
+          "Actual H2 publication, training terminals, numerical report, and collector packet are absent.",
+          "The component is therefore not authorized for launch or scientific publication.",
+          "Docker run -d combines create/start. A retained created-state container is not started by reconcile; automatic recovery of that state is not accepted. No lifecycle execution was performed.",
+          "The preliminary consumer contract is not a literal report schema: phase_wrapper emits report.json with header/track_k, while a separate collector must build h2-dev-numerical-input-v1 and normalize objective k2 to K2. No collector acceptance is granted.",
+          "Source mapping seals evaluator snapshot paths. Wrapper and other production sources are verified by upstream materializer preparation; no adversarial post-preparation source mutation guarantee is accepted."
+        ]
+      }
+    },
+    {
+      "component": "重复性诊断CPU比较器",
+      "verdict": "ACCEPT_SCOPED_COMPONENT",
+      "source": ".local/releases/engineering-base-rc1/tasks/science/h2-repeatability-consumer-controls-review-20261107/VERDICT.json",
+      "review_exit": {
+        "exit_code": 0,
+        "finished_utc": "2026-11-07T05:59:35.751460+00:00"
+      },
+      "review": {
+        "acceptance_basis": {
+          "accepted_trainable_count_scheduler": "PASS; prepare validates accepted baseline hash and 496 count plus expected scheduler prefix; compare validates topology and scheduler state per receipt.",
+          "distinct_process_lineage": "PASS; PROCESS records require positive integer PIDs, finite ordered times, command hash and exit 0; repeat PIDs must differ and lifetimes not overlap.",
+          "failure_and_ceiling_semantics": "PASS; consumer creates a terminal marker with exit_code 1 for invalid input and returns a valid diagnostic INCONCLUSIVE_BASELINE_CEILING_BREACH for a valid above-ceiling comparison.",
+          "finite_topology_gradient_optimizer_scheduler_tensor": "PASS; JSON finiteness, loss, tensor finiteness/CPU/float32/shape, exact tensor keys, gradient presence, topology, optimizer state, scheduler state and tensor content are checked.",
+          "frozen_comparator_arithmetic": "PASS; current and predecessor frozen_compare_cpu.py are byte-identical at SHA256 400972c1d6380112246512fa7e7f8c01c1acb19eccfdcbd4d61449c61ffb615f.",
+          "identity_and_hashes": "PASS; source pins, consumer config, host config/task/launch, terminal/release/handoff/owner, command, COMPLETE seven-file hashes, EXIT0 and tensor capture paths are validated.",
+          "model_metadata_receipt": "PASS; independent_cpu_compare.py:36-37 requires model_receipt equality to accepted benchmark model source/container, accepted benchmark config path and hash, and payload_hash=false.",
+          "scope_limits": "PASS; no full payload rehash, full base hash, or dropout mask is mandatory; limitations are disclosed. Future host PROCESS patch remains an integration prerequisite.",
+          "synthetic_fixture_disclosure": "PASS; fixture invokes explicit --synthetic-fixture, CHECKS has synthetic_not_npu=true, RESULT has synthetic_fixture=true and npu_qualification=false."
+        },
+        "checks_summary": {
+          "all_true": true,
+          "failed": [],
+          "fixture_exit": 0,
+          "passed": 47,
+          "status": "PASS",
+          "total": 47
+        },
+        "evidence": {
+          "accepted_baseline_config": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/accepted-baseline-config.json",
+            "sha256": "4d46729438e2224d156f2cecc50a0498f53060a21133d3d371a70d0e5daded03"
+          },
+          "accepted_benchmark": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/accepted-benchmark.json",
+            "sha256": "40a27f0f545463d90a3d4fac1c578a2894a24d454ae8681d066a0d7102aa560d"
+          },
+          "checks": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/CHECKS.json",
+            "sha256": "ee26b434d03117c66fa83c85a1b833a56f5337c5cff6040c6a5515fefb5d8c6f"
+          },
+          "config_template": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/config.template.json",
+            "sha256": "1d5341a8c9909bacfe5e4e017c08a4b5cc95448c61f2df5a9a38e19f5b8b6f8a"
+          },
+          "consumer": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/package/independent_cpu_compare.py",
+            "sha256": "4a347cf5fdb54376541f1a85e3026442ceab9163fdaac1cbb701bd43b27a34ac"
+          },
+          "fixture": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/fixture.py",
+            "sha256": "f8509429e2d6d95636ba9220d42b7c0338987dd80dc22351100a0ffff557497a"
+          },
+          "frozen_comparator": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/package/frozen_compare_cpu.py",
+            "sha256": "400972c1d6380112246512fa7e7f8c01c1acb19eccfdcbd4d61449c61ffb615f"
+          },
+          "handoff": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/HANDOFF.md",
+            "sha256": "4de5df6e14fa01d0471317ecdc4d43a927250b804c9c13a43dbfc06c2c70320c"
+          },
+          "host_interface": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-host-finish-20261107/INTERFACE.md",
+            "sha256": "1982a0d5c940288d2b85af9381cc1d4e170addcfe357ce55e3e1b5f38971a91d"
+          },
+          "host_process_patch": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-host-finish-20261107/CONSUMER-PROCESS-PATCH.md",
+            "sha256": "c625b5de44c51148e3557d452918d1a27144c190cee8c2cfc78d3a28249981e9"
+          },
+          "interface": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/INTERFACE.md",
+            "sha256": "ac1f4dffc5c4706f29b84caa429bb5c9e8abc7a1e455af344df9ed052a72544d"
+          },
+          "predecessor_frozen_comparator": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-finish-20261107/package/frozen_compare_cpu.py",
+            "sha256": "400972c1d6380112246512fa7e7f8c01c1acb19eccfdcbd4d61449c61ffb615f"
+          },
+          "process_patch": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/PATCH.md",
+            "sha256": "c625b5de44c51148e3557d452918d1a27144c190cee8c2cfc78d3a28249981e9"
+          },
+          "process_suggestion": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/run_actual.receipt-suggestion.py",
+            "sha256": "d41ddf53b214356f63106cd8bfb4ef7cb356c3ea0251b896d4d5e516dfacc676"
+          },
+          "result": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/RESULT.json",
+            "sha256": "8941e67e522ffc7151dbf6a7691c2ae462b22ec916b6cb997700e9c476f5b87d"
+          },
+          "source_pins": {
+            "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107/SOURCEPINS.json",
+            "sha256": "5f7cb8597c67c009192ba79c1c10017be82076481c6027bf8aa300ea1e2690d4"
+          }
+        },
+        "git_or_wiki_push": false,
+        "npu_qualification": false,
+        "review_scope": "CPU diagnostic consumer and receipt controls only; no NPU, TEST, source mutation, git, wiki, or runtime lifecycle action",
+        "reviewed_package": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-repeatability-consumer-controls-20261107",
+        "reviewed_utc": "2026-11-07T05:58:55.312112+00:00",
+        "reviewer": "Astra direct Codex subprocess; no delegation",
+        "schema": "astra-scoped-component-review-v1",
+        "scientific_acceptance": false,
+        "source_mutation": false,
+        "status": "COMPLETE",
+        "task_directory": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-consumer-controls-review-20261107",
+        "verdict": "ACCEPT_SCOPED_COMPONENT"
+      }
+    },
+    {
+      "component": "H2生命周期测试",
+      "verdict": "CHANGES_REQUIRED",
+      "source": ".local/releases/engineering-base-rc1/tasks/science/h2-dev-phase-lifecycle-review-20261107/VERDICT.json",
+      "review_exit": {
+        "exit_code": 0,
+        "finished_utc": "2026-11-07T06:27:51.030902+00:00"
+      },
+      "review": {
+        "verdict": "CHANGES_REQUIRED",
+        "result": "RESULT.json",
+        "blocking_corrections": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "scientific_acceptance": false
+      }
+    },
+    {
+      "component": "H2真实结果采集器",
+      "verdict": "CHANGES_REQUIRED",
+      "source": ".local/releases/engineering-base-rc1/tasks/science/h2-runtime-authentication-review-20261107/VERDICT.json",
+      "review_exit": {
+        "exit_code": 0,
+        "finished_utc": "2026-11-07T06:30:36.913316+00:00"
+      },
+      "review": {
+        "schema": "h2-runtime-authentication-review-v1",
+        "verdict": "CHANGES_REQUIRED",
+        "scope": "production-shaped H2 collector boundary; no H2 science acceptance",
+        "scientific_acceptance": false,
+        "runtime_launched": false,
+        "tests": {
+          "test_runtime": "PASS: 7/7",
+          "py_compile": "PASS",
+          "configured_cli": "PENDING exit 2",
+          "pending_reason": "seed-2 infer config inaccessible/missing genuine runtime evidence",
+          "original_population_admission": "REFUSED: pinned KEV levels have shown, not type",
+          "clean_driver_import": "ModuleNotFoundError: source_mapping (read-only direct probe)",
+          "reference_pin": "TypeError: dict supplied to Path (read-only direct probe)",
+          "exact_absent_terminal_boundary": "NOT_ESTABLISHED: submitted test stops at missing infer config; static downstream misclassification found",
+          "complete_runtime_packet": "NOT_DEMONSTRATED; deterministic integration blockers",
+          "source_integrity_note": "No source-text/config edits; py_compile/imports may refresh bytecode caches"
+        },
+        "pins": {
+          "production_config": "PASS",
+          "materializer": "PASS",
+          "numerical_consumer": "PASS",
+          "partial_store_reader": "PASS",
+          "image": "PASS",
+          "declared_driver_pins": "PRESENT_BUT_NOT_ENFORCED"
+        },
+        "findings": [
+          {
+            "id": "H2-AUTH-1",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Frozen driver pins are not enforced before import"
+          },
+          {
+            "id": "H2-AUTH-2",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Terminal, CPU handoff, release, and score terminal cross-bindings are under-validated"
+          },
+          {
+            "id": "H2-AUTH-3",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Collector discards its validated reconstruction and rereads the unvalidated producer operand"
+          },
+          {
+            "id": "H2-AUTH-4",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Packet drops authenticated driver/materializer evidence references before digest"
+          },
+          {
+            "id": "H2-AUTH-5",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Missing producer calibration and diagnostics are accepted"
+          },
+          {
+            "id": "H2-AUTH-6",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Pinned original KEV levels lack the required type field and original_populations refuses them"
+          },
+          {
+            "id": "H2-AUTH-7",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Model stamp and scorer are format checked but not bound to publication/report identity"
+          },
+          {
+            "id": "H2-AUTH-8",
+            "severity": "P2",
+            "status": "OPEN",
+            "title": "Consumer exit 2 is reported as REFUSED rather than PENDING"
+          },
+          {
+            "id": "H2-AUTH-9",
+            "severity": "P2",
+            "status": "OPEN",
+            "title": "Seven tests do not cover exact absent-terminal, pin-drift, cross-binding, or CLI contradiction boundaries"
+          },
+          {
+            "id": "H2-AUTH-10",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Clean driver import fails with ModuleNotFoundError: source_mapping"
+          },
+          {
+            "id": "H2-AUTH-11",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "pin() is called with infer/score/report reference dicts and raises TypeError"
+          },
+          {
+            "id": "H2-AUTH-12",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Collector parses raw score command with threads=4 instead of authenticated prepared command with threads=1"
+          },
+          {
+            "id": "H2-AUTH-13",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Genuine receipt full model digest/structured scorer/container path incompatible with collector arguments"
+          },
+          {
+            "id": "H2-AUTH-14",
+            "severity": "P1",
+            "status": "OPEN",
+            "title": "Missing handoff and upstream publication can be REFUSED rather than PENDING"
+          }
+        ],
+        "accepted_properties": [
+          "scientific_acceptance remains false",
+          "no fixture permission is passed to the frozen consumer",
+          "nine store groups and read-only receipt mode are represented",
+          "current absent/inaccessible genuine output returns PENDING exit 2",
+          "production config builder leaves immutable production config unchanged"
+        ],
+        "artifacts": {
+          "review": "REVIEW.md",
+          "component": ".local/releases/engineering-base-rc1/tasks/execution/h2-dev-runtime-authentication-20261107"
+        }
+      }
+    }
+  ]
+}

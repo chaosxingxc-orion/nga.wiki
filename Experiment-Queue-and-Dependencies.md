@@ -22,7 +22,7 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 
 ## 库存与监控
 
-分开统计 planned、CPU-preparing、ready、running、terminal。H1 DEV和评分已terminal，H2两路训练继续，原卡5诊断及其CPU消费已终态exit0，两seed复核为baseline门失败；释放资源不等于已准备好后继。历史CLAIM/claim兼容核心已审查通过，可选item_retry扩展未通过；最小重复性诊断尚有入口/seed失败/心跳/消费等具体缺陷，Terra正定点修复。Astra已拒绝scalar数值接受及当前world2资格：单卡baseline重复性先解决，micro16k去掉scalar组合因素，DDP等待可实施的随机状态协议。后继ready库存仍不足。
+分开统计 planned、CPU-preparing、ready、running、terminal。H1 DEV和评分已terminal，H2两路训练继续，原卡5诊断及其CPU消费已终态exit0，两seed复核为baseline门失败；释放资源不等于已准备好后继。历史CLAIM/claim兼容核心已审查通过，可选item_retry扩展未通过；最小重复性诊断比较器已限定验收，host组合仍在准备。H2生命周期fixture和结果采集器最终审查分别要求修复3项、14项问题；不得以部分组件验收宣称完整ready。Astra已拒绝scalar数值接受及当前world2资格：单卡baseline重复性先解决，micro16k去掉scalar组合因素，DDP等待可实施的随机状态协议。后继ready库存仍不足。
 
 监控由脚本读日志、心跳和终态，采用完成事件及约600秒轮询。分析进程只消费摘要与必要异常切片。过程证据留在本地/Ceph，远程结论原位更新。
 
