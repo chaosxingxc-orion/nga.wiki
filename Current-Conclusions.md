@@ -15,9 +15,9 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 09:12 UTC脚本摘要为seed2 385/3116、seed3 381/3116，两路错误标志均为0。尚无H2完整训练或DEV收益结论。
+**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 10:42 UTC脚本摘要为seed2 457/3116、seed3 442/3116，两路错误标志均为0。尚无H2完整训练或DEV收益结论。
 
-**异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较和Astra审查完成：五项合取为false/false/false/false/true，不支持整体收益。transfer均值ΔNLL -0.007475339、ΔECE -0.005689674未达到注册要求，ΔBrier +0.015134635恶化。H2 scalar两seed CPU消费、独立复核及Astra审查均完成：两 seed 的 baseline 四类数值门均超限，candidate≤2N不能覆盖失败；不接受scalar、timing或speed claim。资源兼容核心修复已限定审查通过，重试扩展未接受；最小重复性诊断CPU比较器已限定验收，组合启动仍未就绪。H2完整两seed采集到数值报告的CLI链路仍未完成，Astra已正式要求补齐；现有两份synthetic准备不能代替共享配置及九组评分结果。C1冻结consumer已恢复；CPU环境修复已通过实际镜像交接测试，合成接续因缺少binding.chips退出1，尚无真实张量比较。剩余启动修复为生成的prepare命令及合成容器名称冲突；DEV集成与重复性诊断分别修复、分别审查，无相互等待。均未新增NPU启动，现有训练保持运行。详见[H2接续状态](RC1-Candidate-Loss-DEV)。现有训练保持运行，没有持续满载声明。[当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
+**异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较和Astra审查完成：五项合取为false/false/false/false/true，不支持整体收益。transfer均值ΔNLL -0.007475339、ΔECE -0.005689674未达到注册要求，ΔBrier +0.015134635恶化。H2 scalar两seed CPU消费、独立复核及Astra审查均完成：两 seed 的 baseline 四类数值门均超限，candidate≤2N不能覆盖失败；不接受scalar、timing或speed claim。资源兼容核心修复已限定审查通过，重试扩展未接受；最小重复性诊断CPU比较器已限定验收，组合启动仍未就绪。H2双seed合成集成已产生每seed九组评分数据，并经包装入口运行collector及冻结consumer得到完整报告；直接生产入口及完整materializer仍未验证，尚非运行就绪或科学结果。CPU环境修复获Astra限定接受；生成prepare命令已原样执行成功，合成容器已改名保留证据，待独立启动审查。两条Astra审查已分别启动，不相互等待。卡5只读资源预检通过但未领卡；没有新增NPU启动，现有训练保持运行。详见[H2接续状态](RC1-Candidate-Loss-DEV)。现有训练保持运行，没有持续满载声明。[当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
