@@ -1,11 +1,11 @@
 # H2：4B 候选竞争损失 DEV 探索
 
-当前状态：2026-11-07 04:40:12 UTC的175心跳快照。两seed各单卡训练，尚无完整训练或DEV效果结论。
+当前状态：2026-11-07 05:08:32 UTC的175心跳快照。两seed各单卡训练仍在运行，尚无完整训练或DEV效果结论。
 
 | 模型／任务 | seed | 175物理卡 | 当前状态 |
 | --- | --- | --- | --- |
-| Qwen3.5-4B-Base，K2候选竞争损失 | 2 | 2（逻辑0） | 188/3116；390.47 tokens/s/卡；reserved约31.08GiB |
-| Qwen3.5-4B-Base，K2候选竞争损失 | 3 | 3（逻辑0） | 174/3116；959.55 tokens/s/卡；reserved约31.28GiB |
+| Qwen3.5-4B-Base，K2候选竞争损失 | 2 | 2（逻辑0） | 205/3116；477.79 tokens/s/卡；reserved约31.13GiB |
+| Qwen3.5-4B-Base，K2候选竞争损失 | 3 | 3（逻辑0） | 193/3116；1172.14 tokens/s/卡；reserved约31.28GiB |
 
 固定LR 1e-4、batch10、maxlen4096、micro_tokens12000、3116步，两seed从自身Base开始；模型、数据及rc1镜像复用已验收凭据。初始心跳不能预测稳定吞吐或完整训练显存。没有自动重试或缩短序列／修改batch策略。
 
@@ -13,6 +13,10 @@
 
 本轮运行修复仅包括：复用确切历史27B释放凭据的H2限定兼容，以及将底层trainer的TRAIN摘要读取改为复用已验收记录；源文件摘要与数值目标保持不变。CPU准备在领卡之前完成，后续DEV评分与结果分析不阻塞独立NPU工作。
 
-两容器保留，Ceph日志、心跳和终态由脚本监控，600秒兜底。H1 DEV两seed推理及CPU评分已exit0且释放，H2效率诊断在卡5；共享前缀已完成并释放卡4。现有任务占用不等于算子满载；没有完成、质量收益或门禁通过声明。
+两容器保留，Ceph日志、心跳和终态由脚本监控，600秒兜底。H1 DEV两seed推理及CPU评分已exit0且释放，H2效率诊断两seed的CPU消费已exit0。该数值诊断的两 seed 均出现重复基线超限：loss/gradient/moment/parameter 的 baseline 最大归一化差异分别为 seed2 `0.029147981/0.860240673/1.175716144/1.999027181`、seed3 `0.042721082/0.938794998/0.750546188/1.998944189`，均超过注册绝对上限 `0.001/0.001/0.001/0.0001`。candidate≤2N的次级规则不能覆盖基线或绝对上限失败；每 seed 只有一个 candidate repeat，也未满足两次要求。因此不接受 scalar、timing 或 speed claim。Astra限定审查通过，可发布为负工程结果；dropout/RNG仍是待诊断假说，不是根因结论。
+
+重复性诊断修复包当前仍 `NOT_READY`：实际 detached host/entry 生命周期、严格CPU交接、心跳集成和资源前驱锁定尚未全部通过。不要据此启动卡5。
 
 [当前结论](Current-Conclusions) · [队列与依赖](Experiment-Queue-and-Dependencies)
+
+[scalar 两seed限定审查 JSON](RC1-H2-Scalar-Review.json)

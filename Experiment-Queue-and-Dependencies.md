@@ -22,7 +22,7 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 
 ## 库存与监控
 
-分开统计 planned、CPU-preparing、ready、running、terminal。H1 DEV和评分已terminal，H2两路训练继续，原卡5诊断及其CPU消费已终态exit0；释放资源不等于已准备好后继。历史CLAIM/claim兼容核心已审查通过，可选item_retry扩展未通过；最小重复性诊断尚有入口/seed失败/心跳/消费等具体缺陷，Terra正定点修复。Astra已拒绝scalar数值接受及当前world2资格：单卡baseline重复性先解决，micro16k去掉scalar组合因素，DDP等待可实施的随机状态协议。后继ready库存仍不足。
+分开统计 planned、CPU-preparing、ready、running、terminal。H1 DEV和评分已terminal，H2两路训练继续，原卡5诊断及其CPU消费已终态exit0，两seed复核为baseline门失败；释放资源不等于已准备好后继。历史CLAIM/claim兼容核心已审查通过，可选item_retry扩展未通过；最小重复性诊断尚有入口/seed失败/心跳/消费等具体缺陷，Terra正定点修复。Astra已拒绝scalar数值接受及当前world2资格：单卡baseline重复性先解决，micro16k去掉scalar组合因素，DDP等待可实施的随机状态协议。后继ready库存仍不足。
 
 监控由脚本读日志、心跳和终态，采用完成事件及约600秒轮询。分析进程只消费摘要与必要异常切片。过程证据留在本地/Ceph，远程结论原位更新。
 
@@ -35,7 +35,7 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 | --- | --- | --- | --- |
 | H1两seed | 已完成检查点绑定和启动 | 已完成并释放 | 两seed完整评分、比较和Astra审查完成；负结果已发布 |
 | H2两seed | 提前接好各自DEV配置 | 卡2/3训练至3116后接自身DEV | 完整控制、配对NOTA与原合取标准 |
-| H2 scalar-sync | 冻结工作负载已就绪 | 原数值链完成并释放；两seed报告基线超限，禁止转timing | 张量门、时间与显存分析 |
+| H2 scalar-sync | 冻结工作负载已就绪 | 原数值链完成并释放；两seed报告基线超限，scalar/timing/speed均禁止采用 | 张量门、时间与显存分析 |
 | micro_tokens16k/24k | host/lease及恢复边界完成后才ready | 优先16k真实diagnostic，24k独立后继 | 区分组合方案与micro-batch独立作用 |
 | world2 DDP | 真实runner CPU已实现；精确状态RNG捕获不可直接复用多步轨迹 | world1/world2真实对照 | 数值、wall、每卡吞吐、卡时；world4后置 |
 | 缺失参考单元 | 按当前人口、接口、评测协议准备 | ready后可独立排队 | CPU并行评分、结果验收 |

@@ -17,7 +17,7 @@
 
 **H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 05:02:11 UTC观察的心跳为seed2 203/3116、seed3 192/3116。尚无H2完整训练或DEV收益结论。
 
-**异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较和Astra审查完成：五项合取为false/false/false/false/true，不支持整体收益。transfer均值ΔNLL -0.007475339、ΔECE -0.005689674未达到注册要求，ΔBrier +0.015134635恶化。H2 scalar两seed CPU消费均完成并报告baseline超限，新增seed3数值复核继续；不接受提速。资源兼容核心修复已限定审查通过，重试扩展未接受；最小重复性诊断需修复实际入口、心跳、seed失败及CPU交接等缺陷后启动。现有训练保持运行，没有持续满载声明。[当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
+**异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较和Astra审查完成：五项合取为false/false/false/false/true，不支持整体收益。transfer均值ΔNLL -0.007475339、ΔECE -0.005689674未达到注册要求，ΔBrier +0.015134635恶化。H2 scalar两seed CPU消费、独立复核及Astra审查均完成：两 seed 的 baseline 四类数值门均超限，candidate≤2N不能覆盖失败；不接受scalar、timing或speed claim。资源兼容核心修复已限定审查通过，重试扩展未接受；最小重复性诊断需修复实际入口、心跳、seed失败及CPU交接等缺陷后启动。现有训练保持运行，没有持续满载声明。[当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 

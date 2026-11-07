@@ -1,0 +1,186 @@
+{
+  "caveats": [
+    "Full finite and continuity checks are inherited original-comparator evidence, not independently rescanned.",
+    "Payload custody is inherited; no full payload rehash was performed.",
+    "Dropout/RNG remains a hypothesis; representative input/output hashes are not actual masks, and 3x1024 sentinels are not a full base hash.",
+    "No timing or production-validity conclusion follows."
+  ],
+  "decision": "ACCEPT_SCOPED_NEGATIVE_ENGINEERING_NUMERICAL_OUTCOME",
+  "diagnostic_refinement": {
+    "competing_explanations": [
+      "backward-kernel nondeterminism",
+      "checkpoint/RNG recomputation interaction",
+      "unmeasured frozen-base equality",
+      "exact input/token order"
+    ],
+    "current_evidence": "Representative dropout input/output hashes and three frozen-parameter prefixes of at most 1024 elements each",
+    "hypothesis_status": "Dropout/RNG divergence amplified by zero-initialized LoRA B remains a leading CPU-supported hypothesis, not a cause proof.",
+    "not_shown": "Actual dropout mask capture and full frozen-base hash",
+    "recommendation": "Keep the minimal bounded diagnostic. Do not require full-payload rehash or mandatory ablations before it.",
+    "source_seeding": "manual_seed_all exists at frozen actual_adapter.py:149; exceptions are swallowed at :150. Source presence does not prove successful NPU seeding or equal masks."
+  },
+  "evidence_refs": [
+    "tasks/science/h2-scalar-completed-analysis-20261107/ANALYSIS.md",
+    "tasks/science/h2-scalar-completed-analysis-20261107/RESULT.json",
+    "tasks/science/h2-scalar-completed-analysis-20261107/CHECKS.json",
+    "tasks/science/h2-scalar-completed-analysis-20261107/INDEPENDENT-VERIFICATION.json",
+    "evidence/current-execution/scalar-completed/RESULT.json",
+    "evidence/current-execution/scalar-completed/seed2.json",
+    "evidence/current-execution/scalar-completed/seed3.json",
+    "tasks/science/h2-scalar-numerical-consumer-20261107/compare_cpu.py",
+    "tasks/science/h2-scalar-numerical-consumer-20261107/config.json",
+    "tasks/execution/h2-repeatability-diagnostic-prepare-20261107/PROTOCOL.md",
+    "tasks/science/h2-speed-and-multicard-review/HANDOFF-REVIEW-VERDICT.md:68-69"
+  ],
+  "findings": [
+    "Both seeds are INCONCLUSIVE_BASELINE_CEILING_BREACH.",
+    "All baseline category maxima breach the registered absolute ceilings.",
+    "All candidate category maxima breach the absolute ceilings but remain within the secondary 2N thresholds.",
+    "Only one candidate repeat per seed is present although two are required."
+  ],
+  "gate_interpretation": {
+    "baseline_ceiling": "FAIL in loss, gradients, moments, and parameters for both seeds",
+    "candidate_absolute_ceiling": "FAIL in all four categories for both seeds",
+    "candidate_le_2N": "PASS in all four categories for both seeds, but secondary and cannot override baseline or absolute-ceiling failure",
+    "candidate_repeat_requirement": "INCOMPLETE: one candidate repeat observed; two required per seed"
+  },
+  "git_or_wiki_edits": "none",
+  "goal": "Determine whether completed two-seed H2 scalar numerical evidence justifies publishing a scoped negative engineering result, while preserving the registered qualification rules and diagnostic limits.",
+  "method": "Review supplied analysis, structured saved evidence, original protocol/source/configuration, prior Astra review, and run Sol\u2019s bounded saved-artifact verifier on npu with python3.12 -P; no run or source mutation.",
+  "method_scope": {
+    "bounded_metadata_bytes": 18062608,
+    "bounded_selected_storage_bytes": 4857856,
+    "full_finite_and_continuity": "Inherited from original comparator evidence; not independently rescanned",
+    "payload_custody": "Inherited/reused from accepted lineage; no full payload rehash",
+    "read_only_constraints": [
+      "no producer or consumer restart",
+      "no forward, TEST, or NPU run",
+      "no source mutation",
+      "no new capture"
+    ],
+    "saved_rows_replayed_per_seed": 92280,
+    "saved_rows_replayed_total": 184560,
+    "scalar_rows_replayed_total": 48,
+    "tensor_maximum_leaves_reconstructed": 12,
+    "tensor_metadata_files_inspected": 48
+  },
+  "next_step_boundary": "A separate checkpoint-off/dropout-off comparison would require a new prospective protocol and has no authority from this review.",
+  "per_seed": {
+    "2": {
+      "baseline_repeats": 2,
+      "candidate_repeats": 1,
+      "categories": {
+        "gradients": {
+          "N": 0.8602406731954779,
+          "baseline_within_ceiling": false,
+          "candidate_max": 1.221306290607139,
+          "candidate_within_ceiling": false,
+          "candidate_within_threshold": true,
+          "ceiling": 0.001,
+          "threshold": 1.7204813463909558
+        },
+        "loss": {
+          "N": 0.0291479809176039,
+          "baseline_within_ceiling": false,
+          "candidate_max": 0.05048127732268919,
+          "candidate_within_ceiling": false,
+          "candidate_within_threshold": true,
+          "ceiling": 0.001,
+          "threshold": 0.0582959618352078
+        },
+        "moments": {
+          "N": 1.1757161444450734,
+          "baseline_within_ceiling": false,
+          "candidate_max": 1.2737428554842243,
+          "candidate_within_ceiling": false,
+          "candidate_within_threshold": true,
+          "ceiling": 0.001,
+          "threshold": 2.351432288890147
+        },
+        "parameters": {
+          "N": 1.999027180952983,
+          "baseline_within_ceiling": false,
+          "candidate_max": 1.9991086941767149,
+          "candidate_within_ceiling": false,
+          "candidate_within_threshold": true,
+          "ceiling": 0.0001,
+          "threshold": 3.998054361905966
+        }
+      },
+      "rows": 92280,
+      "status": "INCONCLUSIVE_BASELINE_CEILING_BREACH"
+    },
+    "3": {
+      "baseline_repeats": 2,
+      "candidate_repeats": 1,
+      "categories": {
+        "gradients": {
+          "N": 0.9387949979371122,
+          "baseline_within_ceiling": false,
+          "candidate_max": 1.6055458502353952,
+          "candidate_within_ceiling": false,
+          "candidate_within_threshold": true,
+          "ceiling": 0.001,
+          "threshold": 1.8775899958742244
+        },
+        "loss": {
+          "N": 0.04272108222957246,
+          "baseline_within_ceiling": false,
+          "candidate_max": 0.059738664956783094,
+          "candidate_within_ceiling": false,
+          "candidate_within_threshold": true,
+          "ceiling": 0.001,
+          "threshold": 0.08544216445914492
+        },
+        "moments": {
+          "N": 0.7505461876235909,
+          "baseline_within_ceiling": false,
+          "candidate_max": 1.0603940337064859,
+          "candidate_within_ceiling": false,
+          "candidate_within_threshold": true,
+          "ceiling": 0.001,
+          "threshold": 1.5010923752471819
+        },
+        "parameters": {
+          "N": 1.9989441892551276,
+          "baseline_within_ceiling": false,
+          "candidate_max": 1.9991482573381518,
+          "candidate_within_ceiling": false,
+          "candidate_within_threshold": true,
+          "ceiling": 0.0001,
+          "threshold": 3.9978883785102552
+        }
+      },
+      "rows": 92280,
+      "status": "INCONCLUSIVE_BASELINE_CEILING_BREACH"
+    }
+  },
+  "per_seed_status": {
+    "2": "INCONCLUSIVE_BASELINE_CEILING_BREACH",
+    "3": "INCONCLUSIVE_BASELINE_CEILING_BREACH"
+  },
+  "production_h2_validity_inference": false,
+  "publishable_scope": "The completed two-seed numerical run may be published as a negative engineering result: the registered numerical gates did not support scalar acceptance.",
+  "remaining_qualification_gaps": [
+    "Review protocol requires two candidate repeats per seed; frozen actual runner produces one. No post-data gate amendment.",
+    "Only trainable LoRA tensors captured; frozen base weight invariance is unmeasured.",
+    "Exact candidate/input ordering lacks per-update identifier/token-order receipts; command uses frozen workload, source preserves order, observed stats match, but counts alone do not prove order.",
+    "Tensor receipts do not embed cryptographic model/data/source identity; command binding and accepted frozen activation are reused, not independently payload-hashed.",
+    "No timing gate or scientific acceptance. Timing source installs diagnostic encode/pad wrappers even in timing mode."
+  ],
+  "scalar_acceptance": false,
+  "schema": "h2-scalar-completed-adversarial-verdict-v1",
+  "scientific_acceptance": false,
+  "source_mutation": "none",
+  "speed_claim": false,
+  "timing_acceptance": false,
+  "timing_interpretation": {
+    "consumer_elapsed_meaning": "Includes producer-marker waiting and polling, including the 600-second fallback; not CPU performance evidence.",
+    "consumer_elapsed_seconds": 1991.3428082466125,
+    "independent_verification_meaning": "Verification only; not scorer timing.",
+    "independent_verification_process_cpu_seconds": 10.43157369,
+    "independent_verification_wall_seconds": 13.080141109996475,
+    "sol_independent_verification_process_cpu_seconds": 12.2249044,
+    "sol_independent_verification_wall_seconds": 13.63394060000428
+  }
+}
