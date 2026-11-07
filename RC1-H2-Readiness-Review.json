@@ -580,5 +580,202 @@
       "upstream_exit": 0,
       "wiki_published": false
     }
+  },
+  "current_components": {
+    "scope": "component evidence only, not full runtime/science acceptance",
+    "collector_final_review": {
+      "schema": "astra-h2-collector-contract-repair-review-v1",
+      "verdict": "CHANGES_REQUIRED",
+      "review_status": "COMPLETE",
+      "scope": "Bounded collector contract repair only: H2-AUTH-7/12/13/14 and exact same-infer binding",
+      "component_accepted": false,
+      "ready": false,
+      "runtime_ready": false,
+      "scientific_acceptance": false,
+      "runtime_launched": false,
+      "full_two_seed_integration": false,
+      "upstream_final_exit": {
+        "exit_code": 0,
+        "finished_utc": "2026-11-07T07:18:43.248005+00:00"
+      },
+      "findings": [
+        {
+          "id": "H2-AUTH-7",
+          "status": "CHANGES_REQUIRED_PARTIAL_FIX",
+          "severity": "P1",
+          "location": "auth.py:164-180, particularly 168-172",
+          "problem": "Prepared base_revision is nonempty and included in a recomputed digest, but is never compared to publication.identity.model_revision. A contradictory authenticated publication revision is ignored; an internally consistent prepared/report bundle with a different revision is accepted.",
+          "reproduction": [
+            "identity_contradictory_publication_revision",
+            "identity_self_consistent_wrong_revision_bundle"
+          ],
+          "minimal_fix": "Require prepared.identity.base_revision == publication.identity.model_revision before digest/report acceptance; add matching positive and contradictory publication/stale prepared bundle negatives. Keep authenticated publication files unchanged in the negative."
+        },
+        {
+          "id": "H2-AUTH-12",
+          "status": "RESOLVED_SCOPED_COMPONENT",
+          "location": "auth.py:91-95,110-114",
+          "evidence": "Real vendor-generated raw threads=4 command fails real parse; real VerifiedMapping plus score_command changes source binds and threads to 1 and real parse succeeds. driver_lane accepts saved mapped command and rejects changed saved command. No raw parse precedes mapping."
+        },
+        {
+          "id": "H2-AUTH-2-same-infer",
+          "status": "RESOLVED_NAMED_SUBCHECK_ONLY",
+          "location": "auth.py:95",
+          "evidence": "Different infer ref, different returned infer value, and different returned spec each refuse with score inference binding; surrounding phase/config/handoff validators substituted for this isolated probe."
+        },
+        {
+          "id": "H2-AUTH-13",
+          "status": "RESOLVED_SCOPED_DESCRIPTOR_AND_ALIAS_COMPONENT",
+          "location": "auth.py:144-162,173-179,182-218,299-309",
+          "evidence": "Structured descriptor positive and incompatible fields refuse. Same writable output mount required. Real frozen check_receipt positive via container alias and host argument; model/scorer/path/bytes/length/rows/row stamp/duplicate/tail negatives refuse. Traversal, symlink, mount mismatch/read-only/overlap refuse. Full identity acceptance remains blocked by H2-AUTH-7."
+        },
+        {
+          "id": "H2-AUTH-14",
+          "status": "PARTIAL_STORE_SCOPE_RESOLVED_LIFECYCLE_REMAINS",
+          "location": "auth.py:31-41,101-105,182-218",
+          "evidence": "Missing store or receipt returns Pending, contradictory receipts Refusal. Missing cpu-handoff still Refusal because load -> real_file does not raise FileNotFoundError; independent reproduction retained. Prior publication missing-state wrapping is unchanged.",
+          "minimal_fix": "For lifecycle follow-up, classify genuinely absent handoff as Pending before load while retaining contradiction/symlink refusal. Preserve typed publication Pending through frozen admission boundary; this is prior backlog, not a new release criterion."
+        }
+      ],
+      "acceptance_blocker": "H2-AUTH-7 missing binding to authenticated publication model revision",
+      "future_required_work": [
+        "full two-seed production-shaped collector to frozen-consumer integration and semantic CLI matrix",
+        "remaining prior lifecycle/provenance/evidence-retention findings not re-adjudicated here",
+        "genuine H2 terminal/publication/report evidence before any scientific experiment acceptance"
+      ],
+      "checks": "CHECKS.json",
+      "review": "REVIEW.md",
+      "handoff": "HANDOFF.md",
+      "source_identity": {
+        "EXIT.json": "772d78d5851add2c898e746163373b0919a42ade428b12ec4b9660246f66f5c7",
+        "RESULT.json": "be93423afd6937e77f4ee69550263a958c4e6c598f9cdf6bc66baa7de5fdd4bb",
+        "HANDOFF.md": "b014d650f31390a478204245142c740db4b7b3720c51b3bd1277f83c3b8f096a",
+        "CHECKS.json": "d6f929b8e60a864a98e5a182427ea76409baf2268cc4bd57ab539ec995fcc064",
+        "SOURCEPINS.json": "ca73669eb8cb1f85b9e79ab1381ceaa32ed614225dbfd1ec40ab50e9e6336f22",
+        "auth.py": "cf973bb943f311564aa8fcb7a0ec9cc889c52c39941275643efe410d287319f0",
+        "test_contract_repair.py": "56d82670e6e34d05c1b68208bde55bc546e7c3e9283bc428cb0c83ab7fde590f"
+      },
+      "side_effects": "Review-owned reports and scratch. Initial supplied replay used producer-local transient temp dirs and explicit py_compile refreshed producer __pycache__; source bytes and frozen fixtures unchanged. Subsequent replay redirected all temporary outputs to review task and used in-memory compilation. No SSH/NPU/launch/authority/TEST data/payload rehash/git/wiki/delegation; existing H2 trains untouched."
+    },
+    "owner_final_review": {
+      "actual_launch_authorized": false,
+      "evidence": [
+        "CHECKS.json",
+        "REVIEW.md",
+        "HANDOFF.md",
+        "SOURCE-AUDIT.json",
+        "INDEPENDENT-CHECKS.json",
+        "STAGE-INVENTORY-CHECKS.json"
+      ],
+      "execution_boundary_verdict": "CHANGES_REQUIRED",
+      "finality": "Final review artifacts; consume with worker-produced EXIT.json after child returns. No provisional acceptance.",
+      "finding": {
+        "fake_create_count": 1,
+        "id": "OB1",
+        "location": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-lifecycle-complete-contract-20261107/phase_driver.py:79",
+        "minimal_fix": "Add lease['owner']=='rc1-h2-dev' to phase_driver.validate existing lease lane identity predicate before owned writes; retain builder guard and acceptance/task checks.",
+        "priority": "blocking for execution-boundary owner binding",
+        "reproduced": true,
+        "synthetic_allocation_owner": "wrong-owner",
+        "title": "Supported direct inference config bypasses fixed-owner constraint",
+        "wrong_owner_validation_exit": 0
+      },
+      "full_lifecycle_verdict": "NOT_ACCEPTED",
+      "original_review_mapping": {
+        "R1": "OPEN: complete fields improved but real verify/materialize and production integration remain unproven",
+        "R2": "Named 21-case builder matrix accepted as executed; direct driver owner binding still open",
+        "R3": "Eight replay checks and fresh recorded stages verified within fake-Docker scope; no full lifecycle/production acceptance"
+      },
+      "production_integration_accepted": false,
+      "review_status": "COMPLETE",
+      "reviewed_at_utc": "2026-11-07T07:33:57.065663+00:00",
+      "reviewed_task": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-lifecycle-owner-binding-fix-20261107",
+      "schema": "astra-h2-lifecycle-owner-binding-review-v1",
+      "scientific_acceptance": false,
+      "scoped_builder_verdict": "ACCEPT_SCOPED_COMPONENT",
+      "upstream_exit_code": 0,
+      "verdict": "CHANGES_REQUIRED"
+    },
+    "driver_owner_followup_producer": {
+      "boundary": {
+        "cause": "lease lane identity",
+        "directory_inventory_unchanged": true,
+        "fake_creates": 0,
+        "file_inventory_unchanged": true,
+        "metadata_and_journal_absent": true,
+        "positive_validate": true,
+        "root": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-driver-owner-guard-20261107/direct-boundary-final/wrong-owner",
+        "wrong_owner_cli_refused": true,
+        "wrong_owner_real_acceptance": true,
+        "wrong_owner_validate_refused": true
+      },
+      "matrix": {
+        "failed": [],
+        "known_production_bugs": [],
+        "passed": 21,
+        "root": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-driver-owner-guard-20261107/cases/run-1794037197131269680",
+        "total": 21
+      },
+      "r1_full_materialization": "OPEN",
+      "ready_or_scientific_acceptance": false,
+      "replay": {
+        "checks": 8,
+        "create_count": 2,
+        "passed": true,
+        "root": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-driver-owner-guard-20261107/replays/run-1794037206498293840"
+      },
+      "schema": "astra-h2-driver-owner-guard-result-v1"
+    },
+    "cpu_continuation_producer": {
+      "c2_pending": true,
+      "cases": [
+        "final-success",
+        "verified-producer-failure",
+        "verified-cpu-failure",
+        "verified-ack-loss",
+        "verified-recovery"
+      ],
+      "checks": {
+        "final-success": "evidence/final-success/CHECKS.json",
+        "verified-ack-loss": "evidence/verified-ack-loss/CHECKS.json",
+        "verified-cpu-failure": "evidence/verified-cpu-failure/CHECKS.json",
+        "verified-producer-failure": "evidence/verified-producer-failure/CHECKS.json",
+        "verified-recovery": "evidence/verified-recovery/CHECKS.json"
+      },
+      "commands": "COMMANDS.md",
+      "comparator_unchanged": true,
+      "consumer_adapter_pin_preserved": "01f59939761dd6232310bbc1a6dd575647b32d98f11a8581e32f473b4ea244af",
+      "cpu_consumer_started": "synthetic fakeDocker only",
+      "fixture": "fixtures/bin/docker",
+      "implementation": "package/h2_eff_host.py",
+      "limitations": [
+        "fakeDocker transport evidence is synthetic and does not establish numerical comparison or NPU qualification",
+        "production configuration/staging/authority remain outside C1"
+      ],
+      "schema": "h2-cpu-continuation-result-v1",
+      "scientific_acceptance": false,
+      "sourcepins": "SOURCEPINS.json",
+      "status": "C1_PASS_TRANSPORT_ONLY"
+    },
+    "revision_pending_producer": {
+      "schema": "h2-collector-revision-pending-fix-result-v1",
+      "status": "PARTIAL_IMPLEMENTATION_UPSTREAM_ADMISSION_DELTA_REQUIRED",
+      "component_accepted": false,
+      "astra_final_review_required": true,
+      "ready": false,
+      "scientific_acceptance": false,
+      "runtime_launched": false,
+      "h2_auth_7": "Implemented revision equality before digest/report acceptance; matching and both contradictory reviewer cases pass.",
+      "h2_auth_14_handoff": "Absent handoff Pending; symlink and contradiction Refusal. Materializer publication Pending caught by actual vendor type.",
+      "h2_auth_14_admission": "Outstanding: frozen admission wraps materializer Pending as ValueError. Exact minimal typed admission/collector catch delta in HANDOFF.md; no validator suppressed.",
+      "checks": "CHECKS.json",
+      "sourcepins": "SOURCEPINS.json",
+      "remaining": [
+        "Astra final component review",
+        "typed frozen admission delta and its integrated verification",
+        "full two-seed production-shaped collector-to-frozen-consumer integration and semantic CLI matrix",
+        "remaining publication evidence retention and genuine H2 terminal/publication/report evidence"
+      ]
+    }
   }
 }

@@ -15,7 +15,7 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 07:01:13 UTC观察的心跳为seed2 303/3116、seed3 280/3116。尚无H2完整训练或DEV收益结论。
+**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 07:38:26 UTC观察的心跳为seed2 331/3116、seed3 308/3116。尚无H2完整训练或DEV收益结论。
 
 **异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较和Astra审查完成：五项合取为false/false/false/false/true，不支持整体收益。transfer均值ΔNLL -0.007475339、ΔECE -0.005689674未达到注册要求，ΔBrier +0.015134635恶化。H2 scalar两seed CPU消费、独立复核及Astra审查均完成：两 seed 的 baseline 四类数值门均超限，candidate≤2N不能覆盖失败；不接受scalar、timing或speed claim。资源兼容核心修复已限定审查通过，重试扩展未接受；最小重复性诊断CPU比较器已限定验收，组合启动仍未就绪。H2生命周期测试与真实结果采集器最终审查均要求修改；修复不阻塞现有训练，详见[H2接续状态](RC1-Candidate-Loss-DEV)。现有训练保持运行，没有持续满载声明。[当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
 

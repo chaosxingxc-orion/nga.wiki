@@ -9,7 +9,7 @@
 | NPU：效率诊断 | 9B seed2，共享前缀与 right-padding 固定 DEV 对照 | 已完成；三组 paired raw wall 均下降，独立复算速度比2.296–2.356×，数值最大差异0.000146 nat；Astra限定发布验收通过。仅为 DEV192 scoped feasibility，不替换 TEST实现 |
 | NPU：27B独立重试 | Qwen3.8-27B FSDP2 集合兼容修复 | CPU准备及改动审查完成；重试于21:49:42退出0，四rank均有step1事件；实际首步更新、检查点与资源释放已独立限定验收 |
 | NPU：H1训练 | 0.8B 固定 seed2/3，学习率减半的 DEV 探索 | 两路训练均3116步exit0；H1两seed DEV推理及CPU评分均exit0，释放回执已核对；完整配对比较及Astra审查已完成；五项合取收益不通过，限定负结果已发布 |
-| NPU：H2训练 | [4B固定seed2/3，候选竞争损失](RC1-Candidate-Loss-DEV) | 07:01:13 UTC观察心跳：卡2/3各单卡，303/3116、280/3116；尚无DEV收益结论 |
+| NPU：H2训练 | [4B固定seed2/3，候选竞争损失](RC1-Candidate-Loss-DEV) | 07:38:26 UTC观察心跳：卡2/3各单卡，331/3116、308/3116；尚无DEV收益结论 |
 | CPU：结果消费 | 共享前缀结果／H1 DEV后继评分 | 共享前缀自动消费者exit0、Sol复算完成，Astra限定发布验收通过；H1固定五项合取比较及305项独立审查完成，负结果发布 |
 
 ## 执行约束
@@ -22,7 +22,7 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 
 ## 库存与监控
 
-分开统计 planned、CPU-preparing、ready、running、terminal。H1 DEV和评分已terminal，H2两路训练继续，原卡5诊断及其CPU消费已终态exit0，两seed复核为baseline门失败；释放资源不等于已准备好后继。历史CLAIM/claim兼容核心已审查通过，可选item_retry扩展未通过；最小重复性诊断比较器已限定验收；host组合最终审查拒绝启动，后续配置实现仍NOT_READY，待补释放后CPU自动消费和生产配置闭合。H2生命周期fixture和结果采集器最终审查分别要求修复3项、14项问题；不得以部分组件验收宣称完整ready。Astra已拒绝scalar数值接受及当前world2资格：单卡baseline重复性先解决，micro16k去掉scalar组合因素，DDP等待可实施的随机状态协议。后继ready库存仍不足。
+分开统计 planned、CPU-preparing、ready、running、terminal。H1 DEV和评分已terminal，H2两路训练继续，原卡5诊断及其CPU消费已终态exit0，两seed复核为baseline门失败；释放资源不等于已准备好后继。历史CLAIM/claim兼容核心已审查通过，可选item_retry扩展未通过；最小重复性诊断比较器已限定验收；旧host组合拒绝启动；后续C1自动CPU消费已通过实现者五类transport测试，C2生产配置正在闭合，最终组合审查仍待完成。H2生命周期fixture和结果采集器最终审查分别要求修复3项、14项问题；不得以部分组件验收宣称完整ready。Astra已拒绝scalar数值接受及当前world2资格：单卡baseline重复性先解决，micro16k去掉scalar组合因素，DDP等待可实施的随机状态协议。后继ready库存仍不足。
 
 监控由脚本读日志、心跳和终态，采用完成事件及约600秒轮询。分析进程只消费摘要与必要异常切片。过程证据留在本地/Ceph，远程结论原位更新。
 
