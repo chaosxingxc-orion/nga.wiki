@@ -9,9 +9,9 @@
 | NPU：效率诊断 | 9B seed2，共享前缀与 right-padding 固定 DEV 对照 | 已完成；三组 paired raw wall 均下降，独立复算速度比2.296–2.356×，数值最大差异0.000146 nat；Astra限定发布验收通过。仅为 DEV192 scoped feasibility，不替换 TEST实现 |
 | NPU：27B独立重试 | Qwen3.8-27B FSDP2 集合兼容修复 | CPU准备及改动审查完成；重试于21:49:42退出0，四rank均有step1事件；实际首步更新、检查点与资源释放已独立限定验收 |
 | NPU：H1训练 | 0.8B 固定 seed2/3，学习率减半的 DEV 探索 | 两路训练均3116步exit0；H1两seed DEV推理及CPU评分均exit0，释放回执已核对；完整配对比较及Astra审查已完成；五项合取收益不通过，限定负结果已发布 |
-| NPU：H2训练 | [4B固定seed2/3，候选竞争损失](RC1-Candidate-Loss-DEV) | 11:52:05 UTC脚本摘要：卡2/3各单卡，513/3116、491/3116，两路错误标志0；尚无DEV收益结论 |
+| NPU：H2训练 | [4B固定seed2/3，候选竞争损失](RC1-Candidate-Loss-DEV) | 12:22:05 UTC脚本摘要：卡2/3各单卡，533/3116、510/3116，两路错误标志0；尚无DEV收益结论 |
 | CPU：结果消费 | 共享前缀结果／H1 DEV后继评分 | 共享前缀自动消费者exit0、Sol复算完成，Astra限定发布验收通过；H1固定五项合取比较及305项独立审查完成，负结果发布 |
-| CPU：参考矩阵补齐 | 2B/4B/9B × Kev documents/devtools六格 | 已恢复Sol独立复算，Astra审查终态触发；消费既有NPU输出，不依赖H2训练或新占卡 |
+| CPU：参考矩阵补齐 | 2B/4B/9B × Kev documents/devtools六格 | Sol六格复算已终态完成，Astra独立审查运行；消费既有NPU输出，不依赖H2训练或新占卡 |
 
 ## 执行约束
 
@@ -23,16 +23,16 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 
 ## 库存与监控
 
-分开统计 planned、CPU-preparing、ready、running、terminal。正式H2有两路NPU训练正在运行；新定位诊断已于12:08:59 UTC在175卡5实际启动；该运行快照不代表全机持续满载。原重复性诊断及CPU消费已完成，卡5已释放，负工程结论经独立复算发布。新定位诊断两项功能缺陷已修复，Astra442项检查通过，已实际执行，容器与claim/binding一致；尚无终态和新数值结论。
+分开统计 planned、CPU-preparing、ready、running、terminal。正式H2有两路NPU训练正在运行；新定位诊断已完成producer与CPU生命周期且释放卡5；H2两路训练持续运行，该快照不代表全机持续满载。原重复性诊断及CPU消费已完成，卡5已释放，负工程结论经独立复算发布。新定位诊断两项功能缺陷已修复，Astra442项检查通过，实际producer和自动CPU均exit0，容器与release binding一致；Sol分析运行，尚无本次独立接受的数值结论。
 
 | 新定位分支节点 | 执行位置 | 当前状态／依赖 |
 | --- | --- | --- |
 | 原始／重计算身份及完整性修复 | CPU，Terra子进程 | 已完成并独立限定接受 |
 | 定点对抗复核 | CPU，Astra子进程 | 442项独立检查通过，PREPARATION_ACCEPTED |
-| 单步双进程实际诊断 | 175 NPU，候选卡5 | actual running：卡5，12:08:59 UTC启动；脚本等待真实终态、释放及CPU交接 |
-| 数值定位及冻结比较 | 175 CPU，Sol子进程 | 等真实producer终态、释放和CPU结果；无NPU重复推理 |
+| 单步双进程实际诊断 | 175 NPU，候选卡5 | 已完成：producer于12:13:14 UTC exit0，卡5释放，自动CPU exit0；实际终态已核实 |
+| 数值定位及冻结比较 | 175 CPU，Sol子进程 | 真实终态、释放和CPU结果齐全；Sol独立分析运行，无NPU重复推理 |
 | 结果审查 | CPU，Astra子进程 | 分析终态事件触发；只允许与证据相符的工程结论 |
-| H2 DEV双seed完整链路 | CPU，Terra及Astra子进程 | Astra限定接受合成全链；真实配置化首轮不完整，补齐per-seed调度／lease／collector及后继审查、条件部署已排队 |
+| H2 DEV双seed完整链路 | CPU，Terra及Astra子进程 | Astra限定接受合成全链；真实配置化首轮Astra判定SOURCE_NOT_READY；后继单次推进接口仍不完整，自动接续与全链测试待补；Astra审查运行，操作链补齐／复核／条件部署已排队 |
 
 新诊断不等待DEV集成，DEV集成也不等待诊断数值通过。真实H2 DEV仍需完整checkpoint和资源释放。scalar、micro-batch及DDP优化不得绕过已发现的基线重复性问题；不接受当前提速或数值等价声明。
 

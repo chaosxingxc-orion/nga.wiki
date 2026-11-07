@@ -1,0 +1,40 @@
+{
+  "schema": "nga-h2-first-divergence-execution-state-v1",
+  "observed_utc": "2026-11-07T12:15:42.607769+00:00",
+  "root": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending",
+  "producer_terminal": {
+    "container_id": "82ad902b13ecacf69f0bd74de760c9b67036e9530c36b67a5d8302699692b6d0",
+    "exit_code": 0,
+    "launch_sha256": "e1b8dfb225c4214768a5ffb30d37ba4120c94dbf7d51bd01e7acb79b7bc622fd",
+    "metric_validity": null,
+    "output_success": null,
+    "schema": "unified-container-terminal-v1",
+    "utc": "2026-11-07T12:13:14.660131Z"
+  },
+  "resource_release": {
+    "schema": "unified-resource-transaction-v1",
+    "exit_code": 0,
+    "binding": {
+      "chips": [
+        5
+      ],
+      "config_sha256": "968ea7781df436fafe1c213fe75e6395ff6409f75f894571dfca966fff180c4b",
+      "container": "nga-h2-4b-k2-s2-first-divergence",
+      "container_id": "82ad902b13ecacf69f0bd74de760c9b67036e9530c36b67a5d8302699692b6d0",
+      "lease_id": "h2-k2-s2-first-divergence-r1",
+      "schema": "unified-resource-binding-v1",
+      "task_sha256": "e1b8dfb225c4214768a5ffb30d37ba4120c94dbf7d51bd01e7acb79b7bc622fd"
+    },
+    "scientific_acceptance": false
+  },
+  "cpu_terminal": {
+    "container_id": "bf409ded7faf251307450dacfa545ce7df25f52172cac50b6b3922cbfcf1e755",
+    "exit_code": 0,
+    "handoff_event_id": "6f461dd766f88a93eaceebe14c34cdcf8cd1bed5a638caa2fda78c9aa3c0abbf",
+    "schema": "h2-cpu-container-terminal-v1"
+  },
+  "state": "EXECUTION_COMPLETE_RELEASED_ANALYSIS_PENDING",
+  "scientific_acceptance": false,
+  "independent_actual_result_review_complete": false,
+  "no_speed_claim": true
+}

@@ -43,13 +43,13 @@
 
 比较数是张量／标量行数，不是独立运行次数或元素失败率。初始496个可训练张量完全一致，初始Adam状态为空；最早保存到的差异位于裁剪前LoRA-B梯度。最坏参数从零出发产生相反方向约±4e-6的首步更新，归一化比值接近2仍按原门限判失败。全部初始LoRA B为零，因此相同loss不能证明相同梯度；RNG和代表性dropout记录一致也不能定位根因。
 
-下一步：在原有12个K2问题反向边界记录候选分数、逐题损失及已知异常的layer9 gate-projection LoRA-B梯度，先定位首个差异，再判断是否需要局部原始／重计算mask证据。首轮发现的微批原始／重计算关联及独立数据完整性缺陷已修复，Astra独立442项检查通过。当前接受范围为定位诊断准备；实际NPU诊断已于12:08:59 UTC（北京时间20:08:59）在175卡5启动；12:09:14脚本观察容器与监督进程运行，12:11:19核实claim/binding对应，未见终态／释放／CPU结果。原训练配置、门限和比较器保持不变，不接受scalar、timing、speed或科学收益声明。
+下一步：在原有12个K2问题反向边界记录候选分数、逐题损失及已知异常的layer9 gate-projection LoRA-B梯度，先定位首个差异，再判断是否需要局部原始／重计算mask证据。首轮发现的微批原始／重计算关联及独立数据完整性缺陷已修复，Astra独立442项检查通过。准备已限定接受；实际定位诊断于12:13:14 UTC完成，producer exit0、卡5释放回执及自动CPU消费者exit0已核实。Sol正在独立复算逐问题轨迹，Astra结果审查随分析终态触发；本轮尚无独立接受的数值或根因结论。[实际执行证据](RC1-H2-First-Divergence-Execution.json)。原训练配置、门限和比较器保持不变，不接受scalar、timing、speed或科学收益声明。
 
 [定位诊断准备的独立审查](RC1-H2-First-Divergence-Preparation-Review.json)：同一seed2、两独立进程各1更新、12问题／18chunk，保留全部损失、优化器、随机与数值门限设置；同步CPU采样可能扰动执行调度，不构成提速或NPU非干扰证明。
 
 [最终独立审查及精确数值](RC1-H2-Repeatability-Review.json)。真实证据根目录为175上的 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-generated-prepare-fix-20261107-pending`；终态、卡5释放和CPU结果均已核实。
 
-DEV接续尚无真实H2结果。新的单命令合成重放已由实现者完成：同一份物化身份生成wrapper输入，实际infer/score wrapper、模拟生命周期、认证采集器及冻结数值消费者全链完成；跨seed基线替换、packet/report篡改、缺少合成标记摘要、publication缺失与矛盾均有拒绝检查。Astra独立重放退出0，耗时48.02秒，限定接受合成集成；9项生产兼容文件摘要另行核对一致。合成结果必须携带绑定最终packet/report的显式envelope，不得作为真实训练或资源凭据。真实DEV配置化准备首轮未完成：仅交付31文件包和只读检查入口，尚未实现独立seed状态流、lease绑定及最终collector生成，不能宣称已可自动接续。补齐任务、独立审查及条件部署已排队；要求每个seed独立完训、推理、释放和CPU计分，最终双seed比较才等待两边。真实DEV仍依赖完整3116 checkpoint发布与资源释放。
+DEV接续尚无真实H2结果。新的单命令合成重放已由实现者完成：同一份物化身份生成wrapper输入，实际infer/score wrapper、模拟生命周期、认证采集器及冻结数值消费者全链完成；跨seed基线替换、packet/report篡改、缺少合成标记摘要、publication缺失与矛盾均有拒绝检查。Astra独立重放退出0，耗时48.02秒，限定接受合成集成；9项生产兼容文件摘要另行核对一致。合成结果必须携带绑定最终packet/report的显式envelope，不得作为真实训练或资源凭据。真实DEV配置化准备首轮未完成：仅交付31文件包和只读检查入口，尚未实现独立seed状态流、lease绑定及最终collector生成，不能宣称已可自动接续。Astra已完成首轮生产源码审查并判定SOURCE_NOT_READY：缺少每seed真实调度，直接driver把PublicationPending误映射为exit1；未部署、未arm。后继Terra已交付单次推进接口，但自报未完成：仅5项mock检查，未跑配置化全链，也没有自动接续循环。Astra正在审查；已安排完成自动循环及实际CLI集成测试，再独立复核和条件部署。[生产源码审查](RC1-H2-DEV-Configured-Review.json)。要求每个seed独立完训、推理、释放和CPU计分，最终双seed比较才等待两边。真实DEV仍依赖完整3116 checkpoint发布与资源释放。
 
 H2专用监控每600秒更新 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/_watchdog-h2/bounded-digest.md`，读取心跳、终态、容器状态及有界日志；通用watchdog尚不能正确识别H2心跳。最新摘要两路错误标志均为0，训练无终态。
 

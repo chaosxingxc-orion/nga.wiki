@@ -1,0 +1,127 @@
+{
+  "actual_armed": false,
+  "actual_h2_result": false,
+  "allowed_conditional_arm_scope": [],
+  "allowed_deployment_scope": {
+    "continuation": [],
+    "note": "No production continuation deployment approved. Exact component bytes are eligible for reuse in minimal source repair, not dispatch."
+  },
+  "checks": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-real-dev-configured-review-20261107/CHECKS.json",
+    "sha256": "461169dbf03d183ecd671c1fa258401b0be40405cf8d265272513e6a1da3d179"
+  },
+  "component_relocation_verified": true,
+  "component_subset_bytes_verified": true,
+  "conditional_arm_ready": false,
+  "configured_continuation_implemented": false,
+  "created_utc": "2026-11-07T12:21:41.294100+00:00",
+  "decision": "SOURCE_NOT_READY_MINIMAL_REPAIR",
+  "deployment_approved": false,
+  "deployment_ready": false,
+  "execution_scope": {
+    "active_training_poll": false,
+    "actual_checkpoint_payload_access": false,
+    "direct_no_delegation": true,
+    "git_mutation": false,
+    "host175_staging": false,
+    "live_resource_claim": false,
+    "npu_access": false,
+    "own_task_only_writes": true,
+    "production_source_mutation": false,
+    "raw_train_rows_exposed": false,
+    "real_docker": false,
+    "real_model_forward": false,
+    "synthetic_only_fixtures": true,
+    "train_control_reads": true,
+    "wiki_mutation": false
+  },
+  "findings": [
+    {
+      "detail": "The only new runtime entrypoint validates publication metadata and explicitly returns dispatch=false. No production configuration connects per-seed materialize/prepare/externally-issued-lease bind/start/observe/release/score transitions or generates the paired collector config. host_root and image in readiness config are not used to compose a continuation. There is no staging validation/conditional arm interface or independently tested restart behavior for that missing layer.",
+      "evidence": [
+        "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-real-dev-configured-prepare-20261107/candidate/readiness.py:6",
+        "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-real-dev-configured-prepare-20261107/candidate/config.json:13",
+        "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-real-dev-configured-prepare-20261107/HANDOFF.md:3"
+      ],
+      "id": "R1",
+      "minimal_repair": "Add one minimal configuration-driven continuation around the unchanged accepted interfaces, using this production-only subset and explicit staged paths/pins. Advance each seed independently, acquire existing resource-service authority only after genuine publication/custody and live ownership checks, score after that seed releases, and invoke the paired collector only after both scores. Preserve idempotent exclusive outputs and retained detached Docker execution. No full-release copy, new hierarchy, synthetic producer, pin override or new scorer semantics.",
+      "severity": "blocking",
+      "title": "Configured continuation is not implemented"
+    },
+    {
+      "detail": "Both byte-identical bundled driver validate CLIs propagate admission.PublicationPending to an uncaught exception. Missing publication exits 1 in independent probes; required scheduling meaning is exit 2. The new readiness hook and accepted materializer/collector already distinguish Pending2 from contradiction1.",
+      "evidence": [
+        "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-real-dev-configured-prepare-20261107/candidate/bundle/execution/h2-coherent-fixture-lifecycle-20261107/candidate/drivers/phase_driver.py:224",
+        "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-real-dev-configured-prepare-20261107/candidate/bundle/execution/h2-coherent-fixture-lifecycle-20261107/candidate/drivers/score_driver.py:127",
+        "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-real-dev-configured-review-20261107/FOCUSED-CHECKS.json"
+      ],
+      "id": "R2",
+      "minimal_repair": "At the actual scheduled CLI boundary catch only typed PublicationPending and return 2; leave contradictions at 1. If retaining direct driver CLIs, minimally fix both CLI boundaries and explicitly re-pin/review the resulting local package; never mutate global imported pin constants. Alternatively use a tested thin scheduled adapter around unchanged driver functions that performs this exact mapping. Test Pending and contradiction through the production entrypoint actually scheduled.",
+      "severity": "blocking_if_driver_cli_is_scheduled",
+      "title": "Direct driver PublicationPending exits 1, not 2"
+    }
+  ],
+  "genuine_pending_steps": [
+    {
+      "id": "P1",
+      "kind": "source_repair",
+      "step": "Add one minimal configuration-driven continuation around the unchanged accepted interfaces, using this production-only subset and explicit staged paths/pins. Advance each seed independently, acquire existing resource-service authority only after genuine publication/custody and live ownership checks, score after that seed releases, and invoke the paired collector only after both scores. Preserve idempotent exclusive outputs and retained detached Docker execution. No full-release copy, new hierarchy, synthetic producer, pin override or new scorer semantics."
+    },
+    {
+      "id": "P2",
+      "kind": "source_repair",
+      "step": "At the actual scheduled CLI boundary catch only typed PublicationPending and return 2; leave contradictions at 1. If retaining direct driver CLIs, minimally fix both CLI boundaries and explicitly re-pin/review the resulting local package; never mutate global imported pin constants. Alternatively use a tested thin scheduled adapter around unchanged driver functions that performs this exact mapping. Test Pending and contradiction through the production entrypoint actually scheduled."
+    },
+    {
+      "id": "P3",
+      "kind": "source_review",
+      "step": "Run focused production-entrypoint fixtures for independent seeds, no pre-publication claim, actual wrapper command composition, missing publication2, contradiction1, exclusive output/restart ownership, release-before-score and two-score final join; pin final source bytes. Reuse accepted components and existing layout."
+    },
+    {
+      "id": "P4",
+      "kind": "deployment",
+      "step": "Only after source repair/review, stage the exact production-only allowlist at explicit paths on175 and validate config/dependencies/source pins without claiming chips. Verify real Docker resolution. Genuine missing publication may correctly remain Pending2; do not fabricate a checkpoint."
+    },
+    {
+      "id": "P5",
+      "kind": "genuine_runtime",
+      "step": "For each seed independently, wait for its real K2 completed3116 training and host terminal, exact model/recipe/source identities, adapter publication/custody, retained owner and training release/handoff. Earlier host175 evidence reported absent host terminals; this review did not refresh active training state."
+    },
+    {
+      "id": "P6",
+      "kind": "genuine_runtime",
+      "step": "Obtain existing service-issued lease and live device ownership/free evidence, then arm only the repaired reviewed seed-specific DEV path. No chip is reserved while publication is pending. Run actual model forward using the pinned wrapper in fixed-name detached retained containers; observe via short calls and terminal markers."
+    },
+    {
+      "id": "P7",
+      "kind": "genuine_runtime",
+      "step": "Release each inference lease before that seed device-free CPU score; the other seed may remain pending. After both score terminals, authenticate actual outputs and same-seed fixed baselines through the unchanged frozen consumer; retain results for independent real-input review. No scientific acceptance is implied."
+    }
+  ],
+  "handoff": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-real-dev-configured-review-20261107/HANDOFF.md",
+    "sha256": "b8a9ab11a0d39f82f8bd1335cd6a0418028fde124fa8c7993a6a475225d8d935"
+  },
+  "pending_training_is_source_blocker": false,
+  "readiness_helper_metadata_semantics_verified": true,
+  "review": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-real-dev-configured-review-20261107/REVIEW.md",
+    "sha256": "da059d51a2d17e44d0a3fe65d05aa954b4b76b07ac4359d0884fcd5fdd14969a"
+  },
+  "review_complete": true,
+  "runtime_ready": false,
+  "schema": "astra-h2-real-dev-configured-review-v1",
+  "scientific_acceptance": false,
+  "scope_clarification": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/evidence/current-execution/H2-DEV-TRAIN-CONTROL-SCOPE.json",
+    "sha256": "dbe4288da71902e88b6aa37f7c15911f982809d5b5083e287dcb35b9677ed75a"
+  },
+  "source_pins": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-real-dev-configured-review-20261107/SOURCEPINS.json",
+    "sha256": "486119e1d1afd56a46772fcadd3639223dfa9d10acef77524a773e160a559224"
+  },
+  "source_ready": false,
+  "source_task": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-real-dev-configured-prepare-20261107",
+  "source_task_exit_zero_is_acceptance": false,
+  "train_control_scope": "RESOLVED_ALREADY_AUTHORIZED; no new approval needed"
+}
