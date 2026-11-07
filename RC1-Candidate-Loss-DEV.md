@@ -1,11 +1,11 @@
 # H2：4B 候选竞争损失 DEV 探索
 
-当前状态：2026-11-07 08:52:01 UTC的175专用脚本摘要。两seed各单卡训练仍在运行，尚无完整训练或DEV效果结论。
+当前状态：2026-11-07 09:12:02 UTC的175专用脚本摘要。两seed各单卡训练仍在运行，尚无完整训练或DEV效果结论。
 
 | 模型／任务 | seed | 175物理卡 | 当前状态 |
 | --- | --- | --- | --- |
-| Qwen3.5-4B-Base，K2候选竞争损失 | 2 | 2（逻辑0） | 380/3116；280.44 tokens/s/卡；reserved约31.24GiB |
-| Qwen3.5-4B-Base，K2候选竞争损失 | 3 | 3（逻辑0） | 357/3116；1111.79 tokens/s/卡；reserved约31.28GiB |
+| Qwen3.5-4B-Base，K2候选竞争损失 | 2 | 2（逻辑0） | 385/3116；1020.52 tokens/s/卡；reserved约31.24GiB |
+| Qwen3.5-4B-Base，K2候选竞争损失 | 3 | 3（逻辑0） | 381/3116；196.66 tokens/s/卡；reserved约31.28GiB |
 
 固定LR 1e-4、batch10、maxlen4096、micro_tokens12000、3116步，两seed从自身Base开始；模型、数据及rc1镜像复用已验收凭据。单次心跳吞吐不能预测稳定吞吐或完整训练显存。没有自动重试或缩短序列／修改batch策略。
 
@@ -30,6 +30,8 @@
 
 [scalar 两seed限定审查 JSON](RC1-H2-Scalar-Review.json)
 
-重复性诊断尚未启动：C1冻结consumer源码已恢复，真实固定镜像prepare-only通过；仅准备请求，不是执行许可。自动CPU接续尚缺 `TORCH_DEVICE_BACKEND_AUTOLOAD=0`，正在以最小环境修复处理，比较器和注册数值保持不变。DEV双seed组合交付明确标为INCOMPLETE：局部测试与独立consumer fixture通过，尚无完整collector生成的数值包。完整双seed链路修复与CPU环境修复分别由独立Codex子进程执行，Astra正在审查已交付版本；没有新增NPU启动，也没有新H2数值结论。
+重复性诊断尚未启动：C1冻结consumer源码已恢复；自动CPU接续已配置 `TORCH_DEVICE_BACKEND_AUTOLOAD=0` 并在175实际固定镜像验证，环境、只读输入挂载、无设备、保留容器及重放检查通过。合成producer凭据缺少binding.chips，consumer退出1；另一次prepare-only退出0。这些仅为环境及交接证据，不是张量比较。生成的prepare命令仍指向缺少torch的宿主Python，且合成容器占用了未来正式CPU名称，专项修复及独立审查正在进行，保留证据且不触碰训练容器。
+
+DEV双seed最新交付仍为INCOMPLETE：两份独立synthetic准备已生成，但共享生产配置、每seed九组评分数据及完整collector→consumer链路缺失。Astra最终审查要求补齐正向CLI和语义负向测试。新的集成任务正在处理这一功能缺口；与重复性诊断分别验收，互不作为前置。没有新增NPU启动或H2数值结论。
 
 H2专用监控每600秒更新 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/_watchdog-h2/bounded-digest.md`，读取心跳、终态、容器状态及有界日志；通用watchdog尚不能正确识别H2心跳。最新摘要两路错误标志均为0，训练无终态。
