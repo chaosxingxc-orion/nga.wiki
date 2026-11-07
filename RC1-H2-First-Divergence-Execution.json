@@ -33,8 +33,10 @@
     "handoff_event_id": "6f461dd766f88a93eaceebe14c34cdcf8cd1bed5a638caa2fda78c9aa3c0abbf",
     "schema": "h2-cpu-container-terminal-v1"
   },
-  "state": "EXECUTION_COMPLETE_RELEASED_ANALYSIS_PENDING",
+  "state": "EXECUTION_COMPLETE_RELEASED_REVIEWED_LIMITED_NEGATIVE",
   "scientific_acceptance": false,
-  "independent_actual_result_review_complete": false,
-  "no_speed_claim": true
+  "independent_actual_result_review_complete": true,
+  "no_speed_claim": true,
+  "review": "RC1-H2-First-Divergence-Actual-Review.json",
+  "numerical_acceptance": false
 }

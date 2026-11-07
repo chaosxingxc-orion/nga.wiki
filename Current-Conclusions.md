@@ -17,7 +17,7 @@
 
 **H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 11:52 UTC脚本摘要为seed2 513/3116、seed3 491/3116，两路错误标志均为0。尚无H2完整训练或DEV收益结论。
 
-**异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较及独立审查完成，五项合取为false/false/false/false/true，不支持整体收益。H2 scalar重复基线超限，不接受scalar或提速声明。后续最小重复性诊断已完成NPU执行、卡5释放及CPU消费；Sol和Astra分别复算2,977项比较，接受基线门限超限的负工程结论。差异最早出现在裁剪前梯度，根因未定；12问题边界诊断的两项功能缺口已修复，Astra442项检查通过并限定接受准备；定位诊断已完成：producer与自动CPU均exit0、卡5已释放；Sol逐问题分析运行，实际结果待Astra独立审查。H2 DEV组件已有双seed物化、完整配置校验和真实格式评分报告；同一身份双seed合成全链已获Astra限定接受；真实H2 DEV首轮源码被Astra判定未就绪：缺少per-seed调度及Pending状态映射；后继仅交付未验证的单次推进接口，自动接续与全链测试未完成；Astra审查及功能补齐排队，尚未部署或产生真实DEV结果。卡2/3训练保持运行，未声明持续满载。[H2当前状态与证据](RC1-Candidate-Loss-DEV) · [当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
+**异步执行与效率**：H1两seed完整DEV审查为负结果。H2卡2/3正式训练继续，14:22 UTC脚本为618/3116、603/3116，错误标志0。重复性诊断的工程负结果已独立接受：914/2977比较行超固定门限，第二问题目标梯度首次可见差异，根因未定；不接受scalar或提速声明。卡5后继factor准备和真实DEV自动接续均被定点审查退回，旧实现进程已结束；本轮已启动功能修复及条件复核/执行链，尚未部署。卡4 Instruct RC1资格因物理/逻辑卡号映射错误退出并释放，最小修复运行。另一项目占卡0/1/6/7；当前卡4/5没有运行中的NGA任务，不宣称满载。[详细报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
@@ -33,7 +33,7 @@
 | 范围 | 当前结论与状态 | 下一步 |
 | --- | --- | --- |
 | [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向的修复重试已完成并独立限定验收；full 2/5、两种控制均0/5，控制预测相同但数组均不同。单个保存logits的CPU归约通过固定容差，非独立模型前向；四卡已释放。四卡LoRA修复重试已exit0，实际更新、检查点及释放已独立限定验收。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
-| [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | 0.8B两格已限定科学验收：documents606/936（64.743590%），devtools467/1073（43.522833%）；后者748个布尔预测全部false，454对仅1对均正确。2B/4B/9B devtools完成；documents的4B已四阶段exit0，9B推理/host/通用CPU exit0并释放卡，Kev专项CPU终态待核实。其余六格科学验收待完成。 | 补齐Instruct四尺寸×两测试集8格：8格启动包已物化；0.8B/2B/9B合成DEV验证已实际运行并exit0，独立数值验收进行中；4B待当前资源核验完成。TEST尚未启动；原工程优先暂停已取消，逐项核实真实资源和科学准入后排队。原生不同分母/端点单列。 |
+| [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | Base四规格×两任务8/8格已有范围明确的接受结论；documents正确数606/694/751/775（各936），devtools467/539/555/606（各1073）。4B/9B devtools配对结果及校准退化保留，native不同口径单列。 | Instruct八格未完成；0.8B RC1数值资格于12:59 UTC因设备逻辑编号错误退出并释放卡4，修复→定点审查→新尝试已启动，TEST尚未启动。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
 | [统一Docker工程基座](Engineering-Base) | 固定rc1镜像已实际完成四规格×两种子的8个训练冒烟，并启动全部续训；现有CPU评分和恢复的限定验收保持有效。 | 正式release尚未完成，但不阻塞正常实验。只优先修复运行、恢复或结果正确性问题；接续DEV、异步评分和缺失参考单元排队，扩展加固后置。 |
 

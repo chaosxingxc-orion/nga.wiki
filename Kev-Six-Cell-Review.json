@@ -1,0 +1,143 @@
+{
+  "schema": "kev-six-independent-astra-verdict-v1",
+  "reviewed_utc": "2026-11-07T12:30:40.354808+00:00",
+  "task_directory": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-six-reference-cell-review-20261107",
+  "verdict": "ACCEPT_SCOPED_DESCRIPTIVE_PUBLICATION",
+  "accepted_cells": 6,
+  "pending_cells": 0,
+  "rejected_cells": 0,
+  "cells": {
+    "documents_2b": {
+      "verdict": "ACCEPT_SCOPED_DESCRIPTIVE_PUBLICATION",
+      "reason": "Exact source/PLAN/runtime/terminal/release/original CPU bindings and independently recomputed records, sums, strata, controls and pairs pass.",
+      "plan_sha256": "fab71882ab26472812c3266391712b49470732f1ab541ae0b85c7b19c3c358b6",
+      "result_sha256": "9d2d32e843cf1977a28aa6cdc6a2ce2968c55b42c366e7fe5d16749d8dcc944f",
+      "n": 936,
+      "correct": 694,
+      "original_CPU_completed": true,
+      "missing_original_CPU_reconstructed": false,
+      "pending": false
+    },
+    "documents_4b": {
+      "verdict": "ACCEPT_SCOPED_DESCRIPTIVE_PUBLICATION",
+      "reason": "Exact source/PLAN/runtime/terminal/release/original CPU bindings and independently recomputed records, sums, strata, controls and pairs pass.",
+      "plan_sha256": "c30c43c2b1f4e9349e574f7bd25f2ad9a6c61b5142529ee258fea53fe6a1dcfe",
+      "result_sha256": "1db813705d96d6992eff679447d677b5ad3b39b09eab0a153ff9e0c6f1684a3b",
+      "n": 936,
+      "correct": 751,
+      "original_CPU_completed": true,
+      "missing_original_CPU_reconstructed": false,
+      "pending": false
+    },
+    "documents_9b": {
+      "verdict": "ACCEPT_SCOPED_DESCRIPTIVE_PUBLICATION",
+      "reason": "Exact source/PLAN/runtime/terminal/release/original CPU bindings and independently recomputed records, sums, strata, controls and pairs pass.",
+      "plan_sha256": "8d15fc770ab4b2fb92097865e314ea237b432a8ef972ab1723e19ccb3bacf5da",
+      "result_sha256": "642c5bae3df960e7f6192709529d49b00f579b120f8aef760d4f570b24e586ee",
+      "n": 936,
+      "correct": 775,
+      "original_CPU_completed": true,
+      "missing_original_CPU_reconstructed": false,
+      "pending": false
+    },
+    "devtools_2b": {
+      "verdict": "ACCEPT_SCOPED_DESCRIPTIVE_PUBLICATION",
+      "reason": "Exact source/PLAN/runtime/terminal/release/original CPU bindings and independently recomputed records, sums, strata, controls and pairs pass.",
+      "plan_sha256": "b8c0a38a1135f99f89f8ab17f899df56a95c26f30e68f44c8386d72ad6b6cfc7",
+      "result_sha256": "f63b8c47dd18ab6bd86a0774a940ca904d556f55b7311b5fb1c68a3dcfc3c874",
+      "n": 1073,
+      "correct": 539,
+      "original_CPU_completed": true,
+      "missing_original_CPU_reconstructed": false,
+      "pending": false
+    },
+    "devtools_4b": {
+      "verdict": "ACCEPT_SCOPED_DESCRIPTIVE_PUBLICATION",
+      "reason": "Exact source/PLAN/runtime/terminal/release/original CPU bindings and independently recomputed records, sums, strata, controls and pairs pass.",
+      "plan_sha256": "04022a149f11f335ea1591c6b8468e438bcad7aea40babf7811822e2613ec9b4",
+      "result_sha256": "5d80c46ec2889b1c02ffce2d2f33e66c1e7b9db16ca1dd99a3df96c45a665256",
+      "n": 1073,
+      "correct": 555,
+      "original_CPU_completed": true,
+      "missing_original_CPU_reconstructed": false,
+      "pending": false
+    },
+    "devtools_9b": {
+      "verdict": "ACCEPT_SCOPED_DESCRIPTIVE_PUBLICATION",
+      "reason": "Exact source/PLAN/runtime/terminal/release/original CPU bindings and independently recomputed records, sums, strata, controls and pairs pass.",
+      "plan_sha256": "c0e016984202f2d45261a60acf1e5dfb876a73c488f4737777316c88110dd916",
+      "result_sha256": "a8dde9c95ee0a2772d00ea5d843105c093797ca1f7d7abf1d742fe653d72fae8",
+      "n": 1073,
+      "correct": 606,
+      "original_CPU_completed": true,
+      "missing_original_CPU_reconstructed": false,
+      "pending": false
+    }
+  },
+  "decision_basis": "Six individual completed cells pass; completeness is observed, not inferred from an intended matrix.",
+  "acceptance_scope": "Exact finite saved public TEST descriptive publication only, conditional on attaching all mandatory limitations and adverse evidence.",
+  "prior_08B_acceptance": "unchanged; prior values carried with existing scope",
+  "original_protocols": "unchanged",
+  "publication_rows": "APPROVED-PUBLICATION.json",
+  "publication_text": "APPROVED-PUBLICATION.md",
+  "mandatory_limitations": "MANDATORY-LIMITATIONS.json",
+  "analysis_source_identity": {
+    "EXIT.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-six-reference-cell-analysis-20261107/EXIT.json",
+      "sha256": "8a055bda309380b903fc11ec7e7aac1e92066ad428ee32d4d1fdc1b4d7ef58d3"
+    },
+    "ANALYSIS.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-six-reference-cell-analysis-20261107/ANALYSIS.json",
+      "sha256": "9ced9f98a6277c4d92b76159a03ee5f7c35120d2db90f9a93ab0a7a342f84cbd"
+    },
+    "CELLS.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-six-reference-cell-analysis-20261107/CELLS.json",
+      "sha256": "42d5500ee0dae504a5b672a596d984a0929884da8cf2af1e5394991cf60cfee0"
+    },
+    "CHECKS.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-six-reference-cell-analysis-20261107/CHECKS.json",
+      "sha256": "e8bcc1fc2ce33e99c5abcbf4cbd9e7fe396cd7122df83440b91d1a83da50317c"
+    },
+    "SOURCEPINS.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-six-reference-cell-analysis-20261107/SOURCEPINS.json",
+      "sha256": "bc61223e470ff92c2b3486962bac2a2a079d6ef70c24bf8d753ff6af61d638fc"
+    },
+    "HANDOFF.md": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-six-reference-cell-analysis-20261107/HANDOFF.md",
+      "sha256": "0345b563638bee51ab9db2a6aef6fcf25a3c19d742a90beaf32b472637fd0ea4"
+    },
+    "PUBLICATION.md": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-six-reference-cell-analysis-20261107/PUBLICATION.md",
+      "sha256": "8bf3164922e5630c1ee7525f61455678a01db7d75d161cbbd101fc250098e377"
+    },
+    "MANIFEST.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-six-reference-cell-analysis-20261107/MANIFEST.json",
+      "sha256": "7cca73fda288e17c718abaa6c4d747e27986c474b7de8d39e1cdf70e04264a01"
+    }
+  },
+  "forbidden_claims": [
+    "TEST-based selection or tuning",
+    "training superiority or isolated training gain",
+    "native endpoint equivalence",
+    "causal consistency or invariance",
+    "invalid paired significance or independent-question intervals",
+    "general model qualification or deployment/gate approval",
+    "fabricated or substituted missing cells"
+  ],
+  "scope_actions": {
+    "NPU_reruns": false,
+    "model_import_or_forward": false,
+    "full_weight_rehash": false,
+    "source_changes": false,
+    "Git_changes": false,
+    "Wiki_changes": false,
+    "publication_performed": false,
+    "original_claim_state_changes": false
+  },
+  "conditions_blocking_publication": [],
+  "mandatory_publication_conditions": [
+    "Use only exact approved rows and pinned originals.",
+    "Publish adverse results and all limitations alongside headline rows.",
+    "Keep full1073, release1071 and454-pair populations distinct."
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "analysis_accepted_with_limitations": true,
+  "analysis_json": {
+    "bytes": 78470,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-actual-analysis-20261107/ANALYSIS.json",
+    "sha256": "fe2e549486b481882cb0acc20997c3ffce5ba3d6250939bd12bf0d1cf38719f8"
+  },
+  "analysis_sourcepins": {
+    "bytes": 37339,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-actual-analysis-20261107/SOURCEPINS.json",
+    "sha256": "5d10f0d99c8a6b338de6c78ee68c786a92d62419bba91cfed930258d6813632e"
+  },
+  "boundary_equal_counts": {
+    "gradient": 1,
+    "scaled_loss": 12,
+    "scores": 11
+  },
+  "categories": {
+    "gradients": {
+      "byte_different": 496,
+      "ceiling": 0.001,
+      "comparisons": 992,
+      "failing": 360,
+      "maximum": {
+        "a_at_max": -0.062134817242622375,
+        "a_max_abs": 0.062134817242622375,
+        "absolute_max": 0.0009689964354038239,
+        "b_at_max": -0.06116582080721855,
+        "b_max_abs": 0.06116582080721855,
+        "category": "gradients",
+        "denominator": 0.062134817242622375,
+        "different_elements": 130866,
+        "dtype": "torch.float32",
+        "elements": 131072,
+        "equal_bytes": false,
+        "flat_index": 104654,
+        "normalized": 0.015595063740513027,
+        "path": "gradients_preclip/base_model.model.model.layers.6.linear_attn.in_proj_qkv.lora_B.default.weight",
+        "sha256_a": "47d56aa6cc0ef8bd6ffeaf8405e7f93352af9e793ae65138ce8f1a368a2302f5",
+        "sha256_b": "2ac8aad352a2a3271a00fab7702bcdda7b5967803450208e3aac4552189f726a",
+        "shape": [
+          8192,
+          16
+        ],
+        "sign_flips": 278
+      },
+      "normalized": 0.015595063740513027,
+      "within_ceiling": false
+    },
+    "loss": {
+      "byte_different": 0,
+      "ceiling": 0.001,
+      "comparisons": 1,
+      "failing": 0,
+      "maximum": {
+        "a_at_max": 1.4410859362901647,
+        "a_max_abs": 1.4410859362901647,
+        "absolute_max": 0.0,
+        "b_at_max": 1.4410859362901647,
+        "b_max_abs": 1.4410859362901647,
+        "category": "loss",
+        "denominator": 1.4410859362901647,
+        "different_elements": 0,
+        "dtype": "torch.float64",
+        "elements": 1,
+        "equal_bytes": true,
+        "flat_index": 0,
+        "normalized": 0.0,
+        "path": "records/loss",
+        "sha256_a": "6dc989cf96d6d81cc4d509f5aaba8e59194b0dc52f5b219e51f99d511b6068ab",
+        "sha256_b": "6dc989cf96d6d81cc4d509f5aaba8e59194b0dc52f5b219e51f99d511b6068ab",
+        "shape": [],
+        "sign_flips": 0
+      },
+      "normalized": 0.0,
+      "within_ceiling": true
+    },
+    "moments": {
+      "byte_different": 496,
+      "ceiling": 0.001,
+      "comparisons": 992,
+      "failing": 320,
+      "maximum": {
+        "a_at_max": 3.3958325929006605e-08,
+        "a_max_abs": 3.3958325929006605e-08,
+        "absolute_max": 1.0337863898257638e-09,
+        "b_at_max": 3.292453953918084e-08,
+        "b_max_abs": 3.292453953918084e-08,
+        "category": "moments",
+        "denominator": 3.3958325929006605e-08,
+        "different_elements": 131071,
+        "dtype": "torch.float32",
+        "elements": 131072,
+        "equal_bytes": false,
+        "flat_index": 104654,
+        "normalized": 0.030442796031435744,
+        "path": "adam_moments_after/base_model.model.model.layers.6.linear_attn.in_proj_qkv.lora_B.default.weight/exp_avg_sq",
+        "sha256_a": "c77f21c1f2e27b9f9ae3d1d46d36edad181327a791e73f50b45249c109eea24a",
+        "sha256_b": "de4f868b5201e1daa1833719527d71c80b514a20800db91765bf1352ad7ba430",
+        "shape": [
+          8192,
+          16
+        ],
+        "sign_flips": 0
+      },
+      "normalized": 0.030442796031435744,
+      "within_ceiling": false
+    },
+    "parameters": {
+      "byte_different": 248,
+      "ceiling": 0.0001,
+      "comparisons": 992,
+      "failing": 234,
+      "maximum": {
+        "a_at_max": 3.9977103369892575e-06,
+        "a_max_abs": 3.999994987680111e-06,
+        "absolute_max": 7.996289696166059e-06,
+        "b_at_max": -3.9985793591768015e-06,
+        "b_max_abs": 3.999995897174813e-06,
+        "category": "parameters",
+        "denominator": 3.999995897174813e-06,
+        "different_elements": 30598,
+        "dtype": "torch.float32",
+        "elements": 40960,
+        "equal_bytes": false,
+        "flat_index": 6151,
+        "normalized": 1.999074474504791,
+        "path": "params_after/base_model.model.model.layers.0.linear_attn.out_proj.lora_B.default.weight",
+        "sha256_a": "3afd045a31df5b8f416aec838a758dd91b097a8f5731c957ea0998f7b0d3ee08",
+        "sha256_b": "2be11c7881f07bfcb8e432e4c0ac58d731e7bd5289cff007bf03184704fc03b0",
+        "shape": [
+          2560,
+          16
+        ],
+        "sign_flips": 128
+      },
+      "normalized": 1.999074474504791,
+      "within_ceiling": false
+    }
+  },
+  "evidence_valid": true,
+  "first_observed_mismatch": {
+    "a_at_max": -0.0301666259765625,
+    "a_max_abs": 0.044449448585510254,
+    "absolute_max": 0.0003662109375,
+    "b_at_max": -0.0298004150390625,
+    "b_max_abs": 0.044205307960510254,
+    "boundary": "gradient",
+    "category": "localization",
+    "denominator": 0.044449448585510254,
+    "different_elements": 114275,
+    "dtype": "torch.float32",
+    "elements": 147456,
+    "equal_bytes": false,
+    "flat_index": 4273,
+    "normalized": 0.008238818459029847,
+    "path": "question/1/gradient",
+    "phase": "post_backward",
+    "question_index": 1,
+    "sha256_a": "d1bb62c9a3fabcbdf2eee425bf9d714a5be2877802a59b3ade84076955a495ba",
+    "sha256_b": "5e071b8dac7fd735b60aa30864e58e605a5c09bc9a10b62a77bde6d2be54fbe5",
+    "shape": [
+      9216,
+      16
+    ],
+    "sign_flips": 263
+  },
+  "fixed_image": "sha256:472672563b30226fbc012c3c15d3d35f2c74dac88775d4970c8fea834d10605d",
+  "full_goal_status": "ACTIVE_NOT_COMPLETED",
+  "functional_review_blockers": [],
+  "limitations": [
+    "The first mismatch is the earliest captured boundary of one selected target, not the globally first divergent operation or a proven root cause.",
+    "Question1 scores/loss agree, but hidden activations, target factors, recomputation and backward reductions are unobserved. Zero-initialized LoRA-B weakens forward-output equality as a discriminator.",
+    "Only layer0 linear_attn.out_proj.lora_dropout.default has selected input/output hashes and invocation ownership. Actual masks are absent; neither mask nor all-module equality is established.",
+    "Synchronous CPU copies, device synchronization, hashing and hooks may alter scheduling. No uninstrumented equivalence or speed conclusion follows.",
+    "Initial496 trainable tensors match. Three frozen-base prefixes are sentinels, not full backbone/data hashes or post-step frozen-base invariance. Accepted mounts, source, workload and receipts are verified.",
+    "Initial Adam dictionaries are expected empty state and contribute zero rows. Every required tensor was independently validated nonempty/finite/complete before equality.",
+    "Only seed2/derived2000006/cursor0, two baseline processes, one update each are covered. No TEST/DEV scientific evaluation, model choice, improvement or overall gate decision.",
+    "EXIT0 establishes completion only; frozen status remains INCONCLUSIVE_BASELINE_CEILING_BREACH. No tolerance is relaxed.",
+    "Activation ACTUAL_RUNNING/PENDING files are historical. Actual terminal/release/handoff, COMPLETE manifests and consumer results establish completion.",
+    "Host/controller timestamps are preserved as recorded; lifecycle ordering is checked within the producer host, with no cross-host elapsed-time claim."
+  ],
+  "minimal_blocker": {
+    "numerical_acceptance": "360 gradient,320 moment,234 parameter rows breach frozen ceilings;914/2977 total. Equal losses and EXIT0 do not remove those breaches.",
+    "producer_or_cpu_failure": null
+  },
+  "model_selection": false,
+  "next_action": {
+    "acceptance_checks": "Pre-register exact invocation counts, shapes/dtypes, byte bounds and phase order. Reject missing, truncated, duplicate or empty captures. Keep genuine question0 nonzero gradient and original loss/workload controls; recompute unchanged frozen final categories. Review scheduling impact.",
+    "action": "Prepare bounded question1 target-LoRA-B factor/cotangent diagnostic contract and minimal instrumentation for the existing independent review/activation lifecycle.",
+    "capture": "For every contributing target invocation at question1, bind original/recompute ownership and sequence; record the actual input factor used by LoRA-B and output cotangent, native dtype/shape/layout, complete contribution coverage, and accumulated preclip gradient before/after the question. Pre-register byte bounds; full factors, not prefixes.",
+    "defect_registry": "survey/02-propositions-and-core-logic.md section2.2.4 row12: engineering measurement prerequisite only, not decision-level equivalence-class consistency.",
+    "discriminator": "Different complete factors prioritize upstream activation/recompute/cotangent investigation. Equal complete factors and prior accumulation with a differing gradient prioritize local matmul/reduction/accumulation. Neither branch alone proves cause; native precision and accumulation order remain part of interpretation.",
+    "dropout_masks": "Current evidence has no actual masks. Add a separately reviewed actual-mask capture without extra RNG draws only if subsequent factor evidence warrants discrimination.",
+    "executed": false,
+    "not_dependencies": [
+      "unrelated DEV collection",
+      "TEST",
+      "full release completion",
+      "speculative broad hardening",
+      "new approval hierarchy"
+    ],
+    "npu_authorization_issued": false,
+    "reason": "Resolve the earliest observed gradient boundary before choosing a correctness fix or investing in speed adoption; no immediate source repair is established.",
+    "scope": "Same frozen seed2/cursor0 TRAIN-derived two-process one-update baseline, question0 nonzero control, original recipe and ceilings; no candidate arm.",
+    "target": "base_model.model.model.layers.9.mlp.gate_proj.lora_B.default",
+    "unconstrained_optimum": "Skipped backward, zero gradients or constant outputs give degenerate perfect repeatability. Positive controls and complete factor/gradient coverage discriminate that failure."
+  },
+  "no_delegation": true,
+  "npu_or_active_checkpoint_access": false,
+  "numerical_acceptance": false,
+  "numerical_status": "INCONCLUSIVE_BASELINE_CEILING_BREACH",
+  "preparation_scope": "Preparation only; synthetic checks and exit0 were never used as actual numerical approval.",
+  "preserved_recipe": {
+    "backbone_dtype": "bf16",
+    "clip": 1.0,
+    "global_batch": 10,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_rank": 16,
+    "lr": 0.0001,
+    "max_len": 4096,
+    "micro_tokens": 12000,
+    "nonreentrant_checkpoint": true,
+    "optimizer": "AdamW",
+    "pct_start": 0.1,
+    "planned_schedule_steps": 3116,
+    "scheduler": "OneCycleLR",
+    "weight_decay": 0.01
+  },
+  "producer_root": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending",
+  "publication_decision": {
+    "approved": true,
+    "publication_executed": false,
+    "scope": "Observed localization and unchanged frozen baseline failure only",
+    "statement": "The actual reviewed seed2/cursor0 two-process one-update baseline diagnostic completed with complete authenticated traces. Independent fixed-image CPU review reproduces all36 boundary rows and all2977 final rows. The first captured mismatch is the layer9 gate_proj LoRA-B accumulated preclip gradient after question index1 (second question), normalized distance0.008238818459029847. This localizes an observed boundary without proving cause. The unchanged frozen result remains INCONCLUSIVE_BASELINE_CEILING_BREACH."
+  },
+  "review_complete": true,
+  "reviewer_cpu_root": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-actual-review-20261107-3434499/attempt2",
+  "reviewer_result": {
+    "bytes": 6908,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-actual-review-20261107/scratch/CPU-RESULT.json",
+    "sha256": "d88efa13aa56e027abb300371d591ccc42d7917ccbdbab872199f2b6c9080a47"
+  },
+  "reviewer_script": {
+    "bytes": 24148,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-actual-review-20261107/scratch/review_cpu.py",
+    "sha256": "151b1470e37fae8976746a5225d0f187dfaec3c4584f7b72834f26b4d6d1c42e"
+  },
+  "root_cause_proven": false,
+  "schema": "astra-h2-first-divergence-actual-review-v1",
+  "scientific_acceptance": false,
+  "scientific_improvement_claim": false,
+  "scope": {
+    "base_units": 10,
+    "candidate_sizes": [
+      5,
+      2,
+      6,
+      2,
+      2,
+      78,
+      2,
+      4,
+      5,
+      4,
+      5,
+      2
+    ],
+    "candidates": 117,
+    "chunks": 18,
+    "cursor": 0,
+    "derived_seed": 2000006,
+    "processes": 2,
+    "questions": 12,
+    "seed": 2,
+    "selected_module": "base_model.model.model.layers.0.linear_attn.out_proj.lora_dropout.default",
+    "target": "base_model.model.model.layers.9.mlp.gate_proj.lora_B.default.weight",
+    "target_dtype": "torch.float32",
+    "target_elements": 147456,
+    "target_shape": [
+      9216,
+      16
+    ],
+    "updates_per_process": 1
+  },
+  "source_git_wiki_edits": false,
+  "source_repair_justified": false,
+  "source_result_pins": {
+    "acceptance-provenance.json": {
+      "bytes": 1075,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/acceptance-provenance.json",
+      "sha256": "8660b08001e2172ded80ed4a24877747bea8a5b49864296c311be4a368dde48e"
+    },
+    "acceptance.json": {
+      "bytes": 247,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/acceptance.json",
+      "sha256": "0d2c7b43c49dac8c1995d814d1cb31ee2a7b0ad8f50f1e2dbf7a6343c40e33fe"
+    },
+    "consumer/result/CPU-TERMINAL.json": {
+      "bytes": 96,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/consumer/result/CPU-TERMINAL.json",
+      "sha256": "31dfe7056a10f176a8ea6c542ced4ab2ada76a39df8ea62df142c8c962cd42ae"
+    },
+    "consumer/result/RESULT.json": {
+      "bytes": 4591,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/consumer/result/RESULT.json",
+      "sha256": "7f10c06cb92d53e9c7ba4f66f817abaca5d83314789627112d11971b4ab0fff0"
+    },
+    "consumer/result/comparisons.jsonl": {
+      "bytes": 2190855,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/consumer/result/comparisons.jsonl",
+      "sha256": "b309d7128e14d678e86191617de517d9710f11e11eced557c44cc70cc1075046"
+    },
+    "journal/h2-k2-s2-first-divergence-r1/release.json": {
+      "bytes": 18097,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/journal/h2-k2-s2-first-divergence-r1/release.json",
+      "sha256": "0ceef78dca3e1ef3460f91927975c421dc6e3b7318d5651507c06949af6ba941"
+    },
+    "output.host-v1/CPU-CONTAINER-TERMINAL.json": {
+      "bytes": 241,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output.host-v1/CPU-CONTAINER-TERMINAL.json",
+      "sha256": "2623f7cba9a5f82ed12af23da6e5d6cef8baec3af8a0f61e9dc329ca46753398"
+    },
+    "output.host-v1/cpu-handoff.json": {
+      "bytes": 717,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output.host-v1/cpu-handoff.json",
+      "sha256": "55fe34b5efe8889ad4b1f5b2148e51cc7001cea7bebb036ff64cc9c1327619af"
+    },
+    "output.host-v1/terminal.json": {
+      "bytes": 332,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output.host-v1/terminal.json",
+      "sha256": "2b3f6b69b2a7e30c6db20372cfc5369d3f8f8b17b0a169bdfb359c912f695972"
+    },
+    "output/repeat-a/COMPLETE.json": {
+      "bytes": 3281,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output/repeat-a/COMPLETE.json",
+      "sha256": "71d2e601f04b89f4b35a9c6d2876d03bf802a68bfdb49698d54b72767578352e"
+    },
+    "output/repeat-a/FIRST-DIVERGENCE.pt": {
+      "bytes": 7092017,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output/repeat-a/FIRST-DIVERGENCE.pt",
+      "sha256": "19ac1c6717ff1db579fad0d9596441d5ae0a16cc162deeff8ca08918569df941"
+    },
+    "output/repeat-a/PROCESS.json": {
+      "bytes": 232,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output/repeat-a/PROCESS.json",
+      "sha256": "fe95f39706fe0ea5ea2fe8d44c736dc303d22414658ec5fb627fc8a7f43bddf2"
+    },
+    "output/repeat-a/TENSORS-step-0000.pt": {
+      "bytes": 780057395,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output/repeat-a/TENSORS-step-0000.pt",
+      "sha256": "20ed540542e3a025600a446106d18315f659b41f11e41c9935d636da3f691152"
+    },
+    "output/repeat-b/COMPLETE.json": {
+      "bytes": 3281,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output/repeat-b/COMPLETE.json",
+      "sha256": "06331b577abf2a2f87ff3db57ccfe2514d2cb7912383db5d4624230145e1fb4f"
+    },
+    "output/repeat-b/FIRST-DIVERGENCE.pt": {
+      "bytes": 7092017,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output/repeat-b/FIRST-DIVERGENCE.pt",
+      "sha256": "88622912d82cd32a7c14601fb04ec7cc628ca79456ad64e328de18dbd1a6a65c"
+    },
+    "output/repeat-b/PROCESS.json": {
+      "bytes": 233,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output/repeat-b/PROCESS.json",
+      "sha256": "77d2168ac8b5f9bf6264da880c6cd9db0613970b72ee117fbf482fc8fe9f8f54"
+    },
+    "output/repeat-b/TENSORS-step-0000.pt": {
+      "bytes": 780057395,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/output/repeat-b/TENSORS-step-0000.pt",
+      "sha256": "056923541a6d43cfe1ee3e7a00f17b35ca684e036ca15cf900638a95ad1eb24f"
+    },
+    "priority-accepted.json": {
+      "bytes": 388,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/priority-accepted.json",
+      "sha256": "048c88869723ac389b81a6c9e93dab202bbeb2140ea3caf76b687d0db6329ac8"
+    },
+    "source-pins.json": {
+      "bytes": 2158,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/source-pins.json",
+      "sha256": "b25cb80713dd7c74a8e8e9c278c34e553ee5a14271ff02a1398903bd61357113"
+    },
+    "stage/actual_adapter.py": {
+      "bytes": 20688,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/stage/actual_adapter.py",
+      "sha256": "6e8b09bc36bf241221628371bb42734b042f77d1f098e5fffbeee47b1e20d937"
+    },
+    "stage/compare_first_divergence.py": {
+      "bytes": 4104,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/stage/compare_first_divergence.py",
+      "sha256": "cc030a6fd17115ea0e5f4d1405091c797914468e1367623854ba66b76366e8cd"
+    },
+    "stage/first_divergence.py": {
+      "bytes": 5663,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/stage/first_divergence.py",
+      "sha256": "84a5b1ec767658cbaa89a1efda8ff47390a3c0c0b873235353ff8e20b0271151"
+    },
+    "stage/frozen_compare_cpu.py": {
+      "bytes": 22054,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/stage/frozen_compare_cpu.py",
+      "sha256": "400972c1d6380112246512fa7e7f8c01c1acb19eccfdcbd4d61449c61ffb615f"
+    },
+    "stage/independent_cpu_compare.py": {
+      "bytes": 14345,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/stage/independent_cpu_compare.py",
+      "sha256": "9ac1e99c8ba7a7a1567dc0a0b99e49f914a9975c968b6668ac5959cddd024675"
+    },
+    "stage/source/reference/train_r3.py": {
+      "bytes": 32153,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/stage/source/reference/train_r3.py",
+      "sha256": "9941373d2db46095a22f52fed6809a8dfaa8645be04588e9ee114549ba1f8335"
+    },
+    "stage/workload/TRAIN-DERIVED-UNITS.json": {
+      "bytes": 1803159,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/stage/workload/TRAIN-DERIVED-UNITS.json",
+      "sha256": "924ea40e0c96880981531b66abbf7a3c0d414dc4e5b979f62b385349d6607aeb"
+    },
+    "task.json": {
+      "bytes": 2509,
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-diagnostic-20261107-pending/task.json",
+      "sha256": "040af08bf27fbf126a357e2b9542ec648b11c117b4a1ed5e7184177af07ebeb5"
+    }
+  },
+  "speed_claim": false,
+  "status": "ACCEPT_LIMITED_ENGINEERING_PUBLICATION",
+  "test_used": false,
+  "threshold_changes": false,
+  "utc": "2026-11-07T12:39:06.586696+00:00",
+  "verification": {
+    "actual_process_pids": [
+      78,
+      120
+    ],
+    "checks": {
+      "bytes": 58009,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-actual-review-20261107/CHECKS.json",
+      "sha256": "78c0509d3a1e3d50d0c62497dae54e9f97e075cc7aba74fc8a517bb73de4f101"
+    },
+    "cpu_container_id": "daa0b95994aaa06d5ec21d3ec2cc51ebd369ac8654c223ce68f18b22b00f77af",
+    "cpu_terminal_exit_code": 0,
+    "final_rows": 2977,
+    "frozen_ceiling_failures": 914,
+    "independent_cpu_assertions": 40641,
+    "local_boundary_rows": 36,
+    "supplemental_checks": 37
+  },
+  "write_scope": [
+    "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-actual-review-20261107",
+    "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-first-divergence-actual-review-20261107-3434499"
+  ]
+}
