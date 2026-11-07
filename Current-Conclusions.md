@@ -303,3 +303,5 @@ Means are question-weighted within type; no pooled cross-type headline. Source t
 [Exact results, formulas, strata and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SKILLS-SOFT-SUPPLEMENT-2026-11-04.json).
 
 历史运行状态截至2026-11-05约09:37 UTC：175新增Instruct 0.8B、2B、9B合成DEV任务已实际运行并exit0；这不是公共TEST完成或数值验收通过。8格TEST包继续核验与交接，尚未实现八卡持续满载。历史指标及各项验收范围以对应结果页为准，过程证据保存在本地与CephFS。
+
+H2效率分解更新（2026-11-07）：175的npu-smi直接观测显示卡5/6/7无运行进程且AICore为0%，卡0/1/2/3/4分别被H1/H2/共享前缀占用。当前H2仍为seed2/3各单卡；CPU效率分解已启动，先测候选展开、CPU准备、标量同步、batch/累积和DDP候选，再在空闲卡上运行短基准。尚无可安全领卡的效率候选，不将CPU虚拟分片或理论多卡加速当作实测结果。
