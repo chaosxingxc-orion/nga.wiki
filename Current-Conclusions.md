@@ -17,7 +17,7 @@
 
 **H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 10:52 UTC脚本摘要为seed2 468/3116、seed3 450/3116，两路错误标志均为0。尚无H2完整训练或DEV收益结论。
 
-**异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较和Astra审查完成：五项合取为false/false/false/false/true，不支持整体收益。transfer均值ΔNLL -0.007475339、ΔECE -0.005689674未达到注册要求，ΔBrier +0.015134635恶化。H2 scalar两seed CPU消费、独立复核及Astra审查均完成：两 seed 的 baseline 四类数值门均超限，candidate≤2N不能覆盖失败；不接受scalar、timing或speed claim。资源兼容核心修复已限定审查通过，重试扩展未接受；最小重复性诊断CPU比较器已限定验收，组合启动仍未就绪。H2双seed合成包装入口重放获Astra限定接受：18组评分数据及完整数值报告已复核；完整materializer、生产报告凭据、直接配置准入及合成来源标记仍需修复，两个独立工程进程并行处理。重复性诊断的源码、CPU环境和生成prepare命令已通过Astra启动审查，主会话已限定接纳，执行进程正在办理现有资源与配置流程；尚未收到NPU启动回执。卡5预检及保留历史前置条件通过，H2卡2/3训练保持运行。详见[H2接续状态](RC1-Candidate-Loss-DEV)。现有训练保持运行，没有持续满载声明。[当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
+**异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较和Astra审查完成：五项合取为false/false/false/false/true，不支持整体收益。transfer均值ΔNLL -0.007475339、ΔECE -0.005689674未达到注册要求，ΔBrier +0.015134635恶化。H2 scalar两seed CPU消费、独立复核及Astra审查均完成：两 seed 的 baseline 四类数值门均超限，candidate≤2N不能覆盖失败；不接受scalar、timing或speed claim。资源兼容核心修复已限定审查通过，重试扩展未接受；最小重复性诊断CPU比较器已限定验收，组合启动仍未就绪。H2双seed合成包装入口重放获Astra限定接受：18组评分数据及完整数值报告已复核；完整materializer、生产报告凭据、直接配置准入及合成来源标记仍需修复，两个独立工程进程并行处理。重复性诊断已通过Astra启动审查并于175时间11:02 UTC在物理卡5实际启动，固定rc1镜像及真实claim已核实；两次独立单步baseline完成后自动释放NPU并进行CPU比较。Sol数值分析及Astra结果审查已按真实终态排队，600秒脚本检查；尚无诊断数值结果。H2卡2/3训练保持运行。详见[H2接续状态](RC1-Candidate-Loss-DEV)。现有训练保持运行，没有持续满载声明。[当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 

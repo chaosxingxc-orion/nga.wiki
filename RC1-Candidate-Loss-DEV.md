@@ -30,7 +30,9 @@
 
 [scalar 两seed限定审查 JSON](RC1-H2-Scalar-Review.json)
 
-重复性诊断已获Astra最终功能审查通过：源码、CPU环境和生成prepare命令均就绪，无剩余功能修正。主会话已记录限定工程接纳，执行进程负责当前策略、优先级、卡5前序释放和冲突检查、真实配置绑定、生成prepare及一次性启动。尚未取得启动回执，不宣称诊断已运行。卡5保留的harness_identity/DONE条件及对应容器exit0已核实；正式领卡仍由控制器锁内执行。H2两路训练不得停止或迁移，诊断也不依赖DEV集成完成。
+重复性诊断已实际启动：175时间2026-11-07 11:02 UTC，物理卡5，保留容器 `nga-h2-4b-k2-s2-repeatability`，ID `60f373efa42a905ac9d095b9ace95af45630e6378fcb6510f4b58a3523611444`。固定RC1镜像摘要及真实claim（卡5、lease config `95fa65a9ba0998dfc621cb4064f1f87740cecda144ee3e4315c71f1650ace93a`）已核实，真实生成prepare返回SOURCE_CONFIG_PREPARED。仅执行两个独立进程各一个baseline更新，seed2/派生seed2000006、496项张量、bf16、dropout0.05、batch10、micro_tokens12000、maxlen4096及冻结比较器不变。
+
+该任务不改动H2两路训练。NPU终态与释放后自动进入CPU比较，Sol独立数值分析和Astra工程结果审查已按终态排队，脚本每600秒检查。当前没有真实比较结果；exit0也可能对应基线阈值超限，不能据启动宣称提速或科学收益。真实证据目录为175上的 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-generated-prepare-fix-20261107-pending`，以其中terminal、release和consumer/result为准，不能混用synthetic目录。
 
 DEV集成Astra最终结论为ACCEPT_SYNTHETIC_WRAPPED_COLLECTOR_NUMERICAL_REPLAY_ONLY，整体仍CHANGES_REQUIRED。已复核两seed18组store、94项证据引用、冻结population/baseline及完整报告（overall false）；缺口是完整materialize()、显式配置准入、生产INFERENCE-READY/RUN_IDENTITY/precheck/report及baseline绑定兼容性、可重放输出目录与贯穿全链的合成来源标记。合成报告内synthetic_fixture=false不可作为真实结果证据。完整物化及生产评分报告两项独立修复已并行启动；没有新H2收益或TEST结论。
 
