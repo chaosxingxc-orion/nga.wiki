@@ -21,11 +21,13 @@
 | --- | --- | --- |
 | H2推理／CPU评分驱动 | 限定组件审查通过 | 不代表完整启动或数值结果通过 |
 | 重复性诊断CPU比较器 | 限定组件审查通过，47项审查条件通过 | 与host的PROCESS记录、真实配置及释放交接组合验证 |
-| H2生命周期测试 | CHANGES_REQUIRED | 修复真实publication/command校验被fixture替换、语义拒绝覆盖不足、状态转换断言缺失三项问题 |
-| H2真实结果采集器 | CHANGES_REQUIRED | 修复14项源码导入、原始数据schema、身份/终态交叉绑定、报告重建及缺失输出分类问题 |
+| H2生命周期测试 | CHANGES_REQUIRED | 实现者已执行成功/exit17路径及应答丢失对账；语义矩阵和完整输入合同仍缺，未最终验收 |
+| H2真实结果采集器 | CHANGES_REQUIRED | 最终复审确认部分源码问题修复；认证后命令、结构化scorer、容器路径别名及完整正负CLI链路仍缺 |
 
 原有H2训练继续。重复性诊断与H2结果采集修复并行；前者不以无关的H2采集器为前置。最小诊断尚未新增NPU启动，必须先完成自身配置、host与比较器组合及最终审查。H2训练结束不等于自动接续已就绪。完整修复和真实配置接续仍待完成。[最终组件审查证据](https://raw.githubusercontent.com/wiki/chaosxingxc-orion/nga/RC1-H2-Readiness-Review.json)。
 
 [当前结论](Current-Conclusions) · [队列与依赖](Experiment-Queue-and-Dependencies)
 
 [scalar 两seed限定审查 JSON](RC1-H2-Scalar-Review.json)
+
+重复性诊断组合最终审查仍拒绝启动：释放后的CPU消费者和真实配置闭合未完成；后续实现为NOT_READY，未发authority、领卡或启动。与H2 DEV采集修复相互独立。

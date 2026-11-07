@@ -344,5 +344,241 @@
         }
       }
     }
-  ]
+  ],
+  "latest_followup": {
+    "scope": "component evidence only; no scientific acceptance or new NPU launch",
+    "lifecycle_rereview": {
+      "schema": "astra-h2-dev-lifecycle-fix-rereview-v1",
+      "verdict": "CHANGES_REQUIRED",
+      "review_status": "COMPLETE",
+      "reviewed_task": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-dev-lifecycle-review-fix-20261107",
+      "task_directory": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-dev-lifecycle-fix-review-20261107",
+      "scope": "final adversarial rereview of task-local synthetic lifecycle fixture; no actual H2 DEV, TEST, Docker daemon, NPU, lease authority, or payload rehash",
+      "upstream_exit_code": 0,
+      "checks": {
+        "real_pinned_materializer_publication_executed": true,
+        "real_reviewed_command_executed": true,
+        "enforced_source_pins": 16,
+        "read_only_snapshot_files": 27,
+        "component_copies_matching": 7,
+        "retained_replays": 2,
+        "replay_effects": "only phase heartbeat changed; immutable metadata and fake Docker state unchanged",
+        "fresh_lifecycle_assertions": false,
+        "semantic_rehashed_mutation_matrix": false,
+        "nonzero_terminal_release_score_refusal": false,
+        "create_count_and_order_assertions": false,
+        "payload_bytes_rehashed": false
+      },
+      "findings": {
+        "R1": "PARTIAL: real admission/publication/command path executes, but synthetic registry/lease and incomplete prepared-input contracts exceed demonstrated path-only adaptation",
+        "R2": "INCOMPLETE: four producer-recorded integrity/conflict cases do not cover validly rehashed publication/source/config/owner/task/missing predecessor-terminal/nonzero score gates",
+        "R3": "INCOMPLETE: exploratory lifecycle evidence lacks immediate acknowledgement-loss, durable-state, no-premature-transition, ordering, count and nonzero assertions"
+      },
+      "evidence": [
+        "REVIEW.md",
+        "CHECKS.md",
+        "HANDOFF.md",
+        "INPUT-PINS.json",
+        "TRANSFORM-CHECK.json",
+        "REPLAY-CHECKS.json",
+        "infer-CALLS.json",
+        "score-CALLS.json"
+      ],
+      "scientific_acceptance": false,
+      "actual_launch_authorized": false,
+      "supersedes": "No provisional acceptance issued; upstream final INCOMPLETE_CHANGES_REQUIRED remains controlling",
+      "reviewed_at_utc": "2026-11-07T06:40:38.683947+00:00",
+      "finality": "Final review artifacts; worker writes final EXIT after this child returns. No acceptance."
+    },
+    "collector_rereview": {
+      "schema": "astra-h2-runtime-auth-fix-rereview-v1",
+      "verdict": "CHANGES_REQUIRED",
+      "review_status": "COMPLETE",
+      "scope": "component-only H2 runtime collector authentication boundary; no speed/science acceptance and no NPU authority",
+      "scientific_acceptance": false,
+      "runtime_launched": false,
+      "production_shaped_positive": false,
+      "reviewed_upstream": {
+        "exit": ".local/releases/engineering-base-rc1/tasks/execution/h2-runtime-auth-review-fix-20261107/EXIT.json",
+        "result": ".local/releases/engineering-base-rc1/tasks/execution/h2-runtime-auth-review-fix-20261107/RESULT.json",
+        "handoff": ".local/releases/engineering-base-rc1/tasks/execution/h2-runtime-auth-review-fix-20261107/HANDOFF.md",
+        "prior_final14_verdict": ".local/releases/engineering-base-rc1/tasks/science/h2-runtime-authentication-review-20261107/VERDICT.json",
+        "prior_final14_review": ".local/releases/engineering-base-rc1/tasks/science/h2-runtime-authentication-review-20261107/REVIEW.md"
+      },
+      "findings": [
+        {
+          "id": "H2-AUTH-1",
+          "status": "BLOCKING_PARTIAL_FIX",
+          "severity": "P1",
+          "evidence": "auth.py:84-86 enforces six driver pins before import, and clean -P sibling resolution passes. However store():147-150 executes numeric common/split/decision/thresholds/metrics/core_r3/provenance_r3 without checking ACCEPTED-SOURCES.json first, and trusts existing sys.modules entries. h2_consumer checks this manifest only later in validate_report():181. Thus before-import pinning including transitives remains incomplete; observed bytes match pins, which is not enforcement."
+        },
+        {
+          "id": "H2-AUTH-2",
+          "status": "BLOCKING_PARTIAL_FIX",
+          "severity": "P1",
+          "evidence": "sc.handoff now checks exact handoff schema/digest, terminal/release path/hash, lease/task/launch/container/chip/binding receipt, and score terminal refs are compared to saved command/owner/container. However sc.config returns si,ss for its independently referenced infer_config; driver_lane never requires si==inf or score_config.infer_config==lane.infer_config before using ss for handoff. Full positive and semantic cross-binding CLI matrix are absent, and raw threads=4 parsing blocks a genuine command first."
+        },
+        {
+          "id": "H2-AUTH-3",
+          "status": "RESOLVED_SCOPED_CODE",
+          "severity": "P1",
+          "evidence": "Collector now builds its packet from lane[operand], the actual return of validate_report(), without rereading unvalidated report operand/track_k. Packet retention unit check and retained H1 interface reconstruction pass. This resolves the specific discarded-reconstruction bug only; authentication and end-to-end acceptance remain blocked elsewhere."
+        },
+        {
+          "id": "H2-AUTH-4",
+          "status": "BLOCKING_PARTIAL_FIX",
+          "severity": "P1",
+          "evidence": "The packet retains operand evidence including driver, materializer, production config, prepared, ready, custody, store and report refs. But publication() returns adapter/binding/training identity/custody only, omitting explicit refs for training host terminal/handoff/release, training progress/attempt terminal, PUBLICATION.json and BINDING.json that it read. Thus all originally enumerated DEV driver refs survive, while complete upstream publication evidence refs remain absent; no full packet success exists."
+        },
+        {
+          "id": "H2-AUTH-5",
+          "status": "RESOLVED_SCOPED_CODE",
+          "severity": "P1",
+          "evidence": "Required fit n/partition/fitted, calibration and DEV headline/near-tie/duplicate/gold-position diagnostics, DEV operator/NOTA/permutation/controls are checked. Original calibration-only fit yields a nonempty 49-entry tau table in retained H1 interface probe. Omitted fit n/partition/fitted, missing calibration diagnostic, altered DEV operator and transfer c_branch all refuse via real reconstruction functions. These are direct interface checks, not H2 or CLI end-to-end proof; constant is presence-checked here and compared to accepted baseline by frozen consumer."
+        },
+        {
+          "id": "H2-AUTH-6",
+          "status": "RESOLVED_SCOPED_CODE",
+          "severity": "P1",
+          "evidence": "Original populations use actual row-level level_type and unchanged levels (including shown), no invented level.type and no H.as_row(original). Exact populations 1148/1264/204/656/108 load, and retained H1 reconstruction with original definitions succeeds. Population manifest root pin enforcement remains a provenance limitation: auth loads remote-manifest.json without a frozen manifest hash."
+        },
+        {
+          "id": "H2-AUTH-7",
+          "status": "BLOCKING_PARTIAL_FIX",
+          "severity": "P1",
+          "evidence": "Full prepared identity digest and stamp prefix are compared with stores, but that prepared digest is not recomputed from authenticated publication adapter-files/base identity. admission.validate_ready checks prepared identity.path, not identity.sha256 derivation. No producer header/descriptor/model/publication identity check occurs: altered H1 header still reconstructs successfully in interface probe. String-only lane scorer remains. Authentic publication/report binding is not established."
+        },
+        {
+          "id": "H2-AUTH-8",
+          "status": "RESOLVED_SCOPED_CODE",
+          "severity": "P2",
+          "evidence": "runtime_collector.py:38-40 explicitly maps consumer returncode 2 to PENDING/2 and other nonzero codes to REFUSED/1. This resolves the specific mapping defect by source inspection. Only mocked exit 1 is tested; valid-path real consumer exit 2 remains missing under H2-AUTH-9."
+        },
+        {
+          "id": "H2-AUTH-9",
+          "status": "BLOCKING",
+          "severity": "P1",
+          "evidence": "13 upstream component tests pass but do not establish full two-seed export->collector packet->frozen consumer success. Legacy missing-terminal test stops at missing infer-config; wrong-stamp smoke calls need(False); focused CLI contradiction mocks collect, packet and subprocess. Real-formula direct semantic probes improve bounded evidence only. Need contract-complete synthetic task-local fixtures with the real pinned publication/command validators and narrowly documented path adaptation, plus semantic negative CLI matrix. Actual H2 completion is not required for that component proof."
+        },
+        {
+          "id": "H2-AUTH-10",
+          "status": "RESOLVED_SCOPED_CODE",
+          "severity": "P1",
+          "evidence": "Insertion of DRIVERS before imports fixes sibling imports. A fresh python3 -B -P probe reproducing this import sequence loads source_mapping/admission/runtime from expected pinned files. This resolves clean import failure, but sys.modules provenance and unpinned numeric transitives remain H2-AUTH-1."
+        },
+        {
+          "id": "H2-AUTH-11",
+          "status": "RESOLVED_SCOPED_CODE",
+          "severity": "P1",
+          "evidence": "Former pin(dict) call sites now retain validated reference dictionaries or use load_ref. Direct load_ref(config pin) succeeds; no infer/score/report dictionary is passed to path-only pin in corrected source. pin itself remains path-only, correctly; full CLI remains blocked by independent defects."
+        },
+        {
+          "id": "H2-AUTH-12",
+          "status": "BLOCKING",
+          "severity": "P1",
+          "evidence": "auth.py:91 still sc.parse(raw,seed) before mapping. Real score parser rejects threads=4 and accepts admission.score_command converted threads=1 in bounded probe. Existing lifecycle fixture raw already has threads=1 due substituted command builder, concealing the production mismatch. Saved mapped COMMAND checks at :108-110 are unreachable with authentic raw threads=4."
+        },
+        {
+          "id": "H2-AUTH-13",
+          "status": "BLOCKING_PARTIAL_FIX",
+          "severity": "P1",
+          "evidence": "64-char prepared digest is now passed to real reader; direct matching full digest succeeds and differing digest refuses. collect():240 still rejects structured scorer descriptors; store() still delegates exact host-realpath check, so /run/output/result alias refuses even when structured scorer/full digest are otherwise valid. Real reader accepts structured scorer with host path in bounded fixture. Bind alias to authenticated output mount and actual report descriptor; do not weaken reader arbitrarily."
+        },
+        {
+          "id": "H2-AUTH-14",
+          "status": "BLOCKING",
+          "severity": "P1",
+          "evidence": "Missing cpu-handoff goes through load()->real_file()->Refusal; except FileNotFoundError at :99 cannot catch it. Direct missing-handoff load reproduces Refusal. admission.validate_ready catches materializer Pending and wraps ValueError(publication receipt missing), then driver_lane :89 wraps Refusal. Other missing refs use unsafe/missing ValueError. Permission errors in store initial stat and score terminal also lack consistent Pending translation. Executed CLI pending only demonstrates inaccessible infer-config, not valid prerequisites with missing terminal/handoff/publication. Contradictions must remain REFUSED."
+        }
+      ],
+      "blocking_conditions": [
+        "auth.py:84-86 enforces six driver pins before import, and clean -P sibling resolution passes. However store():147-150 executes numeric common/split/decision/thresholds/metrics/core_r3/provenance_r3 without checking ACCEPTED-SOURCES.json first, and trusts existing sys.modules entries. h2_consumer checks this manifest only later in validate_report():181. Thus before-import pinning including transitives remains incomplete; observed bytes match pins, which is not enforcement.",
+        "sc.handoff now checks exact handoff schema/digest, terminal/release path/hash, lease/task/launch/container/chip/binding receipt, and score terminal refs are compared to saved command/owner/container. However sc.config returns si,ss for its independently referenced infer_config; driver_lane never requires si==inf or score_config.infer_config==lane.infer_config before using ss for handoff. Full positive and semantic cross-binding CLI matrix are absent, and raw threads=4 parsing blocks a genuine command first.",
+        "The packet retains operand evidence including driver, materializer, production config, prepared, ready, custody, store and report refs. But publication() returns adapter/binding/training identity/custody only, omitting explicit refs for training host terminal/handoff/release, training progress/attempt terminal, PUBLICATION.json and BINDING.json that it read. Thus all originally enumerated DEV driver refs survive, while complete upstream publication evidence refs remain absent; no full packet success exists.",
+        "Full prepared identity digest and stamp prefix are compared with stores, but that prepared digest is not recomputed from authenticated publication adapter-files/base identity. admission.validate_ready checks prepared identity.path, not identity.sha256 derivation. No producer header/descriptor/model/publication identity check occurs: altered H1 header still reconstructs successfully in interface probe. String-only lane scorer remains. Authentic publication/report binding is not established.",
+        "13 upstream component tests pass but do not establish full two-seed export->collector packet->frozen consumer success. Legacy missing-terminal test stops at missing infer-config; wrong-stamp smoke calls need(False); focused CLI contradiction mocks collect, packet and subprocess. Real-formula direct semantic probes improve bounded evidence only. Need contract-complete synthetic task-local fixtures with the real pinned publication/command validators and narrowly documented path adaptation, plus semantic negative CLI matrix. Actual H2 completion is not required for that component proof.",
+        "auth.py:91 still sc.parse(raw,seed) before mapping. Real score parser rejects threads=4 and accepts admission.score_command converted threads=1 in bounded probe. Existing lifecycle fixture raw already has threads=1 due substituted command builder, concealing the production mismatch. Saved mapped COMMAND checks at :108-110 are unreachable with authentic raw threads=4.",
+        "64-char prepared digest is now passed to real reader; direct matching full digest succeeds and differing digest refuses. collect():240 still rejects structured scorer descriptors; store() still delegates exact host-realpath check, so /run/output/result alias refuses even when structured scorer/full digest are otherwise valid. Real reader accepts structured scorer with host path in bounded fixture. Bind alias to authenticated output mount and actual report descriptor; do not weaken reader arbitrarily.",
+        "Missing cpu-handoff goes through load()->real_file()->Refusal; except FileNotFoundError at :99 cannot catch it. Direct missing-handoff load reproduces Refusal. admission.validate_ready catches materializer Pending and wraps ValueError(publication receipt missing), then driver_lane :89 wraps Refusal. Other missing refs use unsafe/missing ValueError. Permission errors in store initial stat and score terminal also lack consistent Pending translation. Executed CLI pending only demonstrates inaccessible infer-config, not valid prerequisites with missing terminal/handoff/publication. Contradictions must remain REFUSED."
+      ],
+      "no_claims": [
+        "actual H2 outcome",
+        "training completion",
+        "speed",
+        "science",
+        "NPU authority",
+        "producer restart",
+        "payload hash acceptance"
+      ],
+      "resolved_scoped_code": [
+        "H2-AUTH-3",
+        "H2-AUTH-5",
+        "H2-AUTH-6",
+        "H2-AUTH-8",
+        "H2-AUTH-10",
+        "H2-AUTH-11"
+      ],
+      "blocking_findings": [
+        "H2-AUTH-1",
+        "H2-AUTH-2",
+        "H2-AUTH-4",
+        "H2-AUTH-7",
+        "H2-AUTH-9",
+        "H2-AUTH-12",
+        "H2-AUTH-13",
+        "H2-AUTH-14"
+      ],
+      "source_pins": "SOURCEPINS.json",
+      "actual_H2_status": "Per brief, actual training still runs; not polled or touched. Absent training terminal is legitimate PENDING, not evidence of completion. This review does not complete the parent goal.",
+      "review_side_effects": "Task-local report/test files only; explicit py_compile also refreshed upstream __pycache__ bytecode despite -B. Source/config unchanged. No payload hash, NPU, TEST, restart, git/wiki mutation or delegation."
+    },
+    "repeatability_rereview": {
+      "activation_authorized_by_this_review": false,
+      "authority_issued": false,
+      "blockers": [
+        {
+          "evidence": [
+            "package/h2_eff_host.py:397",
+            "package/h2_eff_host.py:439",
+            "package/h2_eff_host.py:150-151",
+            "test_host_cli.py",
+            "test_consumer_actual.py"
+          ],
+          "finding": "Post-release detached CPU consumer is neither implemented nor armed",
+          "id": "C1",
+          "repair": "Implement and configure a retained detached CPU consumer trigger after authenticated successful terminal/release/handoff; pin exact argv/config, fresh output, logs, terminal and relaunch; no NPU devices and at most four CPU threads. Test actual host CLI through consumer with persistent fake Docker, including nonzero producer exit/release, no scoring on failed producer, fresh recovery on a new authentic synthetic lease, and idempotent relaunch. Do not substitute synthesized/rebound consumer receipts for end-to-end integration."
+        },
+        {
+          "evidence": [
+            "RESULT.json:remote_staged=false",
+            "RESULT.json:status=NOT_READY",
+            "COMMANDS.md",
+            "package/config/diagnostic.json",
+            "package/config/benchmark.json"
+          ],
+          "finding": "No frozen production task/host/consumer configuration or exact staged launch closure",
+          "id": "C2",
+          "repair": "Build production task, host, consumer configs and unissued request files from authentic accepted metadata; preserve 496 trainable count, OneCycle schedule, fixed two baseline processes/one update and all original ceilings. Bind explicit compatible host Python 3.12, exact entry and consumer commands, all source pins and receipt paths, authentic card-5 predecessor release SHA 0b3baf354e3847aec1ee5ce19330229b82b965846b8125feb5b6b48e171e4e73. Stage a fresh bundle on host 175 and verify equality. Validate the production consumer without --synthetic-fixture. After finite review passes, publish protocol/wiki before launch and check current pending/ledger plus full retained Docker inventory under lock before task-specific issuance and claim."
+        }
+      ],
+      "checks": "CHECKS.json",
+      "cpu_consumer_started": false,
+      "effective_after": "This task runner writes EXIT.json; parent must require final EXIT before consuming review",
+      "next_action": "Complete C1/C2 and return a ready frozen bundle for finite rereview. Existing user activation authority persists; no new permission needed.",
+      "npu_claim": false,
+      "npu_started": false,
+      "protocol_published": false,
+      "report": "REVIEW.md",
+      "review_scope": "Finite direct source/config/fixture review; no delegation; no remote mutation or resource action",
+      "reviewed_package": "execution/h2-repeatability-final-compose-20261107",
+      "reviewed_utc": "2026-11-07T06:50:03.521733+00:00",
+      "schema": "h2-repeatability-composed-review-v1",
+      "scientific_acceptance": false,
+      "speed_claim": false,
+      "status": "CHANGES_REQUIRED",
+      "thresholds_changed": false,
+      "upstream_exit": 0,
+      "wiki_published": false
+    }
+  }
 }

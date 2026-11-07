@@ -1,6 +1,6 @@
 # 当前任务状态、NPU设置与下一阶段计划
 
-更新：2026-11-07。H2进度依据175 **05:02:11 UTC** 的心跳；H1推理、评分终态及释放凭据已核对。数值优化决策依据Astra本轮独立审查。状态原位更新，既有验收读数不变。
+更新：2026-11-07。H2进度依据175 **07:01:13 UTC** 的心跳；H1推理、评分终态及释放凭据已核对。数值优化决策依据Astra本轮独立审查。状态原位更新，既有验收读数不变。
 
 ## 当前判断
 
@@ -20,7 +20,7 @@ H2接续的最终审查：推理／评分驱动和诊断CPU比较器仅获限定
 | 本轮冻结同TEST | 四尺寸×Base/seed2/seed3共12成员；8个自身Base比较单元已验收 | 不是完整参考模型×任务笛卡尔积 |
 | 历史参考覆盖 | Qwen四尺寸×28面板/协议112/112格；异构参考36/38格有结果 | 28面板不是28个独立数据集；两格Open-Jev×JEVal数值阻塞 |
 | H1半学习率 | 0.8B两个seed训练、DEV推理和CPU评分完成并释放 | Astra限定负结果发布通过；不支持预注册整体收益 |
-| H2候选竞争损失 | 4B seed2 203/3116，seed3 192/3116 | 完整训练、DEV与NOTA效果待完成 |
+| H2候选竞争损失 | 4B seed2 303/3116，seed3 280/3116 | 完整训练、DEV与NOTA效果待完成 |
 | 共享前缀效率 | 9B seed2 DEV192三组速度比2.296–2.356×，限定发布通过 | 不外推训练、其他模型、多卡或TEST |
 | H2 scalar-sync | seed2两次baseline与一次candidate比较完成 | baseline超全部上限，Astra判不可判定；seed3消费、独立复核及Astra审查已完成；仍缺每seed第二次candidate，且baseline门失败 |
 | H2 micro_tokens | 16k按整条attempt恢复已准备；领卡接口缺陷已定位 | 改为隔离micro-token候选；baseline重复性及资源兼容修复后再执行 |
@@ -48,8 +48,8 @@ Kev documents/devtools和部分Instruct TEST仍有结果消费、科学准入或
 | --- | --- | --- |
 | 0（历史分配） | H1 0.8B seed2 DEV；3116步、LR5e-5，FP32/rightpad，token budget16384 | 推理04:15:42、CPU评分04:15:56退出0；释放已核对 |
 | 1（历史分配） | H1 0.8B seed3 DEV；同协议，独立adapter | 推理04:17:31、CPU评分04:17:44退出0；释放已核对 |
-| 2 | H2 4B seed2；K2，global batch10，micro_tokens12000，max_len4096，LR1e-4，LoRA r16/alpha32/dropout0.05，checkpointing | 203/3116，361.86 tokens/s/卡，reserved约31.13GiB |
-| 3 | H2 4B seed3；同设置，独立单卡，不是DDP | 192/3116，1180.51 tokens/s/卡，reserved约31.28GiB |
+| 2 | H2 4B seed2；K2，global batch10，micro_tokens12000，max_len4096，LR1e-4，LoRA r16/alpha32/dropout0.05，checkpointing | 303/3116，1165.76 tokens/s/卡，reserved约31.13GiB |
+| 3 | H2 4B seed3；同设置，独立单卡，不是DDP | 280/3116，918.69 tokens/s/卡，reserved约31.28GiB |
 | 5 | H2效率诊断；固定TRAIN派生工作负载，seed2/3各8 updates，global batch10，micro_tokens12000 | 两seed数值采样及CPU消费均exit0，报告baseline超限；不转正式timing |
 | 0、1、6、7（后继占用） | 05:01 UTC只读检查发现其他项目容器映射这些设备 | 保留他方任务；不能根据NGA旧ledger宣称空闲 |
 | 4、5 | 卡4兼容核验通过；卡5旧诊断已完成且有释放凭据 | 后继启动仍须当时的锁内live conflict及真实前驱检查 |
@@ -71,6 +71,12 @@ Astra确认：seed2重复baseline的loss/gradient/Adam moment/parameter最大归
 world2真实绑定runner的11项CPU测试不证明HCCL/NPU可用。逐问题串行RNG捕获绑定训练和优化器状态；分布式求和稍有数值差异就可能使下一步捕获失配，反复串行捕获又会抵消提速。当前计时还未覆盖必须的捕获/指纹/检查点开销。因此先单卡可重复性，再隔离micro_tokens16k；DDP的随机状态与计时协议解决后再投入两卡，不能迁移现有H2检查点。
 
 H1已验证的执行交接：推理退出至CPU评分启动分别10.070133/7.946902秒；评分容器生命周期3.541374/4.284165秒。它们不包含完整配对结果消费、独立审查或发布，不能作为所有CPU分析成本。
+
+## 本轮修复后的实际边界
+
+H2训练保持原配置、卡2/3，未重启。上述吞吐是心跳窗口值，不是全程平均或提速结论。重复性诊断最终组合审查为 `CHANGES_REQUIRED`：缺少经过验证的释放后CPU消费者自动启动，以及真实任务/宿主/消费者配置闭合。后续配置实现仍为 `NOT_READY`，没有发authority、领卡、远端部署或NPU启动。
+
+生命周期后续CPU fixture已经执行成功与exit17两条路径，覆盖创建应答丢失、原容器对账、运行时评分等待和终态/释放/交接顺序；这是实现者的限定测试证据，尚未经最终独立接受。语义变异矩阵、完整输入合同和独立重放仍未完成。collector复审仍为 `CHANGES_REQUIRED`，主要剩余缺陷是先解析原始threads=4命令、结构化scorer及容器路径别名不兼容、有效前提下的PENDING/REFUSED矩阵和完整两seed正向链路缺失。两项独立Terra进程正在补collector接口与生命周期语义测试，不宣称完整ready。
 
 ## 用户决策
 
@@ -94,7 +100,7 @@ H1已验证的执行交接：推理退出至CPU评分启动分别10.070133/7.946
 
 ### 时间预期
 
-H1完整五项合取比较及Astra审查已完成，结论为限定负结果。H2心跳约6.5%/6.2%，样本工作量不均，暂不给可信整轮ETA。scalar基线超限后，旧“1–2小时后进入计时”的估计已失效；micro和DDP依赖具体功能修复与数值资格，不以等待时间替代证据。
+H1完整五项合取比较及Astra审查已完成，结论为限定负结果。H2心跳约9.7%/9.0%，样本工作量不均，暂不给可信整轮ETA。scalar基线超限后，旧“1–2小时后进入计时”的估计已失效；micro和DDP依赖具体功能修复与数值资格，不以等待时间替代证据。
 
 旧`.local/watchdog-current/digest.md`生成于11月5日，不能代表本次状态。本报告依据175心跳、H1两阶段终态/释放回执及Astra效率审查；例行监控维持约600秒，不高频读取原始日志。
 
