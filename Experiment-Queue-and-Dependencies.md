@@ -6,11 +6,11 @@
 | --- | --- | --- |
 | NPU：训练 | Qwen3.5 Base 0.8B / 2B / 4B / 9B，各 seed2/3 | 8/8 已完成 3,116 steps；不重复训练填卡 |
 | NPU：冻结 TEST | 四规格 × Base/seed2/seed3，共 12 个成员 | 12个infer均exit0，完整结果包已生成；12项完成/释放链及实际包访问绑定均独立通过；十二角色、八个自身Base单元的科学结果已限定验收并[发布](RC1-Full-Family-Same-TEST) |
-| NPU：效率诊断 | 9B seed2，共享前缀与 right-padding 固定 DEV 对照 | 已完成；三组 paired raw wall 均下降，独立复算速度比2.296–2.356×，数值最大差异0.000146 nat；Astra最终审查中。仅为 DEV192 scoped feasibility，不替换 TEST实现 |
+| NPU：效率诊断 | 9B seed2，共享前缀与 right-padding 固定 DEV 对照 | 已完成；三组 paired raw wall 均下降，独立复算速度比2.296–2.356×，数值最大差异0.000146 nat；Astra限定发布验收通过。仅为 DEV192 scoped feasibility，不替换 TEST实现 |
 | NPU：27B独立重试 | Qwen3.8-27B FSDP2 集合兼容修复 | CPU准备及改动审查完成；重试于21:49:42退出0，四rank均有step1事件；实际首步更新、检查点与资源释放已独立限定验收 |
 | NPU：H1训练 | 0.8B 固定 seed2/3，学习率减半的 DEV 探索 | 两路均已完成3116步并exit0，卡0/1已释放；H1 DEV新的CPU装配任务复用通过的import-fix stage，待独立准备完成后再领卡 |
 | NPU：H2训练 | [4B固定seed2/3，候选竞争损失](RC1-Candidate-Loss-DEV) | 02:56 UTC脚本摘要：卡2/3各单卡，111/3116、96/3116，无错误标志；尚无DEV收益结论 |
-| CPU：结果消费 | 共享前缀结果／H1 DEV装配 | 共享前缀自动消费者exit0、Sol复算完成，Astra最终审查中；H1使用完成的3116步检查点制作逐seed配置，未领卡 |
+| CPU：结果消费 | 共享前缀结果／H1 DEV装配 | 共享前缀自动消费者exit0、Sol复算完成，Astra限定发布验收通过；H1使用完成的3116步检查点制作逐seed配置，未领卡 |
 
 ## 执行约束
 

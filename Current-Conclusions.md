@@ -13,7 +13,7 @@
 | 27B四卡DEV | 不适用本次推理 | 五条DEV×三条件全部完成并独立限定验收，723次候选前向；full 2/5、blank 0/5、question-only 0/5。保存logits的CPU归约通过固定容差；exit0且四卡已释放，非公共TEST结论 |
 | 本轮12成员同TEST | — | 12项推理及释放链完成，实际包访问已独立验收。身份接口修复通过独立审查后，CPU重算退出0：12成员重建、8个自身Base比较单元及参考对齐均complete，耗时20.555秒、CPU workers2。完整数值分析及独立科学审查已通过，见[十二成员结果](RC1-Full-Family-Same-TEST) |
 
-**共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)已完成独立数值复算，Astra最终对抗审查进行中。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
+**共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
 **H2独立探索**：[4B候选竞争损失双种子](RC1-Candidate-Loss-DEV)仍在175卡2/3各单卡运行；最新脚本摘要为 seed2 111/3116、seed3 96/3116，未见错误标志。尚无DEV或训练收益结论，CPU分析与效率筛选异步进行。
 
