@@ -2,6 +2,8 @@
 
 Independently accepted 2026-11-06: the fixed twelve-role roster covers Qwen3.5 0.8B, 2B, 4B and 9B, each with its own Base and fixed seed 2 and seed 3 adapters. All eight size/task own-Base comparisons are complete. This is a descriptive frozen-protocol result; it does not establish consistency, gate passage, model selection or business readiness. The earlier [seven-member same-TEST report](Qwen35-Final-Same-TEST) remains a separate historical result.
 
+[2026-11-07 scoped 4B/9B reference attachment](RC1-Family-Reference-Alignment): historical local Kev native/T1 and publisher aggregates are separated from current continuation scores. Accuracy is mixed and all eight current seed/task probability panels are worse than native-temperature references; this does not amend the own-Base acceptance or establish paired reference/training superiority.
+
 ## Current task / model matrix
 
 Clean decision-v7 TEST has 1,200 questions; transfer-v4 TEST has 656. Counts and fractions below are reproduced from the accepted tables. Raw and R0 counts agree for all current clean panels; exact top ties and probability-argmax mismatches are zero. Accuracy is not a decision-level consistency metric.

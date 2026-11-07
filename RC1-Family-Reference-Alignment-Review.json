@@ -1,0 +1,1065 @@
+{
+  "schema": "family-reference-alignment-independent-astra-review-v1",
+  "utc": "2026-11-07T11:40:34.010606+00:00",
+  "verdict": "PASS_SCOPED_DESCRIPTIVE_REFERENCE_CONTEXT",
+  "reviewer": "Direct Codex child performing requested independent Astra adversarial review; no delegation or other model identity claim",
+  "task_directory": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-review-20261107",
+  "task_complete": true,
+  "scientific_acceptance": true,
+  "acceptance_scope": "Qualified descriptive aggregate attachment only: current4B/9B fixed seed2/seed3 and own Base versus historical local Kev4B/9B native/T1, plus separately labelled publisher release aggregates.",
+  "publication_authorized": true,
+  "publication_scope": "Only the wording/table scope and disclosures supplied in REVIEW.md, retaining the exact pinned summaries and prior accepted own-Base limitations.",
+  "publication_performed": false,
+  "source_payloads_recertified": false,
+  "new_reference_numerical_replay": false,
+  "new_per_model_mask_replay": false,
+  "paired_reference_claim": false,
+  "training_advantage_over_reference": false,
+  "complete_family_reference_alignment": false,
+  "synthetic_kev2b": false,
+  "prior_own_base_acceptance_preserved": true,
+  "blocking_findings_for_scoped_context": [],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "scope",
+      "finding": "Accept the audit\u2019s core receipt-based descriptive-context conclusion; all copied numbers and source pointers independently checked.",
+      "disposition": "PASS_SCOPED"
+    },
+    {
+      "id": "F2",
+      "severity": "required_publication_disclosure",
+      "finding": "The audit table contains adverse numbers but its proposed prose does not explicitly summarize the native-reference disadvantage or own-Base calibration/NLL regressions.",
+      "disposition": "Use the wording and adverse section in this review when publishing; no rerun or new scientific gate."
+    },
+    {
+      "id": "F3",
+      "severity": "required_publication_disclosure",
+      "finding": "Retained historical report limitations include reference TEST disclosed to training design; the proposed audit wording omits this.",
+      "disposition": "Carry this source caveat forward. It neither cancels the accepted own-Base report nor authorizes a training comparison."
+    },
+    {
+      "id": "F4",
+      "severity": "scope",
+      "finding": "The phrase each model\u2019s finisher-bound audit applies to Kev4B/9B only; the legacy 0.8B audit lacks that binding.",
+      "disposition": "Name the two models explicitly; preserve legacy caveat."
+    }
+  ],
+  "missing_factual_evidence": [
+    {
+      "id": "M1",
+      "fact": "No model-specific exported ordered (source question, ordered candidates, gold, inclusion) identity digest in either retained 4B/9B audit.",
+      "effect": "Limits assurance to each model\u2019s reused historical receipts, not a fresh independent identity/mask replay.",
+      "blocks_descriptive_context": false,
+      "smallest_next_step": "Only if stronger identity assurance is requested: locate an already retained identity/mask receipt bound to the exact per-model historical rows hash. Do not reopen raw rows or infer the receipt from 0.8B."
+    },
+    {
+      "id": "M2",
+      "fact": "No accepted matched current-reference correctness/probability operands in the reviewed packet.",
+      "effect": "No paired significance, paired NLL/Brier, equivalence or training-advantage inference over reference.",
+      "blocks_descriptive_context": false,
+      "smallest_next_step": "Keep inference within accepted own-Base scope. Stronger claims would require separately authorized, protocol-defined evidence; identity hashes alone would not prove training attribution."
+    },
+    {
+      "id": "M3",
+      "fact": "4B/9B native/T1 raw-score/probability argmax disagreement and exact tie counts are not exported.",
+      "effect": "Identical aggregate accuracy across temperatures does not prove identical predictions or correctness vectors.",
+      "blocks_descriptive_context": false,
+      "smallest_next_step": "State first-probability-argmax convention and leave mismatch/tie counts unknown; do not transfer the accepted 0.8B zeros."
+    },
+    {
+      "id": "M4",
+      "fact": "Prompt bytes, attention masks, tokenization behavior and runtime equivalence are not established.",
+      "effect": "Same original source and matching declared rendering code hashes do not mean identical inputs at the interface or numerical method.",
+      "blocks_descriptive_context": false,
+      "smallest_next_step": "Retain interface labels and documented conversions/whitespace differences. No global recertification is required for aggregate context."
+    },
+    {
+      "id": "M5",
+      "fact": "Publisher NLL and publisher T=1 panels are absent; three of four 4B/9B publisher/local item comparisons report upstream_rows_missing.",
+      "effect": "Publisher columns are aggregate-only; Kev9 transfer receipt compares historical local and publisher only, not current candidates.",
+      "blocks_descriptive_context": false,
+      "smallest_next_step": "Use unreported/absent cells. Never substitute local NLL or transplant the Kev9-transfer item receipt to other models/tasks."
+    },
+    {
+      "id": "M6",
+      "fact": "No Kev-2B result is evidenced; accepted embedded local reference context contains four Kev0.8B panels only.",
+      "effect": "This review does not establish complete family-wide reference alignment or create a missing model.",
+      "blocks_descriptive_context": false,
+      "smallest_next_step": "Leave Kev2B absent and attach 4B/9B as a clearly scoped addition; preserve prior complete flags within their original scopes."
+    }
+  ],
+  "unsupported_claims_rejected": [
+    "Training improved the current candidates over Kev, or current candidates are superior to the reference family.",
+    "Paired significance/equivalence/noninferiority or matched per-item NLL/Brier against Kev from these aggregates.",
+    "Equal aggregate counts prove equal decisions, or positive temperature scaling proves zero finite-precision argmax mismatches.",
+    "The 0.8B semantic replay, argmax zeros or audit authentication automatically cover 4B/9B.",
+    "A present hash retroactively repairs the missing historical 0.8B audit-terminal binding.",
+    "Shared source/mask or identical declared Base revision establishes prompt, attention-mask, architecture or runtime equality.",
+    "Publisher NLL can be filled with local NLL, missing publisher rows can be inferred, or a Kev2B counterpart can be synthesized.",
+    "All-family reference alignment, consistency, G1/G2/G3 passage, seed-population significance, scaling law, selection or business readiness follows."
+  ],
+  "publishable_wording": "The accepted RC1 same-TEST report compares fixed seed-2 and seed-3 Qwen3.5 continuations with each size\u2019s own Base. Retained Kev-4B and Kev-9B results may be added as descriptive cross-interface context on the decision-v7 1,200-question and transfer-v4 656-question clean source populations. For each reference model separately, its successful inference terminal and finisher-bound audit connect the original TEST source hashes, ordered question/candidate/gold checks and clean inclusion rule to the already accepted original-to-converted mapping. This is a receipt-based source-population bridge; no new per-model item/mask replay or current-reference prediction pairing was performed. Current continuation T=1, native pointer temperatures (4B: 2.406050072164233; 9B: 2.193649959389252), pointer T=1 and publisher release aggregates are shown separately. Observed accuracy is mixed, and every current 4B/9B seed-by-task cell has higher NLL, summed Brier and ECE10 than its native-temperature local reference. Some T=1 pointer comparisons reverse the loss/calibration ordering, so temperature choice must remain visible. These observations establish neither paired equivalence nor a training advantage over Kev. The previously accepted own-Base effects and their conditional intervals remain intact, together with all adverse metrics and controls. The historical summaries also disclose that reference TEST had been disclosed to training design; this is not a fresh blind benchmark or a basis for TEST selection. Publisher NLL is unreported, no Kev-2B counterpart is evidenced, and the existing embedded reference panel still contains only Kev-0.8B. The legacy 0.8B missing audit-terminal binding is unchanged; it is neither repaired by current hashes nor assigned to the separately bound 4B/9B audits. No prompt-byte, tokenization, attention-mask, architectural, numerical or cross-runtime equivalence, consistency, gate passage or model-selection claim follows.",
+  "table_scope": {
+    "primary_rows": 20,
+    "current_rows": 12,
+    "local_reference_rows": 8,
+    "optional_publisher_rows": 4,
+    "model_sizes": [
+      "4B",
+      "9B"
+    ],
+    "suites": {
+      "decision-v7": 1200,
+      "transfer-v4": 656
+    },
+    "metrics": [
+      "correct/n",
+      "accuracy",
+      "nll",
+      "brier_sum",
+      "ece10"
+    ],
+    "current_roles": [
+      "base",
+      "s2",
+      "s3"
+    ],
+    "protocols": [
+      "current label-continuation T=1",
+      "historical pointer native",
+      "historical pointer T=1",
+      "publisher native aggregate only"
+    ],
+    "no_seed_pooling": true,
+    "no_cross_interface_paired_intervals": true,
+    "legacy_context_retained_separately": true
+  },
+  "accepted_pins": {
+    "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/ANALYSIS.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/ANALYSIS.json",
+      "sha256": "8e900a864739553805c6019e8da57d6734a3b03c84ec487b23bc9c8a55b992f0",
+      "bytes": 119079,
+      "authority": "audit_deliverable",
+      "expected_sha256": null
+    },
+    "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/TABLES.md": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/TABLES.md",
+      "sha256": "93c5de4409526c4814fd720ad60a4a92f5a338e47f36a4d54488bf07c9d713b2",
+      "bytes": 40742,
+      "authority": "audit_deliverable",
+      "expected_sha256": null
+    },
+    "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/CHECKS.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/CHECKS.json",
+      "sha256": "bc4720a94959bd4e1892c6c6fa4f8b7a522c40cde68be65dd9cc91d2d9163ef0",
+      "bytes": 69007,
+      "authority": "audit_deliverable",
+      "expected_sha256": null
+    },
+    "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/SOURCEPINS.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/SOURCEPINS.json",
+      "sha256": "bbb32204bf5190e149b870c73397e74fab0d57a1c635e731409264e8bfcfc973",
+      "bytes": 15136,
+      "authority": "audit_deliverable",
+      "expected_sha256": null
+    },
+    "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/HANDOFF.md": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/HANDOFF.md",
+      "sha256": "31da0da1617ef03a5c19ea32fe635db9cf4064d8b88c5fbfc6f435bd7424fd75",
+      "bytes": 5559,
+      "authority": "audit_deliverable",
+      "expected_sha256": null
+    },
+    "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/test-final-numerical-review/VERDICT.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/test-final-numerical-review/VERDICT.json",
+      "sha256": "158cf53b49539f08d26dfded75be1c78edc3f338f8bcc4b537c92a720355dbb4",
+      "bytes": 11998,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "158cf53b49539f08d26dfded75be1c78edc3f338f8bcc4b537c92a720355dbb4"
+    },
+    "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json": {
+      "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+      "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+      "bytes": 936541,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04"
+    },
+    "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json": {
+      "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+      "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+      "bytes": 3035237,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c"
+    },
+    "/home/xingchao/workspace/nga/.local/planning/active-continuation-20261105-v1/REFERENCE-SEMANTIC-ACCEPTANCE.json": {
+      "path": "/home/xingchao/workspace/nga/.local/planning/active-continuation-20261105-v1/REFERENCE-SEMANTIC-ACCEPTANCE.json",
+      "sha256": "71ad28e7256478825cb60fecf636d58a7bd8e201285197f96abf5e7dad206f38",
+      "bytes": 379,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "71ad28e7256478825cb60fecf636d58a7bd8e201285197f96abf5e7dad206f38"
+    },
+    "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-astra-20261105-v1/REVIEW.json": {
+      "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-astra-20261105-v1/REVIEW.json",
+      "sha256": "6c254968437ee196d59b6fbbc362eb33fc123cda54fa6614bc0f94ee2c6d86e0",
+      "bytes": 399202,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "6c254968437ee196d59b6fbbc362eb33fc123cda54fa6614bc0f94ee2c6d86e0"
+    },
+    "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json": {
+      "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+      "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+      "bytes": 4923,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34"
+    },
+    "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/PIN-SPEC.json": {
+      "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/PIN-SPEC.json",
+      "sha256": "847a1bd366d6992bc086a1799e697689efef0604eac48b83475e53d4e0c14335",
+      "bytes": 10078,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "847a1bd366d6992bc086a1799e697689efef0604eac48b83475e53d4e0c14335"
+    },
+    "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json": {
+      "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+      "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+      "bytes": 437350,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6"
+    },
+    "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/evidence/current-execution/REFERENCE-MAPPING-METADATA.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/evidence/current-execution/REFERENCE-MAPPING-METADATA.json",
+      "sha256": "b4175ae1d3f750d49b415dc9891c1e1773dab016c7468df816ede9dabb076184",
+      "bytes": 1444,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "b4175ae1d3f750d49b415dc9891c1e1773dab016c7468df816ede9dabb076184"
+    },
+    "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/SOURCE-PIN-RECEIPT.json": {
+      "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/SOURCE-PIN-RECEIPT.json",
+      "sha256": "7ba429f7bb452ebdf42b77d566a9560021f6415ae61da4e856b9ab454f923d5a",
+      "bytes": 2067,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "7ba429f7bb452ebdf42b77d566a9560021f6415ae61da4e856b9ab454f923d5a"
+    },
+    "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/INPUT-PINS.json": {
+      "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/INPUT-PINS.json",
+      "sha256": "49651371f5f2b7af6bc1d6424adb2a745aef4b375564f6324d2ed59b9b0af31f",
+      "bytes": 839553,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "49651371f5f2b7af6bc1d6424adb2a745aef4b375564f6324d2ed59b9b0af31f"
+    },
+    "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/HANDOFF.md": {
+      "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/HANDOFF.md",
+      "sha256": "5d2af5d30a8ff5b7c927d19efa20c4c611020084e10719cb6df3af88096ffdd2",
+      "bytes": 4924,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "5d2af5d30a8ff5b7c927d19efa20c4c611020084e10719cb6df3af88096ffdd2"
+    },
+    "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/compare.py": {
+      "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/compare.py",
+      "sha256": "50e159bef0c24cd785355d411b1ea922ca21e1c1b2fb274bc030e0d01cf17927",
+      "bytes": 29287,
+      "authority": "mapping_source_inspection_only",
+      "expected_sha256": "50e159bef0c24cd785355d411b1ea922ca21e1c1b2fb274bc030e0d01cf17927"
+    },
+    "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json": {
+      "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+      "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+      "bytes": 212413,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e"
+    },
+    "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-INCREMENT-2026-10-31.json": {
+      "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-INCREMENT-2026-10-31.json",
+      "sha256": "fd5fc213295de50d8ffe4a38fd5c8b4fbc81517474bbd378341412286e3ab74b",
+      "bytes": 98528,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "fd5fc213295de50d8ffe4a38fd5c8b4fbc81517474bbd378341412286e3ab74b"
+    },
+    "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-LATEST.md": {
+      "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-LATEST.md",
+      "sha256": "61eb74c6c6ee632e54e890a9061c4b51a32b9ffde99d2a60461dc9648d4f4d18",
+      "bytes": 69866,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "61eb74c6c6ee632e54e890a9061c4b51a32b9ffde99d2a60461dc9648d4f4d18"
+    },
+    "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-TEST-Reference-Alignment.md": {
+      "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-TEST-Reference-Alignment.md",
+      "sha256": "f3615f97a6082738e8e4f7f1d8631558df0b4be01468118bc0d7c96022629d9e",
+      "bytes": 3329,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "f3615f97a6082738e8e4f7f1d8631558df0b4be01468118bc0d7c96022629d9e"
+    },
+    "/home/xingchao/workspace/nga/experiments/REFERENCE-SOURCE-LOCATIONS.json": {
+      "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-SOURCE-LOCATIONS.json",
+      "sha256": "71bd79fa0b8ab851a39a832b8c23d055b7a53779a951df5f1ee9554cfd6d5ffd",
+      "bytes": 3167,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "71bd79fa0b8ab851a39a832b8c23d055b7a53779a951df5f1ee9554cfd6d5ffd"
+    },
+    "/home/xingchao/workspace/nga/.local/archive/2026-10-31/experiments/JEVAL-REFERENCE-RESULTS-2026-10-31.json": {
+      "path": "/home/xingchao/workspace/nga/.local/archive/2026-10-31/experiments/JEVAL-REFERENCE-RESULTS-2026-10-31.json",
+      "sha256": "1177ef4e66414274565d00d8d7cd50138e6a18f22365a8bf51ea7278b60e3bb8",
+      "bytes": 86434,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "1177ef4e66414274565d00d8d7cd50138e6a18f22365a8bf51ea7278b60e3bb8"
+    },
+    "/home/xingchao/workspace/nga/.local/archive/2026-10-31/experiments/ASTRA-JEVAL-RESULTS-REVIEW-2026-10-31.json": {
+      "path": "/home/xingchao/workspace/nga/.local/archive/2026-10-31/experiments/ASTRA-JEVAL-RESULTS-REVIEW-2026-10-31.json",
+      "sha256": "f1e0050ba663ee544c392414a0a7d3b684e50ecf5fef956e0ec87ccab2fcf553",
+      "bytes": 15620,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "f1e0050ba663ee544c392414a0a7d3b684e50ecf5fef956e0ec87ccab2fcf553"
+    },
+    "/home/xingchao/workspace/nga/.local/archive/2026-10-31/experiments/ASTRA-OPENJEV-OOD-RESULTS-REVIEW-2026-10-31.json": {
+      "path": "/home/xingchao/workspace/nga/.local/archive/2026-10-31/experiments/ASTRA-OPENJEV-OOD-RESULTS-REVIEW-2026-10-31.json",
+      "sha256": "44f16a9f20a01aa8b1aa394cee3c8465d0b8394b50607776179f3368cf7ee23a",
+      "bytes": 21531,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "44f16a9f20a01aa8b1aa394cee3c8465d0b8394b50607776179f3368cf7ee23a"
+    },
+    "/home/xingchao/workspace/nga/.local/archive/2026-10-31/experiments/JEVAL-KEV4-KEV9-RESULTS-2026-10-31.json": {
+      "path": "/home/xingchao/workspace/nga/.local/archive/2026-10-31/experiments/JEVAL-KEV4-KEV9-RESULTS-2026-10-31.json",
+      "sha256": "b74ed97b654065f5219c46b7de0ef0aa20f10b812e31f489407970f96411a62e",
+      "bytes": 99370,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "b74ed97b654065f5219c46b7de0ef0aa20f10b812e31f489407970f96411a62e"
+    },
+    "/home/xingchao/workspace/nga/.local/archive/2026-10-31/experiments/ASTRA-JEVAL-KEV4-KEV9-REVIEW-2026-10-31.json": {
+      "path": "/home/xingchao/workspace/nga/.local/archive/2026-10-31/experiments/ASTRA-JEVAL-KEV4-KEV9-REVIEW-2026-10-31.json",
+      "sha256": "a488af6ad67eae3cbdce082c74a81e554e7061ebd4f8e6704d2248a9ef4dbb9e",
+      "bytes": 17515,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "a488af6ad67eae3cbdce082c74a81e554e7061ebd4f8e6704d2248a9ef4dbb9e"
+    },
+    "/home/xingchao/workspace/nga/.local/archive/2026-10-31/reference-source-history/5192a06884d4879d29feadfad193fb1e820b0e1bb8ae5ed23be609b453f76c3d/JEVAL-KEV4-KEV9-RESULTS-2026-10-31.json": {
+      "path": "/home/xingchao/workspace/nga/.local/archive/2026-10-31/reference-source-history/5192a06884d4879d29feadfad193fb1e820b0e1bb8ae5ed23be609b453f76c3d/JEVAL-KEV4-KEV9-RESULTS-2026-10-31.json",
+      "sha256": "5192a06884d4879d29feadfad193fb1e820b0e1bb8ae5ed23be609b453f76c3d",
+      "bytes": 96917,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "5192a06884d4879d29feadfad193fb1e820b0e1bb8ae5ed23be609b453f76c3d"
+    },
+    "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/audit.py": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-audit-20261107/audit.py",
+      "sha256": "d5459f1097456f23f7bde83a06f8fcee1eb09d64ce0be02cc8ad2993696d0432",
+      "bytes": 36056,
+      "authority": "audit_reproduction_source",
+      "expected_sha256": "d5459f1097456f23f7bde83a06f8fcee1eb09d64ce0be02cc8ad2993696d0432"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/config.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/config.json",
+      "sha256": "7d9164c998aad0b883af40be01d27ec131ab5262c8dddc481e6f48c34f99316e",
+      "bytes": 12019,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "7d9164c998aad0b883af40be01d27ec131ab5262c8dddc481e6f48c34f99316e"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/REFERENCE_COMPLETE.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/REFERENCE_COMPLETE.json",
+      "sha256": "247f3571599b82d812bac4b01601707c552ca0e51eed73c63c3afea3a22acd0a",
+      "bytes": 484,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "247f3571599b82d812bac4b01601707c552ca0e51eed73c63c3afea3a22acd0a"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/INDEPENDENT_AUDIT_V2.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/INDEPENDENT_AUDIT_V2.json",
+      "sha256": "8a70d445757a077a13f7eadfb6116d32ae1d5e913646f99e51d793f72179f683",
+      "bytes": 1339,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "8a70d445757a077a13f7eadfb6116d32ae1d5e913646f99e51d793f72179f683"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/decision-v7/report.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/decision-v7/report.json",
+      "sha256": "feef081d053c5b63f32d11ffd10cff01c0d82ad17d6fd040b9b5ecfb41ca6aa2",
+      "bytes": 36018,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "feef081d053c5b63f32d11ffd10cff01c0d82ad17d6fd040b9b5ecfb41ca6aa2"
+    },
+    "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-08b-r15.json": {
+      "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-08b-r15.json",
+      "sha256": "4b5c23de39bf59e073f6b42d1deadb3f76a1748c88ec4a372bb886f59e5b0d81",
+      "bytes": 9398,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "4b5c23de39bf59e073f6b42d1deadb3f76a1748c88ec4a372bb886f59e5b0d81"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/transfer-v4/report.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/transfer-v4/report.json",
+      "sha256": "d26c15d32e6b532644f08328c19d529cfb64046bbd35e4064842af97c78ea786",
+      "bytes": 28324,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "d26c15d32e6b532644f08328c19d529cfb64046bbd35e4064842af97c78ea786"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/config.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/config.json",
+      "sha256": "49feee0bb22ca6c26487e1f6a1af4d9e2a9415382bd1db0d72badfb508f5c27a",
+      "bytes": 12872,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "49feee0bb22ca6c26487e1f6a1af4d9e2a9415382bd1db0d72badfb508f5c27a"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/REFERENCE_COMPLETE.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/REFERENCE_COMPLETE.json",
+      "sha256": "3ce4d85adf9b5d1b020e430e40f0f81ae4e4e6c88ea59726c6fad65d23d3a6ef",
+      "bytes": 484,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "3ce4d85adf9b5d1b020e430e40f0f81ae4e4e6c88ea59726c6fad65d23d3a6ef"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/INDEPENDENT_AUDIT.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/INDEPENDENT_AUDIT.json",
+      "sha256": "2827d181d730c521476cd63e5628fa5efc8d9f87e3de2297a4fc2be6f9aff839",
+      "bytes": 1337,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "2827d181d730c521476cd63e5628fa5efc8d9f87e3de2297a4fc2be6f9aff839"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/FINISH_COMPLETE.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/FINISH_COMPLETE.json",
+      "sha256": "f5569b019590eb09318515d3cec4095c7f05de9fd89cd63f694b2ca7b85ad2df",
+      "bytes": 724,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "f5569b019590eb09318515d3cec4095c7f05de9fd89cd63f694b2ca7b85ad2df"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/verify_reference_kev.py": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/verify_reference_kev.py",
+      "sha256": "5f7470e50227a08574cf9b0d41846305ab269a14c356cc4a0ff1235f0a6bbbee",
+      "bytes": 13640,
+      "authority": "historical_verifier_source_inspection_only_not_executed",
+      "expected_sha256": "5f7470e50227a08574cf9b0d41846305ab269a14c356cc4a0ff1235f0a6bbbee"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/PUBLISHED_COMPARISON.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/PUBLISHED_COMPARISON.json",
+      "sha256": "68b9b1d1617b3ea09b1be85ed5726ded64e27b111123be45a72193da76471917",
+      "bytes": 2612,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "68b9b1d1617b3ea09b1be85ed5726ded64e27b111123be45a72193da76471917"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/plan.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/plan.json",
+      "sha256": "fd5feecb802cd1a3e0112b1040fbf6b5ea96851a1ab946a24e13b6083e1c1e9d",
+      "bytes": 1751,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "fd5feecb802cd1a3e0112b1040fbf6b5ea96851a1ab946a24e13b6083e1c1e9d"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/reference_kev_eval.py": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/reference_kev_eval.py",
+      "sha256": "7ad94cf9583de1a1ee448b7085f983f5b80b6da4dd8236c23b96e5c8f5cda655",
+      "bytes": 11980,
+      "authority": "historical_driver_source_inspection_only_not_executed",
+      "expected_sha256": "7ad94cf9583de1a1ee448b7085f983f5b80b6da4dd8236c23b96e5c8f5cda655"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/reference_kev_eval.py": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/reference_kev_eval.py",
+      "sha256": "7ad94cf9583de1a1ee448b7085f983f5b80b6da4dd8236c23b96e5c8f5cda655",
+      "bytes": 11980,
+      "authority": "accepted_mapping_driver_source_inspection_only",
+      "expected_sha256": "7ad94cf9583de1a1ee448b7085f983f5b80b6da4dd8236c23b96e5c8f5cda655"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/decision-v7/report.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/decision-v7/report.json",
+      "sha256": "e723d9b05eb3cd8d5816ddf1cbbb0be2c41daa91f470c44028c864c70cd5d336",
+      "bytes": 35769,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "e723d9b05eb3cd8d5816ddf1cbbb0be2c41daa91f470c44028c864c70cd5d336"
+    },
+    "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-4b-r10.json": {
+      "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-4b-r10.json",
+      "sha256": "2c30e7eaf19fb8b25b57c18b57907c146e37215b9f3499bfb541928e18a93984",
+      "bytes": 8213,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "2c30e7eaf19fb8b25b57c18b57907c146e37215b9f3499bfb541928e18a93984"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/transfer-v4/report.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/transfer-v4/report.json",
+      "sha256": "f3f0ba4c7daae3c79caaae7fe2876adea8677d9fa282c6d329fc4009e1cdcdc7",
+      "bytes": 28815,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "f3f0ba4c7daae3c79caaae7fe2876adea8677d9fa282c6d329fc4009e1cdcdc7"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/config.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/config.json",
+      "sha256": "fb92f039d9203380c33063e6f3cfd9677eb8305e6994e900bcbfb87c45c8e98b",
+      "bytes": 12780,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "fb92f039d9203380c33063e6f3cfd9677eb8305e6994e900bcbfb87c45c8e98b"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/REFERENCE_COMPLETE.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/REFERENCE_COMPLETE.json",
+      "sha256": "7c4db1bb3986fa9d9831ecd4d3d94547177fe1f82d0e33a1e354052d7323f2a8",
+      "bytes": 484,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "7c4db1bb3986fa9d9831ecd4d3d94547177fe1f82d0e33a1e354052d7323f2a8"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/INDEPENDENT_AUDIT.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/INDEPENDENT_AUDIT.json",
+      "sha256": "edf4e74c66ae7b57d11730e270a0e397aea8ff81843c88f26df8d3dfbab483c1",
+      "bytes": 1339,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "edf4e74c66ae7b57d11730e270a0e397aea8ff81843c88f26df8d3dfbab483c1"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/FINISH_COMPLETE.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/FINISH_COMPLETE.json",
+      "sha256": "43ad92bc2089c9a3cd76e6d50ea332992cca1df504892b0bb8486b771dd4ec16",
+      "bytes": 724,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "43ad92bc2089c9a3cd76e6d50ea332992cca1df504892b0bb8486b771dd4ec16"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/verify_reference_kev.py": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/verify_reference_kev.py",
+      "sha256": "5f7470e50227a08574cf9b0d41846305ab269a14c356cc4a0ff1235f0a6bbbee",
+      "bytes": 13640,
+      "authority": "historical_verifier_source_inspection_only_not_executed",
+      "expected_sha256": "5f7470e50227a08574cf9b0d41846305ab269a14c356cc4a0ff1235f0a6bbbee"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/PUBLISHED_COMPARISON.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/PUBLISHED_COMPARISON.json",
+      "sha256": "f6c6baf91b6ccb8e65793f6a20d4bc249410dd8cdf410d157a61f4c5986c718e",
+      "bytes": 2873,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "f6c6baf91b6ccb8e65793f6a20d4bc249410dd8cdf410d157a61f4c5986c718e"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/plan.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/plan.json",
+      "sha256": "1ee5c8b0e689201c8d2485258817f1e40c651c622f1bf03917148ee53119e7ee",
+      "bytes": 1924,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "1ee5c8b0e689201c8d2485258817f1e40c651c622f1bf03917148ee53119e7ee"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/reference_kev_eval.py": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/reference_kev_eval.py",
+      "sha256": "b2d90423f2bb3ef2b9b781ef78f12a0a9adaab2a09faf32fb185820323f3876b",
+      "bytes": 12241,
+      "authority": "historical_driver_source_inspection_only_not_executed",
+      "expected_sha256": "b2d90423f2bb3ef2b9b781ef78f12a0a9adaab2a09faf32fb185820323f3876b"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/decision-v7/report.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/decision-v7/report.json",
+      "sha256": "22e3b0ed7176457e0ff75b4d21c8d23a9193dc0cb6572a98717c986fce4f1042",
+      "bytes": 35702,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "22e3b0ed7176457e0ff75b4d21c8d23a9193dc0cb6572a98717c986fce4f1042"
+    },
+    "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-9b-r27.json": {
+      "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-9b-r27.json",
+      "sha256": "122f5d22e859d810b5798e230370b2acbd5f3b915fc8463c9af2cf48c0d664ad",
+      "bytes": 9814,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "122f5d22e859d810b5798e230370b2acbd5f3b915fc8463c9af2cf48c0d664ad"
+    },
+    "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/transfer-v4/report.json": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/transfer-v4/report.json",
+      "sha256": "2f208a85734c10b4c7da3ecfaf610fb3c45a05849686c46230396fe3bfdbc908",
+      "bytes": 28638,
+      "authority": "completed_summary_or_mapping_metadata",
+      "expected_sha256": "2f208a85734c10b4c7da3ecfaf610fb3c45a05849686c46230396fe3bfdbc908"
+    }
+  },
+  "per_model_population_evidence": [
+    {
+      "model": "Kev-4B",
+      "suite": "decision-v7",
+      "status": "SUPPORTED_BY_OWN_COMPLETED_RECEIPTS",
+      "config": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/config.json",
+        "sha256": "49feee0bb22ca6c26487e1f6a1af4d9e2a9415382bd1db0d72badfb508f5c27a",
+        "json_pointer": ""
+      },
+      "canonical_stamp": "ab0f6c0a17dd149d48d93c309b6db08bed41a2baa6c4fe987282c1f779107246",
+      "terminal": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/REFERENCE_COMPLETE.json",
+        "sha256": "3ce4d85adf9b5d1b020e430e40f0f81ae4e4e6c88ea59726c6fad65d23d3a6ef",
+        "json_pointer": ""
+      },
+      "finisher": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/FINISH_COMPLETE.json",
+        "sha256": "f5569b019590eb09318515d3cec4095c7f05de9fd89cd63f694b2ca7b85ad2df",
+        "json_pointer": ""
+      },
+      "audit": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "2827d181d730c521476cd63e5628fa5efc8d9f87e3de2297a4fc2be6f9aff839",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "verifier": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/verify_reference_kev.py",
+        "sha256": "5f7470e50227a08574cf9b0d41846305ab269a14c356cc4a0ff1235f0a6bbbee",
+        "json_pointer": ""
+      },
+      "original_test_commitment": {
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7/test.jsonl",
+        "sha256": "cd7d129a84232e0c7a4e92b4840a6dfe14c8bb93c5d1904b526fa8c085325d2d"
+      },
+      "original_file_read": false,
+      "historical_rows_commitment": "6bd51b138ba2a043aeae6add082e2914833f8cbb090093ab454ed28a3b2a3b71",
+      "historical_rows_read": false,
+      "accepted_mapping": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+        "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "accepted_mask": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+        "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+        "json_pointer": "/rows"
+      },
+      "converted_population": {
+        "n": 1200,
+        "ordered_identity_sha256": "8cd95f8d537fcbe688f64de16501093fa7486af4f63e0f980dab4215a7bbe2a2",
+        "sha256": "55e21d63b93550ff2e1c98b32c2be558af02bde31c0633f8448d8f38d23fe1b2"
+      },
+      "records": 1176,
+      "all_questions": 1440,
+      "clean_questions": 1200,
+      "excluded_questions": 240,
+      "declared_rendering_source_equality": {
+        "api.py": true,
+        "data.py": true,
+        "predictors.py": true,
+        "benchmark.py": true,
+        "model.py": true,
+        "suite.py": true
+      },
+      "ordered_identity_export_in_own_audit": false,
+      "source_population_assurance": "transitive receipt-based per-model bridge; no new per-model identity/mask replay",
+      "attention_mask_equality": "unestablished",
+      "current_reference_item_pairing": "not available in reviewed summaries",
+      "publisher_comparison_status": {
+        "status": "upstream_rows_missing",
+        "expected_path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/locked/kev-4b-r10-ungated/decision/rows.json"
+      }
+    },
+    {
+      "model": "Kev-4B",
+      "suite": "transfer-v4",
+      "status": "SUPPORTED_BY_OWN_COMPLETED_RECEIPTS",
+      "config": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/config.json",
+        "sha256": "49feee0bb22ca6c26487e1f6a1af4d9e2a9415382bd1db0d72badfb508f5c27a",
+        "json_pointer": ""
+      },
+      "canonical_stamp": "ab0f6c0a17dd149d48d93c309b6db08bed41a2baa6c4fe987282c1f779107246",
+      "terminal": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/REFERENCE_COMPLETE.json",
+        "sha256": "3ce4d85adf9b5d1b020e430e40f0f81ae4e4e6c88ea59726c6fad65d23d3a6ef",
+        "json_pointer": ""
+      },
+      "finisher": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/FINISH_COMPLETE.json",
+        "sha256": "f5569b019590eb09318515d3cec4095c7f05de9fd89cd63f694b2ca7b85ad2df",
+        "json_pointer": ""
+      },
+      "audit": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "2827d181d730c521476cd63e5628fa5efc8d9f87e3de2297a4fc2be6f9aff839",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "verifier": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/verify_reference_kev.py",
+        "sha256": "5f7470e50227a08574cf9b0d41846305ab269a14c356cc4a0ff1235f0a6bbbee",
+        "json_pointer": ""
+      },
+      "original_test_commitment": {
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4/test.jsonl",
+        "sha256": "c30a91274f9b483aac9e4f02ada5dea953b3f1a2829456e0bc07806c4e73b517"
+      },
+      "original_file_read": false,
+      "historical_rows_commitment": "d6ce686a6c0919dd2b58ebda7cbf9ae138b25a2f1bbc80b5570faa44ff598950",
+      "historical_rows_read": false,
+      "accepted_mapping": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+        "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "accepted_mask": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+        "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+        "json_pointer": "/rows"
+      },
+      "converted_population": {
+        "n": 656,
+        "ordered_identity_sha256": "10bcfca6f7933bdfdd0372b4b99b7b6aad81f97b51d2ef47dd750f2f90531ee2",
+        "sha256": "43de4b7d6efb2d4b6b78b670ba82b98fefa324076fdda1b0462f5902ac02f7fc"
+      },
+      "records": 764,
+      "all_questions": 764,
+      "clean_questions": 656,
+      "excluded_questions": 108,
+      "declared_rendering_source_equality": {
+        "api.py": true,
+        "data.py": true,
+        "predictors.py": true,
+        "benchmark.py": true,
+        "model.py": true,
+        "suite.py": true
+      },
+      "ordered_identity_export_in_own_audit": false,
+      "source_population_assurance": "transitive receipt-based per-model bridge; no new per-model identity/mask replay",
+      "attention_mask_equality": "unestablished",
+      "current_reference_item_pairing": "not available in reviewed summaries",
+      "publisher_comparison_status": {
+        "status": "upstream_rows_missing",
+        "expected_path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/locked/kev-4b-r10-ungated/transfer/rows.json"
+      }
+    },
+    {
+      "model": "Kev-9B",
+      "suite": "decision-v7",
+      "status": "SUPPORTED_BY_OWN_COMPLETED_RECEIPTS",
+      "config": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/config.json",
+        "sha256": "fb92f039d9203380c33063e6f3cfd9677eb8305e6994e900bcbfb87c45c8e98b",
+        "json_pointer": ""
+      },
+      "canonical_stamp": "3b489d1b4718a47976599153bad050bb8ce9acc0cd6f7f56085a6fb80adafc4c",
+      "terminal": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/REFERENCE_COMPLETE.json",
+        "sha256": "7c4db1bb3986fa9d9831ecd4d3d94547177fe1f82d0e33a1e354052d7323f2a8",
+        "json_pointer": ""
+      },
+      "finisher": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/FINISH_COMPLETE.json",
+        "sha256": "43ad92bc2089c9a3cd76e6d50ea332992cca1df504892b0bb8486b771dd4ec16",
+        "json_pointer": ""
+      },
+      "audit": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "edf4e74c66ae7b57d11730e270a0e397aea8ff81843c88f26df8d3dfbab483c1",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "verifier": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/verify_reference_kev.py",
+        "sha256": "5f7470e50227a08574cf9b0d41846305ab269a14c356cc4a0ff1235f0a6bbbee",
+        "json_pointer": ""
+      },
+      "original_test_commitment": {
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7/test.jsonl",
+        "sha256": "cd7d129a84232e0c7a4e92b4840a6dfe14c8bb93c5d1904b526fa8c085325d2d"
+      },
+      "original_file_read": false,
+      "historical_rows_commitment": "a80734446f098892bf44e300f6eef7d5a3a30af2a9ce041ca3bd115384f53655",
+      "historical_rows_read": false,
+      "accepted_mapping": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+        "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "accepted_mask": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+        "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+        "json_pointer": "/rows"
+      },
+      "converted_population": {
+        "n": 1200,
+        "ordered_identity_sha256": "8cd95f8d537fcbe688f64de16501093fa7486af4f63e0f980dab4215a7bbe2a2",
+        "sha256": "55e21d63b93550ff2e1c98b32c2be558af02bde31c0633f8448d8f38d23fe1b2"
+      },
+      "records": 1176,
+      "all_questions": 1440,
+      "clean_questions": 1200,
+      "excluded_questions": 240,
+      "declared_rendering_source_equality": {
+        "api.py": true,
+        "data.py": true,
+        "predictors.py": true,
+        "benchmark.py": true,
+        "model.py": true,
+        "suite.py": true
+      },
+      "ordered_identity_export_in_own_audit": false,
+      "source_population_assurance": "transitive receipt-based per-model bridge; no new per-model identity/mask replay",
+      "attention_mask_equality": "unestablished",
+      "current_reference_item_pairing": "not available in reviewed summaries",
+      "publisher_comparison_status": {
+        "status": "upstream_rows_missing",
+        "expected_path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/locked/kev-9b-r27-ungated/decision/rows.json"
+      }
+    },
+    {
+      "model": "Kev-9B",
+      "suite": "transfer-v4",
+      "status": "SUPPORTED_BY_OWN_COMPLETED_RECEIPTS",
+      "config": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/config.json",
+        "sha256": "fb92f039d9203380c33063e6f3cfd9677eb8305e6994e900bcbfb87c45c8e98b",
+        "json_pointer": ""
+      },
+      "canonical_stamp": "3b489d1b4718a47976599153bad050bb8ce9acc0cd6f7f56085a6fb80adafc4c",
+      "terminal": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/REFERENCE_COMPLETE.json",
+        "sha256": "7c4db1bb3986fa9d9831ecd4d3d94547177fe1f82d0e33a1e354052d7323f2a8",
+        "json_pointer": ""
+      },
+      "finisher": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/FINISH_COMPLETE.json",
+        "sha256": "43ad92bc2089c9a3cd76e6d50ea332992cca1df504892b0bb8486b771dd4ec16",
+        "json_pointer": ""
+      },
+      "audit": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "edf4e74c66ae7b57d11730e270a0e397aea8ff81843c88f26df8d3dfbab483c1",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "verifier": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/verify_reference_kev.py",
+        "sha256": "5f7470e50227a08574cf9b0d41846305ab269a14c356cc4a0ff1235f0a6bbbee",
+        "json_pointer": ""
+      },
+      "original_test_commitment": {
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4/test.jsonl",
+        "sha256": "c30a91274f9b483aac9e4f02ada5dea953b3f1a2829456e0bc07806c4e73b517"
+      },
+      "original_file_read": false,
+      "historical_rows_commitment": "b89af144b0f638e5713e2e39b9a369cc6844be6b48d99327646f33f215153b38",
+      "historical_rows_read": false,
+      "accepted_mapping": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+        "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "accepted_mask": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+        "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+        "json_pointer": "/rows"
+      },
+      "converted_population": {
+        "n": 656,
+        "ordered_identity_sha256": "10bcfca6f7933bdfdd0372b4b99b7b6aad81f97b51d2ef47dd750f2f90531ee2",
+        "sha256": "43de4b7d6efb2d4b6b78b670ba82b98fefa324076fdda1b0462f5902ac02f7fc"
+      },
+      "records": 764,
+      "all_questions": 764,
+      "clean_questions": 656,
+      "excluded_questions": 108,
+      "declared_rendering_source_equality": {
+        "api.py": true,
+        "data.py": true,
+        "predictors.py": true,
+        "benchmark.py": true,
+        "model.py": true,
+        "suite.py": true
+      },
+      "ordered_identity_export_in_own_audit": false,
+      "source_population_assurance": "transitive receipt-based per-model bridge; no new per-model identity/mask replay",
+      "attention_mask_equality": "unestablished",
+      "current_reference_item_pairing": "not available in reviewed summaries",
+      "publisher_comparison_status": {
+        "status": "keys_and_metadata_aligned",
+        "all_questions": 764,
+        "clean_questions": 656,
+        "clean_max_abs_probability_delta": 0.004895507442622238,
+        "clean_argmax_disagreements": 0,
+        "clean_confidence_bin_changes": 2
+      }
+    }
+  ],
+  "own_base_effects_preserved": [
+    {
+      "cell": "q0p8b/decision-v7",
+      "difference_percentage_points": 28.583333333333332,
+      "interval_percentage_points": [
+        26.0,
+        31.166666666666664
+      ],
+      "source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+        "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+        "json_pointer": "/comparisons/q0p8b~1decision-v7/rules/raw/two_seed_mean"
+      },
+      "interval_status": "reused accepted conditional question-level 90% interval, not resampled"
+    },
+    {
+      "cell": "q0p8b/transfer-v4",
+      "difference_percentage_points": 4.801829268292683,
+      "interval_percentage_points": [
+        1.524390243902439,
+        8.003048780487806
+      ],
+      "source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+        "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+        "json_pointer": "/comparisons/q0p8b~1transfer-v4/rules/raw/two_seed_mean"
+      },
+      "interval_status": "reused accepted conditional question-level 90% interval, not resampled"
+    },
+    {
+      "cell": "q2b/decision-v7",
+      "difference_percentage_points": 21.375,
+      "interval_percentage_points": [
+        19.0,
+        23.75
+      ],
+      "source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+        "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+        "json_pointer": "/comparisons/q2b~1decision-v7/rules/raw/two_seed_mean"
+      },
+      "interval_status": "reused accepted conditional question-level 90% interval, not resampled"
+    },
+    {
+      "cell": "q2b/transfer-v4",
+      "difference_percentage_points": 10.518292682926829,
+      "interval_percentage_points": [
+        7.240853658536585,
+        13.795731707317074
+      ],
+      "source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+        "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+        "json_pointer": "/comparisons/q2b~1transfer-v4/rules/raw/two_seed_mean"
+      },
+      "interval_status": "reused accepted conditional question-level 90% interval, not resampled"
+    },
+    {
+      "cell": "q4b/decision-v7",
+      "difference_percentage_points": 10.541666666666666,
+      "interval_percentage_points": [
+        8.625,
+        12.5
+      ],
+      "source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+        "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+        "json_pointer": "/comparisons/q4b~1decision-v7/rules/raw/two_seed_mean"
+      },
+      "interval_status": "reused accepted conditional question-level 90% interval, not resampled"
+    },
+    {
+      "cell": "q4b/transfer-v4",
+      "difference_percentage_points": 4.573170731707317,
+      "interval_percentage_points": [
+        2.1341463414634148,
+        7.088414634146341
+      ],
+      "source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+        "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+        "json_pointer": "/comparisons/q4b~1transfer-v4/rules/raw/two_seed_mean"
+      },
+      "interval_status": "reused accepted conditional question-level 90% interval, not resampled"
+    },
+    {
+      "cell": "q9b/decision-v7",
+      "difference_percentage_points": 7.708333333333333,
+      "interval_percentage_points": [
+        5.875,
+        9.583333333333334
+      ],
+      "source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+        "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+        "json_pointer": "/comparisons/q9b~1decision-v7/rules/raw/two_seed_mean"
+      },
+      "interval_status": "reused accepted conditional question-level 90% interval, not resampled"
+    },
+    {
+      "cell": "q9b/transfer-v4",
+      "difference_percentage_points": 6.097560975609756,
+      "interval_percentage_points": [
+        3.8871951219512195,
+        8.307926829268293
+      ],
+      "source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+        "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+        "json_pointer": "/comparisons/q9b~1transfer-v4/rules/raw/two_seed_mean"
+      },
+      "interval_status": "reused accepted conditional question-level 90% interval, not resampled"
+    }
+  ],
+  "adverse_probability_metrics": [
+    {
+      "cell": "q0p8b/transfer-v4",
+      "seed": "2",
+      "metric": "ece10",
+      "base": 0.11578158949952919,
+      "candidate": 0.17203768943174672,
+      "difference": 0.05625609993221753,
+      "direction": "worsened"
+    },
+    {
+      "cell": "q0p8b/transfer-v4",
+      "seed": "3",
+      "metric": "ece10",
+      "base": 0.11578158949952919,
+      "candidate": 0.16312470141366262,
+      "difference": 0.04734311191413343,
+      "direction": "worsened"
+    },
+    {
+      "cell": "q4b/transfer-v4",
+      "seed": "2",
+      "metric": "ece10",
+      "base": 0.09495257485911349,
+      "candidate": 0.10436346765782087,
+      "difference": 0.009410892798707382,
+      "direction": "worsened"
+    },
+    {
+      "cell": "q4b/transfer-v4",
+      "seed": "3",
+      "metric": "nll",
+      "base": 0.6431676216617906,
+      "candidate": 0.7273978909057913,
+      "difference": 0.08423026924400068,
+      "direction": "worsened"
+    },
+    {
+      "cell": "q4b/transfer-v4",
+      "seed": "3",
+      "metric": "ece10",
+      "base": 0.09495257485911349,
+      "candidate": 0.14348751827582007,
+      "difference": 0.04853494341670658,
+      "direction": "worsened"
+    }
+  ],
+  "checks": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-review-20261107/CHECKS.json",
+    "sha256": "aefddb85ab06e1afca046d50a4a1bf132452fca64a9438eb286df3c07d072797",
+    "bytes": 226068
+  },
+  "independent_checker": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-review-20261107/review_checks.py",
+    "sha256": "19b19a210ea0efb7a4a3bc3cbeb78e0de2862299c1f2f997a881630470c44647",
+    "bytes": 26391
+  },
+  "check_summary": {
+    "checks": 876,
+    "failed": 0,
+    "files_hashed": 59,
+    "table_citations": 96,
+    "numeric_display_cells": 56,
+    "current_scalar_panels": 24,
+    "historical_local_panels": 12,
+    "publisher_aggregate_panels": 6,
+    "historical_continuation_panels": 14,
+    "target_publishable_rows": 24
+  },
+  "smallest_next_step": "Parent may attach the verified 4B/9B native and T1 aggregate rows to the accepted report with the supplied protocol labels, receipt-based assurance wording, source limitations and adverse metrics. Preserve own-Base claims and source pins; leave Kev2B and publisher NLL absent. No new TEST/model access, forward, fitting, global recertification or new gate is needed. This review does not itself publish or edit accepted artifacts.",
+  "actions": {
+    "raw_TEST_access": false,
+    "raw_prediction_rows": false,
+    "model_payload_access": false,
+    "inference": false,
+    "npu": false,
+    "git": false,
+    "wiki_edits": false,
+    "accepted_source_edits": false,
+    "delegation": false,
+    "historical_verifier_executed": false,
+    "full_numerical_replay": false,
+    "new_model_specific_identity_replay": false,
+    "new_thresholds": false
+  },
+  "review": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-review-20261107/REVIEW.md",
+    "sha256": "7f9fd5b5f3e6eabd5719b252ceeedfd0f9929780a52cae0d869ee55803116424",
+    "bytes": 34833
+  },
+  "handoff": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-review-20261107/HANDOFF.md",
+    "sha256": "2b1e3a6f15e81b25bbf251853f668762f26100636fba67a380d63c4ff90dd7e2",
+    "bytes": 3035
+  },
+  "renderer": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/family-reference-alignment-gap-review-20261107/render_review.py",
+    "sha256": "94a1aabdf34a59ce0cf11349ba01321e9bdea3efde6fb4f4f6ab6e39773f9775",
+    "bytes": 28670
+  }
+}

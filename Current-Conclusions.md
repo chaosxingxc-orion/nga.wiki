@@ -40,6 +40,8 @@
 
 按任务／协议 × 模型维护当前结论与状态，**原位替换，不追加流水账**。详情见链接，历史见 Git。“已验收”仅指该项结果独立复核通过。
 
+**参考工作对齐补充（已限定验收）**：[4B/9B同来源TEST对照](RC1-Family-Reference-Alignment)分列continuation、Kev原生/T=1及发布者聚合值。八个seed/任务单元对原生Kev准确率两升一平五降，NLL/Brier/ECE均更差；无配对显著性或训练优于参考结论，Kev-2B仍缺失。
+
 ## 参考模型 TEST / OOD
 
 [历史参考矩阵](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md)：38 个模型×数据集单元中 36 个有结果；余 2 个 Open-Jev×JEVal 单元数值准入失败，指标为空。不同统计口径单列。

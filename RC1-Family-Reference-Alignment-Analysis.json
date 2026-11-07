@@ -1,0 +1,2398 @@
+{
+  "schema": "family-reference-alignment-gap-audit-v1",
+  "status": "FINITE_CPU_AUDIT_COMPLETE_PENDING_ASTRA_REVIEW",
+  "goal": "Assess legitimate same-TEST literature/reference aggregate context for current Qwen3.5 <10B trained own-Base panels, without TEST tuning.",
+  "method": "Explicit completed summary/mapping metadata allowlist; exact hashes, scalar copies, integer count arithmetic, AST/source inspection of pinned historical verifier/driver; accepted mapping/terminal receipts reused. No historical verifier execution.",
+  "scientific_acceptance": false,
+  "publication_authorized": false,
+  "accepted_artifacts_modified": false,
+  "complete_alignment": false,
+  "mapping_scope": "accepted original-reference-to-converted mapping for 1856 source questions; embedded local performance context only Kev0.8B",
+  "result": "4B/9B aggregate contextual attachment is supportable with model-specific receipt provenance and separate protocols, pending Astra review; stronger item/prompt/interface claims remain unestablished.",
+  "missing_binding_blocks_aggregate_publication": false,
+  "why": "Aggregate contextual publication needs faithful source/protocol/denominator attribution, not mathematical/interface equivalence or a new paired vector. Individual 4B/9B audit terminals already bind provenance and ordered/mask checks. Missing independently exported order digests limit assurance wording; missing current-reference operands block pairing, not labeled aggregates.",
+  "current": [
+    {
+      "size": "0.8B",
+      "suite": "decision-v7",
+      "statistical_protocol": "current label-continuation T=1, per clean question",
+      "interface": "label-continuation",
+      "denominator": "clean questions; equal weight; each role separate; seeds never pooled",
+      "cells": {
+        "base": {
+          "metrics": {
+            "n": 1200,
+            "correct": 658,
+            "accuracy": 0.5483333333333333,
+            "nll": 1.2800506340016993,
+            "brier_sum": 0.5866313956700948,
+            "ece10": 0.16620559475029067,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-base/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-base/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q0p8b-base/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        },
+        "s2": {
+          "metrics": {
+            "n": 1200,
+            "correct": 998,
+            "accuracy": 0.8316666666666667,
+            "nll": 0.557682887051708,
+            "brier_sum": 0.2515885759294919,
+            "ece10": 0.0842603696237527,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-s2/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-s2/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q0p8b-s2/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        },
+        "s3": {
+          "metrics": {
+            "n": 1200,
+            "correct": 1004,
+            "accuracy": 0.8366666666666667,
+            "nll": 0.533042762906718,
+            "brier_sum": 0.2448404736284814,
+            "ece10": 0.07209002015846114,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-s3/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-s3/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q0p8b-s3/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        }
+      }
+    },
+    {
+      "size": "0.8B",
+      "suite": "transfer-v4",
+      "statistical_protocol": "current label-continuation T=1, per clean question",
+      "interface": "label-continuation",
+      "denominator": "clean questions; equal weight; each role separate; seeds never pooled",
+      "cells": {
+        "base": {
+          "metrics": {
+            "n": 656,
+            "correct": 412,
+            "accuracy": 0.6280487804878049,
+            "nll": 0.9719721668658721,
+            "brier_sum": 0.5266640394504013,
+            "ece10": 0.11578158949952919,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-base/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-base/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q0p8b-base/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        },
+        "s2": {
+          "metrics": {
+            "n": 656,
+            "correct": 450,
+            "accuracy": 0.6859756097560976,
+            "nll": 0.9651704791823417,
+            "brier_sum": 0.48678237946020464,
+            "ece10": 0.17203768943174672,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-s2/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-s2/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q0p8b-s2/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        },
+        "s3": {
+          "metrics": {
+            "n": 656,
+            "correct": 437,
+            "accuracy": 0.6661585365853658,
+            "nll": 0.9401300572557668,
+            "brier_sum": 0.48366766907747827,
+            "ece10": 0.16312470141366262,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-s3/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q0p8b-s3/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q0p8b-s3/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        }
+      }
+    },
+    {
+      "size": "2B",
+      "suite": "decision-v7",
+      "statistical_protocol": "current label-continuation T=1, per clean question",
+      "interface": "label-continuation",
+      "denominator": "clean questions; equal weight; each role separate; seeds never pooled",
+      "cells": {
+        "base": {
+          "metrics": {
+            "n": 1200,
+            "correct": 757,
+            "accuracy": 0.6308333333333334,
+            "nll": 1.0247726513268416,
+            "brier_sum": 0.4763074153829815,
+            "ece10": 0.11145464222291797,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-base/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-base/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q2b-base/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        },
+        "s2": {
+          "metrics": {
+            "n": 1200,
+            "correct": 1013,
+            "accuracy": 0.8441666666666666,
+            "nll": 0.5198267755271638,
+            "brier_sum": 0.2337179358777349,
+            "ece10": 0.0781621250354703,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-s2/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-s2/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q2b-s2/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        },
+        "s3": {
+          "metrics": {
+            "n": 1200,
+            "correct": 1014,
+            "accuracy": 0.845,
+            "nll": 0.5122180902402172,
+            "brier_sum": 0.23841601142447597,
+            "ece10": 0.07682143979226154,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-s3/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-s3/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q2b-s3/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        }
+      }
+    },
+    {
+      "size": "2B",
+      "suite": "transfer-v4",
+      "statistical_protocol": "current label-continuation T=1, per clean question",
+      "interface": "label-continuation",
+      "denominator": "clean questions; equal weight; each role separate; seeds never pooled",
+      "cells": {
+        "base": {
+          "metrics": {
+            "n": 656,
+            "correct": 422,
+            "accuracy": 0.6432926829268293,
+            "nll": 0.8758312115309662,
+            "brier_sum": 0.4468926400708698,
+            "ece10": 0.14675170999224488,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-base/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-base/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q2b-base/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        },
+        "s2": {
+          "metrics": {
+            "n": 656,
+            "correct": 491,
+            "accuracy": 0.7484756097560976,
+            "nll": 0.8403292798199639,
+            "brier_sum": 0.38715691361031873,
+            "ece10": 0.14090139065658,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-s2/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-s2/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q2b-s2/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        },
+        "s3": {
+          "metrics": {
+            "n": 656,
+            "correct": 491,
+            "accuracy": 0.7484756097560976,
+            "nll": 0.8360201118821825,
+            "brier_sum": 0.40043280099798095,
+            "ece10": 0.14642094908121558,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-s3/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q2b-s3/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q2b-s3/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        }
+      }
+    },
+    {
+      "size": "4B",
+      "suite": "decision-v7",
+      "statistical_protocol": "current label-continuation T=1, per clean question",
+      "interface": "label-continuation",
+      "denominator": "clean questions; equal weight; each role separate; seeds never pooled",
+      "cells": {
+        "base": {
+          "metrics": {
+            "n": 1200,
+            "correct": 914,
+            "accuracy": 0.7616666666666667,
+            "nll": 0.7390657373806505,
+            "brier_sum": 0.3530672358292131,
+            "ece10": 0.09391805573099848,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-base/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-base/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q4b-base/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        },
+        "s2": {
+          "metrics": {
+            "n": 1200,
+            "correct": 1037,
+            "accuracy": 0.8641666666666666,
+            "nll": 0.4454932816007783,
+            "brier_sum": 0.20349969315431282,
+            "ece10": 0.06833888779191702,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-s2/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-s2/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q4b-s2/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        },
+        "s3": {
+          "metrics": {
+            "n": 1200,
+            "correct": 1044,
+            "accuracy": 0.87,
+            "nll": 0.4001119414069576,
+            "brier_sum": 0.19424151235250092,
+            "ece10": 0.05768652915878977,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-s3/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-s3/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q4b-s3/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        }
+      }
+    },
+    {
+      "size": "4B",
+      "suite": "transfer-v4",
+      "statistical_protocol": "current label-continuation T=1, per clean question",
+      "interface": "label-continuation",
+      "denominator": "clean questions; equal weight; each role separate; seeds never pooled",
+      "cells": {
+        "base": {
+          "metrics": {
+            "n": 656,
+            "correct": 497,
+            "accuracy": 0.7576219512195121,
+            "nll": 0.6431676216617906,
+            "brier_sum": 0.3479973262666931,
+            "ece10": 0.09495257485911349,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-base/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-base/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q4b-base/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        },
+        "s2": {
+          "metrics": {
+            "n": 656,
+            "correct": 540,
+            "accuracy": 0.823170731707317,
+            "nll": 0.5399189622538656,
+            "brier_sum": 0.2588279223247535,
+            "ece10": 0.10436346765782087,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-s2/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-s2/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q4b-s2/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        },
+        "s3": {
+          "metrics": {
+            "n": 656,
+            "correct": 514,
+            "accuracy": 0.7835365853658537,
+            "nll": 0.7273978909057913,
+            "brier_sum": 0.3457067245679868,
+            "ece10": 0.14348751827582007,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-s3/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q4b-s3/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q4b-s3/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        }
+      }
+    },
+    {
+      "size": "9B",
+      "suite": "decision-v7",
+      "statistical_protocol": "current label-continuation T=1, per clean question",
+      "interface": "label-continuation",
+      "denominator": "clean questions; equal weight; each role separate; seeds never pooled",
+      "cells": {
+        "base": {
+          "metrics": {
+            "n": 1200,
+            "correct": 952,
+            "accuracy": 0.7933333333333333,
+            "nll": 0.6427974625497013,
+            "brier_sum": 0.30738665901207574,
+            "ece10": 0.07877090351484799,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-base/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-base/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q9b-base/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        },
+        "s2": {
+          "metrics": {
+            "n": 1200,
+            "correct": 1047,
+            "accuracy": 0.8725,
+            "nll": 0.40787093521197526,
+            "brier_sum": 0.19107272878873655,
+            "ece10": 0.06171394263658296,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-s2/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-s2/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q9b-s2/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        },
+        "s3": {
+          "metrics": {
+            "n": 1200,
+            "correct": 1042,
+            "accuracy": 0.8683333333333333,
+            "nll": 0.3949069961895851,
+            "brier_sum": 0.19362965498220036,
+            "ece10": 0.05731690155848812,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-s3/probability_panels/decision-v7~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-s3/counts/decision-v7~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q9b-s3/panels/probability_panels/decision-v7~1test~1clean"
+          }
+        }
+      }
+    },
+    {
+      "size": "9B",
+      "suite": "transfer-v4",
+      "statistical_protocol": "current label-continuation T=1, per clean question",
+      "interface": "label-continuation",
+      "denominator": "clean questions; equal weight; each role separate; seeds never pooled",
+      "cells": {
+        "base": {
+          "metrics": {
+            "n": 656,
+            "correct": 517,
+            "accuracy": 0.788109756097561,
+            "nll": 0.5461408686627954,
+            "brier_sum": 0.30656933051550156,
+            "ece10": 0.0873848399276282,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-base/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-base/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q9b-base/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        },
+        "s2": {
+          "metrics": {
+            "n": 656,
+            "correct": 554,
+            "accuracy": 0.8445121951219512,
+            "nll": 0.478837780079609,
+            "brier_sum": 0.2256947932501645,
+            "ece10": 0.08644714625055591,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-s2/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-s2/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q9b-s2/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        },
+        "s3": {
+          "metrics": {
+            "n": 656,
+            "correct": 560,
+            "accuracy": 0.8536585365853658,
+            "nll": 0.4424539640368961,
+            "brier_sum": 0.21010173381349787,
+            "ece10": 0.06568338399613718,
+            "count_evidence": "saved integer count"
+          },
+          "temperature": 1,
+          "argmax": "first argmax of saved raw candidate scores; probability/raw mismatches=0",
+          "metric_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-s3/probability_panels/transfer-v4~1test~1clean"
+          },
+          "count_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-analysis.json",
+            "sha256": "facb0e719044a181ac518ea63fa11d47408a1b0c76b2b385d80baeb33f4f6f2c",
+            "json_pointer": "/roster/q9b-s3/counts/transfer-v4~1test/clean/total"
+          },
+          "original_source": {
+            "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+            "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+            "json_pointer": "/roster/q9b-s3/panels/probability_panels/transfer-v4~1test~1clean"
+          }
+        }
+      }
+    }
+  ],
+  "historical_local_pointer": [
+    {
+      "model": "Kev-0.8B",
+      "suite": "decision-v7",
+      "statistical_protocol": "native",
+      "temperature": 2.3510958125672174,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 1200,
+        "correct": 1005,
+        "accuracy": 0.8375,
+        "nll": 0.43202451889127286,
+        "brier_sum": 0.23050123613282825,
+        "ece10": 0.018980717373571886,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 1176,
+        "questions_in_run": 1440,
+        "scored_questions": 1200
+      },
+      "dataset_identity": {
+        "name": "decision-v7",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7",
+        "records": 1176,
+        "questions": 1440,
+        "clean_questions": 1200
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/decision-v7/report.json",
+        "sha256": "feef081d053c5b63f32d11ffd10cff01c0d82ad17d6fd040b9b5ecfb41ca6aa2",
+        "json_pointer": "/native/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/0"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/INDEPENDENT_AUDIT_V2.json",
+        "sha256": "8a70d445757a077a13f7eadfb6116d32ae1d5e913646f99e51d793f72179f683",
+        "json_pointer": "/suites/decision-v7/native"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": -2.7755575615628914e-17,
+        "ece": 3.8163916471489756e-17,
+        "nll": 5.551115123125783e-17
+      },
+      "audit_terminal_binding": "absent_legacy_inline_audit",
+      "publisher": {
+        "metrics": {
+          "n": 1200,
+          "correct": 1005,
+          "accuracy": 0.8375,
+          "nll": null,
+          "brier_sum": 0.23048926812068127,
+          "ece10": 0.018159859314120178,
+          "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+        },
+        "temperature": 2.3510958125672174,
+        "source": {
+          "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-08b-r15.json",
+          "sha256": "4b5c23de39bf59e073f6b42d1deadb3f76a1748c88ec4a372bb886f59e5b0d81",
+          "json_pointer": "/candidate/locked_decision"
+        },
+        "argmax": "publisher aggregate; first-argmax convention declared by frozen matrix, not independently replayed",
+        "population_binding": "aggregate release n and task label; not a current-reference item binding",
+        "nll_absence": "not reported; never synthesized"
+      },
+      "argmax_raw_probability_disagreement_count": "0 in accepted 0.8B reconstruction",
+      "local_upstream_prior_comparison": null
+    },
+    {
+      "model": "Kev-0.8B",
+      "suite": "decision-v7",
+      "statistical_protocol": "raw_temperature_one",
+      "temperature": 1.0,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 1200,
+        "correct": 1005,
+        "accuracy": 0.8375,
+        "nll": 0.6084585343338815,
+        "brier_sum": 0.26103740233187667,
+        "ece10": 0.1003310759238902,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 1176,
+        "questions_in_run": 1440,
+        "scored_questions": 1200
+      },
+      "dataset_identity": {
+        "name": "decision-v7",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7",
+        "records": 1176,
+        "questions": 1440,
+        "clean_questions": 1200
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/decision-v7/report.json",
+        "sha256": "feef081d053c5b63f32d11ffd10cff01c0d82ad17d6fd040b9b5ecfb41ca6aa2",
+        "json_pointer": "/raw_temperature_one/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/1"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/INDEPENDENT_AUDIT_V2.json",
+        "sha256": "8a70d445757a077a13f7eadfb6116d32ae1d5e913646f99e51d793f72179f683",
+        "json_pointer": "/suites/decision-v7/raw_temperature_one"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": 0.0,
+        "ece": 5.551115123125783e-17,
+        "nll": 0.0
+      },
+      "audit_terminal_binding": "absent_legacy_inline_audit",
+      "publisher": null,
+      "argmax_raw_probability_disagreement_count": "0 in accepted 0.8B reconstruction",
+      "local_upstream_prior_comparison": null
+    },
+    {
+      "model": "Kev-0.8B",
+      "suite": "transfer-v4",
+      "statistical_protocol": "native",
+      "temperature": 2.3510958125672174,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 656,
+        "correct": 457,
+        "accuracy": 0.6966463414634146,
+        "nll": 0.673408793906059,
+        "brier_sum": 0.39663805885216114,
+        "ece10": 0.04637503071810191,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 764,
+        "questions_in_run": 764,
+        "scored_questions": 656
+      },
+      "dataset_identity": {
+        "name": "transfer-v4",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4",
+        "records": 764,
+        "questions": 764,
+        "clean_questions": 656
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/transfer-v4/report.json",
+        "sha256": "d26c15d32e6b532644f08328c19d529cfb64046bbd35e4064842af97c78ea786",
+        "json_pointer": "/native/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/2"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/INDEPENDENT_AUDIT_V2.json",
+        "sha256": "8a70d445757a077a13f7eadfb6116d32ae1d5e913646f99e51d793f72179f683",
+        "json_pointer": "/suites/transfer-v4/native"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": 0.0,
+        "ece": -5.551115123125783e-17,
+        "nll": 0.0
+      },
+      "audit_terminal_binding": "absent_legacy_inline_audit",
+      "publisher": {
+        "metrics": {
+          "n": 656,
+          "correct": 457,
+          "accuracy": 0.6966463414634146,
+          "nll": null,
+          "brier_sum": 0.3966319164671037,
+          "ece10": 0.04484130514437439,
+          "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+        },
+        "temperature": 2.3510958125672174,
+        "source": {
+          "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-08b-r15.json",
+          "sha256": "4b5c23de39bf59e073f6b42d1deadb3f76a1748c88ec4a372bb886f59e5b0d81",
+          "json_pointer": "/candidate/locked_transfer"
+        },
+        "argmax": "publisher aggregate; first-argmax convention declared by frozen matrix, not independently replayed",
+        "population_binding": "aggregate release n and task label; not a current-reference item binding",
+        "nll_absence": "not reported; never synthesized"
+      },
+      "argmax_raw_probability_disagreement_count": "0 in accepted 0.8B reconstruction",
+      "local_upstream_prior_comparison": null
+    },
+    {
+      "model": "Kev-0.8B",
+      "suite": "transfer-v4",
+      "statistical_protocol": "raw_temperature_one",
+      "temperature": 1.0,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 656,
+        "correct": 457,
+        "accuracy": 0.6966463414634146,
+        "nll": 0.7375290161798219,
+        "brier_sum": 0.41644491122294164,
+        "ece10": 0.09926405234615995,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 764,
+        "questions_in_run": 764,
+        "scored_questions": 656
+      },
+      "dataset_identity": {
+        "name": "transfer-v4",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4",
+        "records": 764,
+        "questions": 764,
+        "clean_questions": 656
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/transfer-v4/report.json",
+        "sha256": "d26c15d32e6b532644f08328c19d529cfb64046bbd35e4064842af97c78ea786",
+        "json_pointer": "/raw_temperature_one/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/3"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/INDEPENDENT_AUDIT_V2.json",
+        "sha256": "8a70d445757a077a13f7eadfb6116d32ae1d5e913646f99e51d793f72179f683",
+        "json_pointer": "/suites/transfer-v4/raw_temperature_one"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": 0.0,
+        "ece": 0.0,
+        "nll": 0.0
+      },
+      "audit_terminal_binding": "absent_legacy_inline_audit",
+      "publisher": null,
+      "argmax_raw_probability_disagreement_count": "0 in accepted 0.8B reconstruction",
+      "local_upstream_prior_comparison": null
+    },
+    {
+      "model": "Kev-4B",
+      "suite": "decision-v7",
+      "statistical_protocol": "native",
+      "temperature": 2.406050072164233,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 1200,
+        "correct": 1038,
+        "accuracy": 0.865,
+        "nll": 0.34984451506210235,
+        "brier_sum": 0.18624015574505512,
+        "ece10": 0.019310292182868043,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 1176,
+        "questions_in_run": 1440,
+        "scored_questions": 1200
+      },
+      "dataset_identity": {
+        "name": "decision-v7",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7",
+        "records": 1176,
+        "questions": 1440,
+        "clean_questions": 1200
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/decision-v7/report.json",
+        "sha256": "e723d9b05eb3cd8d5816ddf1cbbb0be2c41daa91f470c44028c864c70cd5d336",
+        "json_pointer": "/native/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/12"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "2827d181d730c521476cd63e5628fa5efc8d9f87e3de2297a4fc2be6f9aff839",
+        "json_pointer": "/suites/decision-v7/native"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": 0.0,
+        "ece": -6.245004513516506e-17,
+        "nll": 5.551115123125783e-17
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "publisher": {
+        "metrics": {
+          "n": 1200,
+          "correct": 1038,
+          "accuracy": 0.865,
+          "nll": null,
+          "brier_sum": 0.18625309717274344,
+          "ece10": 0.019285054723466047,
+          "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+        },
+        "temperature": 2.406050072164233,
+        "source": {
+          "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-4b-r10.json",
+          "sha256": "2c30e7eaf19fb8b25b57c18b57907c146e37215b9f3499bfb541928e18a93984",
+          "json_pointer": "/candidate/locked_decision"
+        },
+        "argmax": "publisher aggregate; first-argmax convention declared by frozen matrix, not independently replayed",
+        "population_binding": "aggregate release n and task label; not a current-reference item binding",
+        "nll_absence": "not reported; never synthesized"
+      },
+      "argmax_raw_probability_disagreement_count": "not exported for 4B/9B in retained summaries; not borrowed from 0.8B",
+      "local_upstream_prior_comparison": {
+        "status": "upstream_rows_missing",
+        "expected_path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/locked/kev-4b-r10-ungated/decision/rows.json"
+      }
+    },
+    {
+      "model": "Kev-4B",
+      "suite": "decision-v7",
+      "statistical_protocol": "raw_temperature_one",
+      "temperature": 1.0,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 1200,
+        "correct": 1038,
+        "accuracy": 0.865,
+        "nll": 0.4868200424665622,
+        "brier_sum": 0.21042707524724905,
+        "ece10": 0.08042406460313528,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 1176,
+        "questions_in_run": 1440,
+        "scored_questions": 1200
+      },
+      "dataset_identity": {
+        "name": "decision-v7",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7",
+        "records": 1176,
+        "questions": 1440,
+        "clean_questions": 1200
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/decision-v7/report.json",
+        "sha256": "e723d9b05eb3cd8d5816ddf1cbbb0be2c41daa91f470c44028c864c70cd5d336",
+        "json_pointer": "/raw_temperature_one/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/13"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "2827d181d730c521476cd63e5628fa5efc8d9f87e3de2297a4fc2be6f9aff839",
+        "json_pointer": "/suites/decision-v7/raw_temperature_one"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": 0.0,
+        "ece": 0.0,
+        "nll": 0.0
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "publisher": null,
+      "argmax_raw_probability_disagreement_count": "not exported for 4B/9B in retained summaries; not borrowed from 0.8B",
+      "local_upstream_prior_comparison": {
+        "status": "upstream_rows_missing",
+        "expected_path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/locked/kev-4b-r10-ungated/decision/rows.json"
+      }
+    },
+    {
+      "model": "Kev-4B",
+      "suite": "transfer-v4",
+      "statistical_protocol": "native",
+      "temperature": 2.406050072164233,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 656,
+        "correct": 550,
+        "accuracy": 0.8384146341463414,
+        "nll": 0.41639071853444665,
+        "brier_sum": 0.22415669759470871,
+        "ece10": 0.016704247799273896,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 764,
+        "questions_in_run": 764,
+        "scored_questions": 656
+      },
+      "dataset_identity": {
+        "name": "transfer-v4",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4",
+        "records": 764,
+        "questions": 764,
+        "clean_questions": 656
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/transfer-v4/report.json",
+        "sha256": "f3f0ba4c7daae3c79caaae7fe2876adea8677d9fa282c6d329fc4009e1cdcdc7",
+        "json_pointer": "/native/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/14"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "2827d181d730c521476cd63e5628fa5efc8d9f87e3de2297a4fc2be6f9aff839",
+        "json_pointer": "/suites/transfer-v4/native"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": -5.551115123125783e-17,
+        "ece": -8.326672684688674e-17,
+        "nll": 5.551115123125783e-17
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "publisher": {
+        "metrics": {
+          "n": 656,
+          "correct": 550,
+          "accuracy": 0.8384146341463414,
+          "nll": null,
+          "brier_sum": 0.224210080709207,
+          "ece10": 0.016767486424776816,
+          "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+        },
+        "temperature": 2.406050072164233,
+        "source": {
+          "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-4b-r10.json",
+          "sha256": "2c30e7eaf19fb8b25b57c18b57907c146e37215b9f3499bfb541928e18a93984",
+          "json_pointer": "/candidate/locked_transfer"
+        },
+        "argmax": "publisher aggregate; first-argmax convention declared by frozen matrix, not independently replayed",
+        "population_binding": "aggregate release n and task label; not a current-reference item binding",
+        "nll_absence": "not reported; never synthesized"
+      },
+      "argmax_raw_probability_disagreement_count": "not exported for 4B/9B in retained summaries; not borrowed from 0.8B",
+      "local_upstream_prior_comparison": {
+        "status": "upstream_rows_missing",
+        "expected_path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/locked/kev-4b-r10-ungated/transfer/rows.json"
+      }
+    },
+    {
+      "model": "Kev-4B",
+      "suite": "transfer-v4",
+      "statistical_protocol": "raw_temperature_one",
+      "temperature": 1.0,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 656,
+        "correct": 550,
+        "accuracy": 0.8384146341463414,
+        "nll": 0.565515897846031,
+        "brier_sum": 0.24183908722052164,
+        "ece10": 0.08553233518351736,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 764,
+        "questions_in_run": 764,
+        "scored_questions": 656
+      },
+      "dataset_identity": {
+        "name": "transfer-v4",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4",
+        "records": 764,
+        "questions": 764,
+        "clean_questions": 656
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/transfer-v4/report.json",
+        "sha256": "f3f0ba4c7daae3c79caaae7fe2876adea8677d9fa282c6d329fc4009e1cdcdc7",
+        "json_pointer": "/raw_temperature_one/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/15"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "2827d181d730c521476cd63e5628fa5efc8d9f87e3de2297a4fc2be6f9aff839",
+        "json_pointer": "/suites/transfer-v4/raw_temperature_one"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": 0.0,
+        "ece": 2.7755575615628914e-17,
+        "nll": 0.0
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "publisher": null,
+      "argmax_raw_probability_disagreement_count": "not exported for 4B/9B in retained summaries; not borrowed from 0.8B",
+      "local_upstream_prior_comparison": {
+        "status": "upstream_rows_missing",
+        "expected_path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/locked/kev-4b-r10-ungated/transfer/rows.json"
+      }
+    },
+    {
+      "model": "Kev-9B",
+      "suite": "decision-v7",
+      "statistical_protocol": "native",
+      "temperature": 2.193649959389252,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 1200,
+        "correct": 1047,
+        "accuracy": 0.8725,
+        "nll": 0.339478203947507,
+        "brier_sum": 0.1776655017981041,
+        "ece10": 0.027077989164865014,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 1176,
+        "questions_in_run": 1440,
+        "scored_questions": 1200
+      },
+      "dataset_identity": {
+        "name": "decision-v7",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7",
+        "records": 1176,
+        "questions": 1440,
+        "clean_questions": 1200
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/decision-v7/report.json",
+        "sha256": "22e3b0ed7176457e0ff75b4d21c8d23a9193dc0cb6572a98717c986fce4f1042",
+        "json_pointer": "/native/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/24"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "edf4e74c66ae7b57d11730e270a0e397aea8ff81843c88f26df8d3dfbab483c1",
+        "json_pointer": "/suites/decision-v7/native"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": 0.0,
+        "ece": 1.3877787807814457e-17,
+        "nll": 0.0
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "publisher": {
+        "metrics": {
+          "n": 1200,
+          "correct": 1047,
+          "accuracy": 0.8725,
+          "nll": null,
+          "brier_sum": 0.17766682445710694,
+          "ece10": 0.02740463001291843,
+          "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+        },
+        "temperature": 2.193649959389252,
+        "source": {
+          "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-9b-r27.json",
+          "sha256": "122f5d22e859d810b5798e230370b2acbd5f3b915fc8463c9af2cf48c0d664ad",
+          "json_pointer": "/candidate/locked_decision"
+        },
+        "argmax": "publisher aggregate; first-argmax convention declared by frozen matrix, not independently replayed",
+        "population_binding": "aggregate release n and task label; not a current-reference item binding",
+        "nll_absence": "not reported; never synthesized"
+      },
+      "argmax_raw_probability_disagreement_count": "not exported for 4B/9B in retained summaries; not borrowed from 0.8B",
+      "local_upstream_prior_comparison": {
+        "status": "upstream_rows_missing",
+        "expected_path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/locked/kev-9b-r27-ungated/decision/rows.json"
+      }
+    },
+    {
+      "model": "Kev-9B",
+      "suite": "decision-v7",
+      "statistical_protocol": "raw_temperature_one",
+      "temperature": 1.0,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 1200,
+        "correct": 1047,
+        "accuracy": 0.8725,
+        "nll": 0.4670063584664363,
+        "brier_sum": 0.20231737456027105,
+        "ece10": 0.07500830174427689,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 1176,
+        "questions_in_run": 1440,
+        "scored_questions": 1200
+      },
+      "dataset_identity": {
+        "name": "decision-v7",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7",
+        "records": 1176,
+        "questions": 1440,
+        "clean_questions": 1200
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/decision-v7/report.json",
+        "sha256": "22e3b0ed7176457e0ff75b4d21c8d23a9193dc0cb6572a98717c986fce4f1042",
+        "json_pointer": "/raw_temperature_one/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/25"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "edf4e74c66ae7b57d11730e270a0e397aea8ff81843c88f26df8d3dfbab483c1",
+        "json_pointer": "/suites/decision-v7/raw_temperature_one"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": 0.0,
+        "ece": 2.7755575615628914e-17,
+        "nll": 0.0
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "publisher": null,
+      "argmax_raw_probability_disagreement_count": "not exported for 4B/9B in retained summaries; not borrowed from 0.8B",
+      "local_upstream_prior_comparison": {
+        "status": "upstream_rows_missing",
+        "expected_path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/locked/kev-9b-r27-ungated/decision/rows.json"
+      }
+    },
+    {
+      "model": "Kev-9B",
+      "suite": "transfer-v4",
+      "statistical_protocol": "native",
+      "temperature": 2.193649959389252,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 656,
+        "correct": 559,
+        "accuracy": 0.8521341463414634,
+        "nll": 0.3704156037175742,
+        "brier_sum": 0.19894883566876465,
+        "ece10": 0.036219392757287576,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 764,
+        "questions_in_run": 764,
+        "scored_questions": 656
+      },
+      "dataset_identity": {
+        "name": "transfer-v4",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4",
+        "records": 764,
+        "questions": 764,
+        "clean_questions": 656
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/transfer-v4/report.json",
+        "sha256": "2f208a85734c10b4c7da3ecfaf610fb3c45a05849686c46230396fe3bfdbc908",
+        "json_pointer": "/native/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/26"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "edf4e74c66ae7b57d11730e270a0e397aea8ff81843c88f26df8d3dfbab483c1",
+        "json_pointer": "/suites/transfer-v4/native"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": 5.551115123125783e-17,
+        "ece": 6.938893903907228e-17,
+        "nll": 5.551115123125783e-17
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "publisher": {
+        "metrics": {
+          "n": 656,
+          "correct": 559,
+          "accuracy": 0.8521341463414634,
+          "nll": null,
+          "brier_sum": 0.19903633675761395,
+          "ece10": 0.034421005600262386,
+          "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+        },
+        "temperature": 2.193649959389252,
+        "source": {
+          "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-9b-r27.json",
+          "sha256": "122f5d22e859d810b5798e230370b2acbd5f3b915fc8463c9af2cf48c0d664ad",
+          "json_pointer": "/candidate/locked_transfer"
+        },
+        "argmax": "publisher aggregate; first-argmax convention declared by frozen matrix, not independently replayed",
+        "population_binding": "aggregate release n and task label; not a current-reference item binding",
+        "nll_absence": "not reported; never synthesized"
+      },
+      "argmax_raw_probability_disagreement_count": "not exported for 4B/9B in retained summaries; not borrowed from 0.8B",
+      "local_upstream_prior_comparison": {
+        "status": "keys_and_metadata_aligned",
+        "all_questions": 764,
+        "clean_questions": 656,
+        "clean_max_abs_probability_delta": 0.004895507442622238,
+        "clean_argmax_disagreements": 0,
+        "clean_confidence_bin_changes": 2
+      }
+    },
+    {
+      "model": "Kev-9B",
+      "suite": "transfer-v4",
+      "statistical_protocol": "raw_temperature_one",
+      "temperature": 1.0,
+      "interface": "pointer head",
+      "metrics": {
+        "n": 656,
+        "correct": 559,
+        "accuracy": 0.8521341463414634,
+        "nll": 0.4643105319128027,
+        "brier_sum": 0.21639385494682906,
+        "ece10": 0.0824924475307934,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "argmax": "first argmax of returned normalized probability in source candidate order; T1 softmax(logits * native_temperature)",
+      "denominator": {
+        "records_in_run": 764,
+        "questions_in_run": 764,
+        "scored_questions": 656
+      },
+      "dataset_identity": {
+        "name": "transfer-v4",
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4",
+        "records": 764,
+        "questions": 764,
+        "clean_questions": 656
+      },
+      "report_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/transfer-v4/report.json",
+        "sha256": "2f208a85734c10b4c7da3ecfaf610fb3c45a05849686c46230396fe3bfdbc908",
+        "json_pointer": "/raw_temperature_one/clean"
+      },
+      "matrix_source": {
+        "path": "/home/xingchao/workspace/nga/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e",
+        "json_pointer": "/rows/27"
+      },
+      "audit_source": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "edf4e74c66ae7b57d11730e270a0e397aea8ff81843c88f26df8d3dfbab483c1",
+        "json_pointer": "/suites/transfer-v4/raw_temperature_one"
+      },
+      "audit_minus_report": {
+        "n": 0,
+        "acc": 0.0,
+        "brier": 0.0,
+        "ece": 1.1102230246251565e-16,
+        "nll": 0.0
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "publisher": null,
+      "argmax_raw_probability_disagreement_count": "not exported for 4B/9B in retained summaries; not borrowed from 0.8B",
+      "local_upstream_prior_comparison": {
+        "status": "keys_and_metadata_aligned",
+        "all_questions": 764,
+        "clean_questions": 656,
+        "clean_max_abs_probability_delta": 0.004895507442622238,
+        "clean_argmax_disagreements": 0,
+        "clean_confidence_bin_changes": 2
+      }
+    }
+  ],
+  "historical_continuation": [
+    {
+      "member": "k0_base",
+      "suite": "decision-v7",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 1200,
+        "correct": 658,
+        "accuracy": 0.5483333333333333,
+        "nll": 1.2800506340016993,
+        "brier_sum": 0.5866313956700948,
+        "ece10": 0.16620559475029067,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/0"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/k0_base/decision-v7~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "k0_base",
+      "suite": "transfer-v4",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 656,
+        "correct": 412,
+        "accuracy": 0.6280487804878049,
+        "nll": 0.9719721668658721,
+        "brier_sum": 0.5266640394504013,
+        "ece10": 0.11578158949952919,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/1"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/k0_base/transfer-v4~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "k0_instruct",
+      "suite": "decision-v7",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 1200,
+        "correct": 500,
+        "accuracy": 0.4166666666666667,
+        "nll": 1.4362819341044177,
+        "brier_sum": 0.7037416133078289,
+        "ece10": 0.19331923256395125,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/2"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/k0_instruct/decision-v7~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "k0_instruct",
+      "suite": "transfer-v4",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 656,
+        "correct": 318,
+        "accuracy": 0.4847560975609756,
+        "nll": 1.188008698996202,
+        "brier_sum": 0.6833613306352836,
+        "ece10": 0.20024855684164833,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/3"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/k0_instruct/transfer-v4~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "primary_s2",
+      "suite": "decision-v7",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 1200,
+        "correct": 995,
+        "accuracy": 0.8291666666666667,
+        "nll": 0.5562490677110694,
+        "brier_sum": 0.2540736789441188,
+        "ece10": 0.08572086505066008,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/4"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/primary_s2/decision-v7~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "primary_s2",
+      "suite": "transfer-v4",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 656,
+        "correct": 443,
+        "accuracy": 0.6753048780487805,
+        "nll": 0.9489682980248156,
+        "brier_sum": 0.4876814473974099,
+        "ece10": 0.16651293859166533,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/5"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/primary_s2/transfer-v4~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "primary_s3",
+      "suite": "decision-v7",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 1200,
+        "correct": 1005,
+        "accuracy": 0.8375,
+        "nll": 0.5208144432896477,
+        "brier_sum": 0.24255211575152458,
+        "ece10": 0.06915704381610989,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/6"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/primary_s3/decision-v7~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "primary_s3",
+      "suite": "transfer-v4",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 656,
+        "correct": 443,
+        "accuracy": 0.6753048780487805,
+        "nll": 0.9695533612621481,
+        "brier_sum": 0.48944512931443934,
+        "ece10": 0.1623954725102152,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/7"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/primary_s3/transfer-v4~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "pt_s2",
+      "suite": "decision-v7",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 1200,
+        "correct": 999,
+        "accuracy": 0.8325,
+        "nll": 0.5598104811708162,
+        "brier_sum": 0.2547739863797039,
+        "ece10": 0.08492785733644269,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/8"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/pt_s2/decision-v7~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "pt_s2",
+      "suite": "transfer-v4",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 656,
+        "correct": 454,
+        "accuracy": 0.6920731707317073,
+        "nll": 0.8466408146615502,
+        "brier_sum": 0.45251908004669034,
+        "ece10": 0.14855401467687412,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/9"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/pt_s2/transfer-v4~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "pt_s3",
+      "suite": "decision-v7",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 1200,
+        "correct": 1002,
+        "accuracy": 0.835,
+        "nll": 0.5545706942447989,
+        "brier_sum": 0.2524398114359716,
+        "ece10": 0.07970055702228039,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/10"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/pt_s3/decision-v7~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "pt_s3",
+      "suite": "transfer-v4",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 656,
+        "correct": 441,
+        "accuracy": 0.6722560975609756,
+        "nll": 0.9041238457330364,
+        "brier_sum": 0.47123338604152193,
+        "ece10": 0.1663899978464187,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/11"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/pt_s3/transfer-v4~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "qo_s2",
+      "suite": "decision-v7",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 1200,
+        "correct": 460,
+        "accuracy": 0.38333333333333336,
+        "nll": 1.4117259911765758,
+        "brier_sum": 0.658677546500938,
+        "ece10": 0.053099998510015615,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/12"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/qo_s2/decision-v7~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    },
+    {
+      "member": "qo_s2",
+      "suite": "transfer-v4",
+      "temperature": 1.0,
+      "interface": "label-continuation",
+      "metrics": {
+        "n": 656,
+        "correct": 296,
+        "accuracy": 0.45121951219512196,
+        "nll": 1.033602002950785,
+        "brier_sum": 0.6212959557869554,
+        "ece10": 0.09865270870301925,
+        "count_evidence": "integer inferred from exact reported n/accuracy; not an item recount"
+      },
+      "copied_source": {
+        "path": "/home/xingchao/workspace/nga/.local/wiki-publish/RC1-Full-Family-Same-TEST-comparison.json",
+        "sha256": "f9cbafa221f577fd74d6dd57cf2907165bb15c04b71007d0b4c602dc89395d04",
+        "json_pointer": "/reference_context/performance/accepted_historical_continuation_panels/13"
+      },
+      "original_provenance": {
+        "export": {
+          "path": "/home/xingchao/workspace/nga/.local/reviews/final-production-astra-20261105-v1/FINAL-SCIENTIFIC-REVIEW.json",
+          "sha256": "413ed990ef1f38993be50e96c28723ecac06ec7f57767091f7a791f00a435179"
+        },
+        "json_pointer": "/accepted_probability_panels/qo_s2/transfer-v4~1test"
+      },
+      "status": "accepted historical seven-member context; separate from current twelve-role roster"
+    }
+  ],
+  "model_specific_population_bindings": [
+    {
+      "model": "Kev-0.8B",
+      "suite": "decision-v7",
+      "source_test": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/config.json",
+        "sha256": "7d9164c998aad0b883af40be01d27ec131ab5262c8dddc481e6f48c34f99316e",
+        "json_pointer": "/files/~1mnt~1cephfs~1xingchao~1datasets~1jev~1jaredpalmer__kev-suites~1v7~1decision-v7~1test.jsonl"
+      },
+      "original_source": {
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7/test.jsonl",
+        "sha256": "cd7d129a84232e0c7a4e92b4840a6dfe14c8bb93c5d1904b526fa8c085325d2d"
+      },
+      "accepted_converted_mapping": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+        "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "accepted_clean_mask": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+        "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+        "json_pointer": "/rows"
+      },
+      "records": 1176,
+      "all_questions": 1440,
+      "clean_questions": 1200,
+      "excluded_questions": 240,
+      "converted_sha256": "55e21d63b93550ff2e1c98b32c2be558af02bde31c0633f8448d8f38d23fe1b2",
+      "converted_ordered_identity_sha256": "8cd95f8d537fcbe688f64de16501093fa7486af4f63e0f980dab4215a7bbe2a2",
+      "historical_rows_sha256": "d95251ee404a5a71b10caf0bf5b93369cc1ff9cd3d1817591c3bd0c91e42f458",
+      "audit": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/INDEPENDENT_AUDIT_V2.json",
+        "sha256": "8a70d445757a077a13f7eadfb6116d32ae1d5e913646f99e51d793f72179f683",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "terminal": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/REFERENCE_COMPLETE.json",
+        "sha256": "247f3571599b82d812bac4b01601707c552ca0e51eed73c63c3afea3a22acd0a",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "audit_terminal_binding": "absent_legacy_inline_audit",
+      "finisher": null,
+      "individual_order_mask_evidence": "existing independent semantic acceptance for 0.8B",
+      "schema_rendering_evidence": "existing acceptance",
+      "driver_difference": null,
+      "same_source_test_status": "ACCEPTED_SCOPED_MAPPING",
+      "independently_recomputed_model_specific_order_digest": false,
+      "model_specific_order_digest_exported_in_audit": false,
+      "attention_mask_prompt_tokenizer_runtime_architecture_equivalence": "UNESTABLISHED",
+      "remaining_gap": "No new model-specific row/mask reconstruction or current-reference pairing; reference checkpoint bytes and runtime are not recertified.",
+      "smallest_stronger_evidence": "A retained model-specific receipt bound to these row hashes exporting ordered (source ID, question, candidates, gold, inclusion) identities; review against accepted mask/converted-order receipts. New inference is unnecessary. Unqualified prompt/attention-mask/runtime equivalence would require separate interface-specific evidence and is not needed for aggregate context."
+    },
+    {
+      "model": "Kev-0.8B",
+      "suite": "transfer-v4",
+      "source_test": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/config.json",
+        "sha256": "7d9164c998aad0b883af40be01d27ec131ab5262c8dddc481e6f48c34f99316e",
+        "json_pointer": "/files/~1mnt~1cephfs~1xingchao~1datasets~1jev~1jaredpalmer__kev-suites~1v4~1transfer-v4~1test.jsonl"
+      },
+      "original_source": {
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4/test.jsonl",
+        "sha256": "c30a91274f9b483aac9e4f02ada5dea953b3f1a2829456e0bc07806c4e73b517"
+      },
+      "accepted_converted_mapping": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+        "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "accepted_clean_mask": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+        "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+        "json_pointer": "/rows"
+      },
+      "records": 764,
+      "all_questions": 764,
+      "clean_questions": 656,
+      "excluded_questions": 108,
+      "converted_sha256": "43de4b7d6efb2d4b6b78b670ba82b98fefa324076fdda1b0462f5902ac02f7fc",
+      "converted_ordered_identity_sha256": "10bcfca6f7933bdfdd0372b4b99b7b6aad81f97b51d2ef47dd750f2f90531ee2",
+      "historical_rows_sha256": "bfcba2eaf8a838628f012111b8925aa59c12e22a0bdd26796133c48ecf97c93d",
+      "audit": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/INDEPENDENT_AUDIT_V2.json",
+        "sha256": "8a70d445757a077a13f7eadfb6116d32ae1d5e913646f99e51d793f72179f683",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "terminal": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_test_20261030/REFERENCE_COMPLETE.json",
+        "sha256": "247f3571599b82d812bac4b01601707c552ca0e51eed73c63c3afea3a22acd0a",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "audit_terminal_binding": "absent_legacy_inline_audit",
+      "finisher": null,
+      "individual_order_mask_evidence": "existing independent semantic acceptance for 0.8B",
+      "schema_rendering_evidence": "existing acceptance",
+      "driver_difference": null,
+      "same_source_test_status": "ACCEPTED_SCOPED_MAPPING",
+      "independently_recomputed_model_specific_order_digest": false,
+      "model_specific_order_digest_exported_in_audit": false,
+      "attention_mask_prompt_tokenizer_runtime_architecture_equivalence": "UNESTABLISHED",
+      "remaining_gap": "No new model-specific row/mask reconstruction or current-reference pairing; reference checkpoint bytes and runtime are not recertified.",
+      "smallest_stronger_evidence": "A retained model-specific receipt bound to these row hashes exporting ordered (source ID, question, candidates, gold, inclusion) identities; review against accepted mask/converted-order receipts. New inference is unnecessary. Unqualified prompt/attention-mask/runtime equivalence would require separate interface-specific evidence and is not needed for aggregate context."
+    },
+    {
+      "model": "Kev-4B",
+      "suite": "decision-v7",
+      "source_test": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/config.json",
+        "sha256": "49feee0bb22ca6c26487e1f6a1af4d9e2a9415382bd1db0d72badfb508f5c27a",
+        "json_pointer": "/files/~1mnt~1cephfs~1xingchao~1datasets~1jev~1jaredpalmer__kev-suites~1v7~1decision-v7~1test.jsonl"
+      },
+      "original_source": {
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7/test.jsonl",
+        "sha256": "cd7d129a84232e0c7a4e92b4840a6dfe14c8bb93c5d1904b526fa8c085325d2d"
+      },
+      "accepted_converted_mapping": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+        "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "accepted_clean_mask": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+        "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+        "json_pointer": "/rows"
+      },
+      "records": 1176,
+      "all_questions": 1440,
+      "clean_questions": 1200,
+      "excluded_questions": 240,
+      "converted_sha256": "55e21d63b93550ff2e1c98b32c2be558af02bde31c0633f8448d8f38d23fe1b2",
+      "converted_ordered_identity_sha256": "8cd95f8d537fcbe688f64de16501093fa7486af4f63e0f980dab4215a7bbe2a2",
+      "historical_rows_sha256": "6bd51b138ba2a043aeae6add082e2914833f8cbb090093ab454ed28a3b2a3b71",
+      "audit": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "2827d181d730c521476cd63e5628fa5efc8d9f87e3de2297a4fc2be6f9aff839",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "terminal": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/REFERENCE_COMPLETE.json",
+        "sha256": "3ce4d85adf9b5d1b020e430e40f0f81ae4e4e6c88ea59726c6fad65d23d3a6ef",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "finisher": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/FINISH_COMPLETE.json",
+        "sha256": "f5569b019590eb09318515d3cec4095c7f05de9fd89cd63f694b2ca7b85ad2df",
+        "json_pointer": ""
+      },
+      "individual_order_mask_evidence": "model-specific finisher-bound auditor reports full records/questions and clean metric counts; pinned auditor explicitly checks original-order IDs/questions, candidate keys/gold, saved-row order, variant/source clean mask, EXPECTED inventory and row/report terminal hashes",
+      "schema_rendering_evidence": {
+        "api.py": true,
+        "data.py": true,
+        "predictors.py": true,
+        "benchmark.py": true,
+        "model.py": true,
+        "suite.py": true
+      },
+      "driver_difference": {
+        "changed_functions": [],
+        "top_level_additional_imports": []
+      },
+      "same_source_test_status": "SUPPORTED_BY_REUSED_COMPLETED_RECEIPTS",
+      "independently_recomputed_model_specific_order_digest": false,
+      "model_specific_order_digest_exported_in_audit": false,
+      "attention_mask_prompt_tokenizer_runtime_architecture_equivalence": "UNESTABLISHED",
+      "remaining_gap": "No new model-specific row/mask reconstruction or current-reference pairing; reference checkpoint bytes and runtime are not recertified.",
+      "smallest_stronger_evidence": "A retained model-specific receipt bound to these row hashes exporting ordered (source ID, question, candidates, gold, inclusion) identities; review against accepted mask/converted-order receipts. New inference is unnecessary. Unqualified prompt/attention-mask/runtime equivalence would require separate interface-specific evidence and is not needed for aggregate context."
+    },
+    {
+      "model": "Kev-4B",
+      "suite": "transfer-v4",
+      "source_test": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/config.json",
+        "sha256": "49feee0bb22ca6c26487e1f6a1af4d9e2a9415382bd1db0d72badfb508f5c27a",
+        "json_pointer": "/files/~1mnt~1cephfs~1xingchao~1datasets~1jev~1jaredpalmer__kev-suites~1v4~1transfer-v4~1test.jsonl"
+      },
+      "original_source": {
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4/test.jsonl",
+        "sha256": "c30a91274f9b483aac9e4f02ada5dea953b3f1a2829456e0bc07806c4e73b517"
+      },
+      "accepted_converted_mapping": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+        "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "accepted_clean_mask": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+        "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+        "json_pointer": "/rows"
+      },
+      "records": 764,
+      "all_questions": 764,
+      "clean_questions": 656,
+      "excluded_questions": 108,
+      "converted_sha256": "43de4b7d6efb2d4b6b78b670ba82b98fefa324076fdda1b0462f5902ac02f7fc",
+      "converted_ordered_identity_sha256": "10bcfca6f7933bdfdd0372b4b99b7b6aad81f97b51d2ef47dd750f2f90531ee2",
+      "historical_rows_sha256": "d6ce686a6c0919dd2b58ebda7cbf9ae138b25a2f1bbc80b5570faa44ff598950",
+      "audit": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "2827d181d730c521476cd63e5628fa5efc8d9f87e3de2297a4fc2be6f9aff839",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "terminal": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030/REFERENCE_COMPLETE.json",
+        "sha256": "3ce4d85adf9b5d1b020e430e40f0f81ae4e4e6c88ea59726c6fad65d23d3a6ef",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "finisher": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_test_20261030_finish/FINISH_COMPLETE.json",
+        "sha256": "f5569b019590eb09318515d3cec4095c7f05de9fd89cd63f694b2ca7b85ad2df",
+        "json_pointer": ""
+      },
+      "individual_order_mask_evidence": "model-specific finisher-bound auditor reports full records/questions and clean metric counts; pinned auditor explicitly checks original-order IDs/questions, candidate keys/gold, saved-row order, variant/source clean mask, EXPECTED inventory and row/report terminal hashes",
+      "schema_rendering_evidence": {
+        "api.py": true,
+        "data.py": true,
+        "predictors.py": true,
+        "benchmark.py": true,
+        "model.py": true,
+        "suite.py": true
+      },
+      "driver_difference": {
+        "changed_functions": [],
+        "top_level_additional_imports": []
+      },
+      "same_source_test_status": "SUPPORTED_BY_REUSED_COMPLETED_RECEIPTS",
+      "independently_recomputed_model_specific_order_digest": false,
+      "model_specific_order_digest_exported_in_audit": false,
+      "attention_mask_prompt_tokenizer_runtime_architecture_equivalence": "UNESTABLISHED",
+      "remaining_gap": "No new model-specific row/mask reconstruction or current-reference pairing; reference checkpoint bytes and runtime are not recertified.",
+      "smallest_stronger_evidence": "A retained model-specific receipt bound to these row hashes exporting ordered (source ID, question, candidates, gold, inclusion) identities; review against accepted mask/converted-order receipts. New inference is unnecessary. Unqualified prompt/attention-mask/runtime equivalence would require separate interface-specific evidence and is not needed for aggregate context."
+    },
+    {
+      "model": "Kev-9B",
+      "suite": "decision-v7",
+      "source_test": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/config.json",
+        "sha256": "fb92f039d9203380c33063e6f3cfd9677eb8305e6994e900bcbfb87c45c8e98b",
+        "json_pointer": "/files/~1mnt~1cephfs~1xingchao~1datasets~1jev~1jaredpalmer__kev-suites~1v7~1decision-v7~1test.jsonl"
+      },
+      "original_source": {
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v7/decision-v7/test.jsonl",
+        "sha256": "cd7d129a84232e0c7a4e92b4840a6dfe14c8bb93c5d1904b526fa8c085325d2d"
+      },
+      "accepted_converted_mapping": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+        "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "accepted_clean_mask": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+        "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+        "json_pointer": "/rows"
+      },
+      "records": 1176,
+      "all_questions": 1440,
+      "clean_questions": 1200,
+      "excluded_questions": 240,
+      "converted_sha256": "55e21d63b93550ff2e1c98b32c2be558af02bde31c0633f8448d8f38d23fe1b2",
+      "converted_ordered_identity_sha256": "8cd95f8d537fcbe688f64de16501093fa7486af4f63e0f980dab4215a7bbe2a2",
+      "historical_rows_sha256": "a80734446f098892bf44e300f6eef7d5a3a30af2a9ce041ca3bd115384f53655",
+      "audit": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "edf4e74c66ae7b57d11730e270a0e397aea8ff81843c88f26df8d3dfbab483c1",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "terminal": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/REFERENCE_COMPLETE.json",
+        "sha256": "7c4db1bb3986fa9d9831ecd4d3d94547177fe1f82d0e33a1e354052d7323f2a8",
+        "json_pointer": "/suites/decision-v7"
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "finisher": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/FINISH_COMPLETE.json",
+        "sha256": "43ad92bc2089c9a3cd76e6d50ea332992cca1df504892b0bb8486b771dd4ec16",
+        "json_pointer": ""
+      },
+      "individual_order_mask_evidence": "model-specific finisher-bound auditor reports full records/questions and clean metric counts; pinned auditor explicitly checks original-order IDs/questions, candidate keys/gold, saved-row order, variant/source clean mask, EXPECTED inventory and row/report terminal hashes",
+      "schema_rendering_evidence": {
+        "api.py": true,
+        "data.py": true,
+        "predictors.py": true,
+        "benchmark.py": true,
+        "model.py": true,
+        "suite.py": true
+      },
+      "driver_difference": {
+        "changed_functions": [
+          "atomic",
+          "main"
+        ],
+        "top_level_additional_imports": [
+          "import tempfile"
+        ]
+      },
+      "same_source_test_status": "SUPPORTED_BY_REUSED_COMPLETED_RECEIPTS",
+      "independently_recomputed_model_specific_order_digest": false,
+      "model_specific_order_digest_exported_in_audit": false,
+      "attention_mask_prompt_tokenizer_runtime_architecture_equivalence": "UNESTABLISHED",
+      "remaining_gap": "No new model-specific row/mask reconstruction or current-reference pairing; reference checkpoint bytes and runtime are not recertified.",
+      "smallest_stronger_evidence": "A retained model-specific receipt bound to these row hashes exporting ordered (source ID, question, candidates, gold, inclusion) identities; review against accepted mask/converted-order receipts. New inference is unnecessary. Unqualified prompt/attention-mask/runtime equivalence would require separate interface-specific evidence and is not needed for aggregate context."
+    },
+    {
+      "model": "Kev-9B",
+      "suite": "transfer-v4",
+      "source_test": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/config.json",
+        "sha256": "fb92f039d9203380c33063e6f3cfd9677eb8305e6994e900bcbfb87c45c8e98b",
+        "json_pointer": "/files/~1mnt~1cephfs~1xingchao~1datasets~1jev~1jaredpalmer__kev-suites~1v4~1transfer-v4~1test.jsonl"
+      },
+      "original_source": {
+        "path": "/mnt/cephfs/xingchao/datasets/jev/jaredpalmer__kev-suites/v4/transfer-v4/test.jsonl",
+        "sha256": "c30a91274f9b483aac9e4f02ada5dea953b3f1a2829456e0bc07806c4e73b517"
+      },
+      "accepted_converted_mapping": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/RESULT.json",
+        "sha256": "a01adf065164ccce77bcc9650facfbcd1e36d2a957d521dce1302a045898fa34",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "accepted_clean_mask": {
+        "path": "/home/xingchao/workspace/nga/.local/reviews/reference-semantic-sol-20261105-v1/CLEAN-MASK.json",
+        "sha256": "b746090f95e43a6a73520091b0430def12bb14fadec033a7d471ca67c849f5f6",
+        "json_pointer": "/rows"
+      },
+      "records": 764,
+      "all_questions": 764,
+      "clean_questions": 656,
+      "excluded_questions": 108,
+      "converted_sha256": "43de4b7d6efb2d4b6b78b670ba82b98fefa324076fdda1b0462f5902ac02f7fc",
+      "converted_ordered_identity_sha256": "10bcfca6f7933bdfdd0372b4b99b7b6aad81f97b51d2ef47dd750f2f90531ee2",
+      "historical_rows_sha256": "b89af144b0f638e5713e2e39b9a369cc6844be6b48d99327646f33f215153b38",
+      "audit": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/INDEPENDENT_AUDIT.json",
+        "sha256": "edf4e74c66ae7b57d11730e270a0e397aea8ff81843c88f26df8d3dfbab483c1",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "terminal": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030/REFERENCE_COMPLETE.json",
+        "sha256": "7c4db1bb3986fa9d9831ecd4d3d94547177fe1f82d0e33a1e354052d7323f2a8",
+        "json_pointer": "/suites/transfer-v4"
+      },
+      "audit_terminal_binding": "successful_finisher_sha256",
+      "finisher": {
+        "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_test_20261030_finish/FINISH_COMPLETE.json",
+        "sha256": "43ad92bc2089c9a3cd76e6d50ea332992cca1df504892b0bb8486b771dd4ec16",
+        "json_pointer": ""
+      },
+      "individual_order_mask_evidence": "model-specific finisher-bound auditor reports full records/questions and clean metric counts; pinned auditor explicitly checks original-order IDs/questions, candidate keys/gold, saved-row order, variant/source clean mask, EXPECTED inventory and row/report terminal hashes",
+      "schema_rendering_evidence": {
+        "api.py": true,
+        "data.py": true,
+        "predictors.py": true,
+        "benchmark.py": true,
+        "model.py": true,
+        "suite.py": true
+      },
+      "driver_difference": {
+        "changed_functions": [
+          "atomic",
+          "main"
+        ],
+        "top_level_additional_imports": [
+          "import tempfile"
+        ]
+      },
+      "same_source_test_status": "SUPPORTED_BY_REUSED_COMPLETED_RECEIPTS",
+      "independently_recomputed_model_specific_order_digest": false,
+      "model_specific_order_digest_exported_in_audit": false,
+      "attention_mask_prompt_tokenizer_runtime_architecture_equivalence": "UNESTABLISHED",
+      "remaining_gap": "No new model-specific row/mask reconstruction or current-reference pairing; reference checkpoint bytes and runtime are not recertified.",
+      "smallest_stronger_evidence": "A retained model-specific receipt bound to these row hashes exporting ordered (source ID, question, candidates, gold, inclusion) identities; review against accepted mask/converted-order receipts. New inference is unnecessary. Unqualified prompt/attention-mask/runtime equivalence would require separate interface-specific evidence and is not needed for aggregate context."
+    }
+  ],
+  "relocation_checks": [
+    {
+      "entry": 0,
+      "path": ".local/archive/2026-10-31/experiments/JEVAL-REFERENCE-RESULTS-2026-10-31.json",
+      "sha256": "1177ef4e66414274565d00d8d7cd50138e6a18f22365a8bf51ea7278b60e3bb8",
+      "status": "MATCHED"
+    },
+    {
+      "entry": 1,
+      "path": ".local/archive/2026-10-31/experiments/ASTRA-JEVAL-RESULTS-REVIEW-2026-10-31.json",
+      "sha256": "f1e0050ba663ee544c392414a0a7d3b684e50ecf5fef956e0ec87ccab2fcf553",
+      "status": "MATCHED"
+    },
+    {
+      "entry": 2,
+      "path": ".local/archive/2026-10-31/experiments/ASTRA-OPENJEV-OOD-RESULTS-REVIEW-2026-10-31.json",
+      "sha256": "44f16a9f20a01aa8b1aa394cee3c8465d0b8394b50607776179f3368cf7ee23a",
+      "status": "MATCHED"
+    },
+    {
+      "entry": 3,
+      "path": ".local/archive/2026-10-31/experiments/JEVAL-KEV4-KEV9-RESULTS-2026-10-31.json",
+      "sha256": "b74ed97b654065f5219c46b7de0ef0aa20f10b812e31f489407970f96411a62e",
+      "status": "MATCHED"
+    },
+    {
+      "entry": 4,
+      "path": ".local/archive/2026-10-31/experiments/ASTRA-JEVAL-KEV4-KEV9-REVIEW-2026-10-31.json",
+      "sha256": "a488af6ad67eae3cbdce082c74a81e554e7061ebd4f8e6704d2248a9ef4dbb9e",
+      "status": "MATCHED"
+    },
+    {
+      "entry": 5,
+      "path": ".local/archive/2026-10-31/reference-source-history/5192a06884d4879d29feadfad193fb1e820b0e1bb8ae5ed23be609b453f76c3d/JEVAL-KEV4-KEV9-RESULTS-2026-10-31.json",
+      "sha256": "5192a06884d4879d29feadfad193fb1e820b0e1bb8ae5ed23be609b453f76c3d",
+      "status": "MATCHED"
+    }
+  ],
+  "increment_relevance": "The 2026-10-31 increment adds JEVal and Open-Jev OOD units; its Kev4/9 JEVal results have different tasks/denominators and are not decision-v7/transfer-v4 operands. Source relocations preserve archival evidence only.",
+  "gaps": [
+    "Current accepted reference_context/performance/local_pointer_panels has four 0.8B panels, not twelve panels across 0.8/4/9B; its complete flags are scope-local.",
+    "No Kev-2B pointer result or publisher aggregate; leave absent. The original requirement is not fully completed by relabeling scoped metadata.",
+    "4B/9B same-source TEST is supported by model-specific completed receipt chains; no new independent ordered identity/mask digest or per-item vector binding was computed.",
+    "Prompt bytes, attention masks, tokenizer behavior, architecture, hidden runtime and cross-hardware equivalence remain unestablished. Candidate/clean selection mask evidence is distinct from attention masks.",
+    "4B/9B probability/raw-score argmax mismatch counts and exact tie counts are not exported in these retained audits; their prediction convention is evidenced in pinned verifier source, not an assumption of zero mismatches.",
+    "Publisher aggregate n/accuracy/Brier/ECE are evidenced; publisher NLL is absent. Three 4B/9B task cells have upstream rows missing in saved comparison metadata; Kev9 transfer alone has a historical keys/metadata-aligned comparison receipt. This is not current-reference pairing.",
+    "No retrospective audit-terminal binding for 0.8B, no new scientific acceptance for 4B/9B attachment. Astra review precedes parent publication."
+  ],
+  "proposed_publication_wording": "The accepted RC1 report compares Qwen3.5 0.8B, 2B, 4B and 9B fixed seed-2/seed-3 continuations with each size’s own Base on decision-v7 TEST1200 and transfer-v4 TEST656. Its embedded local pointer-reference context currently contains Kev-0.8B only. Retained historical Kev-4B and Kev-9B summaries can additionally be shown as descriptive aggregate context: each model’s own successful config/terminal/finisher-bound audit links its original TEST source hashes, counts, ordered question/candidate/gold checks and clean-mask rule to the already accepted source-to-converted mapping. This is a receipt-based source-population bridge, not a newly replayed per-model semantic audit or an expansion of the accepted report’s embedded mapping scope. Native pointer temperatures are 2.3510958125672174 (0.8B), 2.406050072164233 (4B) and 2.193649959389252 (9B); pointer T=1 panels, current label-continuation T=1 panels and publisher release aggregates are separate. The 4B/9B finisher terminals bind their audits; the 0.8B legacy audit still lacks that historical binding. Publisher NLL is absent; no Kev-2B result exists in this evidence. No current-reference paired significance, probability-loss pairing, prompt/attention-mask/tokenizer/runtime/architectural equivalence, gate passage, selection or consistency conclusion follows. This audit reuses completed receipts without new TEST forwards, TEST fitting, new acceptance thresholds or reopening model/data payloads. Family-wide reference alignment remains partial: own-Base comparison and the two source-population mappings are complete in their accepted scope, while 4B/9B aggregate attachment requires review and no 2B pointer counterpart is evidenced.",
+  "actions": {
+    "delegation": false,
+    "model_inference": false,
+    "new_test_forward": false,
+    "npu": false,
+    "raw_data_or_model_payload_read": false,
+    "saved_probability_rows_read": false,
+    "test_tuning": false,
+    "thresholds_changed": false,
+    "git": false,
+    "wiki": false,
+    "publishing": false
+  }
+}
