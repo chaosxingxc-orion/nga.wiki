@@ -15,9 +15,9 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索**：[4B候选竞争损失双种子](RC1-Candidate-Loss-DEV)仍在175卡2/3各单卡运行；最新脚本摘要为 seed2 111/3116、seed3 96/3116，未见错误标志。尚无DEV或训练收益结论，CPU分析与效率筛选异步进行。
+**H2独立探索**：[4B候选竞争损失双种子](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 03:45:44 UTC快照为seed2 145/3116、seed3 139/3116。尚无H2完整训练或DEV收益结论。
 
-**异步执行**：H1两个seed已完成3116步、exit0；此前导入冲突的定点修复已通过，新的逐seed DEV配置正在CPU侧复用该stage制作，尚未启动DEV推理。H2卡2/3继续训练；卡5于02:55 UTC实际启动独立效率短测，先diagnostic，再baseline重复和candidate数值比较，计时资格尚未通过。CPU评分、装配与NPU异步，不宣称八卡满载。[队列与依赖](Experiment-Queue-and-Dependencies)。
+**异步执行与效率**：H1两个seed训练均完成，DEV于03:33:50/03:35:17 UTC分别在卡0/1启动，功能检查通过，各自释放后触发CPU评分。卡5的H2效率screen完成，seed2两条baseline数值链各8步完成，candidate链启动；数值门及正式计时待完成。卡4/6/7快照无NPU进程，尚未持续满载。micro-batch激活审查和DDP两卡CPU准备并行，尚无新增NPU激活回执。[当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
