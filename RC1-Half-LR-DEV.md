@@ -1,6 +1,6 @@
 # 0.8B 半学习率 DEV 对照
 
-**状态：科学协议已预注册，配置候选与启动集成正在 CPU 审查；未领卡、未运行。** 固定 engineering-base-rc1，复用已有镜像、模型、TRAIN/DEV 及同种子基线读数。
+**状态：两seed训练3116步完成；2026-11-07两路DEV推理及CPU评分均exit0，释放回执已核对。完整预注册比较正在CPU消费，尚无科学收益结论。** 固定 engineering-base-rc1，复用已有镜像、模型、TRAIN/DEV及同seed基线。
 
 | 维度 | 固定设置 |
 | --- | --- |
@@ -15,6 +15,15 @@
 
 完整预注册包含两种子概率指标改善、clean准确率保留、逐source及NOTA判别控制等联合条件。所有条件在模型运行前固定，失败或负面结果完整保留；没有早停、挑种子、挑检查点或自动调参阶梯。该探索使用已知DEV，不能称作未见测试泛化结论。
 
-工程候选新增明确的学习率配置及检查点身份，原K1默认路径保留；CPU候选已通过独立限定审查：4项原测试、6项独立测试通过。训练资源控制器已交付并通过5项生命周期测试，双种子CPU比较命令已交付并通过4项端到端测试；真实终态接口、独立容器名和设备映射已修正，推理命令生成器8项测试及CPU消费器10项测试复跑通过；两份主机配置限定物理0/1，完整集成正在独立审查，尚未放行执行。科学预注册不等于可执行包已就绪。NPU未来运行结束后释放资源，CPU评分和评审异步接续。
+## 实际执行与下一步
 
-[预注册](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-HALF-LR-DEV.md) · [已验收DEV证据](RC1-Small-DEV-Conclusions) · [任务队列](Experiment-Queue-and-Dependencies)
+| seed | DEV推理结束（UTC） | CPU评分结束（UTC） | 推理退出→评分启动 | 状态 |
+| --- | --- | --- | ---: | --- |
+| 2 | 2026-11-07 04:15:42 | 04:15:56 | 10.070133秒 | 两阶段exit0，资源release有凭据 |
+| 3 | 2026-11-07 04:17:31 | 04:17:44 | 7.946902秒 | 两阶段exit0，资源release有凭据 |
+
+时间由保留容器的终态时间戳脚本计算；评分容器生命周期分别3.541374/4.284165秒，不含随后完整两seed配对比较和独立审查，不能把这些时间当成全部分析成本。
+
+证据根目录：175 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h1-dev-final-composition-20261107/runtime`，每seed的`infer/terminal.json`、`score/terminal.json`、`infer/cpu-handoff.json`和对应release。向量在`outputs/full-h1-0p8b-sN/result/trackk`。推理和评分终态不等于五项合取标准通过。
+
+CPU消费者复用原同seed K1 DEV，核对概率指标、准确率、PAWS/emotion/SciQ、NOTA与控制，不增加TEST访问、不挑seed、不改阈值。科学结果需独立审查后发布；无关NPU任务无需等待本分析。

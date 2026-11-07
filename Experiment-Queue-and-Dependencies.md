@@ -8,9 +8,9 @@
 | NPU：冻结 TEST | 四规格 × Base/seed2/seed3，共 12 个成员 | 12个infer均exit0，完整结果包已生成；12项完成/释放链及实际包访问绑定均独立通过；十二角色、八个自身Base单元的科学结果已限定验收并[发布](RC1-Full-Family-Same-TEST) |
 | NPU：效率诊断 | 9B seed2，共享前缀与 right-padding 固定 DEV 对照 | 已完成；三组 paired raw wall 均下降，独立复算速度比2.296–2.356×，数值最大差异0.000146 nat；Astra限定发布验收通过。仅为 DEV192 scoped feasibility，不替换 TEST实现 |
 | NPU：27B独立重试 | Qwen3.8-27B FSDP2 集合兼容修复 | CPU准备及改动审查完成；重试于21:49:42退出0，四rank均有step1事件；实际首步更新、检查点与资源释放已独立限定验收 |
-| NPU：H1训练 | 0.8B 固定 seed2/3，学习率减半的 DEV 探索 | 两路训练均3116步exit0；H1 DEV已在卡0/1独立启动，结束释放后自动接CPU评分 |
-| NPU：H2训练 | [4B固定seed2/3，候选竞争损失](RC1-Candidate-Loss-DEV) | 03:45:44 UTC心跳：卡2/3各单卡，145/3116、139/3116；尚无DEV收益结论 |
-| CPU：结果消费 | 共享前缀结果／H1 DEV后继评分 | 共享前缀自动消费者exit0、Sol复算完成，Astra限定发布验收通过；H1完成逐seed配置并启动DEV；CPU评分等待自身推理终态与释放 |
+| NPU：H1训练 | 0.8B 固定 seed2/3，学习率减半的 DEV 探索 | 两路训练均3116步exit0；H1两seed DEV推理及CPU评分均exit0，释放回执已核对；完整配对比较进行中 |
+| NPU：H2训练 | [4B固定seed2/3，候选竞争损失](RC1-Candidate-Loss-DEV) | 04:40:12 UTC心跳：卡2/3各单卡，188/3116、174/3116；尚无DEV收益结论 |
+| CPU：结果消费 | 共享前缀结果／H1 DEV后继评分 | 共享前缀自动消费者exit0、Sol复算完成，Astra限定发布验收通过；H1已有两seed评分产物；CPU独立消费固定五项合取条件 |
 
 ## 执行约束
 
@@ -22,7 +22,7 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 
 ## 库存与监控
 
-分开统计 planned、CPU-preparing、ready、running、terminal。H1 DEV两路、H2训练两路及卡5效率诊断运行；卡4/6/7快照无NPU进程。micro-batch候选CPU入口与配置完成，激活绑定审查进行中；world2 DDP已交付CPU Gloo原型（报告4项测试通过，尚待验收），真实HCCL/4B绑定和串行RNG兼容仍缺，均尚无新增NPU启动回执。后继ready库存不足，尚未持续满载。
+分开统计 planned、CPU-preparing、ready、running、terminal。H1 DEV和评分已terminal，H2两路训练及卡5诊断继续；释放资源不等于已准备好后继。micro16000包有按整条数值attempt恢复能力，但领卡API对历史CLAIM/claim文件大小写自相矛盾，修复在CPU进行。Astra已拒绝scalar数值接受及当前world2资格：单卡baseline重复性先解决，micro16k去掉scalar组合因素，DDP等待可实施的随机状态协议。后继ready库存仍不足。
 
 监控由脚本读日志、心跳和终态，采用完成事件及约600秒轮询。分析进程只消费摘要与必要异常切片。过程证据留在本地/Ceph，远程结论原位更新。
 
@@ -33,13 +33,13 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 
 | 分支 | CPU前置 | NPU工作 | CPU后续 |
 | --- | --- | --- | --- |
-| H1两seed | 已完成检查点绑定和启动 | 卡0/1独立DEV运行 | 各自释放后评分，再汇总两seed |
+| H1两seed | 已完成检查点绑定和启动 | 已完成并释放 | 各自释放后评分，再汇总两seed |
 | H2两seed | 提前接好各自DEV配置 | 卡2/3训练至3116后接自身DEV | 完整控制、配对NOTA与原合取标准 |
-| H2 scalar-sync | 冻结工作负载已就绪 | 卡5数值链运行，通过后另做paired timing | 张量门、时间与显存分析 |
+| H2 scalar-sync | 冻结工作负载已就绪 | 卡5保留数值链；seed2基线超限，禁止转timing | 张量门、时间与显存分析 |
 | micro_tokens16k/24k | host/lease及恢复边界完成后才ready | 优先16k真实diagnostic，24k独立后继 | 区分组合方案与micro-batch独立作用 |
-| world2 DDP | rank loop、归一化/RNG/恢复准备 | world1/world2真实对照 | 数值、wall、每卡吞吐、卡时；world4后置 |
+| world2 DDP | 真实runner CPU已实现；精确状态RNG捕获不可直接复用多步轨迹 | world1/world2真实对照 | 数值、wall、每卡吞吐、卡时；world4后置 |
 | 缺失参考单元 | 按当前人口、接口、评测协议准备 | ready后可独立排队 | CPU并行评分、结果验收 |
 
-scalar-sync、micro-batch、host准备和DDP相互独立。world2不等待scalar-sync必须提速，但必须有真实world1对照；world4依赖world2实证。保持global batch10，不把每卡batch10放大成global batch40。当前micro候选混有scalar-sync，只能先解释组合效果。
+资源兼容修复与H1分析独立并行；数值资格的真实依赖必须保留。world2不等待scalar-sync必须提速，但必须有真实world1对照；world4依赖world2实证。保持global batch10，不把每卡batch10放大成global batch40。当前micro候选混有scalar-sync，只能先解释组合效果。
 
 [详细状态与时间预期](Research-Status-and-Plan)。
