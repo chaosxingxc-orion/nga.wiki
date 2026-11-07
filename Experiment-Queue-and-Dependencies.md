@@ -23,13 +23,13 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 
 ## 库存与监控
 
-分开统计 planned、CPU-preparing、ready、running、terminal。正式H2有两路NPU训练正在运行；下一项定位诊断仍处CPU-preparing，不能计入ready或运行库存。原重复性诊断及CPU消费已完成，卡5已释放，负工程结论经独立复算发布。新定位诊断首轮Astra发现两项功能缺陷，定点修复已交付53项CPU检查并进入独立复核；接受后才进入真实资源检查和启动。
+分开统计 planned、CPU-preparing、ready、running、terminal。正式H2有两路NPU训练正在运行；下一项定位诊断仍处CPU-preparing，不能计入ready或运行库存。原重复性诊断及CPU消费已完成，卡5已释放，负工程结论经独立复算发布。新定位诊断两项功能缺陷已修复，Astra442项检查通过，实际部署子进程已经启动；真实资源检查和准备成功后才能执行。
 
 | 新定位分支节点 | 执行位置 | 当前状态／依赖 |
 | --- | --- | --- |
-| 原始／重计算身份及完整性修复 | CPU，Terra子进程 | 已交付53项检查，独立复核中 |
-| 定点对抗复核 | CPU，Astra子进程 | running；检查真实多chunk非重入checkpoint及无效记录反例 |
-| 单步双进程实际诊断 | 175 NPU，候选卡5 | 等待明确接受；启动时锁内核验资源，不复用旧占用快照 |
+| 原始／重计算身份及完整性修复 | CPU，Terra子进程 | 已完成并独立限定接受 |
+| 定点对抗复核 | CPU，Astra子进程 | 442项独立检查通过，PREPARATION_ACCEPTED |
+| 单步双进程实际诊断 | 175 NPU，候选卡5 | CPU部署准备running；真实回执及锁内资源核验后启动，不复用旧占用快照 |
 | 数值定位及冻结比较 | 175 CPU，Sol子进程 | 等真实producer终态、释放和CPU结果；无NPU重复推理 |
 | 结果审查 | CPU，Astra子进程 | 分析终态事件触发；只允许与证据相符的工程结论 |
 | H2 DEV双seed完整链路 | CPU，Terra及Astra子进程 | 实现者15项检查通过，独立审查running；真实配置化准备与后继审查已排队 |

@@ -1,0 +1,240 @@
+{
+  "authorization_issued": false,
+  "blocker_count": 0,
+  "blockers": [],
+  "exclusions": [
+    "No new hierarchy or full release gate",
+    "No all-module or actual-mask capture",
+    "No required pre-acceptance NPU run or genuine activation receipts",
+    "No scientific benefit, speed, DEV/TEST or causation claim"
+  ],
+  "fd_closure": {
+    "FD-1": {
+      "closed": true,
+      "evidence": "Strict production chunk contract; true two-region nonreentrant checkpoint multi-chunk observer equivalence; ordered original/recompute link, membership, phase and coverage negatives."
+    },
+    "FD-2": {
+      "closed": true,
+      "evidence": "Exact per-trace validation; 36 malformed modes tested standalone, left, right and both; same-wrong-shape/counts-only/empty/zero-coverage cases fail."
+    }
+  },
+  "memory": {
+    "autograd_graphs_retained": false,
+    "capture_count": 36,
+    "chunk_count": 18,
+    "event_count": 36,
+    "max_hooks_per_question": 7,
+    "note": "Bounded CPU copies and inherited hashes can perturb device scheduling; CPU equivalence is not NPU noninterference or speed evidence.",
+    "retained_tensor_bytes_per_process": 7078404
+  },
+  "minimal_real175_activation_requirements": [
+    "Stage exact pins at fresh root and prepare fresh request after checking current policy/predecessors/pending identity.",
+    "Obtain existing genuine root/request/source-bound priority and acceptance receipts; finalize with unchanged builder.",
+    "Run generated validate and fixed-image device-free consumer_prepare; retain terminal evidence.",
+    "Under existing authorization recheck live card-5 allocation/occupancy, excluding cards 2/3, then use generated detached start/supervision and lifecycle.",
+    "After two COMPLETE-bound repeats and original CPU consumption, run pinned first-divergence comparator on bound traces with fresh output."
+  ],
+  "npu_executed": false,
+  "numerical_contract": {
+    "byte_equality": "observational only",
+    "ceilings": {
+      "gradients": 0.001,
+      "loss": 0.001,
+      "moments": 0.001,
+      "parameters": 0.0001
+    },
+    "distance": "max(abs(a-b)) / max(1e-8,max(abs(a)),max(abs(b))), computed in float64",
+    "unchanged": true
+  },
+  "pins": {
+    "changed_files": {
+      "stage/actual_adapter.py": "6e8b09bc36bf241221628371bb42734b042f77d1f098e5fffbeee47b1e20d937",
+      "stage/compare_first_divergence.py": "cc030a6fd17115ea0e5f4d1405091c797914468e1367623854ba66b76366e8cd",
+      "stage/first_divergence.py": "84a5b1ec767658cbaa89a1efda8ff47390a3c0c0b873235353ff8e20b0271151",
+      "stage/independent_cpu_compare.py": "9ac1e99c8ba7a7a1567dc0a0b99e49f914a9975c968b6668ac5959cddd024675",
+      "stage/source/reference/train_r3.py": "9941373d2db46095a22f52fed6809a8dfaa8645be04588e9ee114549ba1f8335"
+    },
+    "checks": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-identity-review-20261107/CHECKS.json",
+      "sha256": "b248b5f9b3c23942e75a43a2fd4a662a4cba25136151d6b528b18f57974d2f3e"
+    },
+    "draft_files": {
+      "acceptance.REQUEST.json": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/package/acceptance.REQUEST.json",
+        "sha256": "3e9fbdbbb5625c0140b108e1fe6743bd7fb163efa85c4c891f6dae7fba08a9aa"
+      },
+      "host-spec.REQUEST.json": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/package/host-spec.REQUEST.json",
+        "sha256": "1d359b5a7453af619c00963f7fcffa79dddc52ae0e9c3588f19a88b9c2db0e72"
+      },
+      "preparation-lock.json": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/package/preparation-lock.json",
+        "sha256": "bc8b0fa2a2e264febd392322e17e9d20fea27196ad6d803ded1f1ee3d33a915b"
+      },
+      "task.json": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/package/task.json",
+        "sha256": "040af08bf27fbf126a357e2b9542ec648b11c117b4a1ed5e7184177af07ebeb5"
+      }
+    },
+    "execution_checks": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/CHECKS.json",
+      "sha256": "8b3490ca664712f85f35e0be4b4d6b51fcb176c029433aed5d3c38126c44cdfa"
+    },
+    "execution_exit": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/EXIT.json",
+      "sha256": "0f80fc826627bd888aa6e4cd5c233bcd0c546e0a75aca8b90efe696208c64c2a"
+    },
+    "execution_handoff": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/HANDOFF.md",
+      "sha256": "26a0e2f5c4337bd308e45e535fabcf9298ccb7d011ba2fc85fd2ee4f9a46db14"
+    },
+    "execution_result": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/RESULT.json",
+      "sha256": "fbd8997af058565af2a9ba7fe3bc56e5db1cbdbfe210146b7c51fc0c2713f182"
+    },
+    "files_relative_to_package": {
+      "accepted-baseline-config.json": "4d46729438e2224d156f2cecc50a0498f53060a21133d3d371a70d0e5daded03",
+      "accepted-benchmark.json": "40a27f0f545463d90a3d4fac1c578a2894a24d454ae8681d066a0d7102aa560d",
+      "build_configuration.py": "01eb8bc5cf75e85156e0b032a140d1864db5a2706c9fc0a5364dd28fbc109f07",
+      "stage/actual_adapter.py": "6e8b09bc36bf241221628371bb42734b042f77d1f098e5fffbeee47b1e20d937",
+      "stage/compare_first_divergence.py": "cc030a6fd17115ea0e5f4d1405091c797914468e1367623854ba66b76366e8cd",
+      "stage/first_divergence.py": "84a5b1ec767658cbaa89a1efda8ff47390a3c0c0b873235353ff8e20b0271151",
+      "stage/frozen_compare_cpu.py": "400972c1d6380112246512fa7e7f8c01c1acb19eccfdcbd4d61449c61ffb615f",
+      "stage/h2-entrypoint.sh": "232f24d1d5072fe5fd2597e945db84083cd9580d6619f06a6742801ab4bb3132",
+      "stage/h2_eff_host.py": "4638183a79f90634ac758bd1a9d96c01da443ffdff85c5a338162d262ed829d1",
+      "stage/independent_cpu_compare.py": "9ac1e99c8ba7a7a1567dc0a0b99e49f914a9975c968b6668ac5959cddd024675",
+      "stage/r3_resource_adapter.py": "f90ae21242b78c4c774ff5c12b5ff30d9e7b1bd927d42f910fc157c6538a574a",
+      "stage/run_actual.py": "5f6080a1cf4ec9d064d359ceeaa1d4137da5edd5468a0adda7a66e8771cdc6de",
+      "stage/source/family-registry-h2.json": "48bbf504ab7e7402b245f599c552ccba749da6f3bd119c99ca1f0b9d37bcf41f",
+      "stage/source/family-schema-h2.json": "1d949cec7fe89455ce98bf54bd6b9bdc99f2ca78837bfb83edb4e7adde45eb76",
+      "stage/source/family_h2.py": "32826a4fcb169e2ef5e5cdaa47531faafab6a422f6b62a7034ebe289caffcc53",
+      "stage/source/reference/build_kev_sft.py": "356da5eb4667eb9c3349e26b088b2bd0fac5cd30acea548a3d92bed2adcf0b98",
+      "stage/source/reference/kev_aug.py": "696da28b06a7e902197806bfb4969586ee050877e93e49a744e7a1df4ebf4542",
+      "stage/source/reference/train_r3.py": "9941373d2db46095a22f52fed6809a8dfaa8645be04588e9ee114549ba1f8335",
+      "stage/source/training.py": "d052ecc491289a211fcab31a80b84c7f59cf9a7b850088337bbd227d837e5e7d",
+      "stage/unified_resource_lease_v1.py": "975ea895a0cadd68ae1be121f11c1927797b757f0c75768befbb3bb8f7782252",
+      "stage/workload/TRAIN-DERIVED-UNITS.json": "924ea40e0c96880981531b66abbf7a3c0d414dc4e5b979f62b385349d6607aeb"
+    },
+    "handoff": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-identity-review-20261107/HANDOFF.md",
+      "sha256": "f6050ddd4e702a1bcc6e7050cc1a400d79e561e59355622192327fe6fd667428"
+    },
+    "image": "sha256:472672563b30226fbc012c3c15d3d35f2c74dac88775d4970c8fea834d10605d",
+    "input_pins": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-identity-review-20261107/scratch/INPUT-PINS.json",
+      "sha256": "d6e76df8ef53da8fcd429c560fc4b3c28027695f93d2f93433ecaee0917d70df"
+    },
+    "outer_source_manifest": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/SOURCEPINS.json",
+      "sha256": "1ae9dcc60cfc682d236b728e440095168296194484b7450ea71d11924d994cec"
+    },
+    "package_directory": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/package",
+    "package_source_manifest": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/package/source-pins.json",
+      "sha256": "b25cb80713dd7c74a8e8e9c278c34e553ee5a14271ff02a1398903bd61357113"
+    },
+    "preceding_final_verdict": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-diagnostic-review-20261107/VERDICT.json",
+      "sha256": "9b61f73b2ce8e2ae3e60849ff4b3573fcbfe4ad726eddb86f1bbbc22c7d3113b"
+    },
+    "production_profile": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/package/production-profile.json",
+      "sha256": "98aad48971ea8ba63d14dd5a6d16e1f74273cc19fa270567914e2290f1c23a38"
+    },
+    "review": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-identity-review-20261107/REVIEW.md",
+      "sha256": "9ae4163a683c7fb64180e7a18b374e04a0c180b02eebbb24a6468960b3076d23"
+    },
+    "reviewer_cpu_script": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-identity-review-20261107/scratch/review_cpu.py",
+      "sha256": "8c75a83ca1211a950bd7c77c05f53ab56d849b3bf91abf2c2fc2e5b28dfc00d0"
+    },
+    "source_diff": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-first-divergence-identity-fix-20261107/SOURCE.diff",
+      "sha256": "4e6d9f0434407408e181c10f912b5e9202c2599a2b2b0abe7e2ae98847cd1fda"
+    },
+    "supplemental_inputs": {
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-review-20261107/CHECKS.json": "1fd6c25e17bec711ec4ae8484995bcba7c011a89ddcfc51478cdaf80734b0133",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-review-20261107/VERDICT.json": "2b05925d45dd8210efbfac078640aa57db12d798dc50465786bc5667df6f2d64",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-review-20261107/scratch/NUMERICAL-REVIEW.json": "4e1b45004519d9762ce583c83dfb0e9160f85efd5562061e1428cf763d0db2d7",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-review-20261107/scratch/SUPPLEMENTARY-CHECKS.json": "8a1bfa3055f192401575b9d9b63f9ab824a55ffbcee24e2976e674ceb88377f1",
+      "/mnt/cephfs/xingchao/models/jev/Qwen__Qwen3.5-4B-Base/config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "/mnt/cephfs/xingchao/omni/models/jev/Qwen__Qwen3.5-4B-Base/config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+    }
+  },
+  "preparation_accepted": true,
+  "preserved_recipe": {
+    "backbone_dtype": "bf16",
+    "clip": 1.0,
+    "global_batch": 10,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_rank": 16,
+    "lr": 0.0001,
+    "max_len": 4096,
+    "micro_tokens": 12000,
+    "nonreentrant_checkpoint": true,
+    "optimizer": "AdamW",
+    "pct_start": 0.1,
+    "planned_schedule_steps": 3116,
+    "scheduler": "OneCycleLR",
+    "weight_decay": 0.01
+  },
+  "prior_actual_status": "INCONCLUSIVE_BASELINE_CEILING_BREACH",
+  "qualified_scope": {
+    "base_units": 10,
+    "candidates": 117,
+    "captures": [
+      "scores",
+      "scaled_loss",
+      "post_backward_accumulated_preclip_gradient"
+    ],
+    "chunks": 18,
+    "cursor": 0,
+    "derived_seed": 2000006,
+    "independent_processes": 2,
+    "kernel": "ref",
+    "model": "Qwen3.5-4B-Base",
+    "objective": "k2",
+    "questions": 12,
+    "role": "localization only",
+    "seed": 2,
+    "selected_module": "base_model.model.model.layers.0.linear_attn.out_proj.lora_dropout.default",
+    "target": "base_model.model.model.layers.9.mlp.gate_proj.lora_B.default.weight",
+    "target_dtype": "torch.float32",
+    "target_shape": [
+      9216,
+      16
+    ],
+    "updates_per_process": 1
+  },
+  "readiness": {
+    "actual_npu_execution": "NOT_EXECUTED_OR_REQUIRED_FOR_PREPARATION_REVIEW",
+    "fixed_image_consumer_prepare": "PENDING_OPERATIONAL_ACTIVATION",
+    "genuine_activation_root_receipts": "PENDING_OPERATIONAL_ACTIVATION",
+    "live_resource_check": "PENDING_OPERATIONAL_ACTIVATION",
+    "local_request": "DRAFT_ONLY_INDEPENDENTLY_REGENERATED",
+    "production_finalize": "PENDING_OPERATIONAL_ACTIVATION"
+  },
+  "readiness_meaning": "Exact pinned package accepted to proceed through existing real175 operational activation; no start/resource authority issued and no actual runtime result required or inferred.",
+  "ready_for_activation": true,
+  "review_complete": true,
+  "schema": "astra-h2-first-divergence-identity-review-v1",
+  "scientific_acceptance": false,
+  "speed_claim": false,
+  "status": "PREPARATION_ACCEPTED",
+  "utc": "2026-11-07T12:05:44.808982+00:00",
+  "verification": {
+    "actual_checkpoint": true,
+    "cpu": 344,
+    "independent_assertions": 442,
+    "passed": 442,
+    "production_contract": true,
+    "request": 14,
+    "source_drift": false,
+    "source_lineage": 61,
+    "static": 15,
+    "supplemental": 8
+  },
+  "write_scope": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-first-divergence-identity-review-20261107"
+}
