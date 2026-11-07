@@ -9,7 +9,7 @@
 | NPU：效率诊断 | 9B seed2，共享前缀与 right-padding 固定 DEV 对照 | 已完成；三组 paired raw wall 均下降，独立复算速度比2.296–2.356×，数值最大差异0.000146 nat；Astra限定发布验收通过。仅为 DEV192 scoped feasibility，不替换 TEST实现 |
 | NPU：27B独立重试 | Qwen3.8-27B FSDP2 集合兼容修复 | CPU准备及改动审查完成；重试于21:49:42退出0，四rank均有step1事件；实际首步更新、检查点与资源释放已独立限定验收 |
 | NPU：H1训练 | 0.8B 固定 seed2/3，学习率减半的 DEV 探索 | 两路训练均3116步exit0；H1两seed DEV推理及CPU评分均exit0，释放回执已核对；完整配对比较及Astra审查已完成；五项合取收益不通过，限定负结果已发布 |
-| NPU：H2训练 | [4B固定seed2/3，候选竞争损失](RC1-Candidate-Loss-DEV) | 07:38:26 UTC观察心跳：卡2/3各单卡，331/3116、308/3116；尚无DEV收益结论 |
+| NPU：H2训练 | [4B固定seed2/3，候选竞争损失](RC1-Candidate-Loss-DEV) | 11:52:05 UTC脚本摘要：卡2/3各单卡，513/3116、491/3116，两路错误标志0；尚无DEV收益结论 |
 | CPU：结果消费 | 共享前缀结果／H1 DEV后继评分 | 共享前缀自动消费者exit0、Sol复算完成，Astra限定发布验收通过；H1固定五项合取比较及305项独立审查完成，负结果发布 |
 
 ## 执行约束
@@ -22,7 +22,18 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 
 ## 库存与监控
 
-分开统计 planned、CPU-preparing、ready、running、terminal。H1 DEV和评分已terminal，H2两路训练继续，原卡5诊断及其CPU消费已终态exit0，两seed复核为baseline门失败；释放资源不等于已准备好后继。历史CLAIM/claim兼容核心已审查通过，可选item_retry扩展未通过；最小重复性诊断比较器已限定验收；旧host组合拒绝启动；后续C1自动CPU消费已通过实现者五类transport测试，C2生产配置正在闭合，最终组合审查仍待完成。H2生命周期fixture和结果采集器最终审查分别要求修复3项、14项问题；不得以部分组件验收宣称完整ready。Astra已拒绝scalar数值接受及当前world2资格：单卡baseline重复性先解决，micro16k去掉scalar组合因素，DDP等待可实施的随机状态协议。后继ready库存仍不足。
+分开统计 planned、CPU-preparing、ready、running、terminal。正式H2有两路NPU训练正在运行；下一项定位诊断仍处CPU-preparing，不能计入ready或运行库存。原重复性诊断及CPU消费已完成，卡5已释放，负工程结论经独立复算发布。新定位诊断首轮Astra发现两项功能缺陷，正在定点修复；审查通过后才进入真实资源检查和启动。
+
+| 新定位分支节点 | 执行位置 | 当前状态／依赖 |
+| --- | --- | --- |
+| 原始／重计算身份及完整性修复 | CPU，Terra子进程 | running |
+| 定点对抗复核 | CPU，Astra子进程 | 修复终态事件触发；检查真实多chunk非重入checkpoint及无效记录反例 |
+| 单步双进程实际诊断 | 175 NPU，候选卡5 | 等待明确接受；启动时锁内核验资源，不复用旧占用快照 |
+| 数值定位及冻结比较 | 175 CPU，Sol子进程 | 等真实producer终态、释放和CPU结果；无NPU重复推理 |
+| 结果审查 | CPU，Astra子进程 | 分析终态事件触发；只允许与证据相符的工程结论 |
+| H2 DEV双seed完整链路 | CPU，Terra子进程 | 独立并行；同一身份的合成生命周期联调，随后独立审查 |
+
+新诊断不等待DEV集成，DEV集成也不等待诊断数值通过。真实H2 DEV仍需完整checkpoint和资源释放。scalar、micro-batch及DDP优化不得绕过已发现的基线重复性问题；不接受当前提速或数值等价声明。
 
 监控由脚本读日志、心跳和终态，采用完成事件及约600秒轮询。分析进程只消费摘要与必要异常切片。过程证据留在本地/Ceph，远程结论原位更新。
 
