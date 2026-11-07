@@ -7,16 +7,16 @@
 | 基础四规格×两seed | 已完成 | 8次3116步训练已完成 | 十二成员同TEST比较已接受；不重复填卡 |
 | H2 seed2 | 原训练设置固定 | 卡2运行618/3116 | 自身完训后独立DEV；最终双seed比较才等待两边 |
 | H2 seed3 | 原训练设置固定 | 卡3运行603/3116 | 同上 |
-| Instruct RC1 0.8B资格 | 物理4→逻辑0配置修复进程运行；定点Astra审查和retry排队 | 上次完成0项、exit1，12:59:46释放卡4；新尝试未启动 | 成功后释放，再数值资格复核；随后才开展两个公共TEST |
+| Instruct RC1 0.8B资格 | 物理4→逻辑0配置修复已交付且175检查通过；Astra审查运行，retry排队 | 上次完成0项、exit1，12:59:46释放卡4；新尝试未启动 | 成功后释放，再数值资格复核；随后才开展两个公共TEST |
 | H2 factor诊断 | 针对4类实际准备/解释问题的修复进程运行，复核和条件启动排队 | 卡5新诊断未启动；上次12:13:17已释放 | 保存factor/梯度独立复算；不宣称根因已定 |
-| H2 DEV自动接续 | 真实单次arm、独立lane恢复、结果认证、资源调用及实际CLI集成修复进程运行 | 未arm、未启动DEV；不得提前占卡等checkpoint | 各seed释放后独立评分；两边完整才最终collector |
+| H2 DEV自动接续 | 本轮仍未完成后台arm、实际全链CLI及资源调用；部分修复已交付，Astra审查运行 | 未arm、未启动DEV；不得提前占卡等checkpoint | 各seed释放后独立评分；两边完整才最终collector |
 | Kev Base公共TEST | 六格独立审查完成 | 四规格×两任务已完成8格 | 本轮[发布精确结果](Kev-Documents-Devtools-Public-TEST)，保留原0.8B值 |
 | Instruct其余规格 | 各自配置、资格和启动包仍需完成 | 未宣称ready或running | 与0.8B独立准备，不能全矩阵串行等待 |
 | microbatch/world2等效率优化 | 保留方案，先解释数值资格问题 | 未启动，不修改现役H2 | 准确性与每卡吞吐/card-hours一起比较 |
 
 实际资源：另一项目容器saea-omni-npu175-tp4-lmfe-compat-v1占0/1/6/7，本项目H2占2/3，4/5为候选空闲卡。旧账本free记录不是当前可用凭据，启动时用现有资源锁、实际Docker冲突及真实释放证据判定。不得动另一项目或现役H2。
 
-三个新CPU实现进程分别为execution/instruct-rc1-visibility-fix-20261107、execution/h2-factor-functional-fix-20261107、execution/h2-dev-functional-repair-20261107；后继定点复核与条件执行通过既有事件+600秒兜底脚本触发。没有配置化执行成功证据前，不把worker exit0写作功能完成。当前没有用户决策阻塞。
+本轮三个CPU实现任务分别为execution/instruct-rc1-visibility-fix-20261107、execution/h2-factor-functional-fix-20261107、execution/h2-dev-functional-repair-20261107。截至14:38 UTC，visibility与DEV实现已结束进入审查，factor实现仍运行；后继定点复核与条件执行通过既有事件+600秒兜底脚本触发。没有配置化执行成功证据前，不把worker exit0写作功能完成。当前没有用户决策阻塞。
 
 CPU准备 → ready → 实时claim → NPU训练/推理 → 终态与release → 下一项ready。释放后CPU计分/分析另行开展，不阻塞无关NPU。只保留真实输入/正确性依赖；不新增一般加固、release门、新镜像或全矩阵验收门。
 
