@@ -24,16 +24,16 @@
 | H2生命周期测试 | CHANGES_REQUIRED | 21项矩阵发现owner漏校验；builder修复获限定接受，direct driver补丁21/21及8/8重放为实现者证据；完整materialization未验收 |
 | H2真实结果采集器 | CHANGES_REQUIRED | 命令映射、结构化scorer和路径别名获限定确认；revision/handoff修复后typed admission组合及完整两seed CLI链路仍缺 |
 
-原有H2训练继续。重复性诊断与H2结果采集修复并行；前者不以无关的H2采集器为前置。最小诊断尚未新增NPU启动，必须先完成自身配置、host与比较器组合及最终审查。H2训练结束不等于自动接续已就绪。完整修复和真实配置接续仍待完成。[最终组件审查证据](https://raw.githubusercontent.com/wiki/chaosxingxc-orion/nga/RC1-H2-Readiness-Review.json)。
+原有H2训练继续。重复性诊断与H2结果采集修复并行；前者不以无关的H2采集器为前置。最小诊断已完成真实执行、卡5释放与CPU比较，结果复算和独立审查进行中。H2训练结束不等于自动接续已就绪。完整修复和真实配置接续仍待完成。[最终组件审查证据](https://raw.githubusercontent.com/wiki/chaosxingxc-orion/nga/RC1-H2-Readiness-Review.json)。
 
 [当前结论](Current-Conclusions) · [队列与依赖](Experiment-Queue-and-Dependencies)
 
 [scalar 两seed限定审查 JSON](RC1-H2-Scalar-Review.json)
 
-重复性诊断已实际启动：175时间2026-11-07 11:02 UTC，物理卡5，保留容器 `nga-h2-4b-k2-s2-repeatability`，ID `60f373efa42a905ac9d095b9ace95af45630e6378fcb6510f4b58a3523611444`。固定RC1镜像摘要及真实claim（卡5、lease config `95fa65a9ba0998dfc621cb4064f1f87740cecda144ee3e4315c71f1650ace93a`）已核实，真实生成prepare返回SOURCE_CONFIG_PREPARED。仅执行两个独立进程各一个baseline更新，seed2/派生seed2000006、496项张量、bf16、dropout0.05、batch10、micro_tokens12000、maxlen4096及冻结比较器不变。
+重复性诊断当前状态（2026-11-07 UTC）：两个独立进程各一个 baseline 更新已执行；NPU 于11:06:23写终态，卡5于11:06:25释放，自动 CPU 消费退出0。执行采用固定RC1镜像、seed2/派生seed2000006、496项张量、bf16、dropout0.05和冻结比较器，不改动卡2/3的正式训练。
 
-该任务不改动H2两路训练。NPU终态与释放后自动进入CPU比较，Sol独立数值分析和Astra工程结果审查已按终态排队，脚本每600秒检查。当前没有真实比较结果；exit0也可能对应基线阈值超限，不能据启动宣称提速或科学收益。真实证据目录为175上的 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-generated-prepare-fix-20261107-pending`，以其中terminal、release和consumer/result为准，不能混用synthetic目录。
+消费者原始结构化报告为 `INCONCLUSIVE_BASELINE_CEILING_BREACH`：loss一致，gradient/moment/parameter仍超出预注册门限。**这是待独立复算和审查的工程诊断状态，不接受加速或科学收益声明。** Sol复算已启动，Astra审查按其真实终态自动接续。证据位于175的 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-generated-prepare-fix-20261107-pending`，包括 `output.host-v1/terminal.json`、`journal/h2-k2-s2-repeatability-r1/release.json`、`consumer/result/RESULT.json`。结果中的RNG及代表性dropout记录相等，尚不能定位全部梯度差异根因。
 
-DEV集成Astra最终结论为ACCEPT_SYNTHETIC_WRAPPED_COLLECTOR_NUMERICAL_REPLAY_ONLY，整体仍CHANGES_REQUIRED。已复核两seed18组store、94项证据引用、冻结population/baseline及完整报告（overall false）；缺口是完整materialize()、显式配置准入、生产INFERENCE-READY/RUN_IDENTITY/precheck/report及baseline绑定兼容性、可重放输出目录与贯穿全链的合成来源标记。合成报告内synthetic_fixture=false不可作为真实结果证据。 后续实现已交付：未修改materializer CLI对两seed完成verify/publication/custody/base revision和命令生成，缺失／矛盾发布分别返回2／1；生产固定wrapper对两seed完成infer/score，生成INFERENCE-READY、RUN_IDENTITY、五项precheck和报告。两者仍是独立合成路径，完整phase validate和collector未闭合，生产报告无baseline_id导致的兼容及身份选择问题仍需解决；移除字段检查的候选补丁明确不可部署。已核对评分源码摘要和两份producer envelope，尚无独立组合验收。显式合成准入正在修复；默认生产路径继续拒绝合成配置。完整物化及生产评分报告两项独立修复已并行启动；没有新H2收益或TEST结论。
+DEV接续仍未完整就绪。未修改materializer已完成两seed物化，显式合成配置模式已通过完整driver校验；生产wrapper能生成真实格式的评分报告。采集器兼容与基线绑定补丁已交付，但只完成组件测试。关键剩余项是用**同一份物化身份**生成wrapper输入，接通认证采集器和冻结数值消费者，并在最终packet/report保留强制合成标记；现有独立fixture身份不能拼接冒充端到端成功。组合Astra审查、反馈后的单命令集成及最终独立审查已按依赖排队。合成测试不代表H2真实DEV收益，实际DEV仍依赖完整训练checkpoint发布与资源释放。
 
 H2专用监控每600秒更新 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/_watchdog-h2/bounded-digest.md`，读取心跳、终态、容器状态及有界日志；通用watchdog尚不能正确识别H2心跳。最新摘要两路错误标志均为0，训练无终态。
