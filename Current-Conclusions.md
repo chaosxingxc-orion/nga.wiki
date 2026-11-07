@@ -13,11 +13,11 @@
 | 27B四卡DEV | 不适用本次推理 | 五条DEV×三条件全部完成并独立限定验收，723次候选前向；full 2/5、blank 0/5、question-only 0/5。保存logits的CPU归约通过固定容差；exit0且四卡已释放，非公共TEST结论 |
 | 本轮12成员同TEST | — | 12项推理及释放链完成，实际包访问已独立验收。身份接口修复通过独立审查后，CPU重算退出0：12成员重建、8个自身Base比较单元及参考对齐均complete，耗时20.555秒、CPU workers2。完整数值分析及独立科学审查已通过，见[十二成员结果](RC1-Full-Family-Same-TEST) |
 
-**共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)已完成独立数值复算和计时验收。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
+**共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)已完成独立数值复算，Astra最终对抗审查进行中。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
 **H2独立探索**：[4B候选竞争损失双种子](RC1-Candidate-Loss-DEV)仍在175卡2/3各单卡运行；最新脚本摘要为 seed2 111/3116、seed3 96/3116，未见错误标志。尚无DEV或训练收益结论，CPU分析与效率筛选异步进行。
 
-**异步执行**：CPU准备完成后才领卡，执行后先释放卡再做CPU评分；TEST发布不阻塞后继。2026-11-07 00:02:04 UTC启动事件：H1 seed2卡0已660/3116步，seed3卡1修复设备编号及输出目录后已50/3116步，两路独立训练。当前心跳速率分别860.37/766.34 tokens/s/卡，均单卡，reserved分别7,155,482,624/7,100,956,672字节；瞬时心跳速率不是整轮平均吞吐。此前失败记录保留。共享前缀00:00:48 UTC摘要为卡4 rep2/rightpad 0/192运行。H1 DEV最终生产装配状态更正（2026-11-07 00:42:41 UTC）：最终独立进程检查发现 fresh2 模块导入冲突，临时通过结论撤回，当前为 CHANGES_REQUIRED；两个无设备CPU等待容器已停止并保留，定点修复在CPU进行。正在运行的H1/H2训练不受影响，尚未领取DEV推理卡。H2数值消费者独立审查通过，真实数据导出装配仍在CPU推进。固定rc1；没有待用户决策事项，不宣称持续满载。[队列与依赖](Experiment-Queue-and-Dependencies)。
+**异步执行**：H1两个seed已完成3116步、exit0；此前导入冲突的定点修复已通过，新的逐seed DEV配置正在CPU侧复用该stage制作，尚未启动DEV推理。H2卡2/3继续训练；卡5于02:55 UTC实际启动独立效率短测，先diagnostic，再baseline重复和candidate数值比较，计时资格尚未通过。CPU评分、装配与NPU异步，不宣称八卡满载。[队列与依赖](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
@@ -301,7 +301,3 @@ Means are question-weighted within type; no pooled cross-type headline. Source t
 0.8B predicts No on650/659 soft Noul questions and index0 on226/280 soft choice questions. All reconstructed probability vectors are distinct within each type/model; constant-index strata are retained and diagnosed, without assigning a semantic cause. Original74 duplicate full-panel requests remain. No training gain, significance, decision consistency or publisher-native probability endpoint claim follows.
 
 [Exact results, formulas, strata and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SKILLS-SOFT-SUPPLEMENT-2026-11-04.json).
-
-历史运行状态截至2026-11-05约09:37 UTC：175新增Instruct 0.8B、2B、9B合成DEV任务已实际运行并exit0；这不是公共TEST完成或数值验收通过。8格TEST包继续核验与交接，尚未实现八卡持续满载。历史指标及各项验收范围以对应结果页为准，过程证据保存在本地与CephFS。
-
-H2效率分解更新（2026-11-07）：175的npu-smi直接观测显示卡5/6/7无运行进程且AICore为0%，卡0/1/2/3/4分别被H1/H2/共享前缀占用。当前H2仍为seed2/3各单卡；CPU效率分解已启动，先测候选展开、CPU准备、标量同步、batch/累积和DDP候选，再在空闲卡上运行短基准。尚无可安全领卡的效率候选，不将CPU虚拟分片或理论多卡加速当作实测结果。
