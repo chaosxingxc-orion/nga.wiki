@@ -1,13 +1,13 @@
 # H2：4B 候选竞争损失 DEV 探索
 
-当前状态：2026-11-07 05:08:32 UTC的175心跳快照。两seed各单卡训练仍在运行，尚无完整训练或DEV效果结论。
+当前状态：2026-11-07 08:52:01 UTC的175专用脚本摘要。两seed各单卡训练仍在运行，尚无完整训练或DEV效果结论。
 
 | 模型／任务 | seed | 175物理卡 | 当前状态 |
 | --- | --- | --- | --- |
-| Qwen3.5-4B-Base，K2候选竞争损失 | 2 | 2（逻辑0） | 205/3116；477.79 tokens/s/卡；reserved约31.13GiB |
-| Qwen3.5-4B-Base，K2候选竞争损失 | 3 | 3（逻辑0） | 193/3116；1172.14 tokens/s/卡；reserved约31.28GiB |
+| Qwen3.5-4B-Base，K2候选竞争损失 | 2 | 2（逻辑0） | 380/3116；280.44 tokens/s/卡；reserved约31.24GiB |
+| Qwen3.5-4B-Base，K2候选竞争损失 | 3 | 3（逻辑0） | 357/3116；1111.79 tokens/s/卡；reserved约31.28GiB |
 
-固定LR 1e-4、batch10、maxlen4096、micro_tokens12000、3116步，两seed从自身Base开始；模型、数据及rc1镜像复用已验收凭据。初始心跳不能预测稳定吞吐或完整训练显存。没有自动重试或缩短序列／修改batch策略。
+固定LR 1e-4、batch10、maxlen4096、micro_tokens12000、3116步，两seed从自身Base开始；模型、数据及rc1镜像复用已验收凭据。单次心跳吞吐不能预测稳定吞吐或完整训练显存。没有自动重试或缩短序列／修改batch策略。
 
 目标是检验候选竞争损失能否改善成对NOTA判断，同时保留准确率、PAWS及概率指标。复用已验收同seed的4B K1 DEV基线；两seed、九组DEV与校准数据、raw/R0口径和全部合取标准在[前瞻协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-CANDIDATE-LOSS-DEV.md)固定，不用本轮TEST选方案。DEV数据有复用，属于探索实验。
 
@@ -30,4 +30,6 @@
 
 [scalar 两seed限定审查 JSON](RC1-H2-Scalar-Review.json)
 
-重复性诊断尚未启动：C1释放后CPU接续已完成五类限定transport测试，C2生产配置闭合正在执行，最终组合审查待交付；未发authority、领卡或启动。与H2 DEV采集修复相互独立。
+重复性诊断尚未启动：C1冻结consumer源码已恢复，真实固定镜像prepare-only通过；仅准备请求，不是执行许可。自动CPU接续尚缺 `TORCH_DEVICE_BACKEND_AUTOLOAD=0`，正在以最小环境修复处理，比较器和注册数值保持不变。DEV双seed组合交付明确标为INCOMPLETE：局部测试与独立consumer fixture通过，尚无完整collector生成的数值包。完整双seed链路修复与CPU环境修复分别由独立Codex子进程执行，Astra正在审查已交付版本；没有新增NPU启动，也没有新H2数值结论。
+
+H2专用监控每600秒更新 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/_watchdog-h2/bounded-digest.md`，读取心跳、终态、容器状态及有界日志；通用watchdog尚不能正确识别H2心跳。最新摘要两路错误标志均为0，训练无终态。
