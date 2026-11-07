@@ -1,11 +1,11 @@
 # H2：4B 候选竞争损失 DEV 探索
 
-当前状态：2026-11-07 10:42:03 UTC的175专用脚本摘要。两seed各单卡训练仍在运行，尚无完整训练或DEV效果结论。
+当前状态：2026-11-07 10:52:03 UTC的175专用脚本摘要。两seed各单卡训练仍在运行，尚无完整训练或DEV效果结论。
 
 | 模型／任务 | seed | 175物理卡 | 当前状态 |
 | --- | --- | --- | --- |
-| Qwen3.5-4B-Base，K2候选竞争损失 | 2 | 2（逻辑0） | 457/3116；1196.60 tokens/s/卡；reserved约31.24GiB |
-| Qwen3.5-4B-Base，K2候选竞争损失 | 3 | 3（逻辑0） | 442/3116；964.67 tokens/s/卡；reserved约31.28GiB |
+| Qwen3.5-4B-Base，K2候选竞争损失 | 2 | 2（逻辑0） | 468/3116；310.63 tokens/s/卡；reserved约31.24GiB |
+| Qwen3.5-4B-Base，K2候选竞争损失 | 3 | 3（逻辑0） | 450/3116；299.16 tokens/s/卡；reserved约31.28GiB |
 
 固定LR 1e-4、batch10、maxlen4096、micro_tokens12000、3116步，两seed从自身Base开始；模型、数据及rc1镜像复用已验收凭据。单次心跳吞吐不能预测稳定吞吐或完整训练显存。没有自动重试或缩短序列／修改batch策略。
 
@@ -30,8 +30,8 @@
 
 [scalar 两seed限定审查 JSON](RC1-H2-Scalar-Review.json)
 
-重复性诊断尚未启动：CPU环境修复已获Astra限定接受，冻结consumer及比较器保持不变。生成的prepare命令已修正为固定镜像CPU容器，并原样执行得到SOURCE_CONFIG_PREPARED和exit0；测试容器改名保留，未来正式容器名称已释放。新的待审请求仍不可执行，不含真实接纳凭据。独立启动审查已实际启动；卡5只读前序释放、设备冲突及派发策略预检通过，未领卡，启动时仍须锁内重检。此前合成consumer缺少binding.chips而退出1，尚无真实producer张量比较。
+重复性诊断已获Astra最终功能审查通过：源码、CPU环境和生成prepare命令均就绪，无剩余功能修正。主会话已记录限定工程接纳，执行进程负责当前策略、优先级、卡5前序释放和冲突检查、真实配置绑定、生成prepare及一次性启动。尚未取得启动回执，不宣称诊断已运行。卡5保留的harness_identity/DONE条件及对应容器exit0已核实；正式领卡仍由控制器锁内执行。H2两路训练不得停止或迁移，诊断也不依赖DEV集成完成。
 
-DEV最新合成集成已生成共享配置、两seed各九组评分数据，实际builder及包装后的collector→冻结consumer得到完整报告exit0，报告overall为false。八项负向CLI有记录，但直接生产collector拒绝合成配置，完整materialize()未被执行，新增baseline_id字段与生产兼容性仍待审查。实施者明确交付INCOMPLETE；独立Astra集成审查已启动。两条审查分别推进，均不能据此宣称真实H2效果或TEST资格。
+DEV集成Astra最终结论为ACCEPT_SYNTHETIC_WRAPPED_COLLECTOR_NUMERICAL_REPLAY_ONLY，整体仍CHANGES_REQUIRED。已复核两seed18组store、94项证据引用、冻结population/baseline及完整报告（overall false）；缺口是完整materialize()、显式配置准入、生产INFERENCE-READY/RUN_IDENTITY/precheck/report及baseline绑定兼容性、可重放输出目录与贯穿全链的合成来源标记。合成报告内synthetic_fixture=false不可作为真实结果证据。完整物化及生产评分报告两项独立修复已并行启动；没有新H2收益或TEST结论。
 
 H2专用监控每600秒更新 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/_watchdog-h2/bounded-digest.md`，读取心跳、终态、容器状态及有界日志；通用watchdog尚不能正确识别H2心跳。最新摘要两路错误标志均为0，训练无终态。
