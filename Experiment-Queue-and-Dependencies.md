@@ -32,7 +32,7 @@ NPU 输出另行触发 CPU 多线程计分、分析、基线比较及 wiki 发�
 | 单步双进程实际诊断 | 175 NPU，候选卡5 | actual running：卡5，12:08:59 UTC启动；脚本等待真实终态、释放及CPU交接 |
 | 数值定位及冻结比较 | 175 CPU，Sol子进程 | 等真实producer终态、释放和CPU结果；无NPU重复推理 |
 | 结果审查 | CPU，Astra子进程 | 分析终态事件触发；只允许与证据相符的工程结论 |
-| H2 DEV双seed完整链路 | CPU，Terra及Astra子进程 | Astra限定接受合成全链；真实配置化准备running，后继独立审查及条件部署已排队 |
+| H2 DEV双seed完整链路 | CPU，Terra及Astra子进程 | Astra限定接受合成全链；真实配置化首轮不完整，补齐per-seed调度／lease／collector及后继审查、条件部署已排队 |
 
 新诊断不等待DEV集成，DEV集成也不等待诊断数值通过。真实H2 DEV仍需完整checkpoint和资源释放。scalar、micro-batch及DDP优化不得绕过已发现的基线重复性问题；不接受当前提速或数值等价声明。
 
