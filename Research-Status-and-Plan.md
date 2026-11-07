@@ -29,7 +29,7 @@ H1两个seed已完成DEV推理、CPU评分、配对分析及Astra审查，退出
 | H2 world2 DDP | 真实4B/K2绑定runner已做11项CPU检查 | 不具NPU资格；精确状态RNG捕获和端到端计时需重新设计 |
 | Qwen3.8-27B | 四卡首次LoRA更新/检查点限定验收；5条DEV×3条件完成 | 非完整训练或公共TEST |
 
-Kev documents/devtools和部分Instruct TEST仍有结果消费、科学准入或实际执行缺口，不能按计划数量算完成。
+Kev documents/devtools剩余六格已恢复独立CPU复算，后继Astra审查已排队；消费既有NPU输出，不阻塞H2。部分Instruct TEST仍有科学准入或实际执行缺口，不能按计划数量算完成。
 
 ## 已验收TEST收益
 
