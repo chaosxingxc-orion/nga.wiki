@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | H2正式训练 | 卡2/3各单卡运行；两路错误标志0 | 保持既有配置，完成3116步并发布checkpoint、释放资源 |
 | 首个差异定位 | 两项功能缺口已关闭：Astra独立442项检查通过，21项包内源码摘要核对一致。PREPARATION_ACCEPTED | 已自动进入175实际准备；完成真实回执、配置、CPU prepare及锁内资源核验后才启动卡5诊断 |
-| H2 DEV完整链路 | 实现者已交付同一身份双seed全链合成重放，15项检查通过；Astra复核进行中 | 独立接受后准备真实配置化接续；不把fixture当作生产就绪 |
+| H2 DEV完整链路 | Astra已独立重放并限定接受同一身份双seed合成全链：15项集成、23项嵌套准备、12项定点观察、178项结构检查符合预期 | 真实配置化接续准备正在运行；保留生产文件子集，修正直接driver的Pending退出码；不把fixture当作真实结果 |
 | 真实H2 DEV | 尚未启动、无收益结论 | 必须有真实完整checkpoint发布、释放回执和已接通的DEV路径；合成测试不能替代 |
 
 新诊断已按“CPU修复 → Astra审查 → 条件化实际启动 → 真实终态触发Sol分析 → Astra结果复核”排队。预运行审查失败不会领卡；终态等待由脚本执行，600秒兜底。该分支不依赖无关的DEV采集器，也不停止正式H2训练。
@@ -49,6 +49,8 @@
 
 [最终独立审查及精确数值](RC1-H2-Repeatability-Review.json)。真实证据根目录为175上的 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-generated-prepare-fix-20261107-pending`；终态、卡5释放和CPU结果均已核实。
 
-DEV接续尚无真实H2结果。新的单命令合成重放已由实现者完成：同一份物化身份生成wrapper输入，实际infer/score wrapper、模拟生命周期、认证采集器及冻结数值消费者全链完成；跨seed基线替换、packet/report篡改、缺少合成标记摘要、publication缺失与矛盾均有拒绝检查。15项检查及19项候选源码摘要已核对，Astra独立重放正在进行。合成结果必须携带绑定最终packet/report的显式envelope，不得作为真实训练或资源凭据。下一任务已排队准备真实DEV配置化接续；每个seed可独立完训、推理、释放和CPU计分，最终双seed比较才等待两边。真实DEV仍依赖完整3116 checkpoint发布与资源释放。
+DEV接续尚无真实H2结果。新的单命令合成重放已由实现者完成：同一份物化身份生成wrapper输入，实际infer/score wrapper、模拟生命周期、认证采集器及冻结数值消费者全链完成；跨seed基线替换、packet/report篡改、缺少合成标记摘要、publication缺失与矛盾均有拒绝检查。Astra独立重放退出0，耗时48.02秒，限定接受合成集成；9项生产兼容文件摘要另行核对一致。合成结果必须携带绑定最终packet/report的显式envelope，不得作为真实训练或资源凭据。真实DEV配置化接续准备子进程已启动；每个seed可独立完训、推理、释放和CPU计分，最终双seed比较才等待两边。真实DEV仍依赖完整3116 checkpoint发布与资源释放。
 
 H2专用监控每600秒更新 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/_watchdog-h2/bounded-digest.md`，读取心跳、终态、容器状态及有界日志；通用watchdog尚不能正确识别H2心跳。最新摘要两路错误标志均为0，训练无终态。
+
+[DEV合成全链独立审查](RC1-H2-DEV-Integration-Review.json)。审查限定项已明确：固定评分器读取既有15,576条TRAIN用于既定precheck和常量对照，属于现有评测授权，不能宣称完全未读TRAIN，也不改评分定义；生产包排除legacy fixture_cli/run_phases及fake Docker；直接driver调度需要把PublicationPending映射为exit2，矛盾仍为exit1。以上不构成生产部署或真实H2结果验收。
