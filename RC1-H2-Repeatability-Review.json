@@ -1,0 +1,561 @@
+{
+  "actual_terminal_verified": true,
+  "baseline_ceiling_pass": false,
+  "categories": {
+    "gradients": {
+      "ceiling": 0.001,
+      "comparisons": 992,
+      "different_elements": 32565243,
+      "elements": 64929792,
+      "failing": 357,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 486,
+      "maximum": {
+        "a_at_max": -0.014249584637582302,
+        "a_max_abs": 0.04365606978535652,
+        "absolute_max": 0.0007323846220970154,
+        "b_at_max": -0.014981969259679317,
+        "b_max_abs": 0.04413645341992378,
+        "category": "gradients",
+        "denominator": 0.04413645341992378,
+        "elements": 147456,
+        "flat_index": 4285,
+        "normalized": 0.016593644603225124,
+        "path": "gradients_preclip/base_model.model.model.layers.9.mlp.gate_proj.lora_B.default.weight"
+      },
+      "nonzero": 486,
+      "sign_flips": 40360,
+      "within_ceiling": false
+    },
+    "loss": {
+      "ceiling": 0.001,
+      "comparisons": 1,
+      "different_elements": 0,
+      "elements": 1,
+      "failing": 0,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 0,
+      "maximum": {
+        "a_at_max": 1.4410859362901647,
+        "a_max_abs": 1.4410859362901647,
+        "absolute_max": 0.0,
+        "b_at_max": 1.4410859362901647,
+        "b_max_abs": 1.4410859362901647,
+        "category": "loss",
+        "denominator": 1.4410859362901647,
+        "elements": 1,
+        "flat_index": 0,
+        "normalized": 0.0,
+        "path": "records/loss"
+      },
+      "nonzero": 0,
+      "sign_flips": 0,
+      "within_ceiling": true
+    },
+    "moments": {
+      "ceiling": 0.001,
+      "comparisons": 992,
+      "different_elements": 36224669,
+      "elements": 64929792,
+      "failing": 316,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 496,
+      "maximum": {
+        "a_at_max": 2.4680920418518326e-08,
+        "a_max_abs": 2.841107082929284e-08,
+        "absolute_max": 6.738023472507848e-10,
+        "b_at_max": 2.535472276576911e-08,
+        "b_max_abs": 2.854927139139818e-08,
+        "category": "moments",
+        "denominator": 2.854927139139818e-08,
+        "elements": 65536,
+        "flat_index": 25932,
+        "normalized": 0.023601385058597317,
+        "path": "adam_moments_after/base_model.model.model.layers.4.linear_attn.in_proj_z.lora_B.default.weight/exp_avg_sq"
+      },
+      "nonzero": 496,
+      "sign_flips": 20180,
+      "within_ceiling": false
+    },
+    "parameters": {
+      "ceiling": 0.0001,
+      "comparisons": 992,
+      "different_elements": 15122925,
+      "elements": 64929792,
+      "failing": 229,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 248,
+      "maximum": {
+        "a_at_max": -3.998144620709354e-06,
+        "a_max_abs": 3.999996806669515e-06,
+        "absolute_max": 7.996134172572056e-06,
+        "b_at_max": 3.997989551862702e-06,
+        "b_max_abs": 3.999996806669515e-06,
+        "category": "parameters",
+        "denominator": 3.999996806669515e-06,
+        "elements": 16384,
+        "flat_index": 13013,
+        "normalized": 1.9990351390379766,
+        "path": "params_after/base_model.model.model.layers.3.self_attn.v_proj.lora_B.default.weight"
+      },
+      "nonzero": 248,
+      "sign_flips": 20180,
+      "within_ceiling": false
+    }
+  },
+  "causal_rng_dropout_conclusion": "NOT_ESTABLISHED",
+  "checks": {
+    "cpu_recomputation_count": 9605,
+    "cpu_recomputation_passed": true,
+    "supplementary_count": 43,
+    "supplementary_passed": true,
+    "upstream_local_pins": 25,
+    "upstream_local_pins_passed": true
+  },
+  "comparison_formula": "max(abs(float64(a)-float64(b)))/max(1e-8,max(abs(a)),max(abs(b)))",
+  "comparisons": 2977,
+  "containers": {
+    "cpu_consumer": "949ca74c98d779d1243d3471bfa305582a135254d4c8e0c53fee7a4d4587c177",
+    "independent_review": "0f16a65ae553a7181543e0a483280f452a7961fafc7b17ae09806e600a2f7f5f",
+    "producer": "60f373efa42a905ac9d095b9ace95af45630e6378fcb6510f4b58a3523611444"
+  },
+  "diagnostic_executed": true,
+  "first_saved_divergence": "gradients_preclip",
+  "frozen_parameters": {
+    "adamw_weight_decay": 0.01,
+    "clip": 1.0,
+    "cursor": 0,
+    "derived_seed": 2000006,
+    "dropout": 0.05,
+    "dtype": "bf16",
+    "global_batch": 10,
+    "independent_baselines": 2,
+    "kernel": "ref",
+    "lora_alpha": 32,
+    "lora_r": 16,
+    "max_len": 4096,
+    "max_lr": 0.0001,
+    "micro_tokens": 12000,
+    "named_trainable_tensors": 496,
+    "onecycle_pct_start": 0.1,
+    "planned_schedule_steps": 3116,
+    "reference_checkpoint": true,
+    "scheduler": "OneCycleLR",
+    "seed": 2,
+    "units": 10,
+    "updates_per_baseline": 1
+  },
+  "full_goal_complete": false,
+  "initial_trainable_elements": 32464896,
+  "limitations": [
+    "Two independent processes, one update each, seed 2/cursor 0; no candidate arm, other seed/update, DEV/TEST, model-selection or research-gate inference.",
+    "Equal aggregate loss is a weak control: all initial LoRA B tensors are zero, so the LoRA forward contribution can be zero while its B-gradient depends on unobserved dropout/activation behavior. This is a mechanistic interpretation of zero initialization, not evidence of an RNG/dropout cause.",
+    "Fifty RNG boundary records match, but no all-operation trace or transient RNG use is captured. One representative dropout module has input/output hashes, not explicit masks; equality cannot establish all-module or all-mask equality.",
+    "Three initial frozen-parameter prefixes are sentinels only; full model/data payload hashes and post-step frozen-base invariance are unavailable.",
+    "First saved divergence is preclip gradients; intermediate per-question losses, scores and gradient tensors are not saved, so the first divergent operation is unknown.",
+    "Initial Adam states are empty, not measured zero slots. LoRA A gradients and moments are zero, so their exact equality does not independently demonstrate general backward repeatability.",
+    "The near-2 parameter ratio is dominated by opposite-sign tiny updates from zero, but still fails the unchanged frozen ceiling; no threshold renormalization or post-hoc rescue.",
+    "Instrumented numerical-run elapsed times are not performance measurements. Full research goal remains incomplete."
+  ],
+  "moments_by_slot": {
+    "exp_avg": {
+      "comparisons": 496,
+      "different_elements": 18112324,
+      "elements": 32464896,
+      "failing": 180,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 248,
+      "maximum": {
+        "a_at_max": -6.68381035211496e-05,
+        "a_max_abs": 0.0002047701127594337,
+        "absolute_max": 3.411434590816498e-06,
+        "b_at_max": -7.02495381119661e-05,
+        "b_max_abs": 0.00020695313287433237,
+        "category": "moments",
+        "denominator": 0.00020695313287433237,
+        "elements": 147456,
+        "flat_index": 4285,
+        "normalized": 0.01648409252585712,
+        "path": "adam_moments_after/base_model.model.model.layers.9.mlp.gate_proj.lora_B.default.weight/exp_avg"
+      },
+      "nonzero": 248,
+      "sign_flips": 20180
+    },
+    "exp_avg_sq": {
+      "comparisons": 496,
+      "different_elements": 18112345,
+      "elements": 32464896,
+      "failing": 136,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 248,
+      "maximum": {
+        "a_at_max": 2.4680920418518326e-08,
+        "a_max_abs": 2.841107082929284e-08,
+        "absolute_max": 6.738023472507848e-10,
+        "b_at_max": 2.535472276576911e-08,
+        "b_max_abs": 2.854927139139818e-08,
+        "category": "moments",
+        "denominator": 2.854927139139818e-08,
+        "elements": 65536,
+        "flat_index": 25932,
+        "normalized": 0.023601385058597317,
+        "path": "adam_moments_after/base_model.model.model.layers.4.linear_attn.in_proj_z.lora_B.default.weight/exp_avg_sq"
+      },
+      "nonzero": 248,
+      "sign_flips": 0
+    }
+  },
+  "numerical_status": "INCONCLUSIVE_BASELINE_CEILING_BREACH",
+  "observations": {
+    "clip_return": [
+      10.659774780273438,
+      10.663393020629883
+    ],
+    "dropout": true,
+    "dropout_counts": {
+      "completed_count": 36,
+      "module": "base_model.model.model.layers.0.linear_attn.out_proj.lora_dropout.default",
+      "pre_count": 36,
+      "recompute_count": 18,
+      "recompute_count_interpretation": "pre hook invocations include original and recompute; completed forwards may be interrupted by nonreentrant early stop"
+    },
+    "events": true,
+    "frozen_sentinels": true,
+    "loss": [
+      1.4410859362901647,
+      1.4410859362901647
+    ],
+    "rng_events": 50,
+    "runtime": {
+      "checkpoint_default_device": "npu",
+      "checkpoint_nonreentrant": true,
+      "deterministic_algorithms": false,
+      "deterministic_warn_only": false,
+      "model_training": true,
+      "torch": "2.10.0+cpu"
+    },
+    "stats": [
+      {
+        "resp_tokens": 0,
+        "rows": 12,
+        "tokens": 82653
+      },
+      {
+        "resp_tokens": 0,
+        "rows": 12,
+        "tokens": 82653
+      }
+    ],
+    "token_records": 12,
+    "tokens": true
+  },
+  "prioritized_next_action": {
+    "authorization_issued": false,
+    "decision": "PROPOSE_FOR_SEPARATE_PRE_RUN_REVIEW_ONLY",
+    "discrimination": "Different captured scores/losses provide an earlier forward-output mismatch boundary. Equal captured scores/losses with a gradient mismatch leaves unobserved activations, recompute, backward and accumulation in scope; it does not prove backward-only causation. If needed, add a separately scoped input and actual dropout-mask digest at the implicated original/recompute invocation without extra RNG draws or altered dropout. Equal inputs with unequal masks supports a local dropout/RNG mismatch; equal masks there only limits that site, not other modules.",
+    "executed": false,
+    "first_instrumentation": "At the existing 12 K2 question backward boundaries (train_r3.py:236-250), record question index, candidate score vector s and scaled loss lq, plus post-backward digest and bounded numerical summary of the known failing layers.9.mlp.gate_proj.lora_B.default.weight gradient. Preserve original/recompute invocation identifiers. Stop localization at the first mismatching question boundary. Do not begin with full-vocabulary logits or an all-module trace.",
+    "not_dependencies": [
+      "DEV collector/integrator",
+      "full release completion",
+      "new authorization hierarchy"
+    ],
+    "pre_registration": "Specify compared boundaries/fields and byte-equality versus unchanged tensor-distance calculations before any run; bind initial trainable state, workload and source identities. Treat this as localization evidence, never a new pass threshold.",
+    "priority": 1,
+    "scope": "Same seed-2 train-derived two-process, one-update reference baseline; keep all recipe settings, workload, source identity controls and frozen comparator/ceilings. No candidate/timing/DEV/TEST arm.",
+    "source_fix_now": null,
+    "why_minimal": "The saved preclip mismatch precedes clipping and AdamW. The producer and consumer completed successfully, so no runtime repair/retry is justified by this result."
+  },
+  "processes": [
+    {
+      "command_sha256": "2493947cd5a2d9f8eb7484042262b337c4a80165a4631422d6314b01d496e056",
+      "end_unix": 1794049458.7872155,
+      "exit_code": 0,
+      "pid": 78,
+      "schema": "h2-diagnostic-process-v1",
+      "start_unix": 1794049321.2330046
+    },
+    {
+      "command_sha256": "21fcc660cadfc6f978b96738b8d1a392fdd0df78ec9e12675c58d52fc96a9126",
+      "end_unix": 1794049581.344039,
+      "exit_code": 0,
+      "pid": 120,
+      "schema": "h2-diagnostic-process-v1",
+      "start_unix": 1794049459.9142742
+    }
+  ],
+  "producer_tensors_compared": true,
+  "publication": {
+    "allowed_statement": "The pinned real baseline-repeat diagnostic completed and independently reproduced a baseline ceiling breach in gradients, Adam moments and parameters. Its numerical status is INCONCLUSIVE_BASELINE_CEILING_BREACH.",
+    "decision": "ACCEPT_FOR_ENGINEERING_DIAGNOSTIC_PUBLICATION_ONLY",
+    "not_authorized": [
+      "scientific acceptance",
+      "scientific performance gain",
+      "speed claim",
+      "candidate/timing adoption",
+      "new run or retry",
+      "threshold amendment",
+      "model selection",
+      "DEV/TEST inference"
+    ],
+    "published_externally": false
+  },
+  "retry_authorized": false,
+  "review_complete": true,
+  "runtime_status": "PRODUCER_AND_CONSUMER_COMPLETED_EXIT_0",
+  "schema": "astra-h2-repeatability-actual-review-v1",
+  "scientific_acceptance": false,
+  "scientific_performance_gain": false,
+  "section_findings": {
+    "adam_moments_after": {
+      "comparisons": 992,
+      "different_elements": 36224669,
+      "elements": 64929792,
+      "failing": 316,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 496,
+      "maximum": {
+        "a_at_max": 2.4680920418518326e-08,
+        "a_max_abs": 2.841107082929284e-08,
+        "absolute_max": 6.738023472507848e-10,
+        "b_at_max": 2.535472276576911e-08,
+        "b_max_abs": 2.854927139139818e-08,
+        "category": "moments",
+        "denominator": 2.854927139139818e-08,
+        "elements": 65536,
+        "flat_index": 25932,
+        "normalized": 0.023601385058597317,
+        "path": "adam_moments_after/base_model.model.model.layers.4.linear_attn.in_proj_z.lora_B.default.weight/exp_avg_sq"
+      },
+      "nonzero": 496,
+      "sign_flips": 20180
+    },
+    "gradients_postclip": {
+      "comparisons": 496,
+      "different_elements": 18112345,
+      "elements": 32464896,
+      "failing": 180,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 248,
+      "maximum": {
+        "a_at_max": -0.0013367620995268226,
+        "a_max_abs": 0.004095402080565691,
+        "absolute_max": 6.822857540100813e-05,
+        "b_at_max": -0.0014049906749278307,
+        "b_max_abs": 0.004139062482863665,
+        "category": "gradients",
+        "denominator": 0.004139062482863665,
+        "elements": 147456,
+        "flat_index": 4285,
+        "normalized": 0.016484065095292617,
+        "path": "gradients_postclip/base_model.model.model.layers.9.mlp.gate_proj.lora_B.default.weight"
+      },
+      "nonzero": 248,
+      "sign_flips": 20180
+    },
+    "gradients_preclip": {
+      "comparisons": 496,
+      "different_elements": 14452898,
+      "elements": 32464896,
+      "failing": 177,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 238,
+      "maximum": {
+        "a_at_max": -0.014249584637582302,
+        "a_max_abs": 0.04365606978535652,
+        "absolute_max": 0.0007323846220970154,
+        "b_at_max": -0.014981969259679317,
+        "b_max_abs": 0.04413645341992378,
+        "category": "gradients",
+        "denominator": 0.04413645341992378,
+        "elements": 147456,
+        "flat_index": 4285,
+        "normalized": 0.016593644603225124,
+        "path": "gradients_preclip/base_model.model.model.layers.9.mlp.gate_proj.lora_B.default.weight"
+      },
+      "nonzero": 238,
+      "sign_flips": 20180
+    },
+    "params_after": {
+      "comparisons": 496,
+      "different_elements": 15122925,
+      "elements": 32464896,
+      "failing": 229,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 248,
+      "maximum": {
+        "a_at_max": -3.998144620709354e-06,
+        "a_max_abs": 3.999996806669515e-06,
+        "absolute_max": 7.996134172572056e-06,
+        "b_at_max": 3.997989551862702e-06,
+        "b_max_abs": 3.999996806669515e-06,
+        "category": "parameters",
+        "denominator": 3.999996806669515e-06,
+        "elements": 16384,
+        "flat_index": 13013,
+        "normalized": 1.9990351390379766,
+        "path": "params_after/base_model.model.model.layers.3.self_attn.v_proj.lora_B.default.weight"
+      },
+      "nonzero": 248,
+      "sign_flips": 20180
+    },
+    "params_before": {
+      "comparisons": 496,
+      "different_elements": 0,
+      "elements": 32464896,
+      "failing": 0,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 0,
+      "maximum": {
+        "a_at_max": 0.0029754638671875,
+        "a_max_abs": 0.019775390625,
+        "absolute_max": 0.0,
+        "b_at_max": 0.0029754638671875,
+        "b_max_abs": 0.019775390625,
+        "category": "parameters",
+        "denominator": 0.019775390625,
+        "elements": 40960,
+        "flat_index": 0,
+        "normalized": 0.0,
+        "path": "params_before/base_model.model.model.layers.0.linear_attn.in_proj_a.lora_A.default.weight"
+      },
+      "nonzero": 0,
+      "sign_flips": 0
+    },
+    "records": {
+      "comparisons": 1,
+      "different_elements": 0,
+      "elements": 1,
+      "failing": 0,
+      "lora_A_nonzero": 0,
+      "lora_B_nonzero": 0,
+      "maximum": {
+        "a_at_max": 1.4410859362901647,
+        "a_max_abs": 1.4410859362901647,
+        "absolute_max": 0.0,
+        "b_at_max": 1.4410859362901647,
+        "b_max_abs": 1.4410859362901647,
+        "category": "loss",
+        "denominator": 1.4410859362901647,
+        "elements": 1,
+        "flat_index": 0,
+        "normalized": 0.0,
+        "path": "records/loss"
+      },
+      "nonzero": 0,
+      "sign_flips": 0
+    }
+  },
+  "source_fix": null,
+  "sourcepins": {
+    "all_remote_evidence": {
+      "entries": 61,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-review-20261107/scratch/REMOTE-PINS.json",
+      "sha256": "e08d11a97d467197584078ad6d3c0296ff578488ae0de6afda817cb4470024eb"
+    },
+    "evidence_host": "npu / 100.100.135.175 / k8s-node1",
+    "evidence_root": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-generated-prepare-fix-20261107-pending",
+    "files_relative_to_evidence_root": {
+      "acceptance.REQUEST.json": "a93860c8bce8770ae8a918c1e13b1547d9a068a82b4d96f1286d682f3dc9efb2",
+      "acceptance.json": "8676f46d889053e28803ce0dc6d657ec5b1bc65e5cf43a8960123d4a8b23fa30",
+      "consumer-config.json": "f8057ac0f95b4615a6c550ecaf90e3c35a3434f318fd2238b511766149eaed82",
+      "consumer/result/CPU-TERMINAL.json": "c2192f2887b50fd3ee92383b37f4a8440c3dd1f365d2ce52924fd959288c5e1a",
+      "consumer/result/RESULT.json": "0002c32ff7683dd6e547c0eccd98a632ec6393c6506dce7aa5b83c1d1f089b8c",
+      "consumer/result/comparisons.jsonl": "1f62d721a7cc4ad6c558e695eaa7ceaef2fa23d8480f53ce0da662b0d7fd6df7",
+      "host.json": "a9ad9537b8b35b1d3d0eda4f825e78b511f63d63f61d8781d0c3d59a0331964e",
+      "journal/h2-k2-s2-repeatability-r1/release.json": "30cd839f98d53f7e32a3b0b0630f933199e8b059712aae274332a31ec934962c",
+      "output.host-v1/CPU-CONTAINER-TERMINAL.json": "8c634bedba535a726df82fd651b91eedf80e91e3aa99b9aabfbc321a615bc9c0",
+      "output.host-v1/OWNER.json": "42d5f3ec82ae6ca4bf40a5c9447c39ecb329e17ae57f175af4bdcaf93d880274",
+      "output.host-v1/cpu-handoff.json": "348f747a57317a1913f7599f44c7fc327f5751da3f041e9c0539596f15f0aa46",
+      "output.host-v1/terminal.json": "724af472da40a52181d5e6e9b8a4ccc3d5ca81f2a24765e70ae5c2598c0cc5fb",
+      "output/repeat-a/COMPLETE.json": "c334cf04bcbf4f82f5460cf0fe3049aab6a0e5fe54177b5dcc90716914a72c02",
+      "output/repeat-a/TENSORS-step-0000.pt": "92b056e1bff5d48171a0de8aec91f17651a0e9fa590d9bcbdcd8147b60601881",
+      "output/repeat-b/COMPLETE.json": "772f83af1a78a92c9262a358ef21329b4f41ddcd3a1c3f7f31a393362f9eb6f8",
+      "output/repeat-b/TENSORS-step-0000.pt": "ec9e45498a7ada823243c2a4f8716e455dc44e7ac8a15acb37e3cc41baebdb72",
+      "priority-accepted.json": "dfebeb8401341f5eb321ab08dbdafb82424334340dc90bcb6e91deef804bf5e2",
+      "source-pins.json": "e12a30b38137421c02f25725764b92911b4f19e6fcd9d9f7dadd41b0d06933be",
+      "stage/actual_adapter.py": "01f59939761dd6232310bbc1a6dd575647b32d98f11a8581e32f473b4ea244af",
+      "stage/frozen_compare_cpu.py": "400972c1d6380112246512fa7e7f8c01c1acb19eccfdcbd4d61449c61ffb615f",
+      "stage/independent_cpu_compare.py": "a9a760d4ec2806a8a71846cf267bc1d99128a03c667423e09c3c9c62ed25a3c1",
+      "stage/source/reference/train_r3.py": "62e2ea3c4e6175db207b1e216d91004ca85603b8eb6cc2661e76b5b883a1cb21",
+      "stage/workload/TRAIN-DERIVED-UNITS.json": "924ea40e0c96880981531b66abbf7a3c0d414dc4e5b979f62b385349d6607aeb",
+      "task.json": "ac9544fc07f0498ad5aa6e304248938d3ec82811919b745cbe89326fdddefbb6"
+    },
+    "fixed_image": "sha256:472672563b30226fbc012c3c15d3d35f2c74dac88775d4970c8fea834d10605d",
+    "independent_cpu_report": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-review-20261107/scratch/NUMERICAL-REVIEW.json",
+      "sha256": "4e1b45004519d9762ce583c83dfb0e9160f85efd5562061e1428cf763d0db2d7"
+    },
+    "independent_cpu_script": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-review-20261107/scratch/review_cpu.py",
+      "sha256": "572d205b0801b1dfc830cc589f28ad2ddd60d4434e7e6927fe9f29e92844410d"
+    },
+    "independent_cpu_terminal": {
+      "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-repeatability-actual-review-20261107-3384415/TERMINAL.json",
+      "sha256": "3b20081dbae2b8a12f79f45e3cbad4c5445f0d7f18b6e306a7d562ef7fdf350f"
+    },
+    "launch_sha256": "ab2965e40b63a6a811dfaeef06e9379c5b6ac22d86f02d0609e19e87a61c72cc",
+    "lease_config_sha256": "95fa65a9ba0998dfc621cb4064f1f87740cecda144ee3e4315c71f1650ace93a",
+    "local_inputs": {
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-reviewed-repeatability-activation-20261107/ACTIVATION.json": "1ff7aa9e7739b8b7b26c527c4c9b084cf006aff4a80bf1409f3780ce9c7d959a",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-reviewed-repeatability-activation-20261107/CHECKS.json": "8cb2c5d07de89e188ccf9c7ca78c9e0a1595a197f24f627a230ef7855e428f4f",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-reviewed-repeatability-activation-20261107/EXIT.json": "75c15d5fe00d770f2e2a1180174183756aef59507d0376d767796d772a7b8859",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-reviewed-repeatability-activation-20261107/HANDOFF.md": "67491efd2688d45a31b14e0730a994717069dea7b2ab8b42161573a6f2dcc718",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-reviewed-repeatability-activation-20261107/PARENT-ENGINEERING-ACCEPTANCE.json": "e4390e008640eeb8608e0b0bb6d3e55d3a749db4194ae33902929cab7d2048ae",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-reviewed-repeatability-activation-20261107/RESULT.json": "61c361f0be9da541984d926933f8935e50368bf092d68fcf9829bb301e200bee",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/h2-reviewed-repeatability-activation-20261107/SOURCEPINS.json": "9de5c7d900e664d1708fc9e1b6db4890a9fa572822747bbd0d4b6dac07afd8b3",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-generated-prepare-activation-review-20261107/CHECKS.json": "2de320068ec5b9baa2bc8b5914b11405e2529bfb3d44205a4e21778b2d4715ec",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-generated-prepare-activation-review-20261107/HANDOFF.md": "3f24ec5dec3bb9b94d4f61873ff324af46babf65932f1cde33812c4178764b0d",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-generated-prepare-activation-review-20261107/REVIEW.md": "a850d25a40375764e49ee2e5d889a5cd301282d8a547d96e2b0f70aa9569fa88",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-generated-prepare-activation-review-20261107/VERDICT.json": "649f6d85c96a7a1089710f74d6bf28da5a2f5ca014dde1881d52aa314b1c7492",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-analysis-20261107/ANALYSIS.json": "5f57f4ca0af0d82c27fc1ca9f59e7338e61b6bdb144946f370abd50e876f6ab9",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-analysis-20261107/CHECKS.json": "40f04e54ac8c58ec92d5133fc7733c16a539e3c18118b20c35cbc37ff71c9605",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-analysis-20261107/EXIT.json": "2d1a81125a43b17a5005e635568f9fb58ae397d40e53aea1555d30794936c63c",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-analysis-20261107/HANDOFF.md": "827314c6599205b10a81dfd1b1716b2fa0a510d82e4c24c33fd6c08662b3bb15",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-analysis-20261107/SOURCEPINS.json": "76335d2de895da6936962cfc43bf2f2e82d9768e930ae4712a968df88148fafa",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-analysis-20261107/SUMMARY.md": "a36783d81edce437f3e07c28e268df83a396c0a0ae6594e4a3a634edaab7a3a5",
+      "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-repeatability-actual-analysis-20261107/TRIGGER.json": "9730db02773ffa21143b783e90e4f99d2f58505d20a58a0c0549955a033b6a7c"
+    },
+    "own_remote_artifact_pins": {
+      "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-repeatability-actual-review-20261107-3384415/NUMERICAL-REVIEW.json": "4e1b45004519d9762ce583c83dfb0e9160f85efd5562061e1428cf763d0db2d7",
+      "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-repeatability-actual-review-20261107-3384415/RELAUNCH.json": "f211233c06438268301f83ff0f8e33bcdd3d8abda064e38f68445feb906364e7",
+      "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-repeatability-actual-review-20261107-3384415/REMOTE-PINS.json": "e08d11a97d467197584078ad6d3c0296ff578488ae0de6afda817cb4470024eb",
+      "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-repeatability-actual-review-20261107-3384415/TERMINAL.json": "3b20081dbae2b8a12f79f45e3cbad4c5445f0d7f18b6e306a7d562ef7fdf350f",
+      "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-repeatability-actual-review-20261107-3384415/VERIFICATION-CHECKS.json": "187f964661b28090668ef2e40abd2af5c971a55ccdcba7fd24c74217e9e1fcd7",
+      "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-repeatability-actual-review-20261107-3384415/expected.json": "a5a54191dacae41bdcf5ec2c11a2a7fe3e1ebce1b9c031a67bec4ddfc31492b2",
+      "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-repeatability-actual-review-20261107-3384415/review_cpu.py": "572d205b0801b1dfc830cc589f28ad2ddd60d4434e7e6927fe9f29e92844410d"
+    }
+  },
+  "speed_claim": false,
+  "stale_activation_snapshot": {
+    "activation_status": "RUNNING_DIAGNOSTIC",
+    "resolution": "Historical launch-time snapshots, superseded for completion evidence by actual producer/CPU terminal, release and handoff markers independently read and hashed. No missing result was converted to pass.",
+    "result_observed_utc": "2026-11-07T11:02:34.448854+00:00",
+    "result_status": "DIAGNOSTIC_RUNNING"
+  },
+  "status": "INCONCLUSIVE_BASELINE_CEILING_BREACH",
+  "utc": "2026-11-07T11:32:03.397793+00:00",
+  "worst_parameter_boundary": {
+    "flat_index": 13013,
+    "name": "base_model.model.model.layers.3.self_attn.v_proj.lora_B.default.weight",
+    "values": {
+      "gradients_postclip": [
+        2.155541551474016e-05,
+        -1.9893566786777228e-05
+      ],
+      "gradients_preclip": [
+        0.00022977590560913086,
+        -0.00021213293075561523
+      ],
+      "params_after": [
+        -3.998144620709354e-06,
+        3.997989551862702e-06
+      ],
+      "params_before": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "writes_scope": "Own review directory and uniquely named own CPU-review output only. No source, Git/wiki, NPU, live training, DEV/TEST changes."
+}

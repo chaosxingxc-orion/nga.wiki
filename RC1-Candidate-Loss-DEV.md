@@ -32,7 +32,20 @@
 
 重复性诊断当前状态（2026-11-07 UTC）：两个独立进程各一个 baseline 更新已执行；NPU 于11:06:23写终态，卡5于11:06:25释放，自动 CPU 消费退出0。执行采用固定RC1镜像、seed2/派生seed2000006、496项张量、bf16、dropout0.05和冻结比较器，不改动卡2/3的正式训练。
 
-消费者原始结构化报告为 `INCONCLUSIVE_BASELINE_CEILING_BREACH`：loss一致，gradient/moment/parameter仍超出预注册门限。**这是待独立复算和审查的工程诊断状态，不接受加速或科学收益声明。** Sol复算已启动，Astra审查按其真实终态自动接续。证据位于175的 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-generated-prepare-fix-20261107-pending`，包括 `output.host-v1/terminal.json`、`journal/h2-k2-s2-repeatability-r1/release.json`、`consumer/result/RESULT.json`。结果中的RNG及代表性dropout记录相等，尚不能定位全部梯度差异根因。
+重复性诊断已由 Sol 独立复算及 Astra 对抗式复核，**仅接受负工程诊断结论**：`INCONCLUSIVE_BASELINE_CEILING_BREACH`。2,977项比较逐项一致，Astra的9,605项数值／来源检查及43项补充检查通过；证据完整不等于数值门限通过。
+
+| 比较类别 | 最大归一化差异 | 固定上限 | 超限比较数 |
+| --- | ---: | ---: | ---: |
+| loss | 0 | 0.001 | 0/1 |
+| gradients | 0.016593644603225124 | 0.001 | 357/992 |
+| moments | 0.023601385058597317 | 0.001 | 316/992 |
+| parameters | 1.9990351390379766 | 0.0001 | 229/992 |
+
+比较数是张量／标量行数，不是独立运行次数或元素失败率。初始496个可训练张量完全一致，初始Adam状态为空；最早保存到的差异位于裁剪前LoRA-B梯度。最坏参数从零出发产生相反方向约±4e-6的首步更新，归一化比值接近2仍按原门限判失败。全部初始LoRA B为零，因此相同loss不能证明相同梯度；RNG和代表性dropout记录一致也不能定位根因。
+
+下一步：在原有12个K2问题反向边界记录候选分数、逐题损失及已知异常的layer9 gate-projection LoRA-B梯度，先定位首个差异，再判断是否需要局部原始／重计算mask证据。准备任务已按审查终态自动开始；新NPU诊断须完成自身预注册和运行前审查。原训练配置、门限和比较器保持不变，不接受scalar、timing、speed或科学收益声明。
+
+[最终独立审查及精确数值](RC1-H2-Repeatability-Review.json)。真实证据根目录为175上的 `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-generated-prepare-fix-20261107-pending`；终态、卡5释放和CPU结果均已核实。
 
 DEV接续仍未完整就绪。未修改materializer已完成两seed物化，显式合成配置模式已通过完整driver校验；生产wrapper能生成真实格式的评分报告。采集器兼容与基线绑定补丁已交付，但只完成组件测试。关键剩余项是用**同一份物化身份**生成wrapper输入，接通认证采集器和冻结数值消费者，并在最终packet/report保留强制合成标记；现有独立fixture身份不能拼接冒充端到端成功。组合Astra审查、反馈后的单命令集成及最终独立审查已按依赖排队。合成测试不代表H2真实DEV收益，实际DEV仍依赖完整训练checkpoint发布与资源释放。
 

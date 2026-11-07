@@ -17,7 +17,7 @@
 
 **H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；2026-11-07 10:52 UTC脚本摘要为seed2 468/3116、seed3 450/3116，两路错误标志均为0。尚无H2完整训练或DEV收益结论。
 
-**异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较及独立审查完成，五项合取为false/false/false/false/true，不支持整体收益。H2 scalar重复基线超限，不接受scalar或提速声明。后续最小重复性诊断已完成NPU执行、卡5释放和自动CPU消费；原始报告仍为基线门限超限，Sol独立复算进行中，Astra按终态接续。H2 DEV组件已有双seed物化、完整配置校验和真实格式评分报告；同一身份下的完整采集／评分链尚未接通，组合修复与独立审查已排队。卡2/3训练保持运行，未声明持续满载。[H2当前状态与证据](RC1-Candidate-Loss-DEV) · [当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
+**异步执行与效率**：[H1半学习率](RC1-Half-LR-DEV)两seed的DEV、CPU比较及独立审查完成，五项合取为false/false/false/false/true，不支持整体收益。H2 scalar重复基线超限，不接受scalar或提速声明。后续最小重复性诊断已完成NPU执行、卡5释放及CPU消费；Sol和Astra分别复算2,977项比较，接受基线门限超限的负工程结论。差异最早出现在裁剪前梯度，根因未定；按12个问题边界定位差异的准备任务已开始。H2 DEV组件已有双seed物化、完整配置校验和真实格式评分报告；同一身份下的完整采集／评分链尚未接通，组合修复与独立审查已排队。卡2/3训练保持运行，未声明持续满载。[H2当前状态与证据](RC1-Candidate-Loss-DEV) · [当前报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
