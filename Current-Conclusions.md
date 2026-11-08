@@ -1,6 +1,6 @@
 # 当前实验结论
 
-运行状态快照：2026-11-08 16:02 UTC（H2为15:52:39脚本摘要）。**四规格Kev hard TEST及综合结果已独立验收发布。** 175卡2/3继续H2，进度53.40%/54.78%；尚无完整H2 DEV/TEST收益。Ordinal与H2新诊断仍在CPU功能接通阶段，本轮未核实新增可启动包。[当前进度、设置与计划](Research-Status-and-Plan)。
+运行状态快照：2026-11-08 17:35 UTC（H2为17:22:40脚本摘要）。**四规格Kev hard TEST及综合结果已独立验收发布。** 175卡2/3继续H2，进度55.46%/56.64%；尚无完整H2 DEV/TEST收益。Ordinal 0.8B卡5三个验证前向已完成、容器exit0并释放，但宿主读取环境记录遇权限错误，宿主exit1；数值尚未验收，2B仍未启动。八格DEV与H2新诊断仍未ready。[当前进度、设置与计划](Research-Status-and-Plan)。
 
 继续使用固定 `engineering-base-rc1`。八路训练均完成3116步并exit0；当前运行状态与已验收指标分开维护：
 
@@ -15,7 +15,7 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索（2026-11-08 15:52:39 UTC摘要）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1664/3116（53.40%）、seed3 1707/3116（54.78%），errors=0。尚无完整DEV或TEST收益结论。新诊断的若干CPU组件已验收，但真实执行来源校验与消费者连接未完成，不计入ready队列。
+**H2独立探索（2026-11-08 17:22:40 UTC摘要）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1728/3116（55.46%）、seed3 1765/3116（56.64%），errors=0。尚无完整DEV或TEST收益结论。新诊断的生产者/监督器源码角色修复已交付待审，完整消费者连接未完成；该支线不阻塞现有训练或无关推理。
 
 **异步执行与效率**：Instruct八格推理、CPU评分及8/8科学验收完成；code-review/flaky及部分校准负结果保留。[共享前缀DEV192](RC1-Shared-Prefix-DEV-Requalification)单卡三组有效路径计时比2.299/2.293/2.326×，最大差0.000146151 nat、零翻转；限定opt-in入口已交付，非生产端到端、TEST或训练提速。卡4复核及卡5的9B hard均已结束并释放，本次未确认新增后继任务；0/1/6/7最后已知由另一项目持有。最近三次hard释放→后继领卡28.39/24.00/18.52分钟，接续仍是主要瓶颈；这些不是AI Core利用率。[详细报告](Research-Status-and-Plan)。
 
