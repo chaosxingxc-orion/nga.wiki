@@ -9,7 +9,7 @@
 | documents0.8B TEST936/395对 | NPU/CPU exit0，卡4释放；旧失败保留 | 限定描述性结果接受：506/936；已发布 |
 | devtools0.8B TEST1073/454对 | NPU/CPU exit0，卡5释放 | 限定描述性结果接受：461/1073；已发布 |
 | 六格Instruct后继 | 2B documents已完成推理/通用CPU并释放；其余5格源包均接受，2B devtools与4B documents已绑定、最终运行审查中 | 定点审查→实际live绑定和最终包验证→运行接受→启动；再展开其余五格 |
-| factor修复重试 | NPU/CPU exit0，Sol复算和Astra限定接受负工程发现 | 最小区分方案批准；首版不完整；后续采集器接入及checkpoint CPU测试已交付，独立实现审查与16次重放集成并行；无NPU启动授权 |
+| factor修复重试 | NPU/CPU exit0，Sol复算和Astra限定接受负工程发现 | 最小区分方案批准；首版不完整；采集器发现D1分层checkpoint顺序缺陷，修复后15项CPU测试并独立接受；16次重放消费者审查和契约适配待闭合；无NPU启动授权 |
 | H2 DEV接续 | 源/功能审查接受，05:20 UTC实际部署prepare+arm，CPU后台存活、两路等待训练终态 | 各自真实SPEC生成后绑定接受凭据，资源释放及live检查后DEV |
 | Base公共参考矩阵 | 四规格×两任务8/8格已接受发布 | 不重复填卡 |
 | 27B | 首次更新及极小DEV限定接受；当前无NGA运行 | 保留技术方案，按资源与任务就绪推进 |
@@ -26,7 +26,7 @@
 
 | 资源 | NPU顺序 | CPU协同 |
 | --- | --- | --- |
-| 物理4 | 2B documents（推理已完成并释放）→4B documents（卡4运行中）→9B documents | 后继CPU包已接受；实际释放后绑定、最终请求审查、启动；独立评分/科学审查不阻塞下一格 |
-| 物理5 | 2B devtools（卡5运行中）→4B devtools→9B devtools | 同上；每格完整1073、454对，1071子集另列 |
+| 物理4 | 2B documents（推理已完成并释放）→4B documents（推理完成并释放）→9B documents（运行审查中） | 后继CPU包已接受；实际释放后绑定、最终请求审查、启动；独立评分/科学审查不阻塞下一格 |
+| 物理5 | 2B devtools（推理完成并释放）→4B devtools（运行审查中）→9B devtools | 同上；每格完整1073、454对，1071子集另列 |
 
 六格均已安排独立终态观察、Sol分析与Astra结果审查。这里是后台任务依赖图，不能把等待中的节点算作NPU已经运行或最终ready。监控复用一个600秒脚本，按每格host/runner/CPU/Kev-CPU真实目录读取心跳、日志及终态；没有新增高频NPU监控。
