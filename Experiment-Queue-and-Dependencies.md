@@ -1,20 +1,20 @@
 # 实验队列与依赖
 
-更新：2026-11-08；TEST运行核对05:16 UTC，H2脚本进度05:12 UTC。计划、真实启动和终态分别记录。
+更新：2026-11-08；TEST终态核对05:26 UTC，H2脚本进度05:22 UTC。计划、真实启动和终态分别记录。
 
 | 分支 | 当前实际状态 | 下一节点 |
 | --- | --- | --- |
-| H2 seed2/3 | 卡2/3运行1235/3116、1260/3116，errors=0 | 各自完训发布检查点/释放→DEV |
+| H2 seed2/3 | 卡2/3运行1239/3116、1265/3116，errors=0 | 各自完训发布检查点/释放→DEV |
 | 四规格Instruct数值资格 | 4/4实际完成并独立限定接受 | 复用，不重跑；不当作TEST成绩 |
-| documents0.8B TEST936/395对 | 修复后新容器卡4实际运行，runner心跳更新；旧失败保留 | 终态/释放→自动CPU→Sol复算→Astra审查 |
-| devtools0.8B TEST1073/454对 | 入口修复和逐格审查通过，卡5实际运行 | 独立终态/评分/审查，不等documents |
+| documents0.8B TEST936/395对 | NPU/CPU exit0，卡4释放；旧失败保留 | Sol复算已触发→Astra审查→发布 |
+| devtools0.8B TEST1073/454对 | NPU/CPU exit0，卡5释放 | Sol复算已触发→Astra审查，不等documents |
 | 其余六格Instruct TEST | 批量准备终态INCOMPLETE、prepared=0；新2B documents单格集成运行 | 先完成模型资格/资产/协议CPU接入，再逐格展开与live绑定 |
 | factor修复重试 | NPU/CPU exit0，Sol复算和Astra限定接受负工程发现 | 形成cotangent来源的最小区分实验提案，不重跑已完成比较 |
 | H2 DEV接续 | 源/功能审查接受，05:20 UTC实际部署prepare+arm，CPU后台存活、两路等待训练终态 | 各自真实SPEC生成后绑定接受凭据，资源释放及live检查后DEV |
 | Base公共参考矩阵 | 四规格×两任务8/8格已接受发布 | 不重复填卡 |
 | 27B | 首次更新及极小DEV限定接受；当前无NGA运行 | 保留技术方案，按资源与任务就绪推进 |
 
-另一项目占0/1/6/7，正式H2占2/3。旧factor和documents尝试均已释放；新documents/devtools正在4/5运行。后继必须等真实释放，不凭瞬时芯片利用率抢占。
+另一项目占0/1/6/7，正式H2占2/3。旧factor和documents尝试均已释放；新documents/devtools也已完成并释放4/5。后继仍须live lease与Docker设备检查；当前无已交付ready后继，不宣称满载。
 
 当前脚本接续：每格TEST真实终态→Sol分析→Astra审查；其余六格CPU配置准备异步；DEV服务与arm审查单独推进。修复的当前交付不能替代实际成功推理证据。CPU结果分析不阻塞无关NPU任务，无需用户新决策。
 
