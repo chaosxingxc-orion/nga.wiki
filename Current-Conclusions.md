@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前状态更新：2026-11-08 13:48 UTC运行快照（H2为13:42:35摘要，4B 13:47尚无终态或释放）。**0.8B和2B hard描述性结果已独立验收发布；4B已实际启动，9B等待4B真实释放后动态绑定。** H2卡2/3继续；共享前缀已完成、历史释放并经独立审查验收。CPU评分与后继NPU执行异步；详见[状态与计划](Research-Status-and-Plan)。
+当前状态更新：2026-11-08 13:57 UTC运行快照（H2为13:42:35摘要；4B真实终态已核对）。**0.8B和2B hard描述性结果已独立验收发布；4B推理和CPU评分均exit0，卡5于13:50:05 UTC账本释放；4B科学分析与9B动态接续审查均已启动。** H2卡2/3继续；共享前缀已完成、历史释放并经独立审查验收。CPU评分与后继NPU执行异步；详见[状态与计划](Research-Status-and-Plan)。
 
 继续使用固定 `engineering-base-rc1`。八路训练均完成3116步并exit0；当前运行状态与已验收指标分开维护：
 
@@ -17,7 +17,7 @@
 
 **H2独立探索（2026-11-08 13:42:35 UTC摘要）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1582/3116（50.77%）、seed3 1614/3116（51.80%），errors=0。尚无完整DEV或TEST收益结论。固定RC1实际CPU边界已通过，但已接受端到端路径硬编码fixture；真实路由适配工程13:52启动，部署和NPU诊断仍未完成。
 
-**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续；[共享前缀DEV192复核](RC1-Shared-Prefix-DEV-Requalification)真实结果已独立验收：单卡三组有效计时比2.299、2.293、2.326×，最大差0.000146151 nat、零翻转；仅限该DEV范围，已完成并历史释放，未自动采用；截至13:48快照，4B hard已启动、9B等待真实释放，0/1/6/7最后已知由另一项目持有，未重新扫描。准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。该复核不代表生产或训练提速。[详细报告](Research-Status-and-Plan)。
+**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续；[共享前缀DEV192复核](RC1-Shared-Prefix-DEV-Requalification)真实结果已独立验收：单卡三组有效计时比2.299、2.293、2.326×，最大差0.000146151 nat、零翻转；仅限该DEV范围，已完成并历史释放，未自动采用；截至13:57快照，4B hard推理/评分完成、科学分析进行中，9B动态接续审查已启动，0/1/6/7最后已知由另一项目持有，未重新扫描。准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。该复核不代表生产或训练提速。[详细报告](Research-Status-and-Plan)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
