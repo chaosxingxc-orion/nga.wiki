@@ -1,6 +1,8 @@
 # RC1 shared-prefix DEV requalification
 
-**Status: COMPLETED; independent scoped DEV result review APPROVED (2026-11-08).** The retained host175 generation and CPU completion evidence were independently verified; exit status alone was not the acceptance. `numerical_pass=true`, `timing_valid=true`, `all_pairs_benefit=true`. This is a NOT_OF_RECORD DEV feasibility result, not a default or adoption decision. Rightpad remains the fallback. The [prospective protocol](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-SHARED-PREFIX-DEV.md) was published before launch in main commit 0850b48, with this prelaunch page in wiki commit 9b2f52a.
+**Status: COMPLETED; independent scoped DEV result review APPROVED (2026-11-08).** The retained host175 generation and CPU completion evidence were independently verified; exit status alone was not the acceptance. `numerical_pass=true`, `timing_valid=true`, `all_pairs_benefit=true`. This is a NOT_OF_RECORD DEV feasibility result, not a default or adoption decision. Rightpad remains the default and fallback. The [prospective protocol](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-SHARED-PREFIX-DEV.md) was published before launch in main commit 0850b48, with this prelaunch page in wiki commit 9b2f52a.
+
+**Scoped option (2026-11-08):** The exact opt-in CLI/config/dispatch/output implementation has passed independent synthetic CPU review, including lifecycle corrections, and a relocated checkout CPU fixture check. [Operator entrypoint and CPU check](https://github.com/chaosxingxc-orion/nga/blob/311e4c9/docker/engineering-base/scoped_options/shared_prefix_dev192/README.md); code and frozen dependencies are in the same directory. Scope remains the Qwen3.5-9B Base unmerged seed2 terminal3116 adapter, DEV192, FP32/HF32 off, fixed RC1 image and pinned sources/receipts. The frozen descriptor's historical pending-integration text is retained for hash identity; the subsequent review accepted implementation. External host, image, asset-provenance, import and durable-launcher binding and deployment remain pending. There is no automatic NPU job or global adoption. The synthetic check makes no numerical or timing claim.
 
 
 ## Independently accepted actual result (2026-11-08)
@@ -157,4 +159,4 @@ The consumer command used after binding is:
 
 ## Results and verdict
 
-Pending. No new numerical, timing, memory or scientific result exists for this attempt. Record actual report files and independently assessed numerical, timing and benefit gates after completion; retain failure and no-benefit outcomes.
+The independently accepted completed result and its measured gates are recorded above. The later scoped option is implemented and CPU-verified for its exact opt-in scope; deployment and external execution binding remain pending. No new numerical, timing, memory or scientific result follows from the option's CPU fixture check.
