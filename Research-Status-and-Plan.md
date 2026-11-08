@@ -1,72 +1,100 @@
 # 当前研究状态与下一阶段计划
 
-更新：2026-11-08 00:35 UTC（北京时间08:35）。容器快照00:30 UTC；训练进度来自00:22 UTC的600秒脚本摘要；本次另核对两路任务配置摘要未变。
+更新：2026-11-08；训练读数截至04:32:24 UTC（北京时间12:32），本次另核对175实际运行容器及设备映射。只消费脚本摘要、配置和已完成的审查交付；没有读取原始运行日志，也没有重跑已接受的实验。
 
 ## 当前判断
 
-H2两路正式训练仍运行，约完成34%；0.8B/2B/4B/9B Instruct RC1数值资格全部实际执行并由自动CPU评分通过，0.8B额外完成Sol独立复算和Astra限定验收。公共TEST启动包未实现完，因此Instruct公共TEST没有启动；factor诊断实际失败并释放，不能沿用启动交付中的RUNNING。
+第一阶段已有可用训练与评分路径，尚未完成全部模型×任务的评测矩阵，也没有形成可靠的持续供给闭环。H2两路正式训练正在运行，进度38.93%和39.67%。四规格Instruct的RC1数值资格已全部独立接受，但八格公共TEST尚未启动。启动入口未完成及失败后缺少修复接续，是当前卡4/5没有接上实验的直接原因。
 
-当前卡2/3运行NGA H2，另一项目占0/1/6/7，卡4/5没有运行中的NPU容器。当前仍未做到可用NPU持续执行。上一批相关Codex执行/分析进程均已结束，有限依赖链走到未就绪节点后没有修复或可运行后继，不能说CPU准备整夜持续进行。本轮重新启动实际TEST端点实现、其余规格数值独立复算和factor失败诊断，均核对真实进程；不宣称新NPU已启动。
+不能把已完成资格当作TEST成绩，不能把执行子进程exit0当作功能完成，也不能把计划任务数当成可运行队列长度。本次核实的六个准备、分析、审查和启动子进程均已结束，未形成新的NPU执行；本报告没有把下一步计划标成正在执行。
 
-## 自上次报告以来
+2026-11-08状态更正：此前08:35北京时间报告中的“三规格独立审查进行中”“端点实现运行中”“factor原因待查”，分别更新为“全部数值审查通过”“端点仍未就绪且进程结束”“已定位Python导入路径故障”。更正只改变状态，既有科学指标保持不变。
 
-| 分支 | 本次核实结果 | 下一步 |
+## 当前NPU资源和实验设置
+
+服务器：175（SSH别名npu，100.100.135.175）。以下是容器设备映射和脚本进度，不能当作芯片硬件利用率：
+
+| 物理卡 | 任务 | 本次状态 |
 | --- | --- | --- |
-| 0.8B Instruct RC1资格 | 物理4/逻辑0修复生效；实际producer与CPU exit0，独立数值审查接受 | 复用该资格，完成真正可执行的documents/devtools端点，不重跑资格 |
-| 2B/4B/9B Instruct RC1资格 | 三者producer和CPU均exit0，真实释放；每模型3个合成输入、9份保存操作数通过自动精确比较 | 本轮已启动Sol独立复算，后接Astra逐模型接受；不是TEST成绩 |
-| Instruct公共TEST | 0.8B准备只交付数字资格检查器，未交付两个实际端点，审查为SOURCE_NOT_READY；执行器未启动TEST | 本轮Terra实现两个端点；一格先ready即可执行，不等待整矩阵 |
-| H2 factor诊断 | 11月7日14:52:24 UTC producer exit1，真实释放卡5；CPU结果不存在 | 本轮Sol按脚本摘要和有界错误片段诊断原因；未证实前不重跑、不推断根因 |
-| H2 DEV接续 | 未arm。后台arm、实际配置化全链和资源调用仍不完整，缓存认证还有driver摘要不一致；旧worker已结束 | 继续完成必要功能；当前不作为无关参考TEST的前置条件 |
-| 公共Base参考结果 | 上轮六格已审结发布，Base四规格×两数据集8/8格完整 | 已同步GitHub，不能把Instruct资格当成新增TEST结果 |
+| 0/1/6/7 | 另一项目saea-omni的四卡任务 | 正在运行，不计为NGA实验、不抢占 |
+| 2 | nga-h2-4b-k2-s2 | 1213/3116，38.93%，摘要errors=0，未见终态 |
+| 3 | nga-h2-4b-k2-s3 | 1236/3116，39.67%，摘要errors=0，未见终态 |
+| 4/5 | 没有运行中的NPU实验容器 | 候选可用卡；分配前仍须核对真实lease与非容器占用 |
 
-RC1数值资格验证的是固定合成长度4097/5296/8192上三种计算路径的一致性；不同输入向量确实不同，但不能据此证明语义能力、训练收益或所有chat端点可用。0.8B资格在11月7日15:09 UTC独立接受；2B/4B/9B当时仅自动评分完成，后续独立审查本轮才补上。
+NGA目前两卡运行，另有两卡没有接上实验，尚未达到持续占用目标。旧账本把另一项目所占卡标为free，不能用于宣称四卡空闲。另一项目的observer容器没有NPU设备映射。
 
-## 175运行设置与资源
+| 配置项 | H2实际设置 |
+| --- | --- |
+| 模型／方法 | Qwen3.5-4B-Base；H2 K2候选竞争损失 |
+| 数据 | decision-v7 TRAIN，15,576题 |
+| 并行形式 | seed2和seed3各单卡，两个独立实验；不是双卡数据并行 |
+| 训练长度 | 每seed 3116个optimizer updates |
+| 批与长度 | global batch10；micro_tokens12000；max_length4096 |
+| LoRA | rank16，alpha32，dropout0.05 |
+| 精度 | bf16基座，fp32 LoRA |
+| 优化器 | AdamW，配置LR1e-4，weight_decay0.01，clip1.0 |
+| 调度器 | OneCycleLR，total_steps3116，pct_start0.1；LR并非每步恒定 |
+| 显存reserved | seed2约31.26 GiB；seed3约31.30 GiB；均为单卡 |
+| 当前心跳吞吐 | seed2约959.42、seed3约965.58 tokens/s/chip；每路1卡，只代表该心跳区间 |
+| 设备映射 | 分别映射物理2/3，容器内均为逻辑ASCEND_RT_VISIBLE_DEVICES=0 |
 
-| 物理卡 | 实际任务 | 当前状态 |
+固定镜像：`sha256:472672563b30226fbc012c3c15d3d35f2c74dac88775d4970c8fea834d10605d`。
+
+175运行目录：`/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-reviewed-training-fixes-3065900`；启动配置`host-s2.json`、`host-s3.json`，输出`q4b-s2`、`q4b-s3`。模型`/mnt/cephfs/xingchao/models/jev/Qwen__Qwen3.5-4B-Base`；训练数据`/mnt/cephfs/xingchao/experiments/jev/KEV/decision-v7/train.jsonl`。固定镜像配合已接受的挂载代码与配置运行，不能只凭镜像存在就宣称所有新任务已支持。
+
+## 剩余任务与具体阻塞
+
+| 工作 | 已完成 | 未完成及直接原因 |
 | --- | --- | --- |
-| 0/1/6/7 | saea-omni-npu175-tp4-image-7e60208-v1，另一项目 | 占用4卡；不计入NGA满载，不抢占 |
-| 2 | nga-h2-4b-k2-s2 | 1046/3116，33.57%，errors=0，无终态 |
-| 3 | nga-h2-4b-k2-s3 | 1054/3116，33.83%，errors=0，无终态 |
-| 4 | 当前无运行NPU容器 | 最近账本释放为11月7日14:56:20 UTC（9B资格） |
-| 5 | 当前无运行NPU容器 | 最近账本释放为11月7日14:56:36 UTC（4B资格） |
+| Base公共参考补齐 | 四规格×documents/devtools，共8/8格，已接受并发布 | 不重复跑这些格；全局矩阵还有其他分支 |
+| Instruct数值资格 | 0.8B/2B/4B/9B，实际NPU和CPU完成；四者均独立限定接受 | 无需再做相同资格运行；仅证明固定合成输入和计算路径的数值一致性 |
+| Instruct公共TEST | 固定人口、原始数据、部分代码和数值资格可复用 | 0/8格启动；0.8B两个入口的资源绑定、资格接入、模型复用检查、启动与评分配置未闭合 |
+| H2正式训练 | 两路正常推进 | 未完训，无H2 DEV或TEST收益结论 |
+| H2 factor诊断 | 首次尝试已失败并释放；失败原因已确认 | `python -P`下无法导入同目录compare_target_factors；最小修复尚未应用，无成对诊断结果 |
+| H2 DEV自动接续 | 部分组件验证已有 | 未arm；后台启动、配置化实际全链、资源调用和driver摘要一致性仍待补齐 |
+| 27B | 四卡首次更新与极小DEV已有独立限定证据，已纳入技术方案 | 当前无27B任务运行，无完整训练收益或公共TEST成绩 |
 
-距最近记录释放约9.5小时，且当前无运行容器；这些是离散证据，不能精确证明整个时段持续空闲多久。实际调度始终核对现有lease和Docker，不能相信账本对另一项目所占卡的旧free字段。
+Instruct端点审查列出明确功能缺口：新配置指向卡4，而旧资源策略仍绑定卡0/1和历史输出目录；devtools代码的卡号白名单还会拒绝4/5；旧入口未接入已接受数值凭据；主机、推理及CPU评分入口默认重复全量权重校验；实际启动/评分包及CPU子任务配置缺失。修复这些具体调用路径即可，不需要再建镜像或新框架。
 
-H2共同设置：Qwen3.5-4B-Base；H2 K2候选竞争损失；decision-v7训练集15,576题；seed2/3各单卡独立运行；每路3116个optimizer updates；global batch10、micro_tokens12000、max_length4096；LoRA rank16/alpha32/dropout0.05；bf16基座计算、fp32 LoRA；AdamW配置LR1e-4/weight_decay0.01、OneCycleLR总3116/pct_start0.1、clip1.0。配置LR不是每步恒定LR。两路reserved memory约31.24/31.30 GiB，每个瞬时tokens/s不能代替整轮吞吐或硬件利用率。
+四规格数值接受仅涵盖三个合成长输入4097/5296/8192、三种路径、batch1、FP32、HF32关闭及冻结readout。它不证明chat协议、语义质量或训练收益。2B/4B/9B应使用已审查的family资格适配器，不能误用仅支持0.8B的旧检查器。
 
-固定镜像：sha256:472672563b30226fbc012c3c15d3d35f2c74dac88775d4970c8fea834d10605d。175 stage：/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-reviewed-training-fixes-3065900。输出q4b-s2、q4b-s3；模型/mnt/cephfs/xingchao/models/jev/Qwen__Qwen3.5-4B-Base；数据/mnt/cephfs/xingchao/experiments/jev/KEV/decision-v7/train.jsonl。host-s2/s3配置引用的小任务摘要本轮一致，没有改现役设置。
+factor此次失败是导入故障，不能拿它解释先前训练梯度差异。先前914/2977行超阈值的工程负结果仍保留，根因尚未证实。最小修复应保留-P与CANN环境，显式加载可信脚本目录，在新输出目录重试并保留原失败终态。
 
-## 进度与时间预期
+## 效率分析
 
-昨晚14:22 UTC至今日00:22 UTC约10小时，seed2由618到1046（增加428），seed3由603到1054（增加451）。实际平均42.79/45.09步每小时；按此速度还需约48.4/45.7小时才能完成训练，大致是北京时间11月10日早晨附近，之后才有DEV推理和评分。数据长度与竞争会改变速度，这只是线性外推，不是完成承诺。
+当前最大可见损失是可运行任务供给不足：训练仍推进，但两张候选卡未有后继工作。尚未有本次硬件采样和完整阶段耗时证据，不能把空闲归因于单卡计算效率或直接断言改四卡就更快。
 
-公共TEST端点、独立复算和失败修复没有可验证的整体完工时间。按“端点实际validate成功→实际NPU running→真实终态释放→CPU分数→独立接受”逐项报告，避免未经证实的分钟级承诺。
+第二个损失来自执行交付方式：一次交给子进程很长的“实现→验证→启动”链，最终只交付局部代码或草案；审查正确指出缺口后，依赖启动器退出，没有修复后继。改进应是明确的小范围实现任务，每项以实际可调用命令和对应产物验收；完成一个模型任务格即可启动。
 
-## 主要瓶颈与调整
+第三个损失是重复检查与串行依赖：复用已接受的模型/数据凭据和固定镜像；CPU在claim前完成准备。NPU终态后先释放卡，再异步评分、分析和文档更新。无关H2诊断、全矩阵审查或正式release不应成为参考TEST的依赖。
 
-1. 任务数量不等于ready队列长度。三规格资格已实际完成，但执行者明确没有交付持续运行的共享NPU队列；此前只是逐个调用现有监督器。不能把这个结果称为自动续填队列完成。
-2. 长链实现任务反复提前结束，交付物自报INCOMPLETE，旧报告却仍沿用running。之后的审查发现的是实际缺失功能，不只是一般加固。验收必须以可调用端点和真实执行为准，不能以worker exit0为完成。
-3. 自动消费缺口：0.8B数值链有独立终态消费，其他三规格没有后继独立审查；factor启动结果也没有及时被最终失败覆盖。本轮已补数值消费和失败诊断，不重跑已完成NPU工作。
-4. 优先级回到可产出TEST的功能：已接受的0.8B数字资格直接复用，完成现有两个TEST启动入口。factor和DEV后续功能独立推进，不阻塞这两格。新release、一般安全加固、额外框架和不必要全量校验不进入前置。
+共享前缀在9B DEV192已得到2.296–2.356倍限定提速，值得作为后续评测效率候选；尚不能外推到所有模型和端点。需要用隔离DEV对照检查数值、wall、每卡吞吐和card-hours，再决定推广。现役H2保持当前配置，不在中途修改batch、精度或并行方式。
 
-## 下一阶段任务图
+## 下一阶段顺序与完成标准
 
-| 优先级 | CPU工作及实际状态 | NPU工作 | 异步后续 |
+| 优先级 | CPU任务 | NPU任务与依赖 | 完成标准 |
 | --- | --- | --- | --- |
-| P0 | 0.8B documents/devtools实际端点实现进程已启动；定点复核与条件启动排队 | 一格准备好即可在真实空闲4/5执行；两格ready且两卡空闲可并行 | 释放后冻结计分、bad case、独立接受；下一NPU任务不等CPU分析 |
-| P0 | 2B/4B/9B保存数值独立复算进程已启动，Astra逐模型审查排队 | 不重复已完成资格；之后准备各自缺失TEST端点 | 保留各自人口、模型和RC1资格范围 |
-| P1 | factor失败的有界诊断进程已启动 | 只有明确具体修复并完成必要检查后再考虑重试 | 不接受现有kernel根因或提速声明 |
-| P1 | H2 DEV实际接续仍待完成，旧实现与审查均结束 | 卡2/3继续现役训练；各自完训后才能DEV | 单seed独立评分，最终双seed比较才等待双方 |
-| 后续 | microbatch/shared-prefix/DDP等只针对已定位瓶颈 | 隔离效率对照，不修改现役H2 | 数值正确性、wall、每卡吞吐与card-hours一并比较 |
+| P0 | 补齐0.8B documents单格真实入口，修复上述已知调用问题；devtools可独立推进 | 任一格ready即在实时确认可用的4/5启动 | 真实容器开始处理冻结TEST，终态/释放后CPU分数可自动消费 |
+| P0 | 从跑通入口按模型配置生成其余六格，复用四规格已接受资格 | 待执行目标为4规格×2任务8格；这是规划积压，当前不是ready队列 | 不依赖上一格CPU分析，持续接续下一个ready任务 |
+| P1，与P0并行 | 应用factor最小导入修复及真实-P环境CPU smoke，定点复核 | 空闲卡短诊断，不阻塞公共TEST | 两次运行及CPU比较完整，才能分析数值根因 |
+| P1，有时间约束 | 完成H2 DEV后台接续及真实调用链 | 每seed完训并发布检查点/释放后，独立触发DEV | 最慢seed完训前接续已可用；不等两个seed同时完成才开始 |
+| CPU持续任务 | 固定脚本并行计分、bad case分析、负结果整理与最新Wiki替换 | 不占NPU、不阻塞下一NPU任务 | 科学结论有来源和适用边界，失败任务有明确修复后继 |
+| 后续 | 基于实际阶段耗时选择batch/shared-prefix/数据并行对照 | 使用隔离DEV，复用固定镜像 | 同时报每卡吞吐、总wall、card-hours及数值影响 |
 
-现有依赖规则：CPU准备好 → ready → 实时claim → NPU执行 → 终态release → 下一ready。CPU计分/分析/文档另行异步。H2数值诊断不阻塞无关Instruct公共TEST；准备和资格按模型独立，不以全矩阵完成作前置。
+监控采用脚本读取日志、心跳、终态；主会话消费有界摘要，600秒fallback及完成事件。既有H2主机配置中有30秒脚本轮询，这不等于智能体30秒读日志；本次不为改轮询去重启现役训练。
 
-## 需要用户决策
+业务阶段仍遵循：先锁定现有任务、模型、评测和工程基线；再基于System1目标补缺失数据集和评测；最后利用稳定轨迹及系统采集探索系统级学习方法。后两阶段不作为当前NPU基线实验的前置。27B保留技术分支，待合适资源与真实任务就绪后推进。
 
-当前没有用户决策阻塞。修复实际端点、消费既有资格结果、处理失败和完成H2接续均在已有授权内。默认不抢占其他项目四卡、不改现役H2，也不扩大当前小于10B主线。若后续有具体证据支持中断H2、改变训练设计或协调跨项目资源，再提供明确收益、代价和选项。
+## 时间预期与用户决策
+
+由00:22至04:32 UTC约4小时10分的进度，seed2从1046到1213、seed3从1054到1236，脚本计算每卡每小时约40.08/43.68 updates。按这一窗口线性外推，剩余47.5/43.0小时，预计北京时间11月10日中午/早晨附近完训。该估计不含DEV、评分和审查，长输入及资源竞争会改变速度。
+
+公共TEST入口、诊断修复及DEV接续没有可靠的实际完工时间证据。本轮以“首格可启动”“八格配置ready”“DEV接续已arm”为明确交付点；首格真实吞吐和候选前向数齐备后再给全矩阵工期，不能用模型参数量猜天数。
+
+当前没有必须由用户决策才能继续的事项。具体修复、任务排队、CPU异步分析都在既有授权内。需要后续共同讨论的关键节点是：H2结果是否支持继续该损失方向；固定矩阵完成后，哪些System1业务缺口值得进入第二阶段；27B完整实验是否需要协调另一项目资源。届时提供实际收益和代价，现在不让这些讨论阻塞执行。
 
 ## 已完成工作与实验结论
+
 
 
 | 工作 | 可复核的完成状态 | 当前解释与边界 |
@@ -74,7 +102,7 @@ H2共同设置：Qwen3.5-4B-Base；H2 K2候选竞争损失；decision-v7训练�
 | 四规格基础训练 | 0.8B/2B/4B/9B × seed2/3，共8次3116步训练完成 | 不为填卡重复已完成训练 |
 | 十二成员同TEST | 每规格Base、seed2、seed3，共12成员；8个模型规格×任务自身Base比较单元已限定接受 | [完整同TEST结果](RC1-Full-Family-Same-TEST)，固定两seed描述性结果，不能概括成普适收益 |
 | 参考工作对齐 | 4B/9B本地Kev参考映射已接受 | [参考对齐](RC1-Family-Reference-Alignment)：8个seed/任务对照中准确率2高1平5低，NLL/Brier/ECE均较差；接口与温度不等价 |
-| Kev公共TEST基座矩阵 | 四规格Base × documents/devtools，8/8格已接受相应描述性范围；新六格本轮发布 | [矩阵、负面结果和口径](Kev-Documents-Devtools-Public-TEST)；Instruct八格另计，未完成；这不是全局所有模型×数据集已完成 |
+| Kev公共TEST基座矩阵 | 四规格Base × documents/devtools，8/8格已接受相应描述性范围；新六格已发布 | [矩阵、负面结果和口径](Kev-Documents-Devtools-Public-TEST)；Instruct八格另计，未完成；这不是全局所有模型×数据集已完成 |
 | H1半学习率 | 两seed训练、DEV推理、CPU评分和独立审查完成 | [H1结果](RC1-Half-LR-DEV)：五项合取收益未通过，作为负DEV结果保留 |
 | 共享前缀评测效率 | 固定9B seed2 DEV192三组对照已完成并限定接受 | [效率实验](RC1-Shared-Prefix-DEV)：速度比2.296–2.356×；仅该DEV工作负载，不代表已全面部署到所有评测 |
 | H2重复性定位 | producer与自动CPU均exit0、卡5释放；独立审查接受工程负结果 | [H2诊断](RC1-Candidate-Loss-DEV)：914/2977比较行超固定门限，首次保存差异在第二问题梯度；根因未证实，不接受scalar优化/提速结论 |
@@ -92,7 +120,7 @@ H2共同设置：Qwen3.5-4B-Base；H2 K2候选竞争损失；decision-v7训练�
 
 保留校准退化等负面发现；这些数值来自已发布的固定训练方案，不是当前尚未完成H2的收益，也不是超过所有参考模型的证据。
 
-新接受的Base公共TEST矩阵：
+已接受的Base公共TEST矩阵：
 
 | 公共TEST / 指标 | 0.8B | 2B | 4B | 9B |
 | --- | ---: | ---: | ---: | ---: |
@@ -105,8 +133,11 @@ H2共同设置：Qwen3.5-4B-Base；H2 K2候选竞争损失；decision-v7训练�
 更大的模型没有带来所有指标一致改善：4B/9B的devtools两侧均正确低于2B，code-review和flaky-test预测全部false；所有四规格的devtools Brier及exact NLL均差于uniform。完整1073、release1071子集、原生Kev不同温度/端点分别报告，所有17项限制和原0.8B限制见链接。
 
 
+
+既有参考覆盖还包括BEV公共/原生/反事实/hard/skills、Typed Decisions、Open-Jev、JEVal、Nimble及STS-B、PAWS、BoolQ、MNLI、ARC、MMLU等任务，不能把最近补齐的documents/devtools误解为全部数据集。各原生口径、派生口径、子集及限制见[参考基线](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md)。不同分母和统计方法不能合并成一个总准确率。
+
 ## 证据与协作入口
 
-[最新队列](Experiment-Queue-and-Dependencies) · [当前结论](Current-Conclusions) · [参考基线](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md) · [同事接入](Experiment-Onboarding)。
+[最新队列](Experiment-Queue-and-Dependencies) · [当前结论](Current-Conclusions) · [同事接入](Experiment-Onboarding) · [启动报告](https://github.com/chaosxingxc-orion/nga/blob/main/docs/EXPERIMENT-STARTUP-REPORT.md)。RC1已有路径可用，但released=false；任意新任务尚不能全部自助接入。
 
-本次实际终态快照保存在维护者本地evidence/current-execution/OBSERVATION-20261108.json；原始Ceph终态/释放仍为执行依据。关键最终交付：instruct08-rc1-actual-numeric-review-20261107（0.8B限定数值接受）；instruct-family-numeric-backlog-activate-20261107（三规格实际资格完成）；instruct08-test-pair-review-20261107（端点未实现）；h2-factor-functional-activate-20261107（启动快照被真实exit1终态覆盖）。未发布新的Instruct公共TEST科学指标。总目标仍未完成。
+维护者证据：H2摘要`/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/_watchdog-h2/bounded-digest.md`；本地任务终态与交付`science/instruct-family-actual-numeric-review-20261108`、`science/instruct08-endpoint-review-20261108`、`execution/instruct08-endpoint-launch-20261108`、`science/h2-factor-failure-triage-20261108`。过程材料保留本地/Ceph；远程只更新结论和当前计划。
