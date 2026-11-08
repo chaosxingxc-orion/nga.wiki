@@ -1,6 +1,6 @@
 # HelpSteer2 ordinal DEV driver protocol
 
-**Current status, 2026-11-09 04:40 Asia/Shanghai:** the prospective scientific protocol and pinned addendum remain unchanged. Two of eight genuine DEV inference cells have completed and released chip5; one partial negative result has passed independent scientific review. Six cells remain unexecuted. The continuation controller is under bounded independent review. This page replaces obsolete preparation status in place; history remains in Git.
+**Current status, 2026-11-09 05:16 Asia/Shanghai:** all eight real DEV inference cells completed,1120 fresh forwards,zero reused,all runtime/host terminals exit0 and actual releases. Independently approved continuation service exited0 at04:50:28. One partial negative result is scientifically accepted; five additional scores await independent review and two final scores await the finite consumer launch repair review. Confirmation remains locked.
 
 The frozen design is Qwen3.5 Base **0.8B and 2B**, each with four template/display-code conditions: **8 cells × 140 forwards = 1,120**. Each cell uses the same frozen **128 DEV items and 12 synthetic controls**. The remaining **372 confirmation items are locked**; their inputs, labels, rendering and predictions are not authorized for access. TEST access or selection is not authorized; prior public TEST exposure remains acknowledged. The prospective protocol selects an eligible driver only from DEV, under its frozen criteria; no driver has been selected.
 
@@ -12,10 +12,10 @@ The [numerical scope](https://github.com/chaosxingxc-orion/nga/blob/main/experim
 
 | DEV condition | 0.8B Base | 2B Base |
 | --- | --- | --- |
-| chat / 0–4 |140 actual forwards, exit0, released; partial negative result accepted|Not executed|
-| chat / 1–5 |140 actual forwards, exit0, released04:37:10 CST; scoring/review pending|Not executed|
-| plain / 0–4 |Not executed|Not executed|
-| plain / 1–5 |Not executed|Not executed|
+| chat / 0–4 |140 actual forwards, released; partial negative result accepted|140 actual forwards, released; scored, science review pending|
+| chat / 1–5 |140 actual forwards, released; scored, science review pending|140 actual forwards, released; scored, science review pending|
+| plain / 0–4 |140 actual forwards, released; scored, science review pending|140 actual forwards, released; scoring pending|
+| plain / 1–5 |140 actual forwards, released; scored, science review pending|140 actual forwards, released; scoring pending|
 
 ### Independently accepted partial negative result
 

@@ -1,6 +1,6 @@
 # 当前实验结论
 
-运行状态快照：北京时间2026年11月9日04:40；H2为04:32:44脚本摘要。**四规格同TEST收益与Kev hard已验收；Ordinal真实DEV推理完成2/8，科学验收1/8。** H2卡2/3为1848/3116、1893/3116（59.31%/60.75%），errors=0，尚无完整H2 DEV/TEST收益。Ordinal两格各140次前向、exit0并释放；首格14.84375%准确率及控制不通过的负结果已独立接受。剩六格接续器复审中；未来CPU消费者三项修复独立处理，不阻塞NPU推理。[当前进度、设置与计划](Research-Status-and-Plan)。
+运行状态快照：北京时间2026年11月9日05:16；H2为05:02:45脚本摘要。**Ordinal推理8/8完成、1120次新前向、全部释放，自动队列exit0；科学验收1/8，另五格已有分数待独立审查。** H2卡2/3继续1876/3116、1918/3116，errors=0，无完整H2收益。消费者复用6格、仅补2格的有限修复已交付，启动argv修复定点复审中。[当前进度、设置与计划](Research-Status-and-Plan)。
 
 继续使用固定 `engineering-base-rc1`。八路训练均完成3116步并exit0；当前运行状态与已验收指标分开维护：
 
@@ -15,9 +15,9 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索（2026-11-09 04:32:44北京时间）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1848/3116、seed3 1893/3116，errors=0。各seed完成后接自身DEV；无完整DEV或TEST收益。数值诊断仍缺实际执行与完成后消费连接；有限实现进程因HTTP5xx失败，不能列ready。诊断支线与现有训练、Ordinal推理异步。
+**H2独立探索（2026-11-09 05:02:45北京时间）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行，1876/3116与1918/3116，errors=0；尚无完整DEV/TEST。有限诊断连接改由Sol执行以避开Terra持续5xx，尚未完成；独立审查随后开展。
 
-**异步执行与效率**：Instruct八格推理、CPU评分及8/8科学验收完成；code-review/flaky及部分校准负结果保留。[共享前缀DEV192](RC1-Shared-Prefix-DEV-Requalification)单卡三组有效路径计时比2.299/2.293/2.326×，最大差0.000146151 nat、零翻转；限定opt-in入口已交付，非生产端到端、TEST或训练提速。卡4历史映射仍待处理；卡5的Ordinal两格各140次前向已完成并释放，剩六格接续器待复审；0/1/6/7最后已知由另一项目持有。最近三次hard释放→后继领卡28.39/24.00/18.52分钟，本轮Ordinal首格释放到次格容器启动也等待28.96分钟，接续仍是主要瓶颈；这些不是AI Core利用率。[详细报告](Research-Status-and-Plan)。
+**异步执行与效率**：Ordinal六格自动接续实际542.672秒完成，五次释放→后继容器启动24.17–32.17秒，均值26.44秒；此前两格间28.96分钟。该测量包含加载和生命周期，不是AI Core利用率。八格现已结束，CPU统计独立推进；全局持续满载目标尚未达到。[效率与限制](Research-Status-and-Plan)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
@@ -41,10 +41,10 @@
 
 | 当前Ordinal DEV条件 | 0.8B Base | 2B Base |
 | --- | --- | --- |
-| chat、0–4 | 推理及负结果已验收：19/128正确；argmax MAE1.3203125；控制未过门限 | 未执行 |
-| chat、1–5 | 140次推理完成并释放；评分/科学验收待完成 | 未执行 |
-| plain、0–4 | 未执行 | 未执行 |
-| plain、1–5 | 未执行 | 未执行 |
+| chat、0–4 | 推理及负结果已验收：19/128正确，argmax MAE1.3203125，控制失败 | 140次推理完成，已有分数待科学验收 |
+| chat、1–5 | 140次推理完成，已有分数待科学验收 | 140次推理完成，已有分数待科学验收 |
+| plain、0–4 | 140次推理完成，已有分数待科学验收 | 140次推理完成，待补评分及科学验收 |
+| plain、1–5 | 140次推理完成，已有分数待科学验收 | 140次推理完成，待补评分及科学验收 |
 
 [冻结协议、首格准确读数与限制](Ordinal-DEV-Driver-Protocol)。372条confirmation保持锁定；不据一格做模板排序，不把DEV写成TEST。
 
@@ -166,7 +166,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [大候选协议探针](Large-Candidate-Protocol-DEV) | 四模型短204次、长36次forward均完成，独立完整词表重建精确一致 | 探针不是TEST成绩；正式结果另列 |
 | [交叉候选接口 DEV](Crossed-Candidate-Interface-DEV) | 四模型576份保存数组完整词表精确一致，数值复核通过 | 四规格各672请求NPU推理已完成；2B/4B exploration与0.8B诊断confirmation的限定范围CPU复算完成。2B/4B语义探索为负，confirmation保持锁定；0.8B诊断18/18要求失败，9B为17/18失败。不晋级 |
-| [自动队列与接续](Experiment-Queue-and-Dependencies) | 历史公共面板结果维持验收；当前Ordinal执行2/8、科学验收1/8 | 余六格接续器有限复审中，尚无自动队列获批启动证据；CPU消费者修复独立推进，计划不算ready库存 |
+| [自动队列与接续](Experiment-Queue-and-Dependencies) | Ordinal8/8实际推理完成，队列exit0；六格内部自动接续24–32秒 | 本批已结束；完整CPU统计与科学验收继续，已完成任务不算新ready库存 |
 
 近期六面板／协议×四规格共24格：24格结果均已验收。这不是完整跨来源NxM分母；历史36/38是异构参考清单。skills每模型1280条软标签题的概率质量已完成独立CPU复算，按choice/Noul/score列为事后描述性补充，不新增推理格。现有非BEV [HelpSteer2 verbosity和STS-B](Jev-Bench-Ordinal-Public-TEST)共8格结果均已验收；STS-B保留已发现的train/validation重叠标记。当前无需新增业务决策。固定基座公共TEST继续独立推进，九成员资格与first-K1选择已完成；冻结候选同 TEST 收益已限定范围验收，继续补齐任务矩阵与参考语义证据。
 
