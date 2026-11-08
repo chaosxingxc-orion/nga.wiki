@@ -1,6 +1,6 @@
 # 当前实验结论
 
-运行状态快照：北京时间2026年11月9日06:12；H2来自06:03:09有界元数据采集，资源占用来自05:56:26–30脚本观察。**Ordinal推理、评分与描述性科学验收均8/8完成，全部晋级门限失败，confirmation继续锁定。** H2卡2/3继续1912/3116、1958/3116，errors=0；卡4/5空闲，卡0/1/6/7由另一项目占用。新诊断两个连接修复均获独立功能验收，06:10:06已启动一次真实诊断，06:10:43退出1；native重放尚未开始，资源释放状态待核实。[当前进度、设置与计划](Research-Status-and-Plan)。
+运行状态快照：175服务器北京时间2026年11月9日06:19:42，单次脚本读取心跳、日志错误签名、终态、进程身份和Docker设备映射。H2卡2/3分别1930/3116、1966/3116；卡4诊断失败且已独立确认释放，卡4/5暂无新NPU任务，卡0/1/6/7由另一项目使用。新ready NPU库存为0，持续占用目标尚未达到。导入路径修复及独立审查等待已安排，CPU同TEST接入和真实数值消费者并行准备。**Ordinal推理、评分、描述性科学验收均8/8，全部未过晋级门限，confirmation保持锁定。** [当前进度、设置与计划](Research-Status-and-Plan)。
 
 继续使用固定 `engineering-base-rc1`。前一轮K1四规格八路训练均完成3116步并exit0；不包括当前H2；当前运行状态与已验收指标分开维护：
 
@@ -15,7 +15,7 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索（2026-11-09 06:03:09北京时间）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行，1912/3116与1958/3116，errors=0；尚无完整DEV/TEST。原CPU诊断链的172项比较已获限定验收，但不证明NPU数值稳定。映射、完成构建顺序及历史凭据文件名修复均已独立功能验收；真实producer启动后退出1，尚无新数值结果；失败和资源状态分析进行中。[同TEST方案](H2-Same-TEST-Protocol)已在结果前冻结并发布主仓，配置化接入在CPU开发。
+**H2独立探索（175时间2026-11-09 06:19:42）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在卡2/3各单卡运行，1930/3116、1966/3116；无完整DEV/TEST收益。R1/R2连接修复已验收，但一次真实诊断因子进程找不到runtime_contract而退出1；尚未做问题更新或native重放，卡4已释放。定点修复在CPU执行，不更改双seed训练或固定RC1。同TEST范围/指标已提前冻结，执行接入开发中；[H2效率分析](H2-Training-Efficiency)支持负载差异的描述性解释，不证明硬件利用率。
 
 **Ordinal DEV完整结论**：每格128条DEV，正确数如下；八格argmax控制严格排序均0/8，未超过常量grade2的MAE0.4453125。12组条件配对全部未通过低翻转诊断。完整分数及限制见[Ordinal DEV](Ordinal-DEV-Driver-Protocol)。
 
@@ -164,7 +164,7 @@ HelpSteer2四规格均弱于描述性常数grade2（61.9%／0.463）；STS-B 4B�
 | [评测 profiling](DEV-Evaluation-Profile) | 1024 问、单卡；5.133668 问/秒/卡（1 卡，reserved 7.810547 GiB）；同步 trace 解析有显著额外开销 | 已测量；开销比不作提速比 |
 | [异步解析与具名 forward](DEV-Named-Forward-Profile) | CPU/NPU 分离；已验证释放后 CPU 消费与逐 forward 归属 | 已验收；端到端提速仍待同负载实测 |
 | [CPU 数值评分并行](CPU-Parallel-Numeric-Scoring) | 46320 条读数结果精确一致；消费者测量区间 1441.01→248.71 秒，本次观察比 5.79× | 全量基准已验收；hard/skills已绑定4线程评分，生产加速待实测 |
-| 最终评测异步生命周期 | 释放后 CPU 消费、启动不确定状态、失败终态与进程隔离修复已独立审查通过 | 44 项测试通过；最终运行已启动，真实端到端完成与验收待核验 |
+| 最终评测异步生命周期 | 十二成员同TEST推理、释放后CPU消费及结果独立验收已完成 | 既有路径结果有效；H2新增配置化接入仍在准备，不能据旧路径宣布新路径就绪 |
 | [编码复用／长度分桶](Evaluation-Efficiency) | 优化探针；编码复用收益不稳定；分桶未通过零容差 | 尚无可发布的稳定生产提速 |
 | [大候选协议探针](Large-Candidate-Protocol-DEV) | 四模型短204次、长36次forward均完成，独立完整词表重建精确一致 | 探针不是TEST成绩；正式结果另列 |
 | [交叉候选接口 DEV](Crossed-Candidate-Interface-DEV) | 四模型576份保存数组完整词表精确一致，数值复核通过 | 四规格各672请求NPU推理已完成；2B/4B exploration与0.8B诊断confirmation的限定范围CPU复算完成。2B/4B语义探索为负，confirmation保持锁定；0.8B诊断18/18要求失败，9B为17/18失败。不晋级 |
@@ -270,7 +270,7 @@ TEST mean-human distributions are descriptive oracle baselines. ChaosNLI TVD bas
 
 Civil has 3 exact TEST requests overlapping release train, none with validation. ChaosNLI train/validation are not published; overlap is unassessed, not zero. No internal duplicate full requests. Upstream lineage/pretraining disjointness unestablished. No training gain, original ChaosNLI JS, Civil AUROC, AURC, consistency or unknown-handling claim.
 
-Current four-size coverage is **92 accepted cells across 23 panels/protocols**, still not global NxM. [Exact metrics, bins and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SOFTLABEL-INCREMENT-2026-11-04.json).
+Historical coverage recorded for this November 4, 2026 subsection was **92 accepted cells across 23 panels/protocols**, still not global NxM. [Exact metrics, bins and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SOFTLABEL-INCREMENT-2026-11-04.json). For the later 112-cell summary, see the opening status summary.
 
 ## Measuring Hate Speech released TEST — accepted, 2026-11-04
 

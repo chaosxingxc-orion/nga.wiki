@@ -1,6 +1,6 @@
 # H2：4B 候选竞争损失 DEV 探索
 
-截至 **2026-11-08 22:03:09 UTC** 的单次有界元数据采集，H2 两个 seed 仍在训练，尚无完整 H2 DEV 结果或收益结论。DEV 后台服务已实际启动并在 CPU 等待，不等于 DEV 推理已启动。后续数值诊断R1/R2修复已获独立功能验收；已实际启动一次，但producer于22:10:43 UTC退出1，native重放尚未开始；资源释放状态正在核实。
+截至 **2026-11-08 22:19:42 UTC（175服务器北京时间11月9日06:19:42）** 的单次脚本摘要，H2两个seed仍在训练，无完整H2 DEV/TEST收益。DEV后台服务身份已再次核实，等待各自训练终态。诊断R1/R2修复已验收；一次真实producer退出1，根因为子进程无法导入同目录runtime_contract，native未启动，卡4释放已独立确认。导入路径有限修复与独立审查等待已安排。
 
 ## 目标与冻结配置
 
@@ -9,7 +9,7 @@ H2 探索将 K1 的 gold-token CE 改为 K2 候选集合内的 question CE，是
 | 正式训练 | 冻结设置及已知进度 |
 | --- | --- |
 | 模型与数据 | Qwen3.5-4B-Base，decision-v7 TRAIN 15,576 题；seed2 和 seed3 各自从 Base 开始，各占一张卡，非两卡数据并行 |
-| 进度 | seed2 物理卡2：1912/3116，errors=0；seed3 物理卡3：1958/3116，errors=0。以上为22:03:09 UTC采集，非实时保证 |
+| 进度 | seed2物理卡2：1930/3116；seed3物理卡3：1966/3116。22:19:42 UTC快照，进程代际匹配，无终态/宿主失败标记；有界日志未见所筛选错误签名，不是全局健康保证 |
 | 训练 | 每 seed 3116 optimizer updates；global batch 10，micro_tokens 12000，max_length 4096；LoRA rank 16、alpha 32、dropout 0.05；bf16 基座、fp32 LoRA |
 | 优化器与调度 | AdamW，weight decay 0.01，gradient clip 1.0；配置学习率 **1e-4 为 OneCycleLR 峰值**，不是全程固定学习率，实际学习率随进度变化 |
 
@@ -28,7 +28,7 @@ H2 探索将 K1 的 gold-token CE 改为 K2 候选集合内的 question CE，是
 | 首个保存差异 | 914/2977 比较行超限；所选 layer9 gate_proj LoRA-B 在第二个问题的累计梯度处首次保存到差异。这是所测边界的首个差异，非全局首个差异。[实际结果审查](RC1-H2-First-Divergence-Actual-Review.json) · [执行证据](RC1-H2-First-Divergence-Execution.json) |
 | 公开因素诊断 | 目标问题的公开输入和先前累计梯度一致，传入 cotangent 及后续累计梯度不同；局部代数近似及其残差为描述性结果。另有前向分数差异，cotangent 差异来源未知。[结果与精确数值](RC1-H2-Public-Factor-Conclusions) · [独立审查](RC1-H2-Public-Factor-Review.json) |
 | CPU生命周期 | 原CPU producer→binder/replay→completion→G已独立限定验收：172项比较零差异、16份重放张量。小型CPU float32模型、模拟Docker/资源，TESTONLY；不是NPU数值证明或正式payload准入。 |
-| 后续诊断包 | 显式路由、物理4→容器0、R1源码验证/导入先后及R2真实r3大写CLAIM.json均已独立验收；数学与固定RC1未变。06:10:06真实producer启动、06:10:43退出1，native尚未启动；host报告lease_status uncertain，精确失败与释放状态正在核实。 |
+| 后续诊断包 | 显式路由、物理4→容器0、R1源码先验证后执行、R2真实CLAIM凭据均已验收。真实producer于175时间06:10:43终态exit1，尚无问题更新；子进程导入runtime_contract失败，native未启动。06:10:47卡4已释放，旧host-failure的uncertain不代表释放失败。新代际定点修复在CPU准备，不能把CPU172项成功当作真实NPU数值成功。 |
 
 上述结果不证明根因、训练等价、优化安全性或提速。相等的 loss 不能证明梯度相等；RNG／dropout 是待检验假说。门限保持不变，诊断通过执行不代表通过数值验收。
 
