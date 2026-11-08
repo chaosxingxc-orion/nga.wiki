@@ -1,6 +1,6 @@
 # H2：4B 候选竞争损失 DEV 探索
 
-截至 **2026-11-08 06:32:26 UTC** 的最新已核实训练摘要，H2 两个 seed 仍在训练，尚无完整 H2 DEV 结果或收益结论。DEV 后台服务已实际启动并在 CPU 等待，不等于 DEV 推理已启动。后续数值诊断运行包尚未完成，不能算作可启动任务。
+截至 **2026-11-08 11:52:33 UTC** 的最新已核实训练摘要，H2 两个 seed 仍在训练，尚无完整 H2 DEV 结果或收益结论。DEV 后台服务已实际启动并在 CPU 等待，不等于 DEV 推理已启动。后续数值诊断运行包尚未完成，不能算作可启动任务。
 
 ## 目标与冻结配置
 
@@ -9,7 +9,7 @@ H2 探索将 K1 的 gold-token CE 改为 K2 候选集合内的 question CE，是
 | 正式训练 | 冻结设置及已知进度 |
 | --- | --- |
 | 模型与数据 | Qwen3.5-4B-Base，decision-v7 TRAIN 15,576 题；seed2 和 seed3 各自从 Base 开始，各占一张卡，非两卡数据并行 |
-| 进度 | seed2 物理卡2：1290/3116，errors=0；seed3 物理卡3：1317/3116，errors=0。以上为 06:32:26 UTC 摘要，非实时保证 |
+| 进度 | seed2 物理卡2：1505/3116，errors=0；seed3 物理卡3：1523/3116，errors=0。以上为 11:52:33 UTC 摘要，非实时保证 |
 | 训练 | 每 seed 3116 optimizer updates；global batch 10，micro_tokens 12000，max_length 4096；LoRA rank 16、alpha 32、dropout 0.05；bf16 基座、fp32 LoRA |
 | 优化器与调度 | AdamW，weight decay 0.01，gradient clip 1.0；配置学习率 **1e-4 为 OneCycleLR 峰值**，不是全程固定学习率，实际学习率随进度变化 |
 
