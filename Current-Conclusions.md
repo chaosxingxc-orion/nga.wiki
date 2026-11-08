@@ -35,7 +35,7 @@
 | [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向的修复重试已完成并独立限定验收；full 2/5、两种控制均0/5，控制预测相同但数组均不同。单个保存logits的CPU归约通过固定容差，非独立模型前向；四卡已释放。四卡LoRA修复重试已exit0，实际更新、检查点及释放已独立限定验收。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
 | [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | Base四规格×两任务8/8已验收。 | Instruct四规格×两任务8/8已验收，[完整Base/Instruct矩阵](Instruct-Complete-Matrix-Public-TEST-Conclusions)综合审查通过。分列准确率、概率质量及判别对；无全面优胜或自身训练收益声明。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
-| [Kev hard-v1](Kev-Hard-Fixed-Base-TEST) | 四规格Base共4格的前瞻协议已独立审查通过；700原记录／1088题，134对中43对候选顺序不同，按语义评分。 | CPU来源映射与冻结请求已生成；四规格实际PLAN已完成独立组件验收，复用冻结输入；权重复用实际校验和准备后的CPU接续组件均已独立验收；宿主数值门禁、完整生命周期和四包集成仍待完成。独立审查限定要求每规格9次现有长DEV前向补RC1镜像证据，共36次；评分器修复已独立验收，完整运行包未就绪，无TEST结果。与BEV hard14479分别统计。 |
+| [Kev hard-v1](Kev-Hard-Fixed-Base-TEST) | 四规格Base共4格的前瞻协议已独立审查通过；700原记录／1088题，134对中43对候选顺序不同，按语义评分。 | CPU来源映射与冻结请求已生成；四规格实际PLAN已完成独立组件验收，复用冻结输入；权重复用、准备后的CPU接续及模拟硬件下的实际宿主生命周期均已独立组件验收；数值门禁、部分样本续跑和四包集成仍待完成。独立审查限定要求每规格9次现有长DEV前向补RC1镜像证据，共36次；评分器修复已独立验收，完整运行包未就绪，无TEST结果。与BEV hard14479分别统计。 |
 | [统一Docker工程基座](Engineering-Base) | 固定rc1镜像已实际完成四规格×两种子的8个训练冒烟，并启动全部续训；现有CPU评分和恢复的限定验收保持有效。 | 正式release尚未完成，但不阻塞正常实验。只优先修复运行、恢复或结果正确性问题；接续DEV、异步评分和缺失参考单元排队，扩展加固后置。 |
 
 
