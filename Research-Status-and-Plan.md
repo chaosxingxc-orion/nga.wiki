@@ -141,7 +141,9 @@ Kev hard四规格的协议、冻结请求、实际PLAN构建及评分器已经�
 
 权重复用政策已解决“历史stat缺失是否必须重新hash”的决策，不再把同一问题重新升级为阻塞。当前剩余工作必须是具体可执行路径的实现与集成。
 
-工程交付核对截至11:17 UTC：0.8B在175的真实host数值验证已成功（含已保留容器检查），29份捕获源码的finite_host/verify_host验证通过，原始runtime遗漏已修复；该整链交付仍为INCOMPLETE，独立审查尚未结束。实际CPU准备发现通用watcher要求documents/devtools的TASK-CONFIG，无法接收hard合同；无设备容器探针虽退出0，仍继承/usr/local/sbin目录挂载，不作为最终命名空间证明。两项定点修复正在执行，生产TEST未启动。
+工程交付核对截至11:22 UTC：0.8B真实host数值验证、preflight及29份捕获源码的finite_host/verify_host已获独立限定验收，整包仍不准启动。审查纠正此前诊断：watcher的TASK-CONFIG错误发生在未使用路径，不能据此新增hard watcher；实际生产generic CPU路径已连接hard评分器，缺少的是approval前可用的PARENT-INTENT、子配置、精确命令和完整bootstrap证明。另一个实际阻塞是资源适配器继承Instruct约束，175上的resource verify报KeyError schema，需要固定Base适配。
+
+此前无设备探针的/usr/local/sbin宽目录挂载已在新候选移除，新的host验证和无设备探针退出0，尚待独立验收。最新定点任务修复实际generic CPU准备与固定Base资源路径，复用已有数值证据；不采用为未使用watcher添加的额外路径。该纠正替代上一版“watcher是生产阻塞”的判断。TEST仍未启动。
 
 CPU分类/读取、host入口兼容与start→分离supervise组件已限定验收。2B/4B/9B在175的27份元数据副本及映射已限定验收（305项检查；主会话29项本地来源摘要一致）。后继运行包准备依赖修复后首格路径审查，不依赖首格TEST完成；首格启动亦已设置审查后的事件接续，并要求最新资源检查。统计清单候选已交付、等待独立审查，不能代替当前运行状态。hard ready仍为0。
 
