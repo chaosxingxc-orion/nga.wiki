@@ -28,8 +28,8 @@ Native Kev使用已训练LoRA/pointer-head、不同分支接口和候选顺序�
 
 | 公共TEST | 0.8B Instruct | 2B Instruct | 4B Instruct | 9B Instruct |
 | --- | --- | --- | --- | --- |
-| documents936／395对 | 已接受：506/936；both-correct107/395 | CPU接入审查接受；卡4实际运行；容器及推理心跳已确认 | CPU源审查接受，待本lane前驱释放后绑定 | CPU源审查接受，待本lane前驱释放后绑定 |
-| devtools1073／454对 | 已接受：461/1073；both-correct3/454 | CPU源审查接受，卡5实际绑定中 | CPU源审查接受，待本lane前驱释放后绑定 | CPU源审查接受，待本lane前驱释放后绑定 |
+| documents936／395对 | 已接受：506/936；both-correct107/395 | CPU接入审查接受；推理、通用CPU完成并释放；Sol分析中，Kev专用评分待终态 | CPU源审查接受，待本lane前驱释放后绑定 | CPU源审查接受，待本lane前驱释放后绑定 |
+| devtools1073／454对 | 已接受：461/1073；both-correct3/454 | 最终包已绑定，运行审查中 | CPU源审查接受，待本lane前驱释放后绑定 | CPU源审查接受，待本lane前驱释放后绑定 |
 
 0.8B两格结果获限定描述性接受，Instruct矩阵为2/8格已接受。2B documents最终PLAN和评分包已完成，运行审查PASS；启动进程已触发，实际运行状态以容器与心跳确认。正式H2卡2/3和另一项目卡0/1/6/7保持。
 
