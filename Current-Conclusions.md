@@ -17,7 +17,7 @@
 
 **H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；脚本读数seed2 1257/3116、seed3 1284/3116，errors=0，无终态。尚无H2完整训练或DEV收益结论。
 
-**异步执行与效率**：0.8B Instruct documents与devtools的NPU推理、CPU评分均exit0，卡4/5已释放；两格结果已独立接受限定描述性发布：documents506/936、devtools461/1073；[结果](Instruct-08B-Public-TEST-Conclusions)。175当前NGA仅H2在2/3运行；2B documents也已完成推理及通用CPU评分、释放卡4；另一项目使用0/1/6/7。剩余六格未ready，2B documents推理及通用CPU完成、卡4释放；2B devtools和4B documents最终包已绑定、运行审查中；[Instruct矩阵](Instruct-Public-TEST)，任务供给是当前接续瓶颈。factor诊断独立接受负工程发现，数值门限仍未通过；[诊断结论](RC1-H2-Public-Factor-Conclusions)。H2 DEV后台CPU等待已启用，尚未开始DEV推理。[详细报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
+**异步执行与效率**：0.8B Instruct documents与devtools的NPU推理、CPU评分均exit0，卡4/5已释放；两格结果已独立接受限定描述性发布：documents506/936、devtools461/1073；[结果](Instruct-08B-Public-TEST-Conclusions)。175当前H2在2/3、4B documents在4、2B devtools在5运行；2B documents已完成推理及两类CPU评分；另一项目使用0/1/6/7。剩余六格未ready，2B documents推理及通用CPU完成、卡4释放；2B devtools卡5、4B documents卡4已实际运行；[Instruct矩阵](Instruct-Public-TEST)，任务供给是当前接续瓶颈。factor诊断独立接受负工程发现，数值门限仍未通过；[诊断结论](RC1-H2-Public-Factor-Conclusions)。H2 DEV后台CPU等待已启用，尚未开始DEV推理。[详细报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
@@ -33,7 +33,7 @@
 | 范围 | 当前结论与状态 | 下一步 |
 | --- | --- | --- |
 | [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向的修复重试已完成并独立限定验收；full 2/5、两种控制均0/5，控制预测相同但数组均不同。单个保存logits的CPU归约通过固定容差，非独立模型前向；四卡已释放。四卡LoRA修复重试已exit0，实际更新、检查点及释放已独立限定验收。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
-| [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | Base四规格×两任务8/8格已接受限定描述性结论；documents正确数606/694/751/775（各936），devtools467/539/555/606（各1073）。4B/9B devtools配对与校准退化保留，native不同口径单列。 | Instruct2/8格已接受：0.8B documents506/936、devtools461/1073；配对与校准负结果保留。2B documents推理及通用CPU完成、科学分析中；2B devtools与4B documents已绑定、运行审查中，其余后继源包均接受。四规格数值资格均独立接受，资格不是TEST成绩。 |
+| [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | Base四规格×两任务8/8格已接受限定描述性结论；documents正确数606/694/751/775（各936），devtools467/539/555/606（各1073）。4B/9B devtools配对与校准退化保留，native不同口径单列。 | Instruct2/8格已接受：0.8B documents506/936、devtools461/1073；配对与校准负结果保留。2B documents推理及通用CPU完成、科学分析中；2B devtools卡5、4B documents卡4已实际运行，其余后继源包均接受。四规格数值资格均独立接受，资格不是TEST成绩。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
 | [统一Docker工程基座](Engineering-Base) | 固定rc1镜像已实际完成四规格×两种子的8个训练冒烟，并启动全部续训；现有CPU评分和恢复的限定验收保持有效。 | 正式release尚未完成，但不阻塞正常实验。只优先修复运行、恢复或结果正确性问题；接续DEV、异步评分和缺失参考单元排队，扩展加固后置。 |
 

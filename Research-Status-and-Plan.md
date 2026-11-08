@@ -1,14 +1,14 @@
 # 当前研究状态、实验设置与下一阶段计划
 
-更新时间：2026-11-08 06:00 UTC（北京时间14:00）。H2进度来自05:42脚本摘要；公共TEST终态由05:26脚本确认；运行容器及设备映射于05:30附近核对。本文原位维护当前状态，已接受的历史指标保持原口径。
+更新时间：2026-11-08 06:04 UTC（北京时间14:04）。H2进度来自05:42脚本摘要；公共TEST终态由05:26脚本确认；运行容器及设备映射于05:30附近核对。本文原位维护当前状态，已接受的历史指标保持原口径。
 
 ## 当前判断
 
 项目仍在第一阶段：锁定已有Jev类任务、开源基座、评测方法和可复用工程基线。四规格基础训练、同TEST收益比较及多组公共TEST已经形成有效结果，但全局模型×任务笛卡尔积没有完成，尚不能宣布第一阶段整体结束。
 
-当前NGA在175上运行两路H2训练（卡2/3）；2B documents公共TEST推理和通用CPU评分已完成、卡4释放，独立分析中。0.8B Instruct的documents和devtools两项公共TEST推理、CPU评分均exit0，并已释放卡4/5；两格结果已获独立限定接受：documents506/936、devtools461/1073；[完整结果与限制](Instruct-08B-Public-TEST-Conclusions)。上一报告“4/5仍运行、NGA四卡均有任务”的状态已经过期。
+当前NGA在175上运行两路H2训练（卡2/3）、4B documents（卡4）和2B devtools（卡5）；2B documents推理及generic/Kev CPU均完成，独立分析中。0.8B Instruct的documents和devtools两项公共TEST推理、CPU评分均exit0，并已释放卡4/5；两格结果已获独立限定接受：documents506/936、devtools461/1073；[完整结果与限制](Instruct-08B-Public-TEST-Conclusions)。上一报告“4/5仍运行、NGA四卡均有任务”的状态已经过期。
 
-最直接的效率缺口是后继任务尚未准备好：2B documents已执行完成；剩余五格源包均独立接受，2B devtools及4B documents已实际绑定、等待最终运行审查。已有四规格数值资格可以复用，但模型专属资产、tokenizer/人口契约、推理和评分入口的配置接入尚需完成。任务数量不等于可执行任务数量；当前不能宣称NPU持续满载。
+最直接的效率缺口是后继任务尚未准备好：2B documents已执行完成；剩余五格源包均独立接受，2B devtools卡5、4B documents卡4已实际运行。已有四规格数值资格可以复用，但模型专属资产、tokenizer/人口契约、推理和评分入口的配置接入尚需完成。任务数量不等于可执行任务数量；当前不能宣称NPU持续满载。
 
 ## 1. 已完成的工作与可用结论
 
@@ -56,8 +56,8 @@
 | 0/1/6/7 | 另一项目saea-omni四卡容器 | 有实际设备映射；不属于NGA可用卡 |
 | 2 | nga-h2-4b-k2-s2 | 1257/3116，40.34%；errors=0，未见终态 |
 | 3 | nga-h2-4b-k2-s3 | 1284/3116，41.21%；errors=0，未见终态 |
-| 4 | 2B documents已完成，4B documents待接续 | host/runner/generic CPU exit0，05:51:17 UTC释放；4B最终包已绑定、运行审查中 |
-| 5 | 原devtools0.8B TEST已完成 | 05:20:17 UTC释放，当前容器快照无卡5映射；新任务仍须live lease检查 |
+| 4 | 4B Instruct documents TEST | 容器d5813fe0bd73…运行，936输入/395对，runner心跳存在，无终态 |
+| 5 | 2B Instruct devtools TEST | 容器9f8f87ef1b0e…运行，1073输入/454对，runner心跳存在，无终态 |
 
 设备分配不等于芯片计算利用率；当前没有足够测量支持“满载”声明。以实际Docker映射与实时租约共同确认资源，不使用旧账本的free字段直接发起抢占。
 
@@ -84,7 +84,7 @@
 
 ## 3. 效率瓶颈与工程基座现状
 
-第一瓶颈是任务供给。上一批六格准备任务结束时prepared=0，只识别了硬编码，未完成可执行交付。2B documents源与CPU接入已独立接受；05:39 UTC实际binder和endpoint/host/runtime CLI均通过，生成最终PLAN及generic/Kev/watcher三类评分配置，状态BOUND_REVIEW_REQUIRED。最终运行审查PASS，随后实际推理与通用CPU评分完成、卡4释放；Sol分析中，Kev专用评分待终态。其余五格CPU配置包已全部独立接受，无需源码修复；2B devtools实际绑定与4B documents接续准备已启动。其余五格应复用这次配置接入，避免每格再写一套运行路径。
+第一瓶颈是任务供给。上一批六格准备任务结束时prepared=0，只识别了硬编码，未完成可执行交付。2B documents源与CPU接入已独立接受；05:39 UTC实际binder和endpoint/host/runtime CLI均通过，生成最终PLAN及generic/Kev/watcher三类评分配置，状态BOUND_REVIEW_REQUIRED。最终运行审查PASS，随后实际推理与通用CPU评分完成、卡4释放；Sol分析中，Kev专用评分亦exit0；监控等待状态兼容性正在定点修复。其余五格CPU配置包已全部独立接受，无需源码修复；2B devtools实际绑定与4B documents接续准备已启动。其余五格应复用这次配置接入，避免每格再写一套运行路径。
 
 第二瓶颈是实际启动链覆盖不足。此前CPU检查未发现固定镜像默认入口会把推理命令交给训练adapter，造成一次documents失败。该具体入口已修复，真实镜像探针和本次两格完整执行验证通过；不需要为此新增镜像版本或继续扩大通用加固。
 

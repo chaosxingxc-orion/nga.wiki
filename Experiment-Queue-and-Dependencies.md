@@ -26,7 +26,7 @@
 
 | 资源 | NPU顺序 | CPU协同 |
 | --- | --- | --- |
-| 物理4 | 2B documents（推理已完成并释放）→4B documents（运行审查中）→9B documents | 后继CPU包已接受；实际释放后绑定、最终请求审查、启动；独立评分/科学审查不阻塞下一格 |
-| 物理5 | 2B devtools（已绑定、运行审查中）→4B devtools→9B devtools | 同上；每格完整1073、454对，1071子集另列 |
+| 物理4 | 2B documents（推理已完成并释放）→4B documents（卡4运行中）→9B documents | 后继CPU包已接受；实际释放后绑定、最终请求审查、启动；独立评分/科学审查不阻塞下一格 |
+| 物理5 | 2B devtools（卡5运行中）→4B devtools→9B devtools | 同上；每格完整1073、454对，1071子集另列 |
 
 六格均已安排独立终态观察、Sol分析与Astra结果审查。这里是后台任务依赖图，不能把等待中的节点算作NPU已经运行或最终ready。监控复用一个600秒脚本，按每格host/runner/CPU/Kev-CPU真实目录读取心跳、日志及终态；没有新增高频NPU监控。
