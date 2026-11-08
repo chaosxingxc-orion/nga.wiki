@@ -1,6 +1,6 @@
 # HelpSteer2 ordinal DEV driver protocol
 
-**Current status, 2026-11-09 05:16 Asia/Shanghai:** all eight real DEV inference cells completed,1120 fresh forwards,zero reused,all runtime/host terminals exit0 and actual releases. Independently approved continuation service exited0 at04:50:28. One partial negative result is scientifically accepted; five additional scores await independent review and two final scores await the finite consumer launch repair review. Confirmation remains locked.
+**Current status, 2026-11-09 05:23 Asia/Shanghai:** all eight real DEV inference cells completed,1120 fresh forwards,zero reused,all runtime/host terminals exit0 and actual releases. Independently approved continuation service exited0 at04:50:28. CPU scoring is also complete for all eight cells: six cached scores reused, two newly computed, four CPU workers, zero NPUs, 35.348 seconds. Container, Python and shell all exited0; independent operational review passed. One partial negative result is scientifically accepted; five-cell review and full-eight analysis are in progress, with final scientific review pending. Confirmation remains locked.
 
 The frozen design is Qwen3.5 Base **0.8B and 2B**, each with four template/display-code conditions: **8 cells × 140 forwards = 1,120**. Each cell uses the same frozen **128 DEV items and 12 synthetic controls**. The remaining **372 confirmation items are locked**; their inputs, labels, rendering and predictions are not authorized for access. TEST access or selection is not authorized; prior public TEST exposure remains acknowledged. The prospective protocol selects an eligible driver only from DEV, under its frozen criteria; no driver has been selected.
 
@@ -14,8 +14,8 @@ The [numerical scope](https://github.com/chaosxingxc-orion/nga/blob/main/experim
 | --- | --- | --- |
 | chat / 0–4 |140 actual forwards, released; partial negative result accepted|140 actual forwards, released; scored, science review pending|
 | chat / 1–5 |140 actual forwards, released; scored, science review pending|140 actual forwards, released; scored, science review pending|
-| plain / 0–4 |140 actual forwards, released; scored, science review pending|140 actual forwards, released; scoring pending|
-| plain / 1–5 |140 actual forwards, released; scored, science review pending|140 actual forwards, released; scoring pending|
+| plain / 0–4 |140 actual forwards, released; scored, science review pending|140 actual forwards, released; scored, science review pending|
+| plain / 1–5 |140 actual forwards, released; scored, science review pending|140 actual forwards, released; scored, science review pending|
 
 ### Independently accepted partial negative result
 
@@ -23,7 +23,7 @@ Scope:0.8B/chat/0–4,128 DEV items plus12 synthetic endpoints/eight directed co
 
 Argmax controls:0 strict,8 ties,0 reversed. Expected-grade controls:4 strict,0 ties,4 reversed. Both prespecified>=7/8 gates fail, and argmax MAE does not beat the constant;confirmation_eligible=false. No candidate ranking, template/code causal conclusion, model-quality acceptance, or full-factorial acceptance follows. Local DEV grade scores are not original HelpSteer2/RewardBench endpoints. Confirmation and TEST remain unopened by this experiment.
 
-The exact first-cell scientific verdict is LIMITED_PASS_PARTIAL_DEV_RESULT__CONSUMER_CHANGES_REQUIRED. It accepts the actual partial result for publication while rejecting approval of future automatic CPU-consumer events until three finite repairs: exact host-generation/closure binding; cached item/operand/receipt and final-result dependency validation; and independently approved consumer/launcher/protocol pins. The accepted first result remains valid because its actual chain was separately verified. NPU continuation does not depend on those CPU fixes; no extra numerical qualification or inference rerun is required.
+The exact first-cell scientific verdict remains LIMITED_PASS_PARTIAL_DEV_RESULT__CONSUMER_CHANGES_REQUIRED. Its historical consumer findings were resolved in the subsequent independently reviewed finite repair: exact host-generation/closure binding; cached item/operand/receipt and final-result dependency validation; and approved consumer/launcher/protocol pins. The fixed launcher also passed its separate argument-position correction review. One actual CPU event now completes all eight scores, with six reused and two computed; this is operational completion, not whole-eight scientific acceptance. The accepted first result remains valid because its actual chain was separately verified. The original five-cell wrapper exit1 and separate successful audit remain explicitly reconciled; neither the failure nor the existing score bytes were rewritten. NPU continuation does not depend on those CPU fixes; no extra numerical qualification or inference rerun is required.
 
 Observed first-cell CPU scoring used four workers and10.4537 seconds;cached replay0.0725 seconds. These are event-specific observations, not general throughput. Hash-frozen shared-storage reports are not claimed to be permanently OS-immutable. Sources, exact execution hashes and detailed review evidence remain local/Ceph; current conclusions are published here.
 
