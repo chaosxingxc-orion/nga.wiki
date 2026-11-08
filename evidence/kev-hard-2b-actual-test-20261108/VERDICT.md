@@ -1,0 +1,3 @@
+PASS_EXACT_ACTUAL2B_DESCRIPTIVE_RESULT. All 35 checks passed; the CPU reviewer exited zero. Exact actual 2B descriptive metrics are accepted: 408/1088 correct, 63/134 semantic changes, 29/134 both-correct. This is not a performance/stage-gate or four-cell-completion claim.
+
+Only the artifacts and SHA256 identities in APPROVED-ARTIFACTS.json are approved for downstream publication. Other three model rows are null pending separate analysis in this scope. Source/asset limits and interface differences are retained. No NPU job, Git/wiki action, delegation, production mutation or publication occurred.

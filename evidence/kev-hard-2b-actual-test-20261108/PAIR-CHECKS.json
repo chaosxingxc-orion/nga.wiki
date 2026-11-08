@@ -1,0 +1,1208 @@
+[
+  {
+    "a": "hard-v1/probability/test/00014/bucket",
+    "b": "hard-v1/probability/test/00002/bucket",
+    "both_correct": false,
+    "changed": false,
+    "kind": "score",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00076/bucket",
+    "b": "hard-v1/probability/test/00009/bucket",
+    "both_correct": false,
+    "changed": false,
+    "kind": "score",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00086/bucket",
+    "b": "hard-v1/probability/test/00017/bucket",
+    "both_correct": false,
+    "changed": false,
+    "kind": "score",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00042/bucket",
+    "b": "hard-v1/probability/test/00039/bucket",
+    "both_correct": false,
+    "changed": false,
+    "kind": "score",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00099/bucket",
+    "b": "hard-v1/probability/test/00061/bucket",
+    "both_correct": false,
+    "changed": true,
+    "kind": "score",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00079/bucket",
+    "b": "hard-v1/probability/test/00028/bucket",
+    "both_correct": false,
+    "changed": false,
+    "kind": "score",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00030/bucket",
+    "b": "hard-v1/probability/test/00019/bucket",
+    "both_correct": false,
+    "changed": true,
+    "kind": "score",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00007/bucket",
+    "b": "hard-v1/probability/test/00075/bucket",
+    "both_correct": false,
+    "changed": true,
+    "kind": "score",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00069/bucket",
+    "b": "hard-v1/probability/test/00090/bucket",
+    "both_correct": false,
+    "changed": false,
+    "kind": "score",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00022/bucket",
+    "b": "hard-v1/probability/test/00031/bucket",
+    "both_correct": false,
+    "changed": false,
+    "kind": "score",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00010/bucket",
+    "b": "hard-v1/probability/test/00003/bucket",
+    "both_correct": false,
+    "changed": false,
+    "kind": "score",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00030/meets",
+    "b": "hard-v1/tradeoff/test/00040/meets",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00008/meets",
+    "b": "hard-v1/tradeoff/test/00005/meets",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00013/meets",
+    "b": "hard-v1/tradeoff/test/00050/meets",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00061/meets",
+    "b": "hard-v1/tradeoff/test/00090/meets",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00019/meets",
+    "b": "hard-v1/tradeoff/test/00084/meets",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00006/meets",
+    "b": "hard-v1/tradeoff/test/00046/meets",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00067/meets",
+    "b": "hard-v1/tradeoff/test/00064/meets",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00034/meets",
+    "b": "hard-v1/tradeoff/test/00000/meets",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00007/meets",
+    "b": "hard-v1/tradeoff/test/00011/meets",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00026/meets",
+    "b": "hard-v1/tradeoff/test/00049/meets",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/temporal_numeric/test/00055/late",
+    "b": "hard-v1/temporal_numeric/test/00000/late",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/temporal_numeric/test/00069/late",
+    "b": "hard-v1/temporal_numeric/test/00036/late",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00024/meets",
+    "b": "hard-v1/tradeoff/test/00003/meets",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00065/meets",
+    "b": "hard-v1/tradeoff/test/00078/meets",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00079/meets",
+    "b": "hard-v1/tradeoff/test/00091/meets",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00004/meets",
+    "b": "hard-v1/tradeoff/test/00022/meets",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00097/meets",
+    "b": "hard-v1/tradeoff/test/00081/meets",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/temporal_numeric/test/00028/late",
+    "b": "hard-v1/temporal_numeric/test/00013/late",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/temporal_numeric/test/00043/late",
+    "b": "hard-v1/temporal_numeric/test/00051/late",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00000/correct",
+    "b": "hard-v1/judge/test/00001/correct",
+    "both_correct": false,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00003/correct",
+    "b": "hard-v1/judge/test/00002/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00004/correct",
+    "b": "hard-v1/judge/test/00005/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00007/correct",
+    "b": "hard-v1/judge/test/00006/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00008/correct",
+    "b": "hard-v1/judge/test/00009/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00010/correct",
+    "b": "hard-v1/judge/test/00011/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00013/correct",
+    "b": "hard-v1/judge/test/00012/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00014/correct",
+    "b": "hard-v1/judge/test/00015/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00016/correct",
+    "b": "hard-v1/judge/test/00017/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00018/correct",
+    "b": "hard-v1/judge/test/00019/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00020/correct",
+    "b": "hard-v1/judge/test/00021/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00022/correct",
+    "b": "hard-v1/judge/test/00023/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00025/correct",
+    "b": "hard-v1/judge/test/00024/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00027/correct",
+    "b": "hard-v1/judge/test/00026/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00029/correct",
+    "b": "hard-v1/judge/test/00028/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00030/correct",
+    "b": "hard-v1/judge/test/00031/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00033/correct",
+    "b": "hard-v1/judge/test/00032/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00034/correct",
+    "b": "hard-v1/judge/test/00035/correct",
+    "both_correct": false,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00036/correct",
+    "b": "hard-v1/judge/test/00037/correct",
+    "both_correct": false,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00039/correct",
+    "b": "hard-v1/judge/test/00038/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00041/correct",
+    "b": "hard-v1/judge/test/00040/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00042/correct",
+    "b": "hard-v1/judge/test/00043/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00045/correct",
+    "b": "hard-v1/judge/test/00044/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00046/correct",
+    "b": "hard-v1/judge/test/00047/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00048/correct",
+    "b": "hard-v1/judge/test/00049/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00050/correct",
+    "b": "hard-v1/judge/test/00051/correct",
+    "both_correct": false,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00052/correct",
+    "b": "hard-v1/judge/test/00053/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00055/correct",
+    "b": "hard-v1/judge/test/00054/correct",
+    "both_correct": false,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00056/correct",
+    "b": "hard-v1/judge/test/00057/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00059/correct",
+    "b": "hard-v1/judge/test/00058/correct",
+    "both_correct": false,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00061/correct",
+    "b": "hard-v1/judge/test/00060/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00063/correct",
+    "b": "hard-v1/judge/test/00062/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00064/correct",
+    "b": "hard-v1/judge/test/00065/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00066/correct",
+    "b": "hard-v1/judge/test/00067/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00069/correct",
+    "b": "hard-v1/judge/test/00068/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00070/correct",
+    "b": "hard-v1/judge/test/00071/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00072/correct",
+    "b": "hard-v1/judge/test/00073/correct",
+    "both_correct": false,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00075/correct",
+    "b": "hard-v1/judge/test/00074/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00076/correct",
+    "b": "hard-v1/judge/test/00077/correct",
+    "both_correct": false,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00078/correct",
+    "b": "hard-v1/judge/test/00079/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00080/correct",
+    "b": "hard-v1/judge/test/00081/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00083/correct",
+    "b": "hard-v1/judge/test/00082/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00084/correct",
+    "b": "hard-v1/judge/test/00085/correct",
+    "both_correct": false,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00087/correct",
+    "b": "hard-v1/judge/test/00086/correct",
+    "both_correct": false,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00089/correct",
+    "b": "hard-v1/judge/test/00088/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00090/correct",
+    "b": "hard-v1/judge/test/00091/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00093/correct",
+    "b": "hard-v1/judge/test/00092/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00094/correct",
+    "b": "hard-v1/judge/test/00095/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00096/correct",
+    "b": "hard-v1/judge/test/00097/correct",
+    "both_correct": true,
+    "changed": true,
+    "kind": "yes_no",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/judge/test/00098/correct",
+    "b": "hard-v1/judge/test/00099/correct",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/probability/test/00060/more_likely",
+    "b": "hard-v1/probability/test/00096/more_likely",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/temporal_numeric/test/00010/late",
+    "b": "hard-v1/temporal_numeric/test/00033/late",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/temporal_numeric/test/00020/late",
+    "b": "hard-v1/temporal_numeric/test/00090/late",
+    "both_correct": false,
+    "changed": false,
+    "kind": "yes_no",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00010/decision",
+    "b": "hard-v1/ambiguous/test/00025/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00011/decision",
+    "b": "hard-v1/ambiguous/test/00029/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00092/decision",
+    "b": "hard-v1/ambiguous/test/00043/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00093/decision",
+    "b": "hard-v1/ambiguous/test/00065/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00075/decision",
+    "b": "hard-v1/ambiguous/test/00024/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00073/choice",
+    "b": "hard-v1/tradeoff/test/00094/choice",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00074/choice",
+    "b": "hard-v1/tradeoff/test/00085/choice",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00078/choice",
+    "b": "hard-v1/tradeoff/test/00065/choice",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00018/decision",
+    "b": "hard-v1/ambiguous/test/00004/decision",
+    "both_correct": true,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00050/decision",
+    "b": "hard-v1/ambiguous/test/00038/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00066/decision",
+    "b": "hard-v1/ambiguous/test/00039/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00078/decision",
+    "b": "hard-v1/ambiguous/test/00005/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00084/decision",
+    "b": "hard-v1/ambiguous/test/00019/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00077/choice",
+    "b": "hard-v1/tradeoff/test/00000/choice",
+    "both_correct": true,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00009/decision",
+    "b": "hard-v1/ambiguous/test/00060/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00027/decision",
+    "b": "hard-v1/ambiguous/test/00080/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00031/decision",
+    "b": "hard-v1/ambiguous/test/00008/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00061/decision",
+    "b": "hard-v1/ambiguous/test/00026/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00081/decision",
+    "b": "hard-v1/ambiguous/test/00030/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00013/decision",
+    "b": "hard-v1/ambiguous/test/00012/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00057/decision",
+    "b": "hard-v1/ambiguous/test/00022/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00073/decision",
+    "b": "hard-v1/ambiguous/test/00023/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00091/decision",
+    "b": "hard-v1/ambiguous/test/00034/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00099/decision",
+    "b": "hard-v1/ambiguous/test/00035/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00052/decision",
+    "b": "hard-v1/ambiguous/test/00090/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00007/decision",
+    "b": "hard-v1/ambiguous/test/00006/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00021/decision",
+    "b": "hard-v1/ambiguous/test/00020/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00037/decision",
+    "b": "hard-v1/ambiguous/test/00048/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00049/decision",
+    "b": "hard-v1/ambiguous/test/00036/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00055/decision",
+    "b": "hard-v1/ambiguous/test/00054/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00077/decision",
+    "b": "hard-v1/ambiguous/test/00076/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00003/decision",
+    "b": "hard-v1/ambiguous/test/00002/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00015/decision",
+    "b": "hard-v1/ambiguous/test/00014/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00041/decision",
+    "b": "hard-v1/ambiguous/test/00040/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00063/decision",
+    "b": "hard-v1/ambiguous/test/00062/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00069/decision",
+    "b": "hard-v1/ambiguous/test/00068/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00083/decision",
+    "b": "hard-v1/ambiguous/test/00082/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00001/decision",
+    "b": "hard-v1/ambiguous/test/00046/decision",
+    "both_correct": true,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00017/decision",
+    "b": "hard-v1/ambiguous/test/00070/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00033/decision",
+    "b": "hard-v1/ambiguous/test/00071/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00047/decision",
+    "b": "hard-v1/ambiguous/test/00088/decision",
+    "both_correct": true,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00059/decision",
+    "b": "hard-v1/ambiguous/test/00096/decision",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/ambiguous/test/00089/decision",
+    "b": "hard-v1/ambiguous/test/00097/decision",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00043/choice",
+    "b": "hard-v1/tradeoff/test/00032/choice",
+    "both_correct": true,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": false
+  },
+  {
+    "a": "hard-v1/long_policy/test/00057/outcome",
+    "b": "hard-v1/long_policy/test/00080/outcome",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00069/choice",
+    "b": "hard-v1/tradeoff/test/00019/choice",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00092/choice",
+    "b": "hard-v1/tradeoff/test/00044/choice",
+    "both_correct": false,
+    "changed": false,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00097/choice",
+    "b": "hard-v1/tradeoff/test/00084/choice",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": true,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00096/choice",
+    "b": "hard-v1/tradeoff/test/00082/choice",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/tradeoff/test/00053/choice",
+    "b": "hard-v1/tradeoff/test/00009/choice",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  },
+  {
+    "a": "hard-v1/probability/test/00043/choice",
+    "b": "hard-v1/probability/test/00018/choice",
+    "both_correct": false,
+    "changed": true,
+    "kind": "choice",
+    "raw_position_changed": false,
+    "source_order_differs": true
+  }
+]

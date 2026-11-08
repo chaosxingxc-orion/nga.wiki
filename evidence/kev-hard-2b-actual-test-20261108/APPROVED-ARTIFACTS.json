@@ -1,0 +1,76 @@
+{
+  "artifacts": [
+    {
+      "bytes": 26838,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-actual-test-analysis-20261108-review/APPROVED-RESULT.json",
+      "sha256": "3c6b4c286d658d3f5b0f1a4540489310ab14ce086fb3feedc2ab490be33820d1"
+    },
+    {
+      "bytes": 7424,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-actual-test-analysis-20261108-review/APPROVED-MATRIX.json",
+      "sha256": "092d9524dcaf3ab0cee8c16856a3edf9dd795b8e3e1a303fbd577ceea1a9c8bc"
+    },
+    {
+      "bytes": 9048,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-actual-test-analysis-20261108-review/APPROVED-REPORT.md",
+      "sha256": "f026d48e5b4911ebdaefc096bb692ed0a1d1558a4b0e5e148b5083337218825c"
+    },
+    {
+      "bytes": 403620,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-actual-test-analysis-20261108-review/RECOMPUTED-METRICS.json",
+      "sha256": "9a6457e6bf10b04b7f51ebcf3450ad51ec49c3737ae88619a084d2bbcabbefee"
+    },
+    {
+      "bytes": 9471,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-actual-test-analysis-20261108-review/RECOMPUTED-CONTROLS.json",
+      "sha256": "86198e728d276335e8832550666067cb8be3c726bd5a540709f9d12e54b78678"
+    },
+    {
+      "bytes": 32527,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-actual-test-analysis-20261108-review/PAIR-CHECKS.json",
+      "sha256": "522d33c6c9c8af2d15653f8a3e920f9b8b761a87c9ecd4cd0abb72ae8131fd36"
+    },
+    {
+      "bytes": 492,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-actual-test-analysis-20261108-review/PAIR-SUMMARY.json",
+      "sha256": "034ecce17d92c2d2fc4020e9889007358d29bc2f81222e874bed649c1eaaaebd"
+    },
+    {
+      "bytes": 13768,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-actual-test-analysis-20261108-review/ANOMALIES.json",
+      "sha256": "3babbffbb4ed4ddfb5d1704fdc1be6681bb4dc1bf2d23a9962a14e3483cf91dd"
+    },
+    {
+      "bytes": 2505,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-terminal-test-analysis-20261108/HISTORICAL-CONTEXT.json",
+      "sha256": "0d77e18c9efc68aced5d3508f349e948a515b9a398d26d0e88468b475f4f6d0a"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-terminal-test-analysis-20261108/CONCLUSION.md",
+      "reason": "Historical pending status and optional 0.8B row; use reviewed APPROVED-REPORT.md."
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-terminal-test-analysis-20261108/MATRIX-CANDIDATE.json",
+      "reason": "Includes sibling metrics; use actual2B-only approved matrix."
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-terminal-test-analysis-20261108/RESULT.json",
+      "reason": "Historical analysis pending status; use approved result wrapper."
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-terminal-test-analysis-20261108/SUSPICIOUS-CASES.json",
+      "reason": "Contains observer diagnostics; use independently recomputed ANOMALIES.json."
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-terminal-test-analysis-20261108/OBSERVER-SNAPSHOT.json",
+      "reason": "Diagnostic only, not scientific evidence."
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-terminal-test-analysis-20261108/WARNING-DIAGNOSIS.json",
+      "reason": "Inherited bounded-log diagnosis, not independently re-read here."
+    }
+  ],
+  "scope": "Exact actual 2B descriptive publication artifacts only. Preserve limitations and three null sibling rows. No publication performed by this task."
+}
