@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前状态更新：2026-11-08，TEST终态05:26 UTC（北京时间13:26），H2读数05:22 UTC。**固定 engineering-base-rc1 继续配置化执行。175 四规格×两种子的8路训练、十二项同TEST推理及释放链已完成；完整十二成员、八个自身Base单元的数值结果已独立限定验收；完整模型×任务矩阵仍未完成，已验收指标保持不变。**
+当前状态更新：2026-11-08，TEST终态05:26 UTC（北京时间13:26），H2读数05:32 UTC。**固定 engineering-base-rc1 继续配置化执行。175 四规格×两种子的8路训练、十二项同TEST推理及释放链已完成；完整十二成员、八个自身Base单元的数值结果已独立限定验收；完整模型×任务矩阵仍未完成，已验收指标保持不变。**
 
 继续使用固定 `engineering-base-rc1`。八路训练均完成3116步并exit0；当前运行状态与已验收指标分开维护：
 
@@ -15,9 +15,9 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；脚本读数seed2 1239/3116、seed3 1265/3116，errors=0，无终态。尚无H2完整训练或DEV收益结论。
+**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；脚本读数seed2 1248/3116、seed3 1276/3116，errors=0，无终态。尚无H2完整训练或DEV收益结论。
 
-**异步执行与效率**：0.8B Instruct documents与devtools的NPU推理、CPU评分均exit0，卡4/5已释放；两格独立数值分析已触发，科学分数尚待接受。175当前NGA仅H2在2/3运行；另一项目使用0/1/6/7。剩余六格未ready，2B documents已交付CPU_PREPARED_UNBOUND，仍需实际资源绑定及定点审查，任务供给是当前接续瓶颈。factor诊断独立接受负工程发现，数值门限仍未通过；[诊断结论](RC1-H2-Public-Factor-Conclusions)。H2 DEV后台CPU等待已启用，尚未开始DEV推理。[详细报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
+**异步执行与效率**：0.8B Instruct documents与devtools的NPU推理、CPU评分均exit0，卡4/5已释放；两格独立数值复算已完成，Astra科学审查中。175当前NGA仅H2在2/3运行；另一项目使用0/1/6/7。剩余六格未ready，2B documents CPU接入已独立接受，实际资源绑定及最终包验证已启动；[Instruct矩阵](Instruct-Public-TEST)，任务供给是当前接续瓶颈。factor诊断独立接受负工程发现，数值门限仍未通过；[诊断结论](RC1-H2-Public-Factor-Conclusions)。H2 DEV后台CPU等待已启用，尚未开始DEV推理。[详细报告](Research-Status-and-Plan) · [队列](Experiment-Queue-and-Dependencies)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
