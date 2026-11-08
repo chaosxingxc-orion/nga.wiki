@@ -1,0 +1,43 @@
+{
+  "schema": "independent-astra-complete-matrix-review-v1",
+  "verdict": "ACCEPT_SCOPED_DESCRIPTIVE_PUBLICATION_WITH_ADDITIVE_CLARIFICATIONS",
+  "scientific_acceptance": true,
+  "accepted_instruct_cells": 8,
+  "accepted_base_reference_cells": 8,
+  "primary_fixed_checkpoint_rows": 16,
+  "primary_task_rows": 144,
+  "checks_passed": 7242,
+  "checks_failed": 0,
+  "blocking_findings": [],
+  "approved_publishable": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct-complete-matrix-review-20261108/APPROVED-PUBLISHABLE.json",
+    "sha256": "04a0455451f6c4754d0141fde16cdb8bdfc35b654f82d14156ad4e58c3bc5b63"
+  },
+  "checks": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct-complete-matrix-review-20261108/CHECKS.json",
+    "sha256": "6d690b14fa30da2a500709f4b8332b2d5c2fa9d982e03dabc2ffe5bd5a5d79c1"
+  },
+  "sourcepins": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct-complete-matrix-review-20261108/SOURCEPINS.json",
+    "sha256": "b3d9269a454bd9568dc6264fa86e0c229abb42fca4154c1d0a447fa6ff6a0799"
+  },
+  "publication_corrections_applied": [
+    "Embed unchanged accepted Base L01-L17 definitions and link row IDs.",
+    "Clarify 32 within-dataset comparisons = 8 same-size + 24 strictly cross-size.",
+    "Add pointers to already-preserved accepted protocol evidence where protocol field is null."
+  ],
+  "native_alignment": "Two distinct source reports preserved; NLL delta 0.00009723468556244175, not rounding. Exact cross-artifact operands/backend cause remain unisolated.",
+  "scope": "Descriptive fixed public TEST matrix only; all approved cell and Base limitations mandatory.",
+  "global_NxM_finished": false,
+  "gate_acceptance": false,
+  "candidate_selection_allowed": false,
+  "training_effect_claim_accepted": false,
+  "native_equivalence_accepted": false,
+  "scaling_claim_accepted": false,
+  "publication_performed": false,
+  "new_execution_authorized": false,
+  "NPU_used": false,
+  "raw_array_suites_rerun": false,
+  "model_or_data_hashing": false,
+  "delegation": false
+}
