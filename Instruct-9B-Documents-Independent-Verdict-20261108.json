@@ -1,0 +1,18 @@
+{
+  "verdict": "PASS",
+  "state": "ACCEPTED_SCOPED_DESCRIPTIVE_PUBLICATION",
+  "lifecycle_acceptance": true,
+  "scientific_acceptance": true,
+  "scientific_scope": "Acceptance of saved fixed9B Instruct documents-v1 TEST observations only; no training gain, consistency, gate, candidate selection or deployment acceptance.",
+  "plan_sha256": "002ffb341b4c1075b8377cf4fa45ce6d5d2266bca28868531be548fe379c5394",
+  "approved_artifact": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct9b-documents-actual-review-20261108/APPROVED-PUBLISHABLE.json",
+  "approved_sha256": "54de1373cdbd9800a03546e7adccd5631b6ad3e87f9691ee8d00f76d587976a5",
+  "checks_passed": 3011,
+  "checks_failed": 0,
+  "blocking_findings": [],
+  "limitations_required": true,
+  "publication_performed": false,
+  "candidate_test_authority": false,
+  "new_execution_authorized": false,
+  "conclusion": "Accept the fixed9B Instruct documents-v1 TEST observations: 782/936 correct, Brier 0.2608613006611924, exact NLL 0.6423137290176457, ECE10 0.082671352892319; 369/395 changed-prediction pairs and 294/395 both-correct pairs. Compared descriptively with fixed9B Base, there are 7 more correct answers and 6 more both-correct pairs, with lower Brier but worse NLL and ECE10. Bank-account issues remain weak (11/48; 38 predictions of charged_by_another_company), and confidence >=0.99 contains 25 errors among 477 questions. No training-gain, causal consistency or native-interface-equivalence claim is accepted."
+}
