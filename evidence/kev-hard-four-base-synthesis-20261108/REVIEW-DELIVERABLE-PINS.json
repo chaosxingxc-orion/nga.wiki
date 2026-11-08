@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "bytes": 7206,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/VERDICT.json",
+      "sha256": "f72762ef1b153ed06ca1e7070d5199a6c888d361f10cdca6e4a6aea04cad85b2"
+    },
+    {
+      "bytes": 41,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/VERDICT",
+      "sha256": "75887ebad4d950cf932d69a72f8a578cf30d951df88bbaa0642b6d7e22629017"
+    },
+    {
+      "bytes": 12255,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/APPROVED-ARTIFACTS.json",
+      "sha256": "3b0ed91513916956f19604c5c36b2dbde38f14e388fbfb0233297432a75895c7"
+    },
+    {
+      "bytes": 14113,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/SOURCEPINS.json",
+      "sha256": "03d7e849ea8a622b2b7fce35a6533cc8034e6381d509c69096db7ccdb92dba0d"
+    },
+    {
+      "bytes": 9462,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/CHECKS.json",
+      "sha256": "b1cbc9ac9dcc3864ddb10e671bc5d0afa35257950c6e5b128dd3f05d9f453991"
+    },
+    {
+      "bytes": 2854,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/HANDOFF",
+      "sha256": "31d01160de506b6d6d68c5380651b2c449cf58cceeeabb36cad0dac413f93a08"
+    },
+    {
+      "bytes": 2854,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/HANDOFF.md",
+      "sha256": "31d01160de506b6d6d68c5380651b2c449cf58cceeeabb36cad0dac413f93a08"
+    },
+    {
+      "bytes": 3565,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/REVIEWED-PACKAGE.json",
+      "sha256": "8bc2561271744daa6339f15ccf5e40ed658d83df61b58739b65ad2608181f603"
+    },
+    {
+      "bytes": 8106,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/review.py",
+      "sha256": "22a2d2ed1502c155fdfea83e0dcb83dc1ac418679ca92cc7ef3ffd677c0dd964"
+    }
+  ],
+  "schema": "kev-hard-prose-correction-final-review-pins-v1",
+  "verdict": "PASS_EXACT_CORRECTED_FOUR_BASE_SYNTHESIS"
+}

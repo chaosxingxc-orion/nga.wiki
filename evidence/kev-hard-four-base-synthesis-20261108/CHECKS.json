@@ -1,0 +1,938 @@
+{
+  "blockers": {},
+  "checks": {
+    "0.8B:accepted_plan": {
+      "passed": true
+    },
+    "0.8B:all_accepted_strata_production_lineage": {
+      "maximum_float_aggregation_delta": 2.2737367544323206e-13,
+      "passed": true,
+      "strata": 66
+    },
+    "0.8B:all_stratum_membership_count_accuracy_pairs": {
+      "note": "Overlapping dimensions remain separate; no population filtering.",
+      "passed": true,
+      "strata": 66
+    },
+    "0.8B:approved_scope": {
+      "passed": true
+    },
+    "0.8B:complete_independent_review": {
+      "passed": true,
+      "verdict": "PASS_EXACT_ACTUAL08B_DESCRIPTIVE_RESULT"
+    },
+    "0.8B:ordered_item_gold_candidate_semantics": {
+      "ordered_identity_sha256": "58041e19bd8403e6a533d46489e9c4de013e1206a9cbff81637f740e06411f24",
+      "passed": true,
+      "questions": 1088
+    },
+    "0.8B:pinned_interpreter_environment": {
+      "interpreter": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/reviewer_torch_runtime_20261101_v1/python/bin/python3.12",
+      "numpy": "1.26.4",
+      "passed": true
+    },
+    "0.8B:review_checks": {
+      "count": 29,
+      "passed": true
+    },
+    "0.8B:reviewed_saved_records": {
+      "passed": true,
+      "records": 1088,
+      "reviewed_record_manifest": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-08b-actual-test-analysis-20261108-review/RECORD-PINS.json",
+        "sha256": "a42f24c7bf03069f0c82aa959b2809abbee18422237d4c886dbdbabfec7a49c6"
+      },
+      "unique_logits": 1088
+    },
+    "0.8B:semantic_pairs": {
+      "candidate_order_differences": 43,
+      "pairs": 134,
+      "passed": true
+    },
+    "0.8B:summary_approved_metric_lineage": {
+      "maximum_float_aggregation_delta": 0.0,
+      "note": "Pinned production summary and approved result have separately reviewed floating aggregation paths; published values remain exact approved result values.",
+      "passed": true
+    },
+    "0.8B:terminal_lineage": {
+      "passed": true,
+      "terminals": [
+        {
+          "bytes": 289,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_supervised_bootstrap_proof_20261108_284595/kev_hard_v1_08b/output/host_attempts/1/EXIT.json",
+          "sha256": "90ae78705a24218d11df064440c8c9f07aefe83a57024b3d166448d789f70b8a"
+        },
+        {
+          "bytes": 200,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_supervised_bootstrap_proof_20261108_284595/kev_hard_v1_08b/output/attempts/1/EXIT.json",
+          "sha256": "40d628c0e5e5054e0f1734bcc5f6bb24aafa0a3ebfed3542ee3127488fdf0b57"
+        },
+        {
+          "bytes": 267,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_supervised_bootstrap_proof_20261108_284595/kev_hard_v1_08b/cpu-output/1/EXIT.json",
+          "sha256": "4a73488744cb261da58d30bc9443a1226fbf459974f6818f68180ae9795be15f"
+        }
+      ]
+    },
+    "2B:accepted_plan": {
+      "passed": true
+    },
+    "2B:all_accepted_strata_production_lineage": {
+      "maximum_float_aggregation_delta": 5.684341886080802e-14,
+      "passed": true,
+      "strata": 66
+    },
+    "2B:all_stratum_membership_count_accuracy_pairs": {
+      "note": "Overlapping dimensions remain separate; no population filtering.",
+      "passed": true,
+      "strata": 66
+    },
+    "2B:approved_scope": {
+      "passed": true
+    },
+    "2B:complete_independent_review": {
+      "passed": true,
+      "verdict": "PASS_EXACT_ACTUAL2B_DESCRIPTIVE_RESULT"
+    },
+    "2B:ordered_item_gold_candidate_semantics": {
+      "ordered_identity_sha256": "58041e19bd8403e6a533d46489e9c4de013e1206a9cbff81637f740e06411f24",
+      "passed": true,
+      "questions": 1088
+    },
+    "2B:pinned_interpreter_environment": {
+      "interpreter": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/reviewer_torch_runtime_20261101_v1/python/bin/python3.12",
+      "numpy": "1.26.4",
+      "passed": true
+    },
+    "2B:review_checks": {
+      "count": 35,
+      "passed": true
+    },
+    "2B:reviewed_saved_records": {
+      "passed": true,
+      "records": 1088,
+      "reviewed_record_manifest": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-2b-actual-test-analysis-20261108-review/RECORD-PINS.json",
+        "sha256": "f8282c62ab9cd0c78a51f3d7391cce2617f0c98f111fb843b9972458fc5c800d"
+      },
+      "unique_logits": 1088
+    },
+    "2B:semantic_pairs": {
+      "candidate_order_differences": 43,
+      "pairs": 134,
+      "passed": true
+    },
+    "2B:summary_approved_metric_lineage": {
+      "maximum_float_aggregation_delta": 2.842170943040401e-14,
+      "note": "Pinned production summary and approved result have separately reviewed floating aggregation paths; published values remain exact approved result values.",
+      "passed": true
+    },
+    "2B:terminal_lineage": {
+      "passed": true,
+      "terminals": [
+        {
+          "bytes": 289,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-2b-after-08b-release-383750/kev_hard_v1_2b/output/host_attempts/1/EXIT.json",
+          "sha256": "154e2aaf071ad171b545f465a3e5f1c7ca87fd0a42eec6918614f2b79d112d02"
+        },
+        {
+          "bytes": 200,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-2b-after-08b-release-383750/kev_hard_v1_2b/output/attempts/1/EXIT.json",
+          "sha256": "52ac90cc97c5f2686ce31139e1c73ec8eb67af29c939fa2ccdb7e9e1f95c042c"
+        },
+        {
+          "bytes": 267,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-2b-after-08b-release-383750/kev_hard_v1_2b/cpu-output/1/EXIT.json",
+          "sha256": "3b35ad734363777d54f527557502e0bb0c58892b48313e88ed57adaf0c0e46bf"
+        }
+      ]
+    },
+    "4B:accepted_plan": {
+      "passed": true
+    },
+    "4B:all_accepted_strata_production_lineage": {
+      "maximum_float_aggregation_delta": 1.1368683772161603e-13,
+      "passed": true,
+      "strata": 66
+    },
+    "4B:all_stratum_membership_count_accuracy_pairs": {
+      "note": "Overlapping dimensions remain separate; no population filtering.",
+      "passed": true,
+      "strata": 66
+    },
+    "4B:approved_scope": {
+      "passed": true
+    },
+    "4B:complete_independent_review": {
+      "passed": true,
+      "verdict": "PASS_EXACT_ACTUAL4B_DESCRIPTIVE_RESULT"
+    },
+    "4B:ordered_item_gold_candidate_semantics": {
+      "ordered_identity_sha256": "58041e19bd8403e6a533d46489e9c4de013e1206a9cbff81637f740e06411f24",
+      "passed": true,
+      "questions": 1088
+    },
+    "4B:pinned_interpreter_environment": {
+      "interpreter": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/reviewer_torch_runtime_20261101_v1/python/bin/python3.12",
+      "numpy": "1.26.4",
+      "passed": true
+    },
+    "4B:review_checks": {
+      "count": 36,
+      "passed": true
+    },
+    "4B:reviewed_saved_records": {
+      "passed": true,
+      "records": 1088,
+      "reviewed_record_manifest": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-4b-actual-test-analysis-20261108-review/RECORD-PINS.json",
+        "sha256": "67c4dddc264b29fa5da9d863b8b4925780163c443ed02b4ad052281b4f184491"
+      },
+      "unique_logits": 1088
+    },
+    "4B:semantic_pairs": {
+      "candidate_order_differences": 43,
+      "pairs": 134,
+      "passed": true
+    },
+    "4B:summary_approved_metric_lineage": {
+      "maximum_float_aggregation_delta": 1.4210854715202004e-14,
+      "note": "Pinned production summary and approved result have separately reviewed floating aggregation paths; published values remain exact approved result values.",
+      "passed": true
+    },
+    "4B:terminal_lineage": {
+      "passed": true,
+      "terminals": [
+        {
+          "bytes": 289,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-4b-after-2b-release-428461/kev_hard_v1_4b/output/host_attempts/1/EXIT.json",
+          "sha256": "69ed592aa44f374e76e8fbe594b07a5152c2881f342577b2408172389a130a30"
+        },
+        {
+          "bytes": 200,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-4b-after-2b-release-428461/kev_hard_v1_4b/output/attempts/1/EXIT.json",
+          "sha256": "9647e6710dc11ac577ad5024cd29e4520dc4ad9eb91c81d3b20882eac012c973"
+        },
+        {
+          "bytes": 267,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-4b-after-2b-release-428461/kev_hard_v1_4b/cpu-output/1/EXIT.json",
+          "sha256": "21be0c66b6a20188fba0c8d6b094275e2d4eff7d5a31c0b7e3a5f86017e90240"
+        }
+      ]
+    },
+    "9B:accepted_plan": {
+      "passed": true
+    },
+    "9B:all_accepted_strata_production_lineage": {
+      "maximum_float_aggregation_delta": 2.842170943040401e-14,
+      "passed": true,
+      "strata": 66
+    },
+    "9B:all_stratum_membership_count_accuracy_pairs": {
+      "note": "Overlapping dimensions remain separate; no population filtering.",
+      "passed": true,
+      "strata": 66
+    },
+    "9B:approved_scope": {
+      "passed": true
+    },
+    "9B:complete_independent_review": {
+      "passed": true,
+      "verdict": "PASS_EXACT_ACTUAL9B_DESCRIPTIVE_RESULT"
+    },
+    "9B:ordered_item_gold_candidate_semantics": {
+      "ordered_identity_sha256": "58041e19bd8403e6a533d46489e9c4de013e1206a9cbff81637f740e06411f24",
+      "passed": true,
+      "questions": 1088
+    },
+    "9B:pinned_interpreter_environment": {
+      "interpreter": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/reviewer_torch_runtime_20261101_v1/python/bin/python3.12",
+      "numpy": "1.26.4",
+      "passed": true
+    },
+    "9B:review_checks": {
+      "count": 37,
+      "passed": true
+    },
+    "9B:reviewed_saved_records": {
+      "passed": true,
+      "records": 1088,
+      "reviewed_record_manifest": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/RECORD-PINS.json",
+        "sha256": "187e68c16bd2bb7e3235d7ee983815efeb465ac9f185758fcc6d637c7d019f6f"
+      },
+      "unique_logits": 1088
+    },
+    "9B:semantic_pairs": {
+      "candidate_order_differences": 43,
+      "pairs": 134,
+      "passed": true
+    },
+    "9B:summary_approved_metric_lineage": {
+      "maximum_float_aggregation_delta": 0.0,
+      "note": "Pinned production summary and approved result have separately reviewed floating aggregation paths; published values remain exact approved result values.",
+      "passed": true
+    },
+    "9B:terminal_lineage": {
+      "passed": true,
+      "terminals": [
+        {
+          "bytes": 289,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-9b-after-4b-release-469523/kev_hard_v1_9b/output/host_attempts/1/EXIT.json",
+          "sha256": "871572cbb52419b10641a4c619379932e866e8706c2225e35d35e1349c89cf72"
+        },
+        {
+          "bytes": 200,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-9b-after-4b-release-469523/kev_hard_v1_9b/output/attempts/1/EXIT.json",
+          "sha256": "1f6fd044fe7dc5e582a8848d87123496e0a8a36fb873efd9dc6d6884d369adec"
+        },
+        {
+          "bytes": 267,
+          "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-9b-after-4b-release-469523/kev_hard_v1_9b/cpu-output/1/EXIT.json",
+          "sha256": "19eb81dc476fec07a2433c3b85890fa3f37c2297c9f6d42b9463d3bba6b276df"
+        }
+      ]
+    },
+    "all_consumed_sources_stable": {
+      "count": 139,
+      "passed": true
+    },
+    "cross_model_identical_population": {
+      "identity_sha256": "58041e19bd8403e6a533d46489e9c4de013e1206a9cbff81637f740e06411f24",
+      "note": "Model-bound contract hashes differ; source/request/gold/candidate identities match.",
+      "order_differences": 43,
+      "pairs": 134,
+      "pairs_sha256": "0c2e79f1ee6a5431d3dc7bad261af65c139f910c14c7c3a22868ccdfd043d65a",
+      "passed": true,
+      "questions": 1088,
+      "source_records": 700
+    },
+    "cross_model_vector_equality_diagnostics": {
+      "all_four_eligible_metric_equalities": 0,
+      "all_four_small_metric_equalities": 7,
+      "note": "Local constant-prediction groups and equal scalar counts retained; absence of duplicate vectors does not rule out degeneracy.",
+      "pairwise_comparisons": 6,
+      "pairwise_metric_equalities": 171,
+      "passed": true
+    },
+    "denominators:K:2": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        226,
+        72,
+        226,
+        0
+      ]
+    },
+    "denominators:K:3": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        138,
+        40,
+        0,
+        0
+      ]
+    },
+    "denominators:K:4": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        124,
+        7,
+        0,
+        0
+      ]
+    },
+    "denominators:K:5": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        551,
+        4,
+        0,
+        0
+      ]
+    },
+    "denominators:K:6": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        49,
+        11,
+        0,
+        36
+      ]
+    },
+    "denominators:family:\"ambiguous\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        100,
+        39,
+        0,
+        0
+      ]
+    },
+    "denominators:family:\"judge\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        188,
+        50,
+        100,
+        0
+      ]
+    },
+    "denominators:family:\"long_policy\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        200,
+        1,
+        0,
+        0
+      ]
+    },
+    "denominators:family:\"multi_hop\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        125,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:family:\"probability\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        158,
+        13,
+        9,
+        36
+      ]
+    },
+    "denominators:family:\"temporal_numeric\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        117,
+        6,
+        17,
+        0
+      ]
+    },
+    "denominators:family:\"tradeoff\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        200,
+        25,
+        100,
+        0
+      ]
+    },
+    "denominators:null_definitions:false": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        875,
+        123,
+        226,
+        36
+      ]
+    },
+    "denominators:null_definitions:true": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        213,
+        11,
+        0,
+        0
+      ]
+    },
+    "denominators:overall:all": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        1088,
+        134,
+        226,
+        36
+      ]
+    },
+    "denominators:repeated_descriptions:false": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        875,
+        123,
+        226,
+        36
+      ]
+    },
+    "denominators:repeated_descriptions:true": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        213,
+        11,
+        0,
+        0
+      ]
+    },
+    "denominators:source:\"hard_ambiguous\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        100,
+        39,
+        0,
+        0
+      ]
+    },
+    "denominators:source:\"hard_judge\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        188,
+        50,
+        100,
+        0
+      ]
+    },
+    "denominators:source:\"hard_long_policy\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        200,
+        1,
+        0,
+        0
+      ]
+    },
+    "denominators:source:\"hard_multi_hop\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        125,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:source:\"hard_probability\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        158,
+        13,
+        9,
+        36
+      ]
+    },
+    "denominators:source:\"hard_temporal_numeric\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        117,
+        6,
+        17,
+        0
+      ]
+    },
+    "denominators:source:\"hard_tradeoff\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        200,
+        25,
+        100,
+        0
+      ]
+    },
+    "denominators:subtype:\"approval\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        14,
+        5,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"bayes\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        44,
+        6,
+        9,
+        13
+      ]
+    },
+    "denominators:subtype:\"benefits\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        48,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"compare\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        19,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"convert\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        26,
+        0,
+        13,
+        0
+      ]
+    },
+    "denominators:subtype:\"deadline\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        16,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"deps\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        26,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"device\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        50,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"diff\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        34,
+        6,
+        17,
+        0
+      ]
+    },
+    "denominators:subtype:\"ev\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        26,
+        1,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"fence\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        26,
+        0,
+        13,
+        0
+      ]
+    },
+    "denominators:subtype:\"home\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        50,
+        1,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"independent\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        46,
+        6,
+        0,
+        23
+      ]
+    },
+    "denominators:subtype:\"lex\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        108,
+        9,
+        54,
+        0
+      ]
+    },
+    "denominators:subtype:\"logic\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        12,
+        0,
+        12,
+        0
+      ]
+    },
+    "denominators:subtype:\"oncall\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        25,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"order\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        26,
+        0,
+        13,
+        0
+      ]
+    },
+    "denominators:subtype:\"org\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        24,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"overtime\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        12,
+        6,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"ownership\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        50,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"pct_change\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        24,
+        0,
+        12,
+        0
+      ]
+    },
+    "denominators:subtype:\"price_match\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        14,
+        5,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"prorata\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        17,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"rate\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        24,
+        0,
+        12,
+        0
+      ]
+    },
+    "denominators:subtype:\"recurring_business_days\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"recurring_every_n_weeks\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"recurring_last_business\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"recurring_monthly_rollback\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"return_window\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        14,
+        5,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"reverse_pct\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        24,
+        0,
+        12,
+        0
+      ]
+    },
+    "denominators:subtype:\"shift\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        16,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"shipping\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        14,
+        6,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"table\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        23,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"tco\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        22,
+        1,
+        11,
+        0
+      ]
+    },
+    "denominators:subtype:\"tenure\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        16,
+        6,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"travel\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        52,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"tz\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        17,
+        0,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"warranty\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        16,
+        6,
+        0,
+        0
+      ]
+    },
+    "denominators:subtype:\"wavg\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        26,
+        0,
+        13,
+        0
+      ]
+    },
+    "denominators:subtype:\"weighted\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        70,
+        3,
+        35,
+        0
+      ]
+    },
+    "denominators:type:\"choice\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        826,
+        51,
+        0,
+        0
+      ]
+    },
+    "denominators:type:\"noul\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        226,
+        72,
+        226,
+        0
+      ]
+    },
+    "denominators:type:\"score\"": {
+      "passed": true,
+      "question_pair_noul_score_denominators": [
+        36,
+        11,
+        0,
+        36
+      ]
+    },
+    "historical_reference_is_approved_frozen_context": {
+      "fresh_upstream_source_read": false,
+      "passed": true,
+      "source_pointer": {
+        "bytes": 212413,
+        "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/kev-hard-existing-gap-protocol-20261108-stage/workspace/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+        "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e"
+      }
+    },
+    "no_mutable_observer_consumed": {
+      "passed": true
+    }
+  },
+  "crossmodel_comparisons_performed": true,
+  "publication_approved": false,
+  "scientific_quality_gate_pass": false,
+  "status": "PASS_FOUR_CELL_JOIN_PENDING_ASTRA"
+}

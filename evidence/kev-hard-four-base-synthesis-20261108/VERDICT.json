@@ -1,0 +1,108 @@
+{
+  "approved_artifacts": {
+    "bytes": 12255,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/APPROVED-ARTIFACTS.json",
+    "sha256": "3b0ed91513916956f19604c5c36b2dbde38f14e388fbfb0233297432a75895c7"
+  },
+  "authority": {
+    "correction_exit": {
+      "bytes": 68,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/kev-hard-synthesis-prose-correction-20261108/EXIT.json",
+      "sha256": "a248e96b889ea776f1eddba1113ef88c10545395364f22f20391c43f100915ae"
+    },
+    "prior_final_review_pins": {
+      "bytes": 2488,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-four-base-synthesis-20261108-review/REVIEW-DELIVERABLE-PINS.json",
+      "sha256": "6853fd5e896afffcb052fb4ba623e420faebeb02cd1bf3410e01630b49d3d48c"
+    },
+    "prior_final_verdict": {
+      "bytes": 8013,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-four-base-synthesis-20261108-review/VERDICT.json",
+      "sha256": "887df4b7ba5b6363d2c3daa7c80bd2474f78795ae968199fe34e710543b46ea0"
+    }
+  },
+  "business_readiness": false,
+  "checks": {
+    "bytes": 9462,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/CHECKS.json",
+    "sha256": "b1cbc9ac9dcc3864ddb10e671bc5d0afa35257950c6e5b128dd3f05d9f453991"
+  },
+  "completed_utc": "2026-11-08T14:59:37.233348+00:00",
+  "findings": [
+    {
+      "evidence": "Hash-verified existing JOINED-ITEMS rows: first/native select index 5 on 35/36 and index 4 on 1/36. Exception i=722, hard-v1/probability/test/00007/bucket, gold=2, p(4)=0.4216665544919583, p(5)=0.30264291800130455. Exactly one sentence changed in both REPORT.md and synthesize.py; 12/36 accuracy and 0/11 both-correct unchanged.",
+      "id": "F0",
+      "status": "RESOLVED_IN_EXACT_CORRECTED_PACKAGE"
+    },
+    {
+      "evidence": "Accepted numerical artifacts, exact metric values, and documented aggregation roundoff are unchanged; no new tolerance or metric threshold.",
+      "id": "F1",
+      "status": "PRIOR_FINAL_RESOLUTION_RETAINED"
+    },
+    {
+      "evidence": "F2 retained: approval covers only this verified complete four-cell package. The generator has unconditional complete-population prose; an incomplete rerun requires guarded prose and a new review.",
+      "id": "F2",
+      "status": "RETAINED"
+    }
+  ],
+  "four_cell_evidence_complete": true,
+  "global_completion": false,
+  "limitations": [
+    "Descriptive source-selected frozen hard-v1 TEST only. No registered significance test, quality pass, stage gate or global completion.",
+    "Accuracy is not consistency. The 134 disjoint different-input/different-gold pairs are selected semantic discrimination pairs, not invariance classes or minimal causal counterfactuals.",
+    "Unconstrained accuracy/both-correct optimum is record-to-label lookup. These results do not establish generalization or rule out test-specific memorization.",
+    "860 candidate definitions are missing across 213 questions; preserved source names do not meet the expert-defined-level standard.",
+    "Exact training overlap and pretraining contamination remain unknown. Inherited screening is not clean-training proof.",
+    "Accepted unchanged-storage evidence only: current_payload_byte_identity_proven=false; weights_rehashed=false. No model/weights were read.",
+    "CPU process generations are historical pinned bootstrap/intent/command evidence. Fresh live process or container inspection is not repeated in this synthesis.",
+    "Historical Kev trained adapter/pointer-head native-T and raw-T1 references differ from Base final-position label scoring and publisher protocol. Kev 2B is absent; no interface equivalence, calibration equivalence or own-training gain follows.",
+    "Native NumPy argsort and first maximum are separate statistics. Their equality and zero ties hold for these saved populations only.",
+    "Categorical Brier sums over all categories. Noul scalar Brier uses one binary probability; categorical binary Brier is twice scalar Brier. They must not be conflated.",
+    "Small strata, empty/sparse ECE bins, overlapping source/family and null/repeated-definition memberships limit interpretation. No population filtering was applied.",
+    "Mutable observer flag totals, including the unpinned historical 2052 count, are excluded. Warning diagnoses are inherited bounded evidence; no new raw-log audit.",
+    "Original per-cell null sibling rows described that artifact scope. This synthesis imports only each cell own independent approved evidence.",
+    "F2 retained: approval covers only this verified complete four-cell package. The generator has unconditional complete-population prose; an incomplete rerun requires guarded prose and a new review.",
+    "Approval is bound to the exact composite manifest: corrected REPORT.md and synthesize.py plus unchanged original numerical/support files. Relative support references resolve through this manifest; the correction directory alone is not a standalone package.",
+    "Preserved producer files and correction submission retain historical pending-review/publication-false flags. This final review grants exact-package publication eligibility; it does not mutate those files or authorize an unreviewed rerun.",
+    "The earlier intermediate PASS draft is not authority. This review uses the final CHANGES_REQUIRED_EXACT_SYNTHESIS_PROSE verdict and its verified REVIEW-DELIVERABLE-PINS.json."
+  ],
+  "new_checks_passed": 8,
+  "numerical_crosscell_result_acceptance": true,
+  "operations": {
+    "candidate_edits": false,
+    "delegation": false,
+    "full_rejoin": false,
+    "git": false,
+    "npu": false,
+    "publication": false,
+    "resource_claims": false,
+    "scoring": false,
+    "wiki": false
+  },
+  "own_training_gain_established": false,
+  "prior_checks_reused": 22,
+  "prohibited_inferences": [
+    "business readiness",
+    "quality or stage-gate pass",
+    "own-training gain",
+    "native head/interface/calibration equivalence",
+    "clean training or absence of contamination",
+    "causal scaling law",
+    "statistical significance",
+    "accuracy as consistency"
+  ],
+  "publication_approved": true,
+  "publication_performed": false,
+  "review_complete": true,
+  "schema": "kev-hard-prose-correction-independent-review-v1",
+  "scientific_quality_gate_pass": false,
+  "scientific_result_acceptance": true,
+  "scientific_result_acceptance_scope": "Exact descriptive synthesis only; no quality or stage-gate pass.",
+  "scope": "Exact complete 0.8B/2B/4B/9B descriptive frozen hard-v1 TEST synthesis; 700 records, 1088 questions, 134 selected semantic discrimination pairs.",
+  "sourcepins": {
+    "bytes": 14113,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-synthesis-prose-correction-20261108-review/SOURCEPINS.json",
+    "sha256": "03d7e849ea8a622b2b7fce35a6533cc8034e6381d509c69096db7ccdb92dba0d"
+  },
+  "verdict": "PASS_EXACT_CORRECTED_FOUR_BASE_SYNTHESIS"
+}

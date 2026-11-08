@@ -160,16 +160,16 @@ The12 local attachment rows are the same12 historical rows already above. Six pu
 
 | Batch / task rows |0.8B|2B|4B|9B|
 |---|---|---|---|
-|Kev hard1088 TEST /134 frozen pairs|preparation|preparation|preparation|preparation|
+|Kev hard1088 TEST /134 frozen pairs|355/1088; 32/134 changed; 4/134 both correct [A]|408/1088; 63/134 changed; 29/134 both correct [A]|571/1088; 73/134 changed; 47/134 both correct [A]|588/1088; 79/134 changed; 46/134 both correct [A]|
 |HelpSteer2 DEV128+12 ×4 conditions|preparation ×4|preparation ×4|outside frozen plan|outside frozen plan|
 |H2 full DEV/calibration ×2 fixed seeds|outside frozen plan|outside frozen plan|preparation;own training running|outside frozen plan|
 |Hard synthetic numerical qualification|accepted9/9|accepted9/9|accepted9/9|accepted9/9|
 
-The retained 2026-11-08 status snapshot supports0 ready hard TEST cells and no new ready baseline cells. The old backlog’s pending Instruct reviews and absent hard protocol/numerical evidence are superseded. No failed current scientific-result cell is inferred from expected fixture failures or a negative hypothesis. At that dated snapshot H2 training and shared-prefix DEV192 were running independently; no current liveness is asserted.
+The four Kev hard TEST cells and their combined descriptive synthesis are independently accepted; see [metrics and limitations](Kev-Hard-Fixed-Base-TEST). The retained 2026-11-08 status snapshot supports no new ready baseline cells. The old backlog’s pending Instruct reviews and absent hard protocol/numerical evidence are superseded. No failed current scientific-result cell is inferred from expected fixture failures or a negative hypothesis. At that dated snapshot H2 training and shared-prefix DEV192 were running independently; no current liveness is asserted.
 
 ## Successor batches recorded in the dated snapshot
 
-1. **Kev hard-v1 four fixed Base TEST cells** — Finish each actual fixed-RC1 runtime package, numerical receipt binding, CPU-only closure and host verify/start/supervise admission. Start each model independently when ready; no wait for other models or this inventory. Reuse: All36 accepted long-DEV forwards; frozen requests1088 and pairs134; source join; existing asset disposition/scorer. Do not repeat DEV or completed documents/devtools.
+1. **Kev hard-v1 four fixed Base TEST cells** — Completed and independently accepted for descriptive reporting, including the four-model synthesis. No repetition is needed; the [result page](Kev-Hard-Fixed-Base-TEST) retains the protocol, negative results and reuse limits.
 2. **H2 per-seed complete DEV/calibration after real terminal3116** — Each seed terminal and adapter publication, deployed task-bound continuation authority; per-seed independent launch. Reuse: Same-seed K1 saved baselines and frozen nine groups; current training keeps running. No TEST tuning or H2 TEST inference authorized by this artifact.
 3. **HelpSteer2 DEV template × code factorial,0.8B/2B** — Close semantic-control review and B2 publication ownership/B3 termination recovery; exact fixed-RC1 resource-bound host package. Reuse: Eight frozen condition request files,128 main+12 controls/condition; accepted B1 scorer/runtime; two model-factorial studies.372 confirmation IDs remain locked.
 
