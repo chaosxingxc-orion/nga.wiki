@@ -8,7 +8,7 @@
 | 四规格Instruct数值资格 | 4/4实际完成并独立限定接受 | 复用，不重跑；不当作TEST成绩 |
 | documents0.8B TEST936/395对 | 修复后新容器卡4实际运行，runner心跳更新；旧失败保留 | 终态/释放→自动CPU→Sol复算→Astra审查 |
 | devtools0.8B TEST1073/454对 | 入口修复和逐格审查通过，卡5实际运行 | 独立终态/评分/审查，不等documents |
-| 其余六格Instruct TEST | 配置准备进程已由实际启动完成触发，仍非已ready队列 | 从运行入口展开各模型资格和任务配置 |
+| 其余六格Instruct TEST | 批量准备终态INCOMPLETE、prepared=0；新2B documents单格集成运行 | 先完成模型资格/资产/协议CPU接入，再逐格展开与live绑定 |
 | factor修复重试 | NPU/CPU exit0，Sol复算和Astra限定接受负工程发现 | 形成cotangent来源的最小区分实验提案，不重跑已完成比较 |
 | H2 DEV接续 | 源/功能审查接受，05:20 UTC实际部署prepare+arm，CPU后台存活、两路等待训练终态 | 各自真实SPEC生成后绑定接受凭据，资源释放及live检查后DEV |
 | Base公共参考矩阵 | 四规格×两任务8/8格已接受发布 | 不重复填卡 |

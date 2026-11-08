@@ -61,12 +61,12 @@ documents失败目录：`/mnt/cephfs/xingchao/experiments/jev/r3_runs/instruct08
 | 优先级 | CPU实际工作／状态 | NPU下一任务 | 完成依据 |
 | --- | --- | --- | --- |
 | P0 | documents/devtools入口修复及逐格审查完成，两路实际运行 | 4/5分别执行冻结documents/devtools TEST | 实际开始处理冻结TEST并产生有效终态；不以CPU预检代替 |
-| P0 | 从可运行入口配置化生成2B/4B/9B剩余六格，复用接受的family数值凭据 | 缺失TEST按ready队列持续接续 | NPU释放后即接下一格，CPU评分不成为跨格前置 |
+| P0 | 六格批量准备未交付可运行格；2B documents单格数值/资产/协议集成已启动，后接定点审查 | 缺失TEST按ready队列持续接续 | NPU释放后即接下一格，CPU评分不成为跨格前置 |
 | CPU并行 | factor独立复算和Astra审查完成；下一诊断提案CPU分析中 | 不重复此次已成功执行的诊断 | 根据已保存因素确定下一可证伪问题，保持旧门限 |
 | P1 | DEV合成链/服务交付与arm独立审查接受；实际CPU等待已启用 | 各H2 seed完训并发布检查点/释放后独立DEV | 完训前接续可用，两个seed不互相等待 |
 | 后续 | 基于阶段wall、每卡吞吐与card-hours选择batch/shared-prefix/必要数据并行对照 | 隔离DEV，不中途改现役H2 | 数值及科学解释保持原范围，再决定推广 |
 
-监控仍由脚本读取日志、心跳和终态；主会话读有界摘要及分析交付。依赖等待使用完成事件+600秒fallback，原始日志不交给主会话逐条轮询。两格实际运行各有终态→Sol→Astra后继，剩余六格配置准备已触发；当前无新增公共TEST科学分数，原已接受基线保持不变。
+监控仍由脚本读取日志、心跳和终态；主会话读有界摘要及分析交付。依赖等待使用完成事件+600秒fallback，原始日志不交给主会话逐条轮询。两格实际运行各有终态→Sol→Astra后继，六格批量准备结束但未完成；已启动2B documents单格实际集成；当前无新增公共TEST科学分数，原已接受基线保持不变。
 
 ## 效率判断与时间
 
@@ -128,6 +128,8 @@ documents失败目录：`/mnt/cephfs/xingchao/experiments/jev/r3_runs/instruct08
 [当前结论](Current-Conclusions) · [任务队列](Experiment-Queue-and-Dependencies) · [同事接入](Experiment-Onboarding)。固定RC1已有路径可用，released=false；新的推理端点尚在具体适配，不能宣称所有实验已自助可用。
 
 本地实际终态快照`evidence/current-execution/OBSERVATION-20261108-EXECUTION.json`；关键交付`execution/h2-factor-import-repair-20261108`、`science/h2-factor-import-repair-review-20261108`、`execution/instruct08-documents-reviewed-activate-20261108`、`execution/instruct08-devtools-working-endpoint-20261108`。过程材料保留本地/Ceph；远程维护当前结论与状态。总目标未完成。
+
+六格配置准备交付更正：原进程终态为INCOMPLETE，prepared=0；发现0.8B数值和资产凭据硬编码后未完成实现。新的2B documents实现进程已启动，要求卡忙时完成CPU集成，最终live资源绑定另行执行；不把六格积压写成ready队列。
 
 本轮实际TEST目录：`/mnt/cephfs/xingchao/experiments/jev/r3_runs/instruct08_documents_entrypoint_repair_20261108`（容器6d4c893e6d54…）；`/mnt/cephfs/xingchao/experiments/jev/r3_runs/instruct08_devtools_entrypoint_repair_20261108`（容器4c6b374a4310…）。两者均0.8B Instruct、FP32、HF32关闭、batch1、max8192、不截断、固定原始chat/输入顺序，使用固定RC1。CPU评分按冻结各任务公式执行，科学指标待独立审查。
 
