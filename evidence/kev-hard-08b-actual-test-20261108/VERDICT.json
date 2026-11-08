@@ -1,0 +1,63 @@
+{
+  "approved_artifacts": {
+    "bytes": 2956,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-08b-actual-test-analysis-20261108-review/APPROVED-ARTIFACTS.json",
+    "sha256": "685d162a1974eb222d19a1d80431b062ac5a05719132b514d6e79525d16b4fe0"
+  },
+  "checks": {
+    "bytes": 4720,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-08b-actual-test-analysis-20261108-review/CHECKS.json",
+    "sha256": "e883e4842b68a12f7cde5e25846abd3c04f207a0051467a3d13729c3a6cee8f4"
+  },
+  "findings": [
+    {
+      "finding": "Historical mutable observer digest no longer matches analyst pin.",
+      "id": "F1",
+      "resolution": "Exclude historical flag totals; independent all-row/all-stratum anomaly recomputation passed.",
+      "severity": "nonblocking provenance limitation",
+      "status": "CLOSED_BY_PUBLICATION_SCOPE"
+    }
+  ],
+  "global_completion": false,
+  "limitations": [
+    "Only actual Qwen3.5-0.8B-Base hard-v1 TEST, attempt 1, exact PLAN and summary below. All four Base cells remain mandatory; 2B/4B/9B metrics remain null and pending separate actual analysis.",
+    "Descriptive public source-selected results, with no frozen performance pass threshold. Accuracy is not consistency; the 134 different-input/different-gold pairs are not invariance classes or minimal causal counterfactuals.",
+    "860 missing candidate definitions across 213 questions remain missing. Source names were preserved; this does not satisfy the proposed expert-defined-level standard.",
+    "Exact hard training data was unavailable for independent train-overlap checks; training overlap and pretraining contamination remain unknown. Inherited overlap screening is not a clean-training proof.",
+    "Accepted unchanged engineering/asset evidence is reused. current_payload_byte_identity_proven=false; weights_rehashed=false. No weights were opened in this review.",
+    "CPU SERVICE is historical pinned-bootstrap/intent/command evidence. The terminated CPU process generation cannot be observed live again. The retained production container was freshly inspected and matched its release generation.",
+    "Base final-position answer-token readout is distinct from the trained Kev adapter/pointer-head interface. Historical native temperatures and raw T=1 rows remain separate; Kev 2B is absent. No own-training gain, native reproduction, calibration equivalence, or architecture adoption is established.",
+    "No top ties or native/first disagreements occurred. Saved native NumPy argsort indices were checked using the plan environment; agreement on this population does not establish general tie-rule equivalence.",
+    "Observer digest changed after analysis. Earlier 2,052-flag totals were not independently authenticated from an immutable historical snapshot and are excluded from approved publication claims. All actual rows/strata and relevant anomalies were independently recomputed.",
+    "Runtime warning diagnosis is inherited bounded-slice analysis evidence, not a new raw-log audit. No raw runtime log was read by this review.",
+    "Four-cell comparison and cross-model identical-metric checks remain future obligations; this result does not gate independent sibling queue work."
+  ],
+  "partial_review": false,
+  "plan_sha256": "0fd889b0a3f59f6a8725115926e5b80c1e5662c1db5ba0bcda28f23a3793ff2d",
+  "prohibited_inferences": [
+    "quality/stage-gate pass",
+    "training gain",
+    "native interface equivalence",
+    "clean-training proof",
+    "four-cell completion"
+  ],
+  "publication_approved": true,
+  "publication_performed": false,
+  "required_remaining_cells": [
+    "Qwen3.5-2B-Base",
+    "Qwen3.5-4B-Base",
+    "Qwen3.5-9B-Base"
+  ],
+  "review_complete": true,
+  "schema": "kev-hard08b-independent-scientific-review-v1",
+  "scientific_quality_gate_pass": false,
+  "scientific_result_acceptance": true,
+  "scope": "actual08b hardTEST attempt 1 only",
+  "sourcepins": {
+    "bytes": 39783,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-08b-actual-test-analysis-20261108-review/SOURCEPINS.json",
+    "sha256": "e708847453db6bd62f525b422da384fe45acec41acaae0d0448b7790f7c3d43b"
+  },
+  "summary_sha256": "fae9f4654a4633e9008db47fd63ccba95a7e40d4ab140d7b06f8194c22df3520",
+  "verdict": "PASS_EXACT_ACTUAL08B_DESCRIPTIVE_RESULT"
+}

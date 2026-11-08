@@ -1,0 +1,89 @@
+{
+  "kev_2b_reference": "ABSENT",
+  "rows": [
+    {
+      "dataset": "hard-v1/clean",
+      "metrics": {
+        "acc": 0.6663602941176471,
+        "brier": 0.45971907461217515,
+        "ece": 0.12554838787448502,
+        "n": 1088,
+        "nll": 0.8625866836301186
+      },
+      "model": "Kev-0.8B",
+      "protocol": "native",
+      "temperature": 2.3510958125672174
+    },
+    {
+      "dataset": "hard-v1/clean",
+      "metrics": {
+        "acc": 0.6663602941176471,
+        "brier": 0.4356352568528324,
+        "ece": 0.04552939155279642,
+        "n": 1088,
+        "nll": 0.8105247482486659
+      },
+      "model": "Kev-0.8B",
+      "protocol": "raw_temperature_one",
+      "temperature": 1.0
+    },
+    {
+      "dataset": "hard-v1/clean",
+      "metrics": {
+        "acc": 0.8033088235294118,
+        "brier": 0.27758296310599007,
+        "ece": 0.08414693347396984,
+        "n": 1088,
+        "nll": 0.5102985765066623
+      },
+      "model": "Kev-4B",
+      "protocol": "native",
+      "temperature": 2.406050072164233
+    },
+    {
+      "dataset": "hard-v1/clean",
+      "metrics": {
+        "acc": 0.8033088235294118,
+        "brier": 0.266842485329377,
+        "ece": 0.04848094068316049,
+        "n": 1088,
+        "nll": 0.48818822714100374
+      },
+      "model": "Kev-4B",
+      "protocol": "raw_temperature_one",
+      "temperature": 1.0
+    },
+    {
+      "dataset": "hard-v1/clean",
+      "metrics": {
+        "acc": 0.8345588235294118,
+        "brier": 0.23374305198008952,
+        "ece": 0.05429419725910846,
+        "n": 1088,
+        "nll": 0.4253597585091139
+      },
+      "model": "Kev-9B",
+      "protocol": "native",
+      "temperature": 2.193649959389252
+    },
+    {
+      "dataset": "hard-v1/clean",
+      "metrics": {
+        "acc": 0.8345588235294118,
+        "brier": 0.24095607582326745,
+        "ece": 0.06290022755845043,
+        "n": 1088,
+        "nll": 0.45178503545216936
+      },
+      "model": "Kev-9B",
+      "protocol": "raw_temperature_one",
+      "temperature": 1.0
+    }
+  ],
+  "scope": "Existing trained adapter/pointer-head historical report rows only. Native temperatures and raw T=1 are separate. No training gain or native runtime equivalence.",
+  "source": {
+    "bytes": 212413,
+    "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/kev-hard-existing-gap-protocol-20261108-stage/workspace/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+    "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e"
+  }
+}

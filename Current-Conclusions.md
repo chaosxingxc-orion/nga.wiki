@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前状态更新：2026-11-08 12:51 UTC（北京时间20:51）。**0.8B hard TEST推理1088/1088和CPU评分已完成，host/runner/CPU终态均exit0，尚未科学验收。** 脚本摘要标出可疑数值及小样本统计，待固定指标复算与独立审查后发布成绩；不将运行成功等同于科学通过。2B调度裁决已由释放等待器于12:49:45触发；绑定、审查、发布和启动尚待完成。0.8B的Sol结果分析于12:50:36实际启动，走独立CPU链，均不预占NPU。H2卡2/3与共享前缀卡4继续；后继配置绑定脚本及有限2B→4B→9B调度顺序已独立限定验收。详见[状态与计划](Research-Status-and-Plan)。
+当前状态更新：2026-11-08 12:51 UTC（北京时间20:51）。**0.8B hard TEST推理及CPU评分完成，描述性结果已独立科学验收：355/1088，语义变化32/134、双侧正确4/134。** 运行终态exit0与科学验收分别判断；详细指标及限制见[hard结果](Kev-Hard-Fixed-Base-TEST)。2B调度裁决已由释放等待器于12:49:45触发；绑定、审查、发布和启动尚待完成。上述2B运行信息为12:51 UTC历史快照，并非实时状态。H2卡2/3与共享前缀卡4继续；后继配置绑定脚本及有限2B→4B→9B调度顺序已独立限定验收。详见[状态与计划](Research-Status-and-Plan)。
 
 继续使用固定 `engineering-base-rc1`。八路训练均完成3116步并exit0；当前运行状态与已验收指标分开维护：
 
@@ -17,7 +17,7 @@
 
 **H2独立探索（12:42脚本摘要）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1537/3116（49.33%）、seed3 1558/3116（50.00%），errors=0。尚无完整DEV或TEST收益结论。
 
-**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续；[共享前缀DEV192复核](RC1-Shared-Prefix-DEV-Requalification)已于07:12 UTC在卡4启动，CPU消费者异步等待真实终态；独立运行核验已通过，预热已完成，当前rep3 rightpad 128/192（非整轮进度），数值/计时结果待完成；卡5四规格长DEV已全部完成并释放；0.8B hard TEST推理和CPU评分均exit0，1088题完成、科学验收待定，0/1/6/7被另一项目占用。准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。无新提速声明。[详细报告](Research-Status-and-Plan)。
+**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续；[共享前缀DEV192复核](RC1-Shared-Prefix-DEV-Requalification)已于07:12 UTC在卡4启动，CPU消费者异步等待真实终态；独立运行核验已通过，预热已完成，当前rep3 rightpad 128/192（非整轮进度），数值/计时结果待完成；卡5四规格长DEV已全部完成并释放；0.8B hard TEST推理和CPU评分均exit0，1088题完成，描述性结果已独立验收，0/1/6/7被另一项目占用。准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。无新提速声明。[详细报告](Research-Status-and-Plan)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
@@ -35,7 +35,7 @@
 | [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向的修复重试已完成并独立限定验收；full 2/5、两种控制均0/5，控制预测相同但数组均不同。单个保存logits的CPU归约通过固定容差，非独立模型前向；四卡已释放。四卡LoRA修复重试已exit0，实际更新、检查点及释放已独立限定验收。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
 | [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | Base四规格×两任务8/8已验收。 | Instruct四规格×两任务8/8已验收，[完整Base/Instruct矩阵](Instruct-Complete-Matrix-Public-TEST-Conclusions)综合审查通过。分列准确率、概率质量及判别对；无全面优胜或自身训练收益声明。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
-| [Kev hard-v1](Kev-Hard-Fixed-Base-TEST) | 0.8B Base推理/评分完成待科学审查，其余3格待真实释放绑定；700记录／1088题，134对中43对候选顺序不同，按语义评分。 | 四模型数值资格均通过；0.8B真实host、入口和挂载分别验收。175实际CPU消费/评分合成正例已独立审查通过，0.8B完整包有条件验收并触发启动操作；合成分数不是模型结果。2B/4B/9B来源/数值限定验收；资源绑定修正已验收，等待真实前驱释放。 |
+| [Kev hard-v1](Kev-Hard-Fixed-Base-TEST) | 0.8B Base描述性TEST已独立验收：355/1088，语义变化32/134、双侧正确4/134；700记录／1088题，134对中43对候选顺序不同。 | 2B/4B/9B科学指标仍为空，分别等待实际分析及独立验收；运行状态另行维护。固定Base与历史Kev原生接口及温度分列，不作训练收益结论。 |
 | [统一Docker工程基座](Engineering-Base) | 固定rc1镜像已实际完成四规格×两种子的8个训练冒烟，并启动全部续训；现有CPU评分和恢复的限定验收保持有效。 | 正式release尚未完成，但不阻塞正常实验。只优先修复运行、恢复或结果正确性问题；接续DEV、异步评分和缺失参考单元排队，扩展加固后置。 |
 
 
