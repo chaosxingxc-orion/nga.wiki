@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前状态更新：2026-11-08 14:13 UTC运行快照（H2为14:02:36脚本摘要；9B实际容器已核验）。**0.8B、2B及4B hard描述性结果已独立验收发布；9B已在175卡5、固定RC1上启动1088题TEST，科学结果待完成后审查。** H2卡2/3继续；共享前缀复核已完成并验收，限定配置入口正在审查。CPU评分与NPU执行异步；详见[状态与计划](Research-Status-and-Plan)。
+当前状态更新：2026-11-08 14:30 UTC（H2为14:22:36脚本摘要）。**四规格Kev hard TEST推理和CPU评分已完成；0.8B/2B/4B描述性结果已独立验收，9B分析完成、独立审查中。** H2在175卡2/3继续；共享前缀限定配置入口已交付，完整宿主部署仍待完成。[当前进度、设置与计划](Research-Status-and-Plan)。
 
 继续使用固定 `engineering-base-rc1`。八路训练均完成3116步并exit0；当前运行状态与已验收指标分开维护：
 
@@ -15,9 +15,9 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索（2026-11-08 14:02:36 UTC摘要）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1596/3116（51.22%）、seed3 1634/3116（52.44%），errors=0。尚无完整DEV或TEST收益结论。固定RC1实际CPU边界已通过，但已接受端到端路径硬编码fixture；真实路由适配工程13:52启动，部署和NPU诊断仍未完成。
+**H2独立探索（2026-11-08 14:22:36 UTC摘要）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1606/3116（51.54%）、seed3 1644/3116（52.76%），errors=0。尚无完整DEV或TEST收益结论。新数值诊断的真实生产、16组VJP、释放与CPU消费者连接仍未完成，不计入ready队列。
 
-**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续；[共享前缀DEV192复核](RC1-Shared-Prefix-DEV-Requalification)真实结果已独立验收：单卡三组有效计时比2.299、2.293、2.326×，最大差0.000146151 nat、零翻转；仅限该DEV范围，已完成并历史释放，未自动采用；截至14:13快照，4B hard已独立验收发布，9B实际运行中，0/1/6/7最后已知由另一项目持有，未重新扫描。准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。该复核不代表生产或训练提速。[详细报告](Research-Status-and-Plan)。
+**异步执行与效率**：Instruct八格推理、CPU评分及8/8科学验收完成；code-review/flaky及部分校准负结果保留。[共享前缀DEV192](RC1-Shared-Prefix-DEV-Requalification)单卡三组有效路径计时比2.299/2.293/2.326×，最大差0.000146151 nat、零翻转；限定opt-in入口已交付，非生产端到端、TEST或训练提速。卡4复核及卡5的9B hard均已结束并释放，本次未确认新增后继任务；0/1/6/7最后已知由另一项目持有。最近三次hard释放→后继领卡28.39/24.00/18.52分钟，接续仍是主要瓶颈；这些不是AI Core利用率。[详细报告](Research-Status-and-Plan)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
