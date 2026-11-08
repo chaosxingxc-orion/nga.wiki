@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前状态更新：2026-11-08 09:30 UTC（北京时间17:30）。H2摘要09:22、共享前缀摘要09:21、资源审查09:25。固定RC1继续执行；Instruct八格全部验收；全局模型×任务矩阵仍未完成。增量：四规格Base长DEV全部完成（共36次前向），均已释放及CPU评分；独立数值审查尚未完成。卡5再次空闲，hard TEST运行集成仍未完成。自动接续脚本尚未部署；旧包保持禁用，hard TEST ready仍为0。
+当前状态更新：2026-11-08 10:06 UTC（北京时间18:06）。H2摘要10:02、共享前缀摘要10:01、资源摘要09:54。固定RC1继续执行；Instruct八格全部验收；全局模型×任务矩阵仍未完成。四规格Base长DEV全部完成（36次前向）、已释放且CPU评分成功；0.8B/2B独立数值审查通过，4B/9B待完成。仅限合成长输入数值资格，不是TEST成绩。卡5空闲，hard TEST运行集成仍未完成，新增hard ready为0。旧包禁用，串行队列修复仍在审查，尚无生产自动接续证据。
 
 继续使用固定 `engineering-base-rc1`。八路训练均完成3116步并exit0；当前运行状态与已验收指标分开维护：
 
@@ -15,9 +15,9 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1395/3116（44.77%）、seed3 1422/3116（45.64%），errors=0。尚无完整DEV或TEST收益结论。
+**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1424/3116（45.70%）、seed3 1449/3116（46.50%），errors=0。尚无完整DEV或TEST收益结论。
 
-**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续；[共享前缀DEV192复核](RC1-Shared-Prefix-DEV-Requalification)已于07:12 UTC在卡4启动，CPU消费者异步等待真实终态；独立运行核验已通过，预热已完成，当前rep1 rightpad 96/192（非整轮进度），数值/计时结果待完成；卡5四规格长DEV已全部完成并释放；hard TEST新增ready仍为0，仍待数值门禁与实际host/CPU接续完成，0/1/6/7被另一项目占用。准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。无新提速声明。[详细报告](Research-Status-and-Plan)。
+**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续；[共享前缀DEV192复核](RC1-Shared-Prefix-DEV-Requalification)已于07:12 UTC在卡4启动，CPU消费者异步等待真实终态；独立运行核验已通过，预热已完成，当前rep1 shared_prefix 64/192（非整轮进度），数值/计时结果待完成；卡5四规格长DEV已全部完成并释放；hard TEST新增ready仍为0，仍待数值门禁与实际host/CPU接续完成，0/1/6/7被另一项目占用。准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。无新提速声明。[详细报告](Research-Status-and-Plan)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
@@ -35,7 +35,7 @@
 | [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向的修复重试已完成并独立限定验收；full 2/5、两种控制均0/5，控制预测相同但数组均不同。单个保存logits的CPU归约通过固定容差，非独立模型前向；四卡已释放。四卡LoRA修复重试已exit0，实际更新、检查点及释放已独立限定验收。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
 | [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | Base四规格×两任务8/8已验收。 | Instruct四规格×两任务8/8已验收，[完整Base/Instruct矩阵](Instruct-Complete-Matrix-Public-TEST-Conclusions)综合审查通过。分列准确率、概率质量及判别对；无全面优胜或自身训练收益声明。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
-| [Kev hard-v1](Kev-Hard-Fixed-Base-TEST) | 四规格Base共4格的前瞻协议已独立审查通过；700原记录／1088题，134对中43对候选顺序不同，按语义评分。 | CPU来源映射与冻结请求已生成；四规格实际PLAN已完成独立组件验收，复用冻结输入；权重复用、准备后的CPU接续及模拟硬件下的实际宿主生命周期均已独立组件验收；部分样本续跑已在fixture通过；实际容器主机名/凭据挂载缺口已在新包修正，四个真实RC1无设备验证通过独立审查；新资源准入通过，四规格长DEV已全部完成并释放；数值独立复核另计。旧包保持禁用。hard runtime复用与数值门禁集成仍未完成。独立审查限定要求每规格9次现有长DEV前向补RC1镜像证据，共36次；评分器修复已独立验收，完整运行包未就绪，无TEST结果。与BEV hard14479分别统计。 |
+| [Kev hard-v1](Kev-Hard-Fixed-Base-TEST) | 四规格Base共4格的前瞻协议已独立审查通过；700原记录／1088题，134对中43对候选顺序不同，按语义评分。 | CPU来源映射与冻结请求已生成；四规格实际PLAN已完成独立组件验收，复用冻结输入；权重复用、准备后的CPU接续及模拟硬件下的实际宿主生命周期均已独立组件验收；部分样本续跑已在fixture通过；实际容器主机名/凭据挂载缺口已在新包修正，四个真实RC1无设备验证通过独立审查；新资源准入通过，四规格长DEV已全部完成并释放；0.8B/2B独立数值审查通过，4B/9B待完成。旧包保持禁用。hard runtime复用与数值门禁集成仍未完成。独立审查限定要求每规格9次现有长DEV前向补RC1镜像证据，共36次；评分器修复已独立验收，完整运行包未就绪，无TEST结果。与BEV hard14479分别统计。 |
 | [统一Docker工程基座](Engineering-Base) | 固定rc1镜像已实际完成四规格×两种子的8个训练冒烟，并启动全部续训；现有CPU评分和恢复的限定验收保持有效。 | 正式release尚未完成，但不阻塞正常实验。只优先修复运行、恢复或结果正确性问题；接续DEV、异步评分和缺失参考单元排队，扩展加固后置。 |
 
 
