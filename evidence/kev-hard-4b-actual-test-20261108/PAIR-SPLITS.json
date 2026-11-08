@@ -1,0 +1,12 @@
+{
+  "False": {
+    "both_correct": 32,
+    "changed": 41,
+    "n": 91
+  },
+  "True": {
+    "both_correct": 15,
+    "changed": 32,
+    "n": 43
+  }
+}

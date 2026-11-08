@@ -1,0 +1,55 @@
+{
+  "approved_artifacts": {
+    "bytes": 3469,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-4b-actual-test-analysis-20261108-review/APPROVED-ARTIFACTS.json",
+    "sha256": "2d3883cfd83da144e379287618c3179153e1d878c8c474f33463a92d6c09f3dc"
+  },
+  "checks": {
+    "bytes": 5481,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-4b-actual-test-analysis-20261108-review/CHECKS.json",
+    "sha256": "eb36b48c8c8e3c51d126ded26f6b3dcfc977a0d40d9e7dbcc43bd3f13308a41b"
+  },
+  "findings": [],
+  "global_completion": false,
+  "limitations": [
+    "Only Qwen3.5-4B-Base actual hard-v1 TEST attempt 1 is accepted here. All four Base cells remain mandatory. 0.8B/2B/9B stay null pending separately accepted evidence in this artifact; this does not revoke sibling acceptance or gate asynchronous work.",
+    "Public source-selected descriptive results have no frozen performance pass threshold. Accuracy is not consistency. The 134 different-input/different-gold pairs are neither invariance classes nor minimal causal counterfactuals.",
+    "860 missing definitions in 213 questions remain missing. Preserved source names do not establish the expert-defined-level standard.",
+    "Exact hard training data was unavailable for independent overlap checks; training overlap and pretraining contamination remain unknown. Inherited screening is not clean-training proof.",
+    "Accepted engineering/numeric/asset identity is reused under the unchanged-storage assumption. current_payload_byte_identity_proven=false; weights_rehashed=false. No model weights were opened.",
+    "CPU SERVICE generation is historical pinned-bootstrap/intent/config/command evidence; the terminated process cannot be observed live again. The retained production container generation was inspected and matched release.",
+    "Base final-position answer-token readout differs from trained Kev adapters/pointer heads. Historical native T and raw T1 remain separate; Kev 2B is absent. No own-training gain, native reproduction, calibration equivalence, or architecture adoption follows.",
+    "Zero ties and zero native/first disagreements hold on this population only. Native NumPy 1.26.4 argsort indices were checked independently of first-maximum decisions; no general tie-rule equivalence is established.",
+    "Immutable observer snapshots are diagnostic pointers only. All scientific anomalies were recomputed. Warning diagnosis is inherited bounded-slice evidence; this review read no raw runtime logs.",
+    "Cross-model comparison and identical-metric checks remain future obligations. This acceptance is neither a quality/stage-gate pass nor complete four-cell coverage."
+  ],
+  "partial_review": false,
+  "plan_sha256": "972784843e213694623061705a6293422f1a8e65deb2578ac953a97205dda7c5",
+  "prohibited_inferences": [
+    "quality/stage-gate pass",
+    "own-training gain",
+    "native interface/calibration equivalence",
+    "clean-training proof",
+    "four-cell completion"
+  ],
+  "publication_approved": true,
+  "publication_performed": false,
+  "remaining_cells_scope": "Pending separate evidence import in this artifact; no statement about asynchronous sibling completion.",
+  "required_remaining_cells": [
+    "Qwen3.5-0.8B-Base",
+    "Qwen3.5-2B-Base",
+    "Qwen3.5-9B-Base"
+  ],
+  "review_complete": true,
+  "schema": "kev-hard4b-independent-scientific-review-v1",
+  "scientific_quality_gate_pass": false,
+  "scientific_result_acceptance": true,
+  "scope": "actual4b hardTEST attempt 1 only",
+  "sourcepins": {
+    "bytes": 54604,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-4b-actual-test-analysis-20261108-review/SOURCEPINS.json",
+    "sha256": "da02b253b945201a51a582cad4e6bd05be7c9db9f9f49a10d767a5561e90a5e9"
+  },
+  "summary_sha256": "00445ca56a546b15c632236130477f93866321a317ed61a02b080b0b33b74961",
+  "verdict": "PASS_EXACT_ACTUAL4B_DESCRIPTIVE_RESULT"
+}

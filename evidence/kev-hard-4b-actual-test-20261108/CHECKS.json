@@ -1,0 +1,189 @@
+{
+  "checks": {
+    "actual_paths_identity": {
+      "passed": true
+    },
+    "actual_summary_identity_and_terminal_time": {
+      "passed": true
+    },
+    "analysis_deliverable_pins": {
+      "count": 22,
+      "passed": true
+    },
+    "analysis_input_pins_unchanged": {
+      "count": 106,
+      "observer_basis": "Immutable local snapshots; diagnostic only",
+      "passed": true
+    },
+    "analyst_anomaly_counts_independently_verified": {
+      "pair_splits": {
+        "False": {
+          "both_correct": 32,
+          "changed": 41,
+          "n": 91
+        },
+        "True": {
+          "both_correct": 15,
+          "changed": 32,
+          "n": 43
+        }
+      },
+      "passed": true
+    },
+    "approved_control_context_recomputed": {
+      "controls": 3,
+      "passed": true,
+      "source": "Frozen vectors; null NLL plus explicit infinite counts retained"
+    },
+    "approved_numeric_source_binder_evidence_reused": {
+      "passed": true,
+      "reran_DEV": false,
+      "template_rendered": false,
+      "weights_rehashed": false
+    },
+    "claim_release_lineage": {
+      "passed": true
+    },
+    "cpu_data_not_in_retained_inference_mounts": {
+      "mount_count": 19,
+      "passed": true
+    },
+    "cpu_service_intent_command_lineage": {
+      "boot_id": "6d4c6e49-edea-4db6-8ae2-e2f9a43458bd",
+      "limitation": "Historical CPU generation is recorded by the pinned supervised bootstrap; a terminated process cannot be re-observed live.",
+      "passed": true,
+      "pid": 35378,
+      "start_ticks": 19585838
+    },
+    "exact_launch_package": {
+      "passed": true
+    },
+    "frozen_scorer_exact_reproduction": {
+      "passed": true
+    },
+    "host_service_start_intent": {
+      "passed": true
+    },
+    "independent_all_strata": {
+      "comparison": {
+        "leaves": 10611,
+        "max_absolute_delta": 1.1368683772161603e-13,
+        "max_delta_path": "$.strata.null_definitions.false.brier_sum",
+        "numeric_leaves": 3654
+      },
+      "count": 66,
+      "passed": true
+    },
+    "independent_anomalies": {
+      "eligible_identical": [],
+      "empty_bins": 252,
+      "null_repeated_same_members": true,
+      "passed": true,
+      "small_subtypes": 30,
+      "sparse_bins": 337,
+      "unique_logits": 1088
+    },
+    "independent_commitment_lineage": {
+      "count": 1088,
+      "ordered_records_sha256": "e8c2485ceba8cd0d4211ac7a7da9e95965a9f30cfe4bd434c4374d98ddacfd1c",
+      "passed": true
+    },
+    "independent_pair_semantic_maps": {
+      "endpoints": 268,
+      "frozen_pair_list_sha256": "123fd480077e4f7e5c9a04855e0215888ca75413d05c1805bcb47c85dc96db3c",
+      "order_changes": 43,
+      "pairs": 134,
+      "passed": true
+    },
+    "independent_source_order_semantics_gold_requests": {
+      "null_entries": 860,
+      "null_questions": 213,
+      "original_records": 700,
+      "passed": true,
+      "questions": 1088
+    },
+    "independent_torch_rows": {
+      "comparison": {
+        "leaves": 23336,
+        "max_absolute_delta": 6.217248937900877e-15,
+        "max_delta_path": "$[480].score_expected_mae",
+        "numeric_leaves": 12384
+      },
+      "passed": true
+    },
+    "launch_exact_identity": {
+      "passed": true
+    },
+    "launch_guard_receipt": {
+      "passed": true
+    },
+    "pair_results": {
+      "both_correct": 47,
+      "changed_judgment_disagreements": 18,
+      "passed": true,
+      "raw_position_changed": 71,
+      "semantic_changed": 73
+    },
+    "pinned_cpu_environment": {
+      "passed": true
+    },
+    "pinned_cpu_interpreter": {
+      "interpreter": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/reviewer_torch_runtime_20261101_v1/python/bin/python3.12",
+      "numpy": "1.26.4",
+      "passed": true,
+      "python": "3.12.13"
+    },
+    "plan_files_match": {
+      "count": 43,
+      "passed": true,
+      "weights_opened": false
+    },
+    "prospective_amendment_published": {
+      "passed": true
+    },
+    "publication_precedes_actual_launch": {
+      "passed": true
+    },
+    "publication_receipt_and_exact_files": {
+      "basis": "Verified publication receipt and exact published snapshots, no Git operation.",
+      "passed": true
+    },
+    "published_binding_exact_package": {
+      "passed": true
+    },
+    "retained_container_generation": {
+      "passed": true
+    },
+    "reused_accepted_payload_identity_scope": {
+      "authentication": "Binder/config/helpers authenticated against independent decision SOURCEPINS and accepted family closure, not producer issuer strings.",
+      "passed": true,
+      "scope": "Frozen metadata and accepted receipts only; no new TEST payload or weight read. Unchanged-storage model assumption retained."
+    },
+    "review_cpu_torch": {
+      "device": "cpu",
+      "passed": true,
+      "threads": 4,
+      "version": "2.10.0+cpu"
+    },
+    "scope_history_limitations_and_four_cells": {
+      "passed": true
+    },
+    "sourcepins_stable_at_end": {
+      "count": 141,
+      "passed": true
+    },
+    "terminal_triplet": {
+      "passed": true
+    },
+    "uniform_context": {
+      "accuracy_numerator_difference": 272,
+      "brier": 0.7165747549019608,
+      "correct": 299,
+      "nll": 1.337092613203104,
+      "passed": true
+    }
+  },
+  "method": "Inspected and reused unchanged engineering identity assertions; independent Torch float64 rows and new Python aggregation; exact frozen scorer replay.",
+  "scientific_quality_gate_pass": false,
+  "status": "PASS_FIXED_SCOPE_INDEPENDENT_REVIEW"
+}

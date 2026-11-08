@@ -1,0 +1,266 @@
+{
+  "kev_2b_reference": "ABSENT",
+  "rows": [
+    {
+      "audit_scope": "Native/raw clean accuracy, Brier, ECE10, NLL and artifact identities; other diagnostics not independently verified.",
+      "dataset": "hard-v1/clean",
+      "json_pointer": "/rows/4",
+      "metrics": {
+        "acc": 0.6663602941176471,
+        "brier": 0.45971907461217515,
+        "ece": 0.12554838787448502,
+        "n": 1088,
+        "nll": 0.8625866836301186
+      },
+      "model": "Kev-0.8B",
+      "protocol": "native",
+      "sources": [
+        {
+          "json_pointer": "/native/clean",
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_extended_20261030/hard-v1/report.json",
+          "sha256": "e2f539b22a0f62f12fbc0a42730017531a78f46ed351d100322902cade70fd5e"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_extended_20261030/INDEPENDENT_AUDIT.json",
+          "sha256": "23316b6988722861421e24c1110bfe7bd6af6ea6ce921bb7c184ecfc448fdc41"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_extended_20261030/config.json",
+          "sha256": "c656309299a9208dbf797422aa11697bc24715306479e14619d963f580b78bd1"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_extended_20261030/REFERENCE_COMPLETE.json",
+          "sha256": "db0c38ddae6c59405727e0d7e2a78aeb1c8b2cc2a14686de1b8ff3358f5f6ce3"
+        }
+      ],
+      "temperature": 2.3510958125672174,
+      "upstream": {
+        "comparison_scope": "Aggregate metrics only; individual outputs may differ.",
+        "metrics": {
+          "acc": 0.6654411764705882,
+          "brier": 0.45971725022887666,
+          "ece": 0.12463609435417668,
+          "n": 1088,
+          "nll": null
+        },
+        "source": {
+          "json_pointer": "/candidate/hard_test",
+          "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-08b-r15.json",
+          "sha256": "4b5c23de39bf59e073f6b42d1deadb3f76a1748c88ec4a372bb886f59e5b0d81"
+        },
+        "temperature": 2.3510958125672174
+      }
+    },
+    {
+      "audit_scope": "Native/raw clean accuracy, Brier, ECE10, NLL and artifact identities; other diagnostics not independently verified.",
+      "dataset": "hard-v1/clean",
+      "json_pointer": "/rows/5",
+      "metrics": {
+        "acc": 0.6663602941176471,
+        "brier": 0.4356352568528324,
+        "ece": 0.04552939155279642,
+        "n": 1088,
+        "nll": 0.8105247482486659
+      },
+      "model": "Kev-0.8B",
+      "protocol": "raw_temperature_one",
+      "sources": [
+        {
+          "json_pointer": "/raw_temperature_one/clean",
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_extended_20261030/hard-v1/report.json",
+          "sha256": "e2f539b22a0f62f12fbc0a42730017531a78f46ed351d100322902cade70fd5e"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_extended_20261030/INDEPENDENT_AUDIT.json",
+          "sha256": "23316b6988722861421e24c1110bfe7bd6af6ea6ce921bb7c184ecfc448fdc41"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_extended_20261030/config.json",
+          "sha256": "c656309299a9208dbf797422aa11697bc24715306479e14619d963f580b78bd1"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev08_extended_20261030/REFERENCE_COMPLETE.json",
+          "sha256": "db0c38ddae6c59405727e0d7e2a78aeb1c8b2cc2a14686de1b8ff3358f5f6ce3"
+        }
+      ],
+      "temperature": 1.0,
+      "upstream": null
+    },
+    {
+      "audit_scope": "Native/raw clean accuracy, Brier, ECE10, NLL and artifact identities; other diagnostics not independently verified.",
+      "dataset": "hard-v1/clean",
+      "json_pointer": "/rows/16",
+      "metrics": {
+        "acc": 0.8033088235294118,
+        "brier": 0.27758296310599007,
+        "ece": 0.08414693347396984,
+        "n": 1088,
+        "nll": 0.5102985765066623
+      },
+      "model": "Kev-4B",
+      "protocol": "native",
+      "sources": [
+        {
+          "json_pointer": "/native/clean",
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_extended_20261030/hard-v1/report.json",
+          "sha256": "ba291d941f40a4ef79bf30c4ab509ff100c6724fc15d56ba011b3f9ed568c4ee"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_extended_20261030/INDEPENDENT_AUDIT.json",
+          "sha256": "983e92920bc439e56e5f881810d05d0b2cc9dc2a576ebeeb2a90b9fe2213cd68"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_extended_20261030/config.json",
+          "sha256": "8e7312ca0c853c0ddc67143ea53debd0a7b92b82f63a15702c1dd7bd2962dc95"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_extended_20261030/REFERENCE_COMPLETE.json",
+          "sha256": "883d5091639564750ce80b4dd054d227934419b1d7d1afb7c4e167c6e9643ec7"
+        }
+      ],
+      "temperature": 2.406050072164233,
+      "upstream": {
+        "comparison_scope": "Aggregate metrics only; individual outputs may differ.",
+        "metrics": {
+          "acc": 0.8033088235294118,
+          "brier": 0.27764436210989824,
+          "ece": 0.08426581910330218,
+          "n": 1088,
+          "nll": null
+        },
+        "source": {
+          "json_pointer": "/candidate/hard_test",
+          "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-4b-r10.json",
+          "sha256": "2c30e7eaf19fb8b25b57c18b57907c146e37215b9f3499bfb541928e18a93984"
+        },
+        "temperature": 2.406050072164233
+      }
+    },
+    {
+      "audit_scope": "Native/raw clean accuracy, Brier, ECE10, NLL and artifact identities; other diagnostics not independently verified.",
+      "dataset": "hard-v1/clean",
+      "json_pointer": "/rows/17",
+      "metrics": {
+        "acc": 0.8033088235294118,
+        "brier": 0.266842485329377,
+        "ece": 0.04848094068316049,
+        "n": 1088,
+        "nll": 0.48818822714100374
+      },
+      "model": "Kev-4B",
+      "protocol": "raw_temperature_one",
+      "sources": [
+        {
+          "json_pointer": "/raw_temperature_one/clean",
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_extended_20261030/hard-v1/report.json",
+          "sha256": "ba291d941f40a4ef79bf30c4ab509ff100c6724fc15d56ba011b3f9ed568c4ee"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_extended_20261030/INDEPENDENT_AUDIT.json",
+          "sha256": "983e92920bc439e56e5f881810d05d0b2cc9dc2a576ebeeb2a90b9fe2213cd68"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_extended_20261030/config.json",
+          "sha256": "8e7312ca0c853c0ddc67143ea53debd0a7b92b82f63a15702c1dd7bd2962dc95"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev4_extended_20261030/REFERENCE_COMPLETE.json",
+          "sha256": "883d5091639564750ce80b4dd054d227934419b1d7d1afb7c4e167c6e9643ec7"
+        }
+      ],
+      "temperature": 1.0,
+      "upstream": null
+    },
+    {
+      "audit_scope": "Native/raw clean accuracy, Brier, ECE10, NLL and artifact identities; other diagnostics not independently verified.",
+      "dataset": "hard-v1/clean",
+      "json_pointer": "/rows/28",
+      "metrics": {
+        "acc": 0.8345588235294118,
+        "brier": 0.23374305198008952,
+        "ece": 0.05429419725910846,
+        "n": 1088,
+        "nll": 0.4253597585091139
+      },
+      "model": "Kev-9B",
+      "protocol": "native",
+      "sources": [
+        {
+          "json_pointer": "/native/clean",
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_extended_20261030/hard-v1/report.json",
+          "sha256": "832006939e31dedcec832da086f739a4c04f20c04407019be232bff926c77ba4"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_extended_20261030/INDEPENDENT_AUDIT.json",
+          "sha256": "02cb28c89095e5b860111cb5ae2cd427eb23f088b67870f7b4a7ba20b305e01f"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_extended_20261030/config.json",
+          "sha256": "2498e3e2451e997108c0748513287e802c5e04fbb06d1fbcdb1bb14867a3824a"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_extended_20261030/REFERENCE_COMPLETE.json",
+          "sha256": "1826a5a68e7ffa2e79329278ded18dbdc8da7081da83c6b000754b93ceb92142"
+        }
+      ],
+      "temperature": 2.193649959389252,
+      "upstream": {
+        "comparison_scope": "Aggregate metrics only; individual outputs may differ.",
+        "metrics": {
+          "acc": 0.8336397058823529,
+          "brier": 0.23372700679668956,
+          "ece": 0.05414366492257429,
+          "n": 1088,
+          "nll": null
+        },
+        "source": {
+          "json_pointer": "/candidate/hard_test",
+          "path": "/mnt/cephfs/xingchao/repos/jev/jaredpalmer__kev/runs/release/kev-9b-r27.json",
+          "sha256": "122f5d22e859d810b5798e230370b2acbd5f3b915fc8463c9af2cf48c0d664ad"
+        },
+        "temperature": 2.193649959389252
+      }
+    },
+    {
+      "audit_scope": "Native/raw clean accuracy, Brier, ECE10, NLL and artifact identities; other diagnostics not independently verified.",
+      "dataset": "hard-v1/clean",
+      "json_pointer": "/rows/29",
+      "metrics": {
+        "acc": 0.8345588235294118,
+        "brier": 0.24095607582326745,
+        "ece": 0.06290022755845043,
+        "n": 1088,
+        "nll": 0.45178503545216936
+      },
+      "model": "Kev-9B",
+      "protocol": "raw_temperature_one",
+      "sources": [
+        {
+          "json_pointer": "/raw_temperature_one/clean",
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_extended_20261030/hard-v1/report.json",
+          "sha256": "832006939e31dedcec832da086f739a4c04f20c04407019be232bff926c77ba4"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_extended_20261030/INDEPENDENT_AUDIT.json",
+          "sha256": "02cb28c89095e5b860111cb5ae2cd427eb23f088b67870f7b4a7ba20b305e01f"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_extended_20261030/config.json",
+          "sha256": "2498e3e2451e997108c0748513287e802c5e04fbb06d1fbcdb1bb14867a3824a"
+        },
+        {
+          "path": "/mnt/cephfs/xingchao/experiments/jev/reference_inference/kev9_extended_20261030/REFERENCE_COMPLETE.json",
+          "sha256": "1826a5a68e7ffa2e79329278ded18dbdc8da7081da83c6b000754b93ceb92142"
+        }
+      ],
+      "temperature": 1.0,
+      "upstream": null
+    }
+  ],
+  "scope": "Historical trained adapter/pointer-head results; native temperatures and raw T=1 separate. Distinct Base answer-token interface; no own-training gain or native runtime equivalence.",
+  "source": {
+    "bytes": 212413,
+    "path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/kev-hard-existing-gap-protocol-20261108-stage/workspace/experiments/REFERENCE-BASELINE-MATRIX-2026-10-31.json",
+    "sha256": "03459facf6f86a919e10d9a0acef413b89c5a5d4ffd232352260722b05d0266e"
+  }
+}

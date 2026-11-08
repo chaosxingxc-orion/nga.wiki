@@ -35,7 +35,7 @@
 | [Qwen3.8-27B](Qwen38-27B-Engineering-Forward) | 精确v10四卡工程探针已限定验收：4个21–22token输入，有限FP32输出，单卡峰值reserved22.127–26.963GiB；exit0及实际释放通过。 | 已纳入当前正式技术方案：参考推理→四卡LoRA→DEV→同TEST。五条DEV×三条件、723次候选前向的修复重试已完成并独立限定验收；full 2/5、两种控制均0/5，控制预测相同但数组均不同。单个保存logits的CPU归约通过固定容差，非独立模型前向；四卡已释放。四卡LoRA修复重试已exit0，实际更新、检查点及释放已独立限定验收。尚无27B公共TEST或训练结论；[方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)。 |
 | [Kev documents/devtools](Kev-Documents-Devtools-Public-TEST) | Base四规格×两任务8/8已验收。 | Instruct四规格×两任务8/8已验收，[完整Base/Instruct矩阵](Instruct-Complete-Matrix-Public-TEST-Conclusions)综合审查通过。分列准确率、概率质量及判别对；无全面优胜或自身训练收益声明。 |
 | [2B/4B/9B既有训练DEV](Scale-DEV-Scoped-Conclusions) | 原报告重建与配对算术已限定验收；发现额外解码非校准report-half行，未见指标聚合使用。 | 定点修复读取边界、补齐来源/数值适用凭据和实际DEV消费者；尚无新TEST资格。 |
-| [Kev hard-v1](Kev-Hard-Fixed-Base-TEST) | 0.8B及2B Base描述性TEST已独立验收：分别355/1088及408/1088，语义变化32/134及63/134、双侧正确4/134及29/134；700记录／1088题，134对中43对候选顺序不同。2B概率指标较uniform更差。 | 4B/9B科学指标仍为空，分别等待实际分析及独立验收；运行状态另行维护。固定Base与历史Kev原生接口及温度分列，不作训练收益结论。 |
+| [Kev hard-v1](Kev-Hard-Fixed-Base-TEST) | 0.8B、2B及4B Base描述性TEST已独立验收：分别355/1088、408/1088及571/1088；语义变化32/134、63/134及73/134，双侧正确4/134、29/134及47/134。700记录／1088题，134对中43对候选顺序不同；2B概率指标较uniform更差。 | 9B科学指标待独立验收；运行状态另行维护。4B有517题错误，对照与来源限制见结果页。固定Base与历史Kev原生接口及温度分列，不作训练收益或门禁通过结论。 |
 | [统一Docker工程基座](Engineering-Base) | 固定rc1镜像已实际完成四规格×两种子的8个训练冒烟，并启动全部续训；现有CPU评分和恢复的限定验收保持有效。 | 正式release尚未完成，但不阻塞正常实验。只优先修复运行、恢复或结果正确性问题；接续DEV、异步评分和缺失参考单元排队，扩展加固后置。 |
 
 
