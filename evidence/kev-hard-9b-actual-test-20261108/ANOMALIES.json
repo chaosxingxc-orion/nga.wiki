@@ -1,0 +1,526 @@
+{
+  "empty_bins": 247,
+  "extreme_groups": [
+    {
+      "correct": 95,
+      "dimension": "source",
+      "flags": [
+        "first_pair_changed_extreme",
+        "first_pair_both_correct_extreme",
+        "native_pair_changed_extreme",
+        "native_pair_both_correct_extreme"
+      ],
+      "key": "\"hard_long_policy\"",
+      "n": 200,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 1
+      }
+    },
+    {
+      "correct": 95,
+      "dimension": "family",
+      "flags": [
+        "first_pair_changed_extreme",
+        "first_pair_both_correct_extreme",
+        "native_pair_changed_extreme",
+        "native_pair_both_correct_extreme"
+      ],
+      "key": "\"long_policy\"",
+      "n": 200,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 1
+      }
+    },
+    {
+      "correct": 12,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=22",
+        "first_pair_changed_extreme",
+        "first_pair_both_correct_extreme",
+        "native_pair_changed_extreme",
+        "native_pair_both_correct_extreme"
+      ],
+      "key": "\"tco\"",
+      "n": 22,
+      "pairs": {
+        "both_correct": 1,
+        "changed": 1,
+        "n": 1
+      }
+    },
+    {
+      "correct": 4,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=17"
+      ],
+      "key": "\"prorata\"",
+      "n": 17,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 9,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=26"
+      ],
+      "key": "\"deps\"",
+      "n": 26,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 12,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=26"
+      ],
+      "key": "\"wavg\"",
+      "n": 26,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 23,
+      "dimension": "subtype",
+      "flags": [
+        "first_pair_both_correct_extreme",
+        "native_pair_both_correct_extreme"
+      ],
+      "key": "\"bayes\"",
+      "n": 44,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 5,
+        "n": 6
+      }
+    },
+    {
+      "correct": 11,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=19"
+      ],
+      "key": "\"compare\"",
+      "n": 19,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 9,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=17"
+      ],
+      "key": "\"tz\"",
+      "n": 17,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 7,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=14"
+      ],
+      "key": "\"return_window\"",
+      "n": 14,
+      "pairs": {
+        "both_correct": 2,
+        "changed": 2,
+        "n": 5
+      }
+    },
+    {
+      "correct": 7,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=16",
+        "first_pair_both_correct_extreme",
+        "native_pair_both_correct_extreme"
+      ],
+      "key": "\"tenure\"",
+      "n": 16,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 2,
+        "n": 6
+      }
+    },
+    {
+      "correct": 8,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=23"
+      ],
+      "key": "\"table\"",
+      "n": 23,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 11,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=26"
+      ],
+      "key": "\"fence\"",
+      "n": 26,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 5,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=16"
+      ],
+      "key": "\"deadline\"",
+      "n": 16,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 21,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=24"
+      ],
+      "key": "\"pct_change\"",
+      "n": 24,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 4,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=16"
+      ],
+      "key": "\"shift\"",
+      "n": 16,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 14,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=24"
+      ],
+      "key": "\"rate\"",
+      "n": 24,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 24,
+      "dimension": "subtype",
+      "flags": [
+        "first_pair_changed_extreme",
+        "first_pair_both_correct_extreme",
+        "native_pair_changed_extreme",
+        "native_pair_both_correct_extreme"
+      ],
+      "key": "\"home\"",
+      "n": 50,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 1
+      }
+    },
+    {
+      "correct": 13,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=16"
+      ],
+      "key": "\"warranty\"",
+      "n": 16,
+      "pairs": {
+        "both_correct": 3,
+        "changed": 5,
+        "n": 6
+      }
+    },
+    {
+      "correct": 6,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=24"
+      ],
+      "key": "\"org\"",
+      "n": 24,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 8,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=12"
+      ],
+      "key": "\"logic\"",
+      "n": 12,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 16,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=26"
+      ],
+      "key": "\"convert\"",
+      "n": 26,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 53,
+      "dimension": "subtype",
+      "flags": [
+        "first_pair_changed_extreme",
+        "native_pair_changed_extreme"
+      ],
+      "key": "\"weighted\"",
+      "n": 70,
+      "pairs": {
+        "both_correct": 2,
+        "changed": 3,
+        "n": 3
+      }
+    },
+    {
+      "correct": 11,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=26",
+        "first_pair_changed_extreme",
+        "first_pair_both_correct_extreme",
+        "native_pair_changed_extreme",
+        "native_pair_both_correct_extreme"
+      ],
+      "key": "\"ev\"",
+      "n": 26,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 1
+      }
+    },
+    {
+      "correct": 9,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=14",
+        "first_pair_both_correct_extreme",
+        "native_pair_both_correct_extreme"
+      ],
+      "key": "\"price_match\"",
+      "n": 14,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 2,
+        "n": 5
+      }
+    },
+    {
+      "correct": 4,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=12",
+        "first_pair_both_correct_extreme",
+        "native_pair_both_correct_extreme"
+      ],
+      "key": "\"overtime\"",
+      "n": 12,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 3,
+        "n": 6
+      }
+    },
+    {
+      "correct": 13,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=26"
+      ],
+      "key": "\"order\"",
+      "n": 26,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 1,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=4"
+      ],
+      "key": "\"recurring_business_days\"",
+      "n": 4,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 7,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=14"
+      ],
+      "key": "\"approval\"",
+      "n": 14,
+      "pairs": {
+        "both_correct": 2,
+        "changed": 2,
+        "n": 5
+      }
+    },
+    {
+      "correct": 8,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=14",
+        "first_pair_both_correct_extreme",
+        "native_pair_both_correct_extreme"
+      ],
+      "key": "\"shipping\"",
+      "n": 14,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 3,
+        "n": 6
+      }
+    },
+    {
+      "correct": 11,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=25"
+      ],
+      "key": "\"oncall\"",
+      "n": 25,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 16,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=24"
+      ],
+      "key": "\"reverse_pct\"",
+      "n": 24,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 2,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=5"
+      ],
+      "key": "\"recurring_every_n_weeks\"",
+      "n": 5,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 2,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=4"
+      ],
+      "key": "\"recurring_last_business\"",
+      "n": 4,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    },
+    {
+      "correct": 2,
+      "dimension": "subtype",
+      "flags": [
+        "small_stratum_n=4"
+      ],
+      "key": "\"recurring_monthly_rollback\"",
+      "n": 4,
+      "pairs": {
+        "both_correct": 0,
+        "changed": 0,
+        "n": 0
+      }
+    }
+  ],
+  "null_repeated_same_members": true,
+  "small_subtypes": 30,
+  "sparse_bins": 346,
+  "unique_logits": 1088
+}

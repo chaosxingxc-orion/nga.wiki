@@ -1,0 +1,260 @@
+{
+  "controls": "Uniform has 1088 intentional ties. TEST schema-majority oracle has zero semantic changes and zero both-correct by construction. One-hot infinite NLL remains null with positive infinite-count (789 first-option; 157 oracle).",
+  "eligible_identical": "No exact equality across all eligible strata within a dimension; thresholds remain frozen at question n>=30 and pair n>=30.",
+  "empty_bins": "247 empty bins across overall plus 66 strata have null accuracy/confidence and zero ECE weight.",
+  "equal_dimensions": "Null-definition and repeated-description dimensions have identical membership; native/first match because no top ties occur. These are not independent evidence.",
+  "extremes": "All zero/one rates in ANOMALIES.json have independently verified membership and outcomes. No model accuracy stratum is exactly zero or one. Pair extremes have small denominators; zero both-correct remains a negative, not an instrument-failure conclusion.",
+  "negatives": {
+    "hard_errors": 500,
+    "negative_strata": [
+      {
+        "correct": 95,
+        "dimension": "source",
+        "n": 200,
+        "pairs": {
+          "both_correct": 0,
+          "changed": 0,
+          "n": 1
+        },
+        "stratum": "\"hard_long_policy\""
+      },
+      {
+        "correct": 95,
+        "dimension": "family",
+        "n": 200,
+        "pairs": {
+          "both_correct": 0,
+          "changed": 0,
+          "n": 1
+        },
+        "stratum": "\"long_policy\""
+      },
+      {
+        "correct": 23,
+        "dimension": "subtype",
+        "n": 44,
+        "pairs": {
+          "both_correct": 0,
+          "changed": 5,
+          "n": 6
+        },
+        "stratum": "\"bayes\""
+      },
+      {
+        "correct": 7,
+        "dimension": "subtype",
+        "n": 16,
+        "pairs": {
+          "both_correct": 0,
+          "changed": 2,
+          "n": 6
+        },
+        "stratum": "\"tenure\""
+      },
+      {
+        "correct": 24,
+        "dimension": "subtype",
+        "n": 50,
+        "pairs": {
+          "both_correct": 0,
+          "changed": 0,
+          "n": 1
+        },
+        "stratum": "\"home\""
+      },
+      {
+        "correct": 11,
+        "dimension": "subtype",
+        "n": 26,
+        "pairs": {
+          "both_correct": 0,
+          "changed": 0,
+          "n": 1
+        },
+        "stratum": "\"ev\""
+      },
+      {
+        "correct": 9,
+        "dimension": "subtype",
+        "n": 14,
+        "pairs": {
+          "both_correct": 0,
+          "changed": 2,
+          "n": 5
+        },
+        "stratum": "\"price_match\""
+      },
+      {
+        "correct": 4,
+        "dimension": "subtype",
+        "n": 12,
+        "pairs": {
+          "both_correct": 0,
+          "changed": 3,
+          "n": 6
+        },
+        "stratum": "\"overtime\""
+      },
+      {
+        "correct": 8,
+        "dimension": "subtype",
+        "n": 14,
+        "pairs": {
+          "both_correct": 0,
+          "changed": 3,
+          "n": 6
+        },
+        "stratum": "\"shipping\""
+      }
+    ],
+    "pairs_not_both_correct": 88,
+    "score_pairs": {
+      "both_correct": 1,
+      "changed": 7,
+      "n": 11
+    },
+    "uniform_ece_is_lower": true
+  },
+  "pairless_interpretation": "No complete pairs means no pair-rate estimate; zero counts must not be interpreted as zero rates.",
+  "pairless_strata": [
+    {
+      "dimension": "family",
+      "key": "\"multi_hop\"",
+      "n": 125
+    },
+    {
+      "dimension": "source",
+      "key": "\"hard_multi_hop\"",
+      "n": 125
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"benefits\"",
+      "n": 48
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"compare\"",
+      "n": 19
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"convert\"",
+      "n": 26
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"deadline\"",
+      "n": 16
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"deps\"",
+      "n": 26
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"device\"",
+      "n": 50
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"fence\"",
+      "n": 26
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"logic\"",
+      "n": 12
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"oncall\"",
+      "n": 25
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"order\"",
+      "n": 26
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"org\"",
+      "n": 24
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"ownership\"",
+      "n": 50
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"pct_change\"",
+      "n": 24
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"prorata\"",
+      "n": 17
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"rate\"",
+      "n": 24
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"recurring_business_days\"",
+      "n": 4
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"recurring_every_n_weeks\"",
+      "n": 5
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"recurring_last_business\"",
+      "n": 4
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"recurring_monthly_rollback\"",
+      "n": 4
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"reverse_pct\"",
+      "n": 24
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"shift\"",
+      "n": 16
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"table\"",
+      "n": 23
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"travel\"",
+      "n": 52
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"tz\"",
+      "n": 17
+    },
+    {
+      "dimension": "subtype",
+      "key": "\"wavg\"",
+      "n": 26
+    }
+  ],
+  "scope": "All actual9b model strata and frozen controls; cross-model equality requires separate accepted evidence.",
+  "small_strata": "30 subtype strata below n=30 are descriptive only; retain exact denominators.",
+  "sparse_bins": "346 nonempty bins below n=30 are retained, with no robust calibration inference.",
+  "vectors": "1088 distinct saved finite logit vectors; zero nonfinite rows, ties or native/first disagreements."
+}

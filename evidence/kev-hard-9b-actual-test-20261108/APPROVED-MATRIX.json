@@ -1,0 +1,272 @@
+{
+  "coverage_complete": false,
+  "limitations": [
+    "Descriptive public source-selected TEST; no frozen quality pass threshold. Accuracy is not a consistency metric.",
+    "134 different-input/different-gold discrimination pairs are not invariance classes or minimal causal counterfactuals. Changes alone are not success.",
+    "860 missing candidate definitions across 213 questions remain missing; source names preserved, expert-defined-level requirement not established.",
+    "Exact training overlap and pretraining contamination remain unknown. Inherited overlap screening is not a clean-training proof.",
+    "Accepted unchanged-storage proof reused: current_payload_byte_identity_proven=false; weights_rehashed=false. No DEV, weights, template or dataset rendering replay.",
+    "CPU SERVICE is historical bootstrap/intent/command evidence; a terminated CPU generation cannot be re-observed live. Retained production container freshly inspected.",
+    "Base final-position answer-token readout differs from historical trained Kev adapter/pointer-head. Native-T/raw-T1 remain separate; Kev 2B is absent.",
+    "No own-training gain, native equivalence, stage-gate pass, architecture adoption, or global completion.",
+    "Small strata, sparse bins and genuine zero/one cases remain descriptive. Mutable observer totals excluded; independent anomalies fully recomputed.",
+    "Four-model comparison and cross-cell equality checks require separately accepted sibling evidence; this CPU analysis does not gate any following NPU cell.",
+    "Only actual Qwen3.5-9B-Base hard-v1 TEST attempt 1 is accepted here. The other mandatory 0.8B/2B/4B rows are null pending separately accepted evidence in this artifact; no sibling acceptance is revoked and asynchronous work is independent.",
+    "Zero ties and native/first disagreements hold on this population only. NumPy 1.26.4 native indices were checked separately from first-maximum decisions; no general tie-rule equivalence follows.",
+    "Observer snapshots are diagnostic provenance only. The warning diagnosis is inherited bounded-slice evidence, not an independent raw-log audit by this reviewer."
+  ],
+  "publishable": true,
+  "rows": [
+    {
+      "mandatory": true,
+      "metrics": null,
+      "model": "Qwen3.5-0.8B-Base",
+      "note": "No numerical values consumed from sibling analyses. Separately accepted sibling evidence may be merged by parent; no dependency or scheduling gate here.",
+      "status": "PENDING_SEPARATELY_ACCEPTED_EVIDENCE_IN_THIS_MATRIX"
+    },
+    {
+      "mandatory": true,
+      "metrics": null,
+      "model": "Qwen3.5-2B-Base",
+      "note": "No numerical values consumed from sibling analyses. Separately accepted sibling evidence may be merged by parent; no dependency or scheduling gate here.",
+      "status": "PENDING_SEPARATELY_ACCEPTED_EVIDENCE_IN_THIS_MATRIX"
+    },
+    {
+      "mandatory": true,
+      "metrics": null,
+      "model": "Qwen3.5-4B-Base",
+      "note": "No numerical values consumed from sibling analyses. Separately accepted sibling evidence may be merged by parent; no dependency or scheduling gate here.",
+      "status": "PENDING_SEPARATELY_ACCEPTED_EVIDENCE_IN_THIS_MATRIX"
+    },
+    {
+      "mandatory": true,
+      "metrics": {
+        "brier": 0.5905963850114786,
+        "brier_sum": 642.5688668924887,
+        "first": {
+          "accuracy": 0.5404411764705882,
+          "correct": 588,
+          "ece10": 0.12513969603030997,
+          "ece_bins": [
+            {
+              "accuracy": null,
+              "bin": 0,
+              "confidence": null,
+              "confidence_sum": 0,
+              "correct": 0,
+              "n": 0
+            },
+            {
+              "accuracy": null,
+              "bin": 1,
+              "confidence": null,
+              "confidence_sum": 0,
+              "correct": 0,
+              "n": 0
+            },
+            {
+              "accuracy": 0.09523809523809523,
+              "bin": 2,
+              "confidence": 0.2810510728160243,
+              "confidence_sum": 5.902072529136511,
+              "correct": 2,
+              "n": 21
+            },
+            {
+              "accuracy": 0.3064516129032258,
+              "bin": 3,
+              "confidence": 0.35222640134780403,
+              "confidence_sum": 43.6760737671277,
+              "correct": 38,
+              "n": 124
+            },
+            {
+              "accuracy": 0.39490445859872614,
+              "bin": 4,
+              "confidence": 0.4528161808296187,
+              "confidence_sum": 71.09214039025014,
+              "correct": 62,
+              "n": 157
+            },
+            {
+              "accuracy": 0.39285714285714285,
+              "bin": 5,
+              "confidence": 0.5491777950189201,
+              "confidence_sum": 92.26186956317858,
+              "correct": 66,
+              "n": 168
+            },
+            {
+              "accuracy": 0.42857142857142855,
+              "bin": 6,
+              "confidence": 0.6512880989727073,
+              "confidence_sum": 77.50328377775217,
+              "correct": 51,
+              "n": 119
+            },
+            {
+              "accuracy": 0.6054421768707483,
+              "bin": 7,
+              "confidence": 0.7510193869638047,
+              "confidence_sum": 110.39984988367928,
+              "correct": 89,
+              "n": 147
+            },
+            {
+              "accuracy": 0.7028985507246377,
+              "bin": 8,
+              "confidence": 0.8471839220469786,
+              "confidence_sum": 116.91138124248305,
+              "correct": 97,
+              "n": 138
+            },
+            {
+              "accuracy": 0.8551401869158879,
+              "bin": 9,
+              "confidence": 0.9645108323708872,
+              "confidence_sum": 206.40531812736987,
+              "correct": 183,
+              "n": 214
+            }
+          ],
+          "n": 1088,
+          "pairs": {
+            "both_correct": 46,
+            "changed": 79,
+            "n": 134
+          }
+        },
+        "flags": [],
+        "n": 1088,
+        "native": {
+          "accuracy": 0.5404411764705882,
+          "correct": 588,
+          "ece10": 0.12513969603030997,
+          "ece_bins": [
+            {
+              "accuracy": null,
+              "bin": 0,
+              "confidence": null,
+              "confidence_sum": 0,
+              "correct": 0,
+              "n": 0
+            },
+            {
+              "accuracy": null,
+              "bin": 1,
+              "confidence": null,
+              "confidence_sum": 0,
+              "correct": 0,
+              "n": 0
+            },
+            {
+              "accuracy": 0.09523809523809523,
+              "bin": 2,
+              "confidence": 0.2810510728160243,
+              "confidence_sum": 5.902072529136511,
+              "correct": 2,
+              "n": 21
+            },
+            {
+              "accuracy": 0.3064516129032258,
+              "bin": 3,
+              "confidence": 0.35222640134780403,
+              "confidence_sum": 43.6760737671277,
+              "correct": 38,
+              "n": 124
+            },
+            {
+              "accuracy": 0.39490445859872614,
+              "bin": 4,
+              "confidence": 0.4528161808296187,
+              "confidence_sum": 71.09214039025014,
+              "correct": 62,
+              "n": 157
+            },
+            {
+              "accuracy": 0.39285714285714285,
+              "bin": 5,
+              "confidence": 0.5491777950189201,
+              "confidence_sum": 92.26186956317858,
+              "correct": 66,
+              "n": 168
+            },
+            {
+              "accuracy": 0.42857142857142855,
+              "bin": 6,
+              "confidence": 0.6512880989727073,
+              "confidence_sum": 77.50328377775217,
+              "correct": 51,
+              "n": 119
+            },
+            {
+              "accuracy": 0.6054421768707483,
+              "bin": 7,
+              "confidence": 0.7510193869638047,
+              "confidence_sum": 110.39984988367928,
+              "correct": 89,
+              "n": 147
+            },
+            {
+              "accuracy": 0.7028985507246377,
+              "bin": 8,
+              "confidence": 0.8471839220469786,
+              "confidence_sum": 116.91138124248305,
+              "correct": 97,
+              "n": 138
+            },
+            {
+              "accuracy": 0.8551401869158879,
+              "bin": 9,
+              "confidence": 0.9645108323708872,
+              "confidence_sum": 206.40531812736987,
+              "correct": 183,
+              "n": 214
+            }
+          ],
+          "n": 1088,
+          "pairs": {
+            "both_correct": 46,
+            "changed": 79,
+            "n": 134
+          }
+        },
+        "native_first_disagreements": 0,
+        "nll_finite_sum": 1242.6860134850756,
+        "nll_infinite_count": 0,
+        "nll_nats": 1.1421746447473122,
+        "noul_brier": {
+          "mean": 0.16441032604421407,
+          "n": 226,
+          "sum": 37.15673368599238
+        },
+        "score_expected_mae": {
+          "mean": 0.8261643126753082,
+          "n": 36,
+          "sum": 29.741915256311096
+        },
+        "score_mode_mae_first": {
+          "mean": 0.9166666666666666,
+          "n": 36,
+          "sum": 33
+        },
+        "score_mode_mae_native": {
+          "mean": 0.9166666666666666,
+          "n": 36,
+          "sum": 33
+        },
+        "score_rps": {
+          "mean": 0.10497882536885518,
+          "n": 36,
+          "sum": 3.7792377132787864
+        },
+        "ties": 0
+      },
+      "model": "Qwen3.5-9B-Base",
+      "plan_sha256": "3a618d4ddbf438b377096378401c4c9868a16d610c9fdbebe63e6f59cbd99dce",
+      "status": "ACCEPTED_DESCRIPTIVE_ACTUAL_TEST_ONLY",
+      "summary_sha256": "6f8f4ee49551cecfa11d25ecb6ac901de4f2a072290748cc187e070832627a59"
+    }
+  ],
+  "scope": "Exact actual 9B descriptive result only. Other three mandatory rows null pending separately accepted evidence in this artifact; no family completion, revocation or dependency on sibling reviews."
+}

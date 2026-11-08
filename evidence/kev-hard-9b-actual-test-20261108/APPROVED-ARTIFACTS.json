@@ -1,0 +1,69 @@
+{
+  "artifacts": [
+    {
+      "bytes": 8950,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/APPROVED-REPORT.md",
+      "sha256": "2bec09da6e850a5458b7e884e0b80c3527c09b4bb5869fce1195f9ccbd2ceef9"
+    },
+    {
+      "bytes": 29382,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/APPROVED-RESULT.json",
+      "sha256": "6168b2de565eb74abcf6372ba908c72c9605cfea01a8a2832fbed07d473a162d"
+    },
+    {
+      "bytes": 10129,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/APPROVED-MATRIX.json",
+      "sha256": "edc76d7610c45f66f7264769735ba6cec017a6023d48e75c1c338cdfab190105"
+    },
+    {
+      "bytes": 403734,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/RECOMPUTED-METRICS.json",
+      "sha256": "7c4d75230c50b2e864a6dcbed92c342cc4d09e4f674acfeffee23528715c44e1"
+    },
+    {
+      "bytes": 9471,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/RECOMPUTED-CONTROLS.json",
+      "sha256": "86198e728d276335e8832550666067cb8be3c726bd5a540709f9d12e54b78678"
+    },
+    {
+      "bytes": 10159,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/ANOMALIES.json",
+      "sha256": "aa42bda2ad8ee6620225361449c7ba6e2368dfb34c5f96a84e86ec1f7918e53e"
+    },
+    {
+      "bytes": 6138,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/ANOMALY-CLASSIFICATION.json",
+      "sha256": "1cedd672b70346686d60bad7aef30559efc7d794290ef672c5feeecf08756a8f"
+    },
+    {
+      "bytes": 32477,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/PAIR-CHECKS.json",
+      "sha256": "ec4c73883d388902131f6d17d1c026bfc63feff5b9f252289d02d3b846358b48"
+    },
+    {
+      "bytes": 493,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/PAIR-SUMMARY.json",
+      "sha256": "cf465c88157a776098d38986b597e21d8d503dc20f06bd49169a13e6c87ec3bc"
+    },
+    {
+      "bytes": 2508,
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108/HISTORICAL-CONTEXT.json",
+      "sha256": "86304c9a93bba0e7cb8b8d0033ba4fbfd94719aff3d1cc480d443526448b0683"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108/CONCLUSION.md",
+      "reason": "Historical review-pending text; use approved report."
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108/WARNING-DIAGNOSIS.json",
+      "reason": "Inherited bounded diagnosis, not independently reread."
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108/SUSPICIOUS-CASES.json",
+      "reason": "Use independently recomputed review anomaly artifacts; observer is diagnostic only."
+    }
+  ],
+  "scope": "Exact actual9b descriptive publication artifacts and evidence, with all limitations retained."
+}

@@ -1,0 +1,23 @@
+{
+  "all": {
+    "both_correct": 46,
+    "change_judgment_disagreements": 22,
+    "n": 134,
+    "raw_position_changed": 81,
+    "semantic_changed": 79
+  },
+  "source_order_differs": {
+    "both_correct": 11,
+    "change_judgment_disagreements": 22,
+    "n": 43,
+    "raw_position_changed": 28,
+    "semantic_changed": 26
+  },
+  "source_order_same": {
+    "both_correct": 35,
+    "change_judgment_disagreements": 0,
+    "n": 91,
+    "raw_position_changed": 53,
+    "semantic_changed": 53
+  }
+}

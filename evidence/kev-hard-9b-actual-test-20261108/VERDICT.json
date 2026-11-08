@@ -1,0 +1,69 @@
+{
+  "approved_artifacts": {
+    "bytes": 3753,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/APPROVED-ARTIFACTS.json",
+    "sha256": "759d648c78d9a4f925e4a151b2b8d23b90b8df8c6914b8608b9921db843fbf03"
+  },
+  "checks": {
+    "bytes": 6381,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/CHECKS.json",
+    "sha256": "0cf8b6c424ed608e0cd975eef4ad249c83718c0f75a2ee6b0e6ba70dfd17a40d"
+  },
+  "cpu_review_exit": {
+    "bytes": 1253,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/REVIEW-EXIT.json",
+    "sha256": "44ccf4f55be1f1d27124754e9f843a35099b9805d1415dc9f2b125e643d3a685"
+  },
+  "findings": [],
+  "global_completion": false,
+  "limitations": [
+    "Descriptive public source-selected TEST; no frozen quality pass threshold. Accuracy is not a consistency metric.",
+    "134 different-input/different-gold discrimination pairs are not invariance classes or minimal causal counterfactuals. Changes alone are not success.",
+    "860 missing candidate definitions across 213 questions remain missing; source names preserved, expert-defined-level requirement not established.",
+    "Exact training overlap and pretraining contamination remain unknown. Inherited overlap screening is not a clean-training proof.",
+    "Accepted unchanged-storage proof reused: current_payload_byte_identity_proven=false; weights_rehashed=false. No DEV, weights, template or dataset rendering replay.",
+    "CPU SERVICE is historical bootstrap/intent/command evidence; a terminated CPU generation cannot be re-observed live. Retained production container freshly inspected.",
+    "Base final-position answer-token readout differs from historical trained Kev adapter/pointer-head. Native-T/raw-T1 remain separate; Kev 2B is absent.",
+    "No own-training gain, native equivalence, stage-gate pass, architecture adoption, or global completion.",
+    "Small strata, sparse bins and genuine zero/one cases remain descriptive. Mutable observer totals excluded; independent anomalies fully recomputed.",
+    "Four-model comparison and cross-cell equality checks require separately accepted sibling evidence; this CPU analysis does not gate any following NPU cell.",
+    "Only actual Qwen3.5-9B-Base hard-v1 TEST attempt 1 is accepted here. The other mandatory 0.8B/2B/4B rows are null pending separately accepted evidence in this artifact; no sibling acceptance is revoked and asynchronous work is independent.",
+    "Zero ties and native/first disagreements hold on this population only. NumPy 1.26.4 native indices were checked separately from first-maximum decisions; no general tie-rule equivalence follows.",
+    "Observer snapshots are diagnostic provenance only. The warning diagnosis is inherited bounded-slice evidence, not an independent raw-log audit by this reviewer."
+  ],
+  "partial_review": false,
+  "plan": {
+    "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-9b-after-4b-release-469523/kev_hard_v1_9b/PLAN.json",
+    "sha256": "3a618d4ddbf438b377096378401c4c9868a16d610c9fdbebe63e6f59cbd99dce"
+  },
+  "prohibited_inferences": [
+    "quality/stage-gate pass",
+    "own-training gain",
+    "native interface/calibration equivalence",
+    "clean-training proof",
+    "four-cell completion"
+  ],
+  "publication_approved": true,
+  "publication_performed": false,
+  "remaining_cells_scope": "Pending separately accepted evidence import into this artifact; no claim about asynchronous sibling completion.",
+  "required_remaining_cells": [
+    "Qwen3.5-0.8B-Base",
+    "Qwen3.5-2B-Base",
+    "Qwen3.5-4B-Base"
+  ],
+  "review_complete": true,
+  "schema": "kev-hard9b-independent-scientific-review-v1",
+  "scientific_quality_gate_pass": false,
+  "scientific_result_acceptance": true,
+  "scope": "actual9b hardTEST attempt 1 only",
+  "sourcepins": {
+    "bytes": 51551,
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/kev-hard-9b-actual-test-analysis-20261108-review/SOURCEPINS.json",
+    "sha256": "43ad8f08df7ac13e00dc0f45f85aed5eaf5ffd9d7e7e3a7b3dd76308f3b91dd0"
+  },
+  "summary": {
+    "path": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/kev_hard_successor_resource_bind_20261108/real-9b-after-4b-release-469523/kev_hard_v1_9b/cpu-output/1/summary.json",
+    "sha256": "6f8f4ee49551cecfa11d25ecb6ac901de4f2a072290748cc187e070832627a59"
+  },
+  "verdict": "PASS_EXACT_ACTUAL9B_DESCRIPTIVE_RESULT"
+}
