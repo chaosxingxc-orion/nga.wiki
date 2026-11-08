@@ -1,0 +1,12 @@
+{
+  "verdict": "ACCEPT",
+  "lifecycle_acceptance": "COMPLETE_VERIFIED",
+  "scientific_acceptance": true,
+  "scientific_acceptance_scope": "one saved fixed-checkpoint public documents-v1 TEST cell; no research-gate or deployment acceptance",
+  "approved_publishable_file": "APPROVED-PUBLISHABLE.json",
+  "approved_publishable_sha256": "b6337f75fafeb786878e4337bc012e49006050e68655dd46ecab72948ac6f160",
+  "independent_checks": 5904,
+  "blocking_findings": [],
+  "negative_findings_preserved": true,
+  "conclusion": "The fixed Qwen3.5-2B Instruct checkpoint scores 694/936 correct on documents-v1 TEST; the frozen observational discrimination pairs yield 313/395 changed predictions and 221/395 both correct. Against matched Base2 it has equal correct count but 132 different predictions (54 improvements, 54 regressions), lower ECE and slightly worse Brier/NLL and paired both-correct. This is a descriptive checkpoint comparison, not evidence of training gain, invariance, causal input use, or endpoint equivalence with native Kev."
+}

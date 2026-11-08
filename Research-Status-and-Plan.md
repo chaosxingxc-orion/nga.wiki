@@ -6,7 +6,7 @@
 
 项目仍在第一阶段：锁定已有Jev类任务、开源基座、评测方法和可复用工程基线。四规格基础训练、同TEST收益比较及多组公共TEST已经形成有效结果，但全局模型×任务笛卡尔积没有完成，尚不能宣布第一阶段整体结束。
 
-当前NGA仅H2卡2/3运行。4B documents和2B devtools推理及generic CPU完成、卡4/5释放；9B documents和4B devtools已绑定、最终运行审查中。2B documents的全部评分及独立复算完成，Astra科学审查中。0.8B Instruct的documents和devtools两项公共TEST推理、CPU评分均exit0，并已释放卡4/5；两格结果已获独立限定接受：documents506/936、devtools461/1073；[完整结果与限制](Instruct-08B-Public-TEST-Conclusions)。上一报告“4/5仍运行、NGA四卡均有任务”的状态已经过期。
+当前NGA仅H2卡2/3运行。4B documents和2B devtools推理及generic CPU完成、卡4/5释放；9B documents和4B devtools已绑定、最终运行审查中。2B documents已获独立限定接受：694/936、both-correct221/395；[完整结果](Instruct-2B-Documents-Public-TEST-Conclusions)。0.8B Instruct的documents和devtools两项公共TEST推理、CPU评分均exit0，并已释放卡4/5；两格结果已获独立限定接受：documents506/936、devtools461/1073；[完整结果与限制](Instruct-08B-Public-TEST-Conclusions)。上一报告“4/5仍运行、NGA四卡均有任务”的状态已经过期。
 
 最直接的效率缺口是后继任务尚未准备好：2B documents已执行完成；剩余五格源包均独立接受，2B devtools卡5、4B documents卡4已实际运行。已有四规格数值资格可以复用，但模型专属资产、tokenizer/人口契约、推理和评分入口的配置接入尚需完成。任务数量不等于可执行任务数量；当前不能宣称NPU持续满载。
 

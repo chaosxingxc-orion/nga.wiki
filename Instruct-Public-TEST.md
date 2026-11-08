@@ -28,10 +28,10 @@ Native Kev使用已训练LoRA/pointer-head、不同分支接口和候选顺序�
 
 | 公共TEST | 0.8B Instruct | 2B Instruct | 4B Instruct | 9B Instruct |
 | --- | --- | --- | --- | --- |
-| documents936／395对 | 已接受：506/936；both-correct107/395 | 推理及generic/Kev CPU均exit0并释放；独立复算完成，Astra审查中 | 推理及generic CPU exit0并释放；Kev CPU待终态，分析后继已安排 | 最终包已绑定，运行审查中 |
+| documents936／395对 | 已接受：506/936；both-correct107/395 | 已接受：694/936；both-correct221/395 | 推理及generic CPU exit0并释放；Kev CPU待终态，分析后继已安排 | 最终包已绑定，运行审查中 |
 | devtools1073／454对 | 已接受：461/1073；both-correct3/454 | 推理及generic CPU exit0并释放；Kev CPU待终态，分析后继已安排 | 最终包已绑定，运行审查中 | 源包接受，待卡5前驱释放后绑定 |
 
-0.8B两格结果获限定描述性接受，Instruct矩阵为2/8格已接受。2B documents最终PLAN和评分包已完成，运行审查PASS；启动进程已触发，实际运行状态以容器与心跳确认。正式H2卡2/3和另一项目卡0/1/6/7保持。
+0.8B两格结果获限定描述性接受，Instruct矩阵为3/8格已接受。2B documents最终PLAN和评分包已完成，运行审查PASS；启动进程已触发，实际运行状态以容器与心跳确认。正式H2卡2/3和另一项目卡0/1/6/7保持。
 
 ## 执行与发布
 
@@ -40,3 +40,5 @@ Native Kev使用已训练LoRA/pointer-head、不同分支接口和候选顺序�
 这些是已启动的CPU控制流程，不是NPU已启动声明。监控采用脚本600秒fallback，不以智能体高频读日志。评分在NPU释放后运行；各格分析不阻塞无关推理。失败保留终态和原目录，重试不得改科学协议。
 
 [Base矩阵与原生参考限制](Kev-Documents-Devtools-Public-TEST) · [当前结论](Current-Conclusions) · [队列](Experiment-Queue-and-Dependencies)
+
+[2B documents结果与同规格Base对比](Instruct-2B-Documents-Public-TEST-Conclusions)：正确数相同，但132条预测不同；54改善、54退步，配对两侧均正确及Brier/NLL较差，ECE较低。
