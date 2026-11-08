@@ -6,9 +6,9 @@
 | --- | --- | --- |
 | H2 seed2/3 | 卡2/3运行1248/3116、1276/3116，errors=0 | 各自完训发布检查点/释放→DEV |
 | 四规格Instruct数值资格 | 4/4实际完成并独立限定接受 | 复用，不重跑；不当作TEST成绩 |
-| documents0.8B TEST936/395对 | NPU/CPU exit0，卡4释放；旧失败保留 | Sol复算已触发→Astra审查→发布 |
-| devtools0.8B TEST1073/454对 | NPU/CPU exit0，卡5释放 | Sol复算已触发→Astra审查，不等documents |
-| 其余六格Instruct TEST | 批量准备终态INCOMPLETE、prepared=0；2B documents CPU接入已独立接受；实际bind/final包及CLI验证完成，最终运行审查中，尚未领取NPU | 定点审查→实际live绑定和最终包验证→运行接受→启动；再展开其余五格 |
+| documents0.8B TEST936/395对 | NPU/CPU exit0，卡4释放；旧失败保留 | 限定描述性结果接受：506/936；已发布 |
+| devtools0.8B TEST1073/454对 | NPU/CPU exit0，卡5释放 | 限定描述性结果接受：461/1073；已发布 |
+| 其余六格Instruct TEST | 批量准备终态INCOMPLETE、prepared=0；2B documents CPU接入已独立接受；实际bind/final包及CLI验证完成，最终运行审查PASS，启动进程执行中；尚待实际确认 | 定点审查→实际live绑定和最终包验证→运行接受→启动；再展开其余五格 |
 | factor修复重试 | NPU/CPU exit0，Sol复算和Astra限定接受负工程发现 | 最小区分方案已独立批准工程准备，C1–C5修正纳入实现；无NPU启动授权 |
 | H2 DEV接续 | 源/功能审查接受，05:20 UTC实际部署prepare+arm，CPU后台存活、两路等待训练终态 | 各自真实SPEC生成后绑定接受凭据，资源释放及live检查后DEV |
 | Base公共参考矩阵 | 四规格×两任务8/8格已接受发布 | 不重复填卡 |
@@ -16,7 +16,7 @@
 
 另一项目占0/1/6/7，正式H2占2/3。旧factor和documents尝试均已释放；新documents/devtools也已完成并释放4/5。后继仍须live lease与Docker设备检查；当前无已交付ready后继，不宣称满载。
 
-当前脚本接续：0.8B两格独立复算完成→Astra结果审查中；2B documents实际bind/final包→运行审查→条件启动→真实终态→Sol→Astra已安排后台接续；另外五格CPU配置准备已开始，与2B运行审查并行。H2 DEV后台等待真实训练终态。修复的当前交付不能替代实际成功推理证据。CPU结果分析不阻塞无关NPU任务，无需用户新决策。
+当前脚本接续：0.8B两格独立复算及Astra结果审查完成→已发布；2B documents实际bind/final包→运行审查→条件启动→真实终态→Sol→Astra已安排后台接续；另外五格CPU配置准备已开始，与2B运行审查并行。H2 DEV后台等待真实训练终态。修复的当前交付不能替代实际成功推理证据。CPU结果分析不阻塞无关NPU任务，无需用户新决策。
 
 [详细报告](Research-Status-and-Plan) · [当前结论](Current-Conclusions)
 

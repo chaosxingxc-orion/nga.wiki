@@ -1,6 +1,6 @@
 # Qwen3.5 Instruct公共TEST矩阵
 
-更新：2026-11-08 05:37 UTC。本页在2B/4B/9B正式TEST启动前记录用途、固定设置及状态；指标、人口、配对和阈值继续由各任务原有冻结协议约束，不以本页修改。0.8B两格已执行，其数值仍待独立科学审查。
+更新：2026-11-08 05:37 UTC。本页在2B/4B/9B正式TEST启动前记录用途、固定设置及状态；指标、人口、配对和阈值继续由各任务原有冻结协议约束，不以本页修改。0.8B两格已独立接受限定描述性结论，详见[结果及完整限制](Instruct-08B-Public-TEST-Conclusions)。
 
 ## 目的与固定问题
 
@@ -28,10 +28,10 @@ Native Kev使用已训练LoRA/pointer-head、不同分支接口和候选顺序�
 
 | 公共TEST | 0.8B Instruct | 2B Instruct | 4B Instruct | 9B Instruct |
 | --- | --- | --- | --- | --- |
-| documents936／395对 | NPU及CPU完成；独立复算完成，Astra审查中 | CPU接入审查接受；实际绑定和最终包CLI验证完成，运行审查中，未启动 | CPU配置准备执行中，未ready | CPU配置准备执行中，未ready |
-| devtools1073／454对 | NPU及CPU完成；独立复算完成，Astra审查中 | CPU配置准备执行中，未ready | CPU配置准备执行中，未ready | CPU配置准备执行中，未ready |
+| documents936／395对 | 已接受：506/936；both-correct107/395 | CPU接入审查接受；最终运行审查PASS，启动进程执行中，待实际运行确认 | CPU配置准备执行中，未ready | CPU配置准备执行中，未ready |
+| devtools1073／454对 | 已接受：461/1073；both-correct3/454 | CPU配置准备执行中，未ready | CPU配置准备执行中，未ready | CPU配置准备执行中，未ready |
 
-没有新增已接受科学分数。2B源审查结论为PASS_CPU_PREPARATION_LIVE_BINDING_PENDING，不是运行接受：实际CONFIG/PLAN、资源政策、完整评分包和最终请求必须生成并核对，才可由已接受配置领取卡4/5并启动。正式H2卡2/3和另一项目卡0/1/6/7保持。
+0.8B两格结果获限定描述性接受，Instruct矩阵为2/8格已接受。2B documents最终PLAN和评分包已完成，运行审查PASS；启动进程已触发，实际运行状态以容器与心跳确认。正式H2卡2/3和另一项目卡0/1/6/7保持。
 
 ## 执行与发布
 

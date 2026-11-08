@@ -6,7 +6,7 @@
 
 项目仍在第一阶段：锁定已有Jev类任务、开源基座、评测方法和可复用工程基线。四规格基础训练、同TEST收益比较及多组公共TEST已经形成有效结果，但全局模型×任务笛卡尔积没有完成，尚不能宣布第一阶段整体结束。
 
-当前NGA在175上实际运行的是两路H2训练，占物理卡2/3。0.8B Instruct的documents和devtools两项公共TEST推理、CPU评分均exit0，并已释放卡4/5；结果进入独立复算，尚无新增已接受的Instruct成绩。上一报告“4/5仍运行、NGA四卡均有任务”的状态已经过期。
+当前NGA在175上实际运行的是两路H2训练，占物理卡2/3。0.8B Instruct的documents和devtools两项公共TEST推理、CPU评分均exit0，并已释放卡4/5；两格结果已获独立限定接受：documents506/936、devtools461/1073；[完整结果与限制](Instruct-08B-Public-TEST-Conclusions)。上一报告“4/5仍运行、NGA四卡均有任务”的状态已经过期。
 
 最直接的效率缺口是后继任务尚未准备好：剩余六格Instruct TEST仍未交付可启动队列。已有四规格数值资格可以复用，但模型专属资产、tokenizer/人口契约、推理和评分入口的配置接入尚需完成。任务数量不等于可执行任务数量；当前不能宣称NPU持续满载。
 
@@ -17,7 +17,7 @@
 | 0.8B/2B/4B/9B基础训练 | 每规格两个seed，共8次3116步训练完成 | 与当前H2新损失实验分开计数 |
 | 十二成员同TEST | 四规格×Base/seed2/seed3，结果与参考对齐已独立限定接受 | 相对自身Base的准确率改善成立于冻结方案；不是所有指标或参考对比均改善 |
 | Kev documents/devtools Base矩阵 | 四规格×两任务，8/8格已接受 | 原生参考与本地端点、温度、人口差异分别统计 |
-| Instruct公共TEST | 四规格数值资格4/4接受；0.8B两格推理和评分完成 | 两格独立复算完成、科学审查中；2B最终包已绑定待运行审查，其余五格准备中；资格不是TEST成绩 |
+| Instruct公共TEST | 四规格数值资格4/4接受；0.8B两格推理和评分完成 | 两格限定结果已接受；2B运行审查PASS、启动进程处理中，其余五格准备中；资格不是TEST成绩 |
 | H1半学习率 | 两seed训练、DEV、评分及审查完成 | 五项合取收益未通过，保留负结果 |
 | H2候选竞争损失 | 两seed正式训练约40%，DEV等待服务已启用 | 尚无完整DEV或TEST收益 |
 | 评测效率 | CPU并行评分、9B共享前缀DEV已有限定实测 | 尚不能宣称所有生产端点均获得相同加速 |
@@ -80,11 +80,11 @@
 
 运行根目录：`/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-reviewed-training-fixes-3065900`；配置`host-s2.json`、`host-s3.json`；输出`q4b-s2`、`q4b-s3`。模型位于`/mnt/cephfs/xingchao/models/jev/Qwen__Qwen3.5-4B-Base`；训练数据位于`/mnt/cephfs/xingchao/experiments/jev/KEV/decision-v7/train.jsonl`。
 
-刚完成的两格Instruct TEST：documents为936输入/395对，devtools为1073输入/454对；均使用0.8B Instruct、FP32、HF32关闭、batch1、max8192、不截断、冻结chat与输入顺序。host/runner/CPU三层终态均exit0，runner身份匹配，卡已释放；这些是执行成功证据，科学指标仍须复核。
+刚完成的两格Instruct TEST：documents为936输入/395对，devtools为1073输入/454对；均使用0.8B Instruct、FP32、HF32关闭、batch1、max8192、不截断、冻结chat与输入顺序。host/runner/CPU三层终态均exit0，runner身份匹配，卡已释放；两格科学结果现已完成独立审查，限定描述性接受；不支持Instruct整体优于Base或训练收益结论。
 
 ## 3. 效率瓶颈与工程基座现状
 
-第一瓶颈是任务供给。上一批六格准备任务结束时prepared=0，只识别了硬编码，未完成可执行交付。2B documents源与CPU接入已独立接受；05:39 UTC实际binder和endpoint/host/runtime CLI均通过，生成最终PLAN及generic/Kev/watcher三类评分配置，状态BOUND_REVIEW_REQUIRED。最终运行审查正在执行；尚未领取NPU。其余五格CPU配置准备已经并行启动。其余五格应复用这次配置接入，避免每格再写一套运行路径。
+第一瓶颈是任务供给。上一批六格准备任务结束时prepared=0，只识别了硬编码，未完成可执行交付。2B documents源与CPU接入已独立接受；05:39 UTC实际binder和endpoint/host/runtime CLI均通过，生成最终PLAN及generic/Kev/watcher三类评分配置，状态BOUND_REVIEW_REQUIRED。最终运行审查PASS，后台启动进程正在执行；运行状态待实际容器及心跳确认。其余五格CPU配置准备已经并行启动。其余五格应复用这次配置接入，避免每格再写一套运行路径。
 
 第二瓶颈是实际启动链覆盖不足。此前CPU检查未发现固定镜像默认入口会把推理命令交给训练adapter，造成一次documents失败。该具体入口已修复，真实镜像探针和本次两格完整执行验证通过；不需要为此新增镜像版本或继续扩大通用加固。
 
@@ -116,7 +116,7 @@ H2 DEV后台等待已实际arm，两个lane目前等待真实训练终态，未�
 
 | 交付 | 当前可给出的预期 |
 | --- | --- |
-| 0.8B两格TEST执行与评分 | 已完成；独立分析已触发，审查为后继。尚无可靠审查耗时承诺 |
+| 0.8B两格TEST执行与评分 | 已完成；独立复算和科学审查均接受，结论已发布 |
 | H2 seed2训练 | 以较长已观察窗口约39.55 updates/h外推，剩余约47.5小时 |
 | H2 seed3训练 | 以较长已观察窗口约43.33 updates/h外推，剩余约42.7小时 |
 | H2完整结论 | 训练外另需DEV、CPU评分及独立审查；不可把训练ETA当结果发布ETA |

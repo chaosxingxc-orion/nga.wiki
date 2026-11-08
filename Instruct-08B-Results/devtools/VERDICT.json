@@ -1,0 +1,41 @@
+{
+  "schema": "instruct08-devtools-adversarial-result-review-v1",
+  "verdict": "ACCEPT_SCOPED_DESCRIPTIVE_PUBLICATION",
+  "review_role": "Independent Codex adversarial result reviewer; executed directly, no delegation",
+  "review_task_directory": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct08-devtools-actual-review-20261108",
+  "reviewed_analysis_directory": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct08-devtools-actual-analysis-20261108",
+  "approved_plan_sha256": "22e0f0d77846cd592e3242d45b1be15d5631ff7b9b9941938f1908eb5b3f4d02",
+  "accepted_for_scoped_publication": true,
+  "execution_final_state": "PRODUCER_EXIT0_HOST_EXIT0_RELEASED_GENERIC_CPU_EXIT0",
+  "checks_passed": 12176,
+  "checks_failed": 0,
+  "approved_artifacts": {
+    "APPROVED-PUBLISHABLE.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct08-devtools-actual-review-20261108/APPROVED-PUBLISHABLE.json",
+      "sha256": "e5d2e39d29b22ee7f2c84752d3839846192bd975c4adf0d6dabbec7e913afeef"
+    },
+    "APPROVED-COMPARISON.json": {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct08-devtools-actual-review-20261108/APPROVED-COMPARISON.json",
+      "sha256": "d13dbd454dcbbf43fa4ebd02e226c86b6b4e431805b6a74d297d5e4bfd1afdb4"
+    }
+  },
+  "mandatory_corrections": [
+    "Scope native NLL absence to release1071/T=2.3510958125672174; separate full1073/T=1 report has NLL and is not substituted.",
+    "Explicitly distinguish candidate-token scoring from unconstrained public chat generation and preserve candidate probability-mass limitation.",
+    "Replace analyst-pending wording only in approved copies; preserve original evidence."
+  ],
+  "blocking_findings": [],
+  "negative_findings": [
+    "Four constant-decision tasks with zero changed and zero both-correct pairs.",
+    "Only 3/454 discrimination pairs both correct.",
+    "Brier and exact NLL worse than uniform; Brier/NLL/ECE worse than existing 0.8B Base.",
+    "Native exact release vectors and release1071 NLL unavailable; no matched native paired score."
+  ],
+  "source_pins_sha256": "e73aef209ec890c2e3d38ccbc19917cb27c34d06325eac14b371ea174c62646f",
+  "checks_sha256": "f218b96ad4e8026b56f974775720fe7ecc35f4b2604f59dd0fee80928223f453",
+  "publication_performed": false,
+  "no_npu_work": true,
+  "no_source_edits": true,
+  "no_weight_rehash": true,
+  "conclusion": "The fixed 0.8B Instruct candidate-token interface scores 461/1073 correct (42.9637%), with 12/454 response changes and 3/454 both-correct discrimination pairs. Four tasks collapse to constant decisions despite distinct logits. It has six fewer correct answers than the fixed 0.8B Base reference, worse Brier/NLL/ECE, and two more both-correct pairs; these are descriptive checkpoint/interface differences, not training gains or consistency evidence. Brier and NLL are worse than uniform controls."
+}

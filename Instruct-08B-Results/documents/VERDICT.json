@@ -1,0 +1,19 @@
+{
+  "schema": "instruct08-documents-adversarial-result-review-v1",
+  "verdict": "PASS",
+  "status": "ACCEPTED_DESCRIPTIVE_PUBLICATION",
+  "scientific_acceptance": true,
+  "acceptance_scope": "Saved-output descriptive documents936/395 result only; all embedded limitations mandatory",
+  "approved_publishable_json": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct08-documents-actual-review-20261108/APPROVED-PUBLISHABLE.json",
+  "approved_publishable_sha256": "ca9c6ca502e19b233d91ad2aa675ddc6f3c9a5576d826647278e53387d7995ad",
+  "approved_plan_sha256": "87e27842c6f12426c60bea998420671911444696d97ad3aacc4975b6f257b530",
+  "blocking_findings": [],
+  "negative_findings": [
+    "Worse correct count, both-correct count, Brier and NLL than every supplied Base reference.",
+    "Strong class bias and supported zero-recall classes persist.",
+    "Historical Kev-specific CPU lifecycle absent; reconstructed arithmetic is not historical completion.",
+    "Native matched vectors, NLL and pair results unavailable."
+  ],
+  "new_NPU_authorization": false,
+  "publication_performed": false
+}
