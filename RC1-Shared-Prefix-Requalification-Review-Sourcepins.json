@@ -1,0 +1,907 @@
+{
+  "schema": 1,
+  "host_observed_utc": "2026-11-08T13:43:36.473900+00:00",
+  "container_id": "1a84024aff241b119ef70a343fd20f46f52c5b566ceea0540156771aeafd83e2",
+  "stage": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix",
+  "candidate": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/METRICS-CANDIDATE.json",
+    "sha256": "28bfb65857a4829e9b425445649ec8af0ba805e0fbfb12dc93486e2dc46c369c"
+  },
+  "remote_files": [
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/CLAIM.json",
+      "sha256": "38fffa6128ae3700512b00748595eadfee85a69d1a5929202a4f9d7daa9e59df",
+      "size": 17207,
+      "mtime_ns": 1794121937664000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/CLAIM.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/SUPERVISOR-HEARTBEAT.json",
+      "sha256": "19935d2a83004979e27815bcd90e349de80ebd21820bce39b2eb106fd6dba704",
+      "size": 116,
+      "mtime_ns": 1794144129756000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/SUPERVISOR-HEARTBEAT.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/HOST-PRECLAIM.json",
+      "sha256": "08036c479a17d1bf21546d2d431e714d924ea9c58f71d9fc52809dda0d78d237",
+      "size": 72,
+      "mtime_ns": 1794121937596000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/HOST-PRECLAIM.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/TERMINAL.json",
+      "sha256": "a9f572f3a83849edbfcf3fa966ebf0a40cb79cc80823d0f27cefd0502fd1b129",
+      "size": 192,
+      "mtime_ns": 1794144143880000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/TERMINAL.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/probe.py",
+      "sha256": "970990a82c773af9738c9e0f0a8fc89720271874e9a26ef6a2c27168cbc8a259",
+      "size": 4596,
+      "mtime_ns": 1794121011292000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/probe.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/LAUNCH-INTENT.json",
+      "sha256": "a7300b1e8d22893ab43e2933d09cc96c222bf936d7e742b35742ba47800f0c0a",
+      "size": 2186,
+      "mtime_ns": 1794121942324000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/LAUNCH-INTENT.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/RELEASED.json",
+      "sha256": "5198f1b527432dcaf630e017e58a660a636124a6688b828dbe8b69e4892597f8",
+      "size": 136,
+      "mtime_ns": 1794144153396000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/RELEASED.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/config.json",
+      "sha256": "e88289c80304ce4b65233fb8dacc6fc5c5d6a42814f408d14c26447eb9b717a5",
+      "size": 784,
+      "mtime_ns": 1794121011300000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/config.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/FINALIZED.json",
+      "sha256": "1eea543217d01a1dba9afe4a47a8c20fb1443510a6b3166d9cbe0c46c90a493a",
+      "size": 670,
+      "mtime_ns": 1794121011452000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/FINALIZED.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/DISPATCH-AUTHORIZATION.json",
+      "sha256": "ae34b82b646bdd3ae7cabe684f8f1c63dc0cf509264850a45a07a5bd057ba1b5",
+      "size": 982,
+      "mtime_ns": 1794121932832000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/DISPATCH-AUTHORIZATION.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/RELAUNCH.txt",
+      "sha256": "7bea7a7314e98aa9f86412dde404af662b44d8d146c52189b371d81451f4da2d",
+      "size": 400,
+      "mtime_ns": 1794121011384000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/RELAUNCH.txt"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/RUNNER-READY.json",
+      "sha256": "2a915d0d7daa880182398b259f37b7016c6b76d46ddb5d109142ed22d5c2a70f",
+      "size": 769,
+      "mtime_ns": 1794121011292000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/RUNNER-READY.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/launcher.py",
+      "sha256": "05dd1356b6709e5ccc2af4647dd0e266bb6a964a111e519b3d967d5fa52d5e54",
+      "size": 11313,
+      "mtime_ns": 1794121011300000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/launcher.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/RELEASE.json",
+      "sha256": "cf85620610acb5a368287afba1251e4cacc7a68174cc89d82b4742c2f254bafb",
+      "size": 17156,
+      "mtime_ns": 1794144153380000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/RELEASE.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/DOCKER-COMMAND.txt",
+      "sha256": "a22e61f7b40e93fbef9006886cd7fba2e4724fdd4e90db41858ae07b9808ce75",
+      "size": 1795,
+      "mtime_ns": 1794121011384000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/DOCKER-COMMAND.txt"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/HOST-POSTCLAIM.json",
+      "sha256": "08036c479a17d1bf21546d2d431e714d924ea9c58f71d9fc52809dda0d78d237",
+      "size": 72,
+      "mtime_ns": 1794121942320000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/HOST-POSTCLAIM.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/CONTAINER.json",
+      "sha256": "a634711833d4d406ee1a2363f0718079c47b219cf627af382e21ed6dcf8f8249",
+      "size": 171,
+      "mtime_ns": 1794121942556000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/CONTAINER.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/PREPARED.json",
+      "sha256": "71824ef40db46ded974cbeb4a751986f830690aa0fca48ddc927bc22c8d4f7b2",
+      "size": 1502,
+      "mtime_ns": 1794121011380000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/PREPARED.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/adapter.py",
+      "sha256": "f90ae21242b78c4c774ff5c12b5ff30d9e7b1bd927d42f910fc157c6538a574a",
+      "size": 33877,
+      "mtime_ns": 1794121011292000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/adapter.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/container-entry.sh",
+      "sha256": "26aa7913034556004f4114e249b227b5315bab9ee57f15535d1eb94e163a0b9c",
+      "size": 936,
+      "mtime_ns": 1794121011292000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/container-entry.sh"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/source/scorer_r3.py",
+      "sha256": "f1de708a28b47cdb513eb79c7306510df8312f6a92f96a75adcfe59ba0cf6a49",
+      "size": 20966,
+      "mtime_ns": 1794121011448000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/source/scorer_r3.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/source/prompt.py",
+      "sha256": "84c99aec2817de3365e650c7c6c846aeddc1ec675b3321cf80be267a7557f0fc",
+      "size": 5879,
+      "mtime_ns": 1794121011448000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/source/prompt.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/source/diagnostic.py",
+      "sha256": "cd7a9c87937994b50fbd84508b16f7339a82544e3d3d81a30bb3c7a127ba451b",
+      "size": 6690,
+      "mtime_ns": 1794121011448000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/source/diagnostic.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/source/runner.py",
+      "sha256": "4190a3ed7238eac3af4717cc77cc05570a681569ffaebb3a6df68ccad9b702a7",
+      "size": 12157,
+      "mtime_ns": 1794121011448000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/source/runner.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/source/compare.py",
+      "sha256": "a32f76a83ad65f7ec2e558a153503ddbde348ed10b8a1a71f3d14b84755f3448",
+      "size": 3379,
+      "mtime_ns": 1794121011448000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/source/compare.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/source/container-entry.sh",
+      "sha256": "26aa7913034556004f4114e249b227b5315bab9ee57f15535d1eb94e163a0b9c",
+      "size": 936,
+      "mtime_ns": 1794121011448000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/source/container-entry.sh"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/receipts/IMAGE-SOURCE-HANDOFF.md",
+      "sha256": "e3d23676d17cee0a24d90800bb7d4cedb620f4a44e7043820d934e37b7520823",
+      "size": 2600,
+      "mtime_ns": 1794120499404000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/receipts/IMAGE-SOURCE-HANDOFF.md"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/receipts/DEV-MANIFEST.json",
+      "sha256": "66d02a54cef6a6d5e79f8d06c7774f9642f13940c150820d4bca3106c5a6870e",
+      "size": 138475,
+      "mtime_ns": 1794120499396000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/receipts/DEV-MANIFEST.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/receipts/TOKENIZER-IDENTITY-REUSE.json",
+      "sha256": "5c1ea3315e4605b87d3e7db5df67912140ed69f72aa6c431b21bfa5ce717895a",
+      "size": 1083,
+      "mtime_ns": 1794120499404000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/receipts/TOKENIZER-IDENTITY-REUSE.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/receipts/SOURCE-PINS.json",
+      "sha256": "902f0d26477a153ecb35a1d9cac5f9e4eb246e1a8714b93a5fed4efb4029cc9f",
+      "size": 1723,
+      "mtime_ns": 1794120499400000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/receipts/SOURCE-PINS.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/receipts/CPU-ACCOUNT.json",
+      "sha256": "7d551f9d391d29f5cd80186dc30d69df8f5f008be99629ea4f7ef8430c5ca046",
+      "size": 358125,
+      "mtime_ns": 1794120499400000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/receipts/CPU-ACCOUNT.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-064.json",
+      "sha256": "4669a3820eb4772487f4b085c4f824ef07b4160acb0d1a709ce1186cab4fe213",
+      "size": 180597,
+      "mtime_ns": 1794133983884000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-064.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad.json",
+      "sha256": "c050b0d11611f149956dd07e452b1f680b7022977074379d4ae660061f6603db",
+      "size": 824987,
+      "mtime_ns": 1794125849788000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-000.json",
+      "sha256": "7b743638a8b245c24e2a463dafbb5d7d8b6c6beeca07eaefc126e54623085cfa",
+      "size": 181672,
+      "mtime_ns": 1794133421880000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-000.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-000.json",
+      "sha256": "e2b8342546a06f890d7127b9b626f490ee4e1ce6e69e401f74e59c1364f4cfe7",
+      "size": 181707,
+      "mtime_ns": 1794135596556000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-000.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-032.json",
+      "sha256": "16e362a027a37b5db43a678062fa96f79662635488233adc88ba1568075cb02d",
+      "size": 94459,
+      "mtime_ns": 1794123271448000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-032.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-160.json",
+      "sha256": "4a4be437f403828b584b9c0e45a0720fb179aab9d12fb8775db573fe271ed34d",
+      "size": 93961,
+      "mtime_ns": 1794133058712000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-160.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-160.json",
+      "sha256": "eba2a953773b33cde96a6562faa345c0ed43f9614e1274bebe4971710ba975a5",
+      "size": 93963,
+      "mtime_ns": 1794142476440000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-160.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-032.json",
+      "sha256": "6eeb1f50ae0f38bb428711b94a3936bbf5f06790467069f51a8ccd771459590b",
+      "size": 94459,
+      "mtime_ns": 1794136032832000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-032.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-064.json",
+      "sha256": "37b5139e03bb2d718b6ce415ba5cce75432b66c2a0a69ffc69338efba9d02a13",
+      "size": 180597,
+      "mtime_ns": 1794126760948000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-064.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-160.json",
+      "sha256": "bd0b29d0da6ce35b6a5d97d44c92b0644f44fa8d31c54f638c7ca43982577f8b",
+      "size": 93961,
+      "mtime_ns": 1794144138224000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-160.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-064.json",
+      "sha256": "befee3b1f1f192d33b3653f7375ada7eb92aa5d6bf1d6221b66aa8670af3678c",
+      "size": 180675,
+      "mtime_ns": 1794140754628000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-064.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-032.json",
+      "sha256": "40a76e17a48e644d08a812d1dc9cf4a3004f0bece2543454e48b5f120c2998f7",
+      "size": 94446,
+      "mtime_ns": 1794126403120000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-032.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-128.json",
+      "sha256": "da00b8504a15a0e90f2221ef0d53436eef8f0e7aadd392875e77d45d92181c65",
+      "size": 180562,
+      "mtime_ns": 1794143942272000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-128.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-000.json",
+      "sha256": "fdf337dea4278346adb6856ebf43f94d8006e56262c69e7b4baa95ef3688c85b",
+      "size": 181707,
+      "mtime_ns": 1794139462560000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-000.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-032.json",
+      "sha256": "aa1aac6d0d073cb38d021ed20b9b6e3daa70f756ec5ce18ad7ebde3ece1f7e85",
+      "size": 94459,
+      "mtime_ns": 1794128799620000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-032.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-096.json",
+      "sha256": "b699e796de9e1aa081239b80c99bd836ee3161ee746e1704736f31e0b8ad5d18",
+      "size": 94016,
+      "mtime_ns": 1794141189496000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-096.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-000.json",
+      "sha256": "d0082d2a8b3a09d3b2800d489c3142f3572cdccea27e63a775eb36244c35a14a",
+      "size": 181703,
+      "mtime_ns": 1794128363340000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-000.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-160.json",
+      "sha256": "969d29a1bed238c13f563875f4381f2ca547897a81c4a02be7f736cfc2a43d0b",
+      "size": 93962,
+      "mtime_ns": 1794138610460000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-160.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad.json",
+      "sha256": "2f9bfd80fdfe706affb1f087ce8b977e16899adc12bb7c6a053765221d3c2a30",
+      "size": 824989,
+      "mtime_ns": 1794142476552000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-032.json",
+      "sha256": "e75e2009ba111cb398d3e9615bfbb965396b70cc9cab293f3e08acaa885b07da",
+      "size": 94445,
+      "mtime_ns": 1794133622020000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-032.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-096.json",
+      "sha256": "344ed153287f604deda62d1b34cd433f359c632ad9e60c86f1cf89f95021c4dd",
+      "size": 94015,
+      "mtime_ns": 1794137323496000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-096.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/binding.json",
+      "sha256": "51cac9f395c24adc7d6a5747405031adb26b92649dc26be672ffb8d9b2a48525",
+      "size": 613,
+      "mtime_ns": 1794121947568000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/binding.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad.json",
+      "sha256": "a72d303f88e220fd81c03daa3aaf70279358e6594b357bf53166cfd855200c6d",
+      "size": 824986,
+      "mtime_ns": 1794138610644000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/report.json",
+      "sha256": "0eaedbb8fd238a670ea988f327fae4c60a27f135233431a0468073f3eb6dc081",
+      "size": 2730417,
+      "mtime_ns": 1794144139160000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/report.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix.json",
+      "sha256": "211636c58a92245a3f2098c4c463544ce3dfefb3424cfdd99957880fb0b55d20",
+      "size": 824864,
+      "mtime_ns": 1794127511416000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-032.json",
+      "sha256": "1fea9c0e69b0e1cdb8d865f39ef1b791eaa04813548e85a1a9a1ec7c6db4d909",
+      "size": 94446,
+      "mtime_ns": 1794131936364000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-032.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-128.json",
+      "sha256": "7fc9be00b7ef6c9e218a994d9e82d42265cfbe07c86b0bf62f2fc54a3d8ffd59",
+      "size": 180562,
+      "mtime_ns": 1794132858068000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-128.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-096.json",
+      "sha256": "48639eb8797b67d4f9bacf311639d9a5ec77e57b63e79c8647faf93c6cef1225",
+      "size": 94031,
+      "mtime_ns": 1794132497312000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-096.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-096.json",
+      "sha256": "b450b69957a3a67cf92e8a58f8b68c9bb402a73f24b78a20b7d7b0c680521f56",
+      "size": 94031,
+      "mtime_ns": 1794143582964000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-096.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad.json",
+      "sha256": "d138e9c6a23734aa85186442468dadd8d04de3f9a3b5f528ab855a4f6eb70753",
+      "size": 824988,
+      "mtime_ns": 1794131377368000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-160.json",
+      "sha256": "cae3f697386fd42a3a1e5b71fe7dac0f955fd67c362b81e8abc01ebe34d8aa74",
+      "size": 93960,
+      "mtime_ns": 1794127511304000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-160.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-064.json",
+      "sha256": "982b1a50a7ad194950399c88772a06f35b22c64135fd9f22ca78844d8d87c7e9",
+      "size": 180675,
+      "mtime_ns": 1794136888616000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-064.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-096.json",
+      "sha256": "418acce5e7e26775d29f96a300adb905b3603f9147f1e7d03e4e150e5670f1ff",
+      "size": 94032,
+      "mtime_ns": 1794134182660000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-096.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-064.json",
+      "sha256": "928fff3c59d3a3812b40178a2d42d323c1089d84417658259c5df69c724ec4f8",
+      "size": 180675,
+      "mtime_ns": 1794129655388000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-064.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-128.json",
+      "sha256": "9e9befc6eeb7af5301e357c47494a65092d88757201ea258255c11c369e7f82d",
+      "size": 180561,
+      "mtime_ns": 1794127314356000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-128.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix.json",
+      "sha256": "1da42c226a08fdae03412cee33301389faadb98cda6a475947dc54a19ce37d9a",
+      "size": 824860,
+      "mtime_ns": 1794134744616000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-096.json",
+      "sha256": "8c2623678c20ee2089cb5b04da8152e9e5875217ea6dc5fd693f263867619111",
+      "size": 94016,
+      "mtime_ns": 1794130090284000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-096.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-096.json",
+      "sha256": "4d97fd2eb7cd83cea9e3914fea7fd936672012a3ee1c19f4853bfe9908903600",
+      "size": 94015,
+      "mtime_ns": 1794124562676000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-096.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-064.json",
+      "sha256": "515833d3cce8c2c7102ac5feb8587bf7303416105a5af079bd40ea90f2fe4c54",
+      "size": 180597,
+      "mtime_ns": 1794132298984000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-064.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/terminal.marker",
+      "sha256": "57cff80bc05656ae755e6cb0fa8b4c7bc8c5943ef4a88c07fe6793a03d5391b7",
+      "size": 30,
+      "mtime_ns": 1794144143616000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/terminal.marker"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-000.json",
+      "sha256": "97cb5c177ec5169b04ab488384d9d5e8d03def148756dbae0ec37f7f9119b9b8",
+      "size": 181671,
+      "mtime_ns": 1794142833040000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-000.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-032.json",
+      "sha256": "7822791832ec7fe6365d59b2a0aef3539a568c9bea1b5ce11ae10100435b1f39",
+      "size": 94459,
+      "mtime_ns": 1794139898844000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-032.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-064.json",
+      "sha256": "e645c9a83defe76c37151f5e8e11c9074b274a0c856661d7d5dbfef6033fcbd9",
+      "size": 180598,
+      "mtime_ns": 1794143386428000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-064.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-128.json",
+      "sha256": "4a2693a271b62497171d19172afb1d53cbca5cb4f2fe2cbb50630b4d15e9f283",
+      "size": 180558,
+      "mtime_ns": 1794125417376000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-128.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/memory-at-load.json",
+      "sha256": "5d625e62ea898cd49d0a881f330439752d62122698362d488d23dee5502bd021",
+      "size": 114,
+      "mtime_ns": 1794121982008000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/memory-at-load.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-000.json",
+      "sha256": "23c0e26655c7ee8e57cf8a0b1beac6de95132a649f42ac3426e79a0fda1219b2",
+      "size": 181671,
+      "mtime_ns": 1794131737552000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix-000.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-128.json",
+      "sha256": "f274bd149d4b537ef3eebdb458e25f88be6c0bce583df5885c2313192e8947a9",
+      "size": 180553,
+      "mtime_ns": 1794130944952000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-128.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-096.json",
+      "sha256": "debe668d004ef6f160bdceb9671ed909c7a98a85dde4f91fdcbd8fe3d8d470a4",
+      "size": 94031,
+      "mtime_ns": 1794126956536000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-096.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix.json",
+      "sha256": "1a1dd42561c37be83570ab5042e9151f352e5093f5b23df6fea0f8c5ad208a47",
+      "size": 824861,
+      "mtime_ns": 1794133058820000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-160.json",
+      "sha256": "9597672f31e3a83e3ef290881ee163925d93c0b4ce464c0eb468c7735aadae9c",
+      "size": 93960,
+      "mtime_ns": 1794134744504000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-160.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/EXIT.json",
+      "sha256": "20ae1064c053cb2507a22ba5637c81246092421b7e91bc96bc28a27e9c30e9ea",
+      "size": 43,
+      "mtime_ns": 1794144139356000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/EXIT.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-064.json",
+      "sha256": "9d07636a64c999ee4386f7056f12bb10b1ff025880954bd14b57e987de655eb6",
+      "size": 180675,
+      "mtime_ns": 1794124127780000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-064.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-160.json",
+      "sha256": "aac7e787f09e36bdf1af327719e621e7fe36171b77cbab4d16d9e7e4d48685e7",
+      "size": 93963,
+      "mtime_ns": 1794131377260000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad-160.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-128.json",
+      "sha256": "da4b4b31f3e2165017b873d633ffbf3f94f4866faba1320529c6dd815feeb888",
+      "size": 180562,
+      "mtime_ns": 1794134543812000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix-128.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-160.json",
+      "sha256": "dd6e46f9a26f5249cfbd022b3c2c3e9a99790717532886cb4ea05d5308ee6a95",
+      "size": 93962,
+      "mtime_ns": 1794125849676000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-160.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-128.json",
+      "sha256": "2bf1fcc63556a49b7c1838cf92c7eb43c27391a79d8e554c0bcf3b18dd521159",
+      "size": 180558,
+      "mtime_ns": 1794138178148000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad-128.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-032.json",
+      "sha256": "ca710f6fcadb51693342716f84946eac2dd60a0ad72fb2db00b781ab2e8e5708",
+      "size": 94446,
+      "mtime_ns": 1794143028108000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix-032.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-000.json",
+      "sha256": "ff1d921996875cd91496bf91263025646b24eb893ad70de811c03eeff7cafbe4",
+      "size": 181671,
+      "mtime_ns": 1794126206880000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix-000.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-000.json",
+      "sha256": "15a57dbe8fe0e67f71f751c06d37bad6f470cebf1efbe2ae05982d8edfe1ddd6",
+      "size": 181707,
+      "mtime_ns": 1794122835120000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad-000.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-128.json",
+      "sha256": "d159fe79be817726477eb6755525f6cea454d3c4aed3c435eb48b24deb0a6196",
+      "size": 180558,
+      "mtime_ns": 1794142044148000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad-128.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix.json",
+      "sha256": "1b276dac010408784723c73a697b37da069429268a03212fe5aa2a73b3c500c3",
+      "size": 824861,
+      "mtime_ns": 1794144138332000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/config.json",
+      "sha256": "3b24a7774c0b53e62b5e93f5b208b3e88252c02f3e980769b8b8baff0301199a",
+      "size": 710,
+      "mtime_ns": 1794121104404000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/config.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/BIND-COMMAND.txt",
+      "sha256": "95c91aa9ca27d2fd0dcc5db5683ff6202dc733324f606aa0ab8ead1c56d6398b",
+      "size": 246,
+      "mtime_ns": 1794121104408000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/BIND-COMMAND.txt"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/RELAUNCH.txt",
+      "sha256": "65f3f486c18be91347e0821d53c6ec0eb4b831cb42073ec184baf71b4b93e9d3",
+      "size": 388,
+      "mtime_ns": 1794121104408000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/RELAUNCH.txt"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/CPU-COMMAND.txt",
+      "sha256": "a8299800d71e895aee26f8a661157cd9759c5a447723d37c6676b17269f4a0e6",
+      "size": 369,
+      "mtime_ns": 1794121104408000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/CPU-COMMAND.txt"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/waiter.py",
+      "sha256": "dc4a858cdd75628186dad09b6fb7f9f1b47c382bb1d8445da6601b69c94dabcc",
+      "size": 4055,
+      "mtime_ns": 1794121163000000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/waiter.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/bind.py",
+      "sha256": "8238e21b63125180ec1e781edd5014484d246cf5e3d7aca347aa4e1f6cec3de1",
+      "size": 3218,
+      "mtime_ns": 1794121145000000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/bind.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/static-scope.json",
+      "sha256": "d323c32477e3b4e81236adfceba2065b9eb173df608b0cc9715479e2df314113",
+      "size": 62176,
+      "mtime_ns": 1794121104404000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/static-scope.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/analysis/analysis.md",
+      "sha256": "93914251d1d4748443c07f1695618ba89d0ee46b9bc3b0b60ae48023e7dbb19f",
+      "size": 3624,
+      "mtime_ns": 1794144752868000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/analysis/analysis.md"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/analysis/analysis.json",
+      "sha256": "330f5f0c2cb2156dc3eeb31e93a68d36673b9126d803e90b0aae1a3f3d9a5a00",
+      "size": 70248,
+      "mtime_ns": 1794144752868000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/analysis/analysis.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/fixture-src/accepted-scope.json",
+      "sha256": "5e6c2218dbfa4d3711a49be358bc1283151e591d8f4a47ceb024e516ef80cf4d",
+      "size": 63232,
+      "mtime_ns": 1793997366000000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/fixture-src/accepted-scope.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/fixture-src/consume.py",
+      "sha256": "f2862863ee6e8a5c5db1bb653ce9988f823ba397016173b4c0f843bf7702f8e5",
+      "size": 21153,
+      "mtime_ns": 1793997629000000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/fixture-src/consume.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/fixture-src/test_consume.py",
+      "sha256": "7c0a8bc585d04e55101cb8140b1a93c9aafcf5fef8e69f9cf4e98fb803374ddd",
+      "size": 12192,
+      "mtime_ns": 1793997629000000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/fixture-src/test_consume.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/consumer/accepted-scope.json",
+      "sha256": "7fb41d088e59ab510583226ba1ef5bb6c7700c28267ea01372db2435956e7e1c",
+      "size": 62238,
+      "mtime_ns": 1794144752468000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/consumer/accepted-scope.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/consumer/consume.py",
+      "sha256": "f2862863ee6e8a5c5db1bb653ce9988f823ba397016173b4c0f843bf7702f8e5",
+      "size": 21153,
+      "mtime_ns": 1794121122000000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/consumer/consume.py"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/watcher/COMPLETION-BINDING.json",
+      "sha256": "1ba10aea67d0a1167620ad2c2e60583de5377c1c88da3539c10b20f270fa96f8",
+      "size": 1244,
+      "mtime_ns": 1794144752468000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/watcher/COMPLETION-BINDING.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/watcher/START.json",
+      "sha256": "445e17e4a14b1f8e153232ecb55f6e1f46c7c3ba99354a5ac0ae87e7068cd9dc",
+      "size": 283,
+      "mtime_ns": 1794121952104000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/watcher/START.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/watcher/ATTEMPT.json",
+      "sha256": "2d81fdb9e8483db7798c1c41454bfb53b77a780556ac92023346a81e9b6690c9",
+      "size": 492,
+      "mtime_ns": 1794144752472000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/watcher/ATTEMPT.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/watcher/EXIT.json",
+      "sha256": "c69981011d07d2a012db7c52f9ea2356fd7b0f2e8edd04fd7dd9128a4c286a71",
+      "size": 90,
+      "mtime_ns": 1794144752884000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/watcher/EXIT.json"
+    },
+    {
+      "remote_path": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/watcher/heartbeat.json",
+      "sha256": "7af3e36b5570380cfb31f42fe3fd24be26111ad672b8cdf090fc26011a1e677d",
+      "size": 141,
+      "mtime_ns": 1794144752884000000,
+      "local_evidence_path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/watcher/heartbeat.json"
+    }
+  ],
+  "local_inputs": [
+    {
+      "path": "/home/xingchao/workspace/nga/experiments/RC1-SHARED-PREFIX-DEV.md",
+      "sha256": "a716e7ac848758617c2d64fc9dc6dd5e087bf4edaef8685320ba91d0f577d203",
+      "size": 15976
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/experiments/records/RC1-shared-prefix-hostfix-exact-review.json",
+      "sha256": "9e0d4a3decd802aba9b8133b0c86ae8174fc239bc3c52754f697b0e106d58066",
+      "size": 4779
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/RESULT.json",
+      "sha256": "28bfb65857a4829e9b425445649ec8af0ba805e0fbfb12dc93486e2dc46c369c",
+      "size": 19056
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/METRICS-CANDIDATE.json",
+      "sha256": "28bfb65857a4829e9b425445649ec8af0ba805e0fbfb12dc93486e2dc46c369c",
+      "size": 19056
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/HANDOFF.md",
+      "sha256": "26e87ce670fffc4ad7f0dd77da7520e2fcd76bd62a751ee16b3df76e3d95b5a5",
+      "size": 10728
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/CHECKS.json",
+      "sha256": "a6e4379eb2e7ccbc6ca78b7a5a6ecdfa4d4576ada6d9a97985fdcaa11cd6c60a",
+      "size": 9640
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/SOURCEPINS.json",
+      "sha256": "65266b56749593849d60d9c4922aa4ae65f06d17531046db60b048de99326786",
+      "size": 63211
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/independent-result.json",
+      "sha256": "ddc5e61c241151f3399f6f8851445f241c235bfc396ebb9983a27a7cdec1934f",
+      "size": 867058
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/independent_recompute.py",
+      "sha256": "afb8b4df5d7517cba45b5f452b0ab5db5a3b4c340b190a48f4ec7553c8aad530",
+      "size": 28976
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/EXIT.json",
+      "sha256": "da881af8243403a02122b755604f9ee6aecb3c33923c7ae68dc9f6dd46538a55",
+      "size": 68
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/FETCH.json",
+      "sha256": "9691f321fe6be82f94585167918324d88202070102af80ef8e7f0620e2799958",
+      "size": 59071
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/shared-prefix-cpu-completion-notification-20261108/EXIT.json",
+      "sha256": "1ee160baea2f2e14aa88e4f2199120ab24c360ed0c7b0101176bb6fd06a882ef",
+      "size": 630
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/shared-prefix-terminal-notification-reconcile-20261108/SOURCEPINS.json",
+      "sha256": "06dc30ee02d0e6918fb96037342a5c7858ee98fe84e539c3f2a94083e761e9eb",
+      "size": 2934
+    }
+  ],
+  "review_files": [
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/HOST-REVALIDATION.json",
+      "sha256": "8d212d4a077ce40899ad2b479278b6b1a7ba81a22bf5c501037e5f12061e7aa3",
+      "size": 34881
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/RECOMPUTED.json",
+      "sha256": "b1d9ecc4e29076898997a8e5095240bcd5cbf30dd9a5605d6ee3b85b6b924b00",
+      "size": 545726
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/CHECKS.json",
+      "sha256": "ed3a62f8cb8408c05247e8c38c7741271e39c39e9d0a4a5c79a2a16377476a1c",
+      "size": 7098
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/VERDICT.json",
+      "sha256": "631344f0666232434a0e4344ba7456081ee09a0d832074c80145e4ea9afe9026",
+      "size": 18204
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/RESULT.json",
+      "sha256": "631344f0666232434a0e4344ba7456081ee09a0d832074c80145e4ea9afe9026",
+      "size": 18204
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/HANDOFF.md",
+      "sha256": "9b4e2bcd804de2e3fa454af6df56209574cd51fbd823fc12f04c5559df5dd04f",
+      "size": 10414
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/verify_host.py",
+      "sha256": "26f001c3b89f0e89ef936255d503cee3370b82b025a8ac3da375db05fb315b09",
+      "size": 1767
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/review.py",
+      "sha256": "ba9087d40334dad64b91bfcc515a39b8be4d378572b6185fff0cb8e18f497103",
+      "size": 19395
+    },
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/render_review.py",
+      "sha256": "8bae7c4596a878cf523171da033af022f652d8f8dbdc7dcf3e60133eedff455e",
+      "size": 9192
+    }
+  ],
+  "remote_mutations": false,
+  "payloads_read": false,
+  "delegation": false,
+  "note": "SOURCEPINS excludes itself to avoid a circular digest. Evidence copies remain in the completed analysis task; all were independently rehashed on actual host175."
+}

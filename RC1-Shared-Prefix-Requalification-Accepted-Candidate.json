@@ -1,0 +1,521 @@
+{
+  "schema": 1,
+  "status": "APPROVED",
+  "artifact_kind": "analysis_metrics_candidate",
+  "analysis_complete": true,
+  "independent_review_pending": true,
+  "decision": "scoped_DEV_feasibility_benefit_only",
+  "scope": "NOT_OF_RECORD; Qwen3.5-9B Base + unmerged RC1 seed2 terminal3116; DEV192 only",
+  "stage": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix",
+  "cpu_analysis": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-cpu-requal-20261108-hostfix/analysis/analysis.json",
+  "container_id": "1a84024aff241b119ef70a343fd20f46f52c5b566ceea0540156771aeafd83e2",
+  "method": "Independent standard-library reconstruction over fetched immutable saved score vectors and all 48 chunks; runner and consumer not imported or executed.",
+  "numerical_pass": true,
+  "timing_valid": true,
+  "all_pairs_benefit": true,
+  "scientific_gates": {
+    "frozen": true,
+    "max_abs_candidate_delta_nat": 0.001,
+    "disallowed_flip_reference_gap_above_nat": 0.002,
+    "near_tie_cutoffs_nat": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "physical_rows": [
+      33,
+      96
+    ],
+    "transforms": [
+      "clean",
+      "question_only",
+      "empty_input"
+    ],
+    "unique_conditions": 192,
+    "warmup_per_path": 1,
+    "measured_orders": [
+      [
+        "rightpad",
+        "shared_prefix"
+      ],
+      [
+        "shared_prefix",
+        "rightpad"
+      ],
+      [
+        "rightpad",
+        "shared_prefix"
+      ]
+    ],
+    "benefit_rule": "numerical_pass AND timing_valid AND all three measured shared raw walls strictly lower; no subtraction"
+  },
+  "max_abs_candidate_delta_nat": 0.0001461505889892578,
+  "counterexamples": {
+    "numerical_badcases": [],
+    "argmax_flips": [],
+    "timing_no_benefit_pairs": [],
+    "near_ties_retained_in": "independent-result.json#/comparisons",
+    "duplicate_groups_per_pair": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "pairs": [
+    {
+      "pass_name": "warmup",
+      "measured": false,
+      "order": [
+        "rightpad",
+        "shared_prefix"
+      ],
+      "rightpad_raw_wall_seconds": 3867.673990990006,
+      "shared_prefix_raw_wall_seconds": 1661.5170304500207,
+      "raw_wall_ratio_rightpad_over_shared": 2.327796778551496,
+      "observed_lower_wall": true,
+      "numerical_pass": true,
+      "rightpad_question_conditions_per_s_per_chip": 0.04964223987008116,
+      "shared_prefix_question_conditions_per_s_per_chip": 0.11555704604965555,
+      "chips": 1
+    },
+    {
+      "pass_name": "1",
+      "measured": true,
+      "order": [
+        "rightpad",
+        "shared_prefix"
+      ],
+      "rightpad_raw_wall_seconds": 3865.8409093600058,
+      "shared_prefix_raw_wall_seconds": 1681.342034530011,
+      "raw_wall_ratio_rightpad_over_shared": 2.2992590620864553,
+      "observed_lower_wall": true,
+      "numerical_pass": true,
+      "rightpad_question_conditions_per_s_per_chip": 0.04966577893444296,
+      "shared_prefix_question_conditions_per_s_per_chip": 0.11419449229060055,
+      "chips": 1
+    },
+    {
+      "pass_name": "2",
+      "measured": true,
+      "order": [
+        "shared_prefix",
+        "rightpad"
+      ],
+      "rightpad_raw_wall_seconds": 3865.912216239987,
+      "shared_prefix_raw_wall_seconds": 1685.6851056399755,
+      "raw_wall_ratio_rightpad_over_shared": 2.293377454250141,
+      "observed_lower_wall": true,
+      "numerical_pass": true,
+      "rightpad_question_conditions_per_s_per_chip": 0.049664862847491276,
+      "shared_prefix_question_conditions_per_s_per_chip": 0.11390027672286196,
+      "chips": 1
+    },
+    {
+      "pass_name": "3",
+      "measured": true,
+      "order": [
+        "rightpad",
+        "shared_prefix"
+      ],
+      "rightpad_raw_wall_seconds": 3865.7951803700125,
+      "shared_prefix_raw_wall_seconds": 1661.6698134200124,
+      "raw_wall_ratio_rightpad_over_shared": 2.3264520719754294,
+      "observed_lower_wall": true,
+      "numerical_pass": true,
+      "rightpad_question_conditions_per_s_per_chip": 0.04966636643735037,
+      "shared_prefix_question_conditions_per_s_per_chip": 0.11554642110566468,
+      "chips": 1
+    }
+  ],
+  "comparisons": [
+    {
+      "pass_name": "warmup",
+      "numerical_pass": true,
+      "conditions": 192,
+      "candidate_scores": 11184,
+      "max_abs_delta": 0.0001461505889892578,
+      "near_ties": {
+        "rightpad": {
+          "0.001": 1,
+          "0.01": 2,
+          "0.1": 13
+        },
+        "shared_prefix": {
+          "0.001": 1,
+          "0.01": 2,
+          "0.1": 13
+        }
+      },
+      "exact_top_ties": {
+        "rightpad": 0,
+        "shared_prefix": 0
+      },
+      "r0_correct": {
+        "rightpad": 70,
+        "shared_prefix": 70
+      },
+      "duplicate_groups": 0,
+      "flips": [],
+      "badcases": []
+    },
+    {
+      "pass_name": "1",
+      "numerical_pass": true,
+      "conditions": 192,
+      "candidate_scores": 11184,
+      "max_abs_delta": 0.0001461505889892578,
+      "near_ties": {
+        "rightpad": {
+          "0.001": 1,
+          "0.01": 2,
+          "0.1": 13
+        },
+        "shared_prefix": {
+          "0.001": 1,
+          "0.01": 2,
+          "0.1": 13
+        }
+      },
+      "exact_top_ties": {
+        "rightpad": 0,
+        "shared_prefix": 0
+      },
+      "r0_correct": {
+        "rightpad": 70,
+        "shared_prefix": 70
+      },
+      "duplicate_groups": 0,
+      "flips": [],
+      "badcases": []
+    },
+    {
+      "pass_name": "2",
+      "numerical_pass": true,
+      "conditions": 192,
+      "candidate_scores": 11184,
+      "max_abs_delta": 0.0001461505889892578,
+      "near_ties": {
+        "rightpad": {
+          "0.001": 1,
+          "0.01": 2,
+          "0.1": 13
+        },
+        "shared_prefix": {
+          "0.001": 1,
+          "0.01": 2,
+          "0.1": 13
+        }
+      },
+      "exact_top_ties": {
+        "rightpad": 0,
+        "shared_prefix": 0
+      },
+      "r0_correct": {
+        "rightpad": 70,
+        "shared_prefix": 70
+      },
+      "duplicate_groups": 0,
+      "flips": [],
+      "badcases": []
+    },
+    {
+      "pass_name": "3",
+      "numerical_pass": true,
+      "conditions": 192,
+      "candidate_scores": 11184,
+      "max_abs_delta": 0.0001461505889892578,
+      "near_ties": {
+        "rightpad": {
+          "0.001": 1,
+          "0.01": 2,
+          "0.1": 13
+        },
+        "shared_prefix": {
+          "0.001": 1,
+          "0.01": 2,
+          "0.1": 13
+        }
+      },
+      "exact_top_ties": {
+        "rightpad": 0,
+        "shared_prefix": 0
+      },
+      "r0_correct": {
+        "rightpad": 70,
+        "shared_prefix": 70
+      },
+      "duplicate_groups": 0,
+      "flips": [],
+      "badcases": []
+    }
+  ],
+  "pass_diagnostics": {
+    "warmup-rightpad": {
+      "chips": 1,
+      "resumed": false,
+      "raw_wall_seconds": 3867.673990990006,
+      "synchronized_score_seconds": 3866.2111186399707,
+      "wall_question_conditions_per_s_per_chip": 0.04964223987008116,
+      "score_question_conditions_per_s_per_chip": 0.04966102318477126,
+      "actual_memory_bytes": {
+        "current_allocated_bytes": 35988793856,
+        "peak_allocated_bytes": 41052137984,
+        "current_reserved_bytes": 49318723584,
+        "peak_reserved_bytes": 49318723584
+      },
+      "encoding_seconds": 1.2614979200006928,
+      "commit_seconds": 0.14522028001374565,
+      "cache_check_seconds": 0.0,
+      "cache_checks": 0,
+      "forwarded_positions": 10293484,
+      "max_parent_state_bytes": 0,
+      "hf32": {
+        "device": "npu",
+        "matmul": false,
+        "conv": false
+      },
+      "evidence": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-rightpad.json"
+    },
+    "warmup-shared_prefix": {
+      "chips": 1,
+      "resumed": false,
+      "raw_wall_seconds": 1661.5170304500207,
+      "synchronized_score_seconds": 1660.0818917199795,
+      "wall_question_conditions_per_s_per_chip": 0.11555704604965555,
+      "score_question_conditions_per_s_per_chip": 0.11565694497219799,
+      "actual_memory_bytes": {
+        "current_allocated_bytes": 35988793856,
+        "peak_allocated_bytes": 37534968320,
+        "current_reserved_bytes": 49345986560,
+        "peak_reserved_bytes": 49345986560
+      },
+      "encoding_seconds": 1.2215624900127295,
+      "commit_seconds": 0.15464575999067165,
+      "cache_check_seconds": 19.132576989679364,
+      "cache_checks": 1440,
+      "forwarded_positions": 173965,
+      "max_parent_state_bytes": 120586240,
+      "hf32": {
+        "device": "npu",
+        "matmul": false,
+        "conv": false
+      },
+      "evidence": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/warmup-shared_prefix.json"
+    },
+    "1-rightpad": {
+      "chips": 1,
+      "resumed": false,
+      "raw_wall_seconds": 3865.8409093600058,
+      "synchronized_score_seconds": 3864.4126692999853,
+      "wall_question_conditions_per_s_per_chip": 0.04966577893444296,
+      "score_question_conditions_per_s_per_chip": 0.04968413480405539,
+      "actual_memory_bytes": {
+        "current_allocated_bytes": 35988793856,
+        "peak_allocated_bytes": 41052137984,
+        "current_reserved_bytes": 49345986560,
+        "peak_reserved_bytes": 49345986560
+      },
+      "encoding_seconds": 1.2301935299765319,
+      "commit_seconds": 0.13903540003229864,
+      "cache_check_seconds": 0.0,
+      "cache_checks": 0,
+      "forwarded_positions": 10293484,
+      "max_parent_state_bytes": 0,
+      "hf32": {
+        "device": "npu",
+        "matmul": false,
+        "conv": false
+      },
+      "evidence": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-rightpad.json"
+    },
+    "1-shared_prefix": {
+      "chips": 1,
+      "resumed": false,
+      "raw_wall_seconds": 1681.342034530011,
+      "synchronized_score_seconds": 1679.8753227599664,
+      "wall_question_conditions_per_s_per_chip": 0.11419449229060055,
+      "score_question_conditions_per_s_per_chip": 0.1142941963600917,
+      "actual_memory_bytes": {
+        "current_allocated_bytes": 35988793856,
+        "peak_allocated_bytes": 37534968320,
+        "current_reserved_bytes": 49345986560,
+        "peak_reserved_bytes": 49345986560
+      },
+      "encoding_seconds": 1.245742600003723,
+      "commit_seconds": 0.14359945998876356,
+      "cache_check_seconds": 19.465803010039963,
+      "cache_checks": 1440,
+      "forwarded_positions": 173965,
+      "max_parent_state_bytes": 120586240,
+      "hf32": {
+        "device": "npu",
+        "matmul": false,
+        "conv": false
+      },
+      "evidence": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/1-shared_prefix.json"
+    },
+    "2-rightpad": {
+      "chips": 1,
+      "resumed": false,
+      "raw_wall_seconds": 3865.912216239987,
+      "synchronized_score_seconds": 3864.3513347100234,
+      "wall_question_conditions_per_s_per_chip": 0.049664862847491276,
+      "score_question_conditions_per_s_per_chip": 0.04968492338557189,
+      "actual_memory_bytes": {
+        "current_allocated_bytes": 35988793856,
+        "peak_allocated_bytes": 41052137984,
+        "current_reserved_bytes": 49345986560,
+        "peak_reserved_bytes": 49345986560
+      },
+      "encoding_seconds": 1.260455039999215,
+      "commit_seconds": 0.23991432003094815,
+      "cache_check_seconds": 0.0,
+      "cache_checks": 0,
+      "forwarded_positions": 10293484,
+      "max_parent_state_bytes": 0,
+      "hf32": {
+        "device": "npu",
+        "matmul": false,
+        "conv": false
+      },
+      "evidence": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-rightpad.json"
+    },
+    "2-shared_prefix": {
+      "chips": 1,
+      "resumed": false,
+      "raw_wall_seconds": 1685.6851056399755,
+      "synchronized_score_seconds": 1684.1446932000108,
+      "wall_question_conditions_per_s_per_chip": 0.11390027672286196,
+      "score_question_conditions_per_s_per_chip": 0.11400445625321214,
+      "actual_memory_bytes": {
+        "current_allocated_bytes": 35988793856,
+        "peak_allocated_bytes": 37534968320,
+        "current_reserved_bytes": 49345986560,
+        "peak_reserved_bytes": 49345986560
+      },
+      "encoding_seconds": 1.234179419989232,
+      "commit_seconds": 0.2452512999298051,
+      "cache_check_seconds": 19.4856916097051,
+      "cache_checks": 1440,
+      "forwarded_positions": 173965,
+      "max_parent_state_bytes": 120586240,
+      "hf32": {
+        "device": "npu",
+        "matmul": false,
+        "conv": false
+      },
+      "evidence": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/2-shared_prefix.json"
+    },
+    "3-rightpad": {
+      "chips": 1,
+      "resumed": false,
+      "raw_wall_seconds": 3865.7951803700125,
+      "synchronized_score_seconds": 3864.3588818400167,
+      "wall_question_conditions_per_s_per_chip": 0.04966636643735037,
+      "score_question_conditions_per_s_per_chip": 0.049684826350439554,
+      "actual_memory_bytes": {
+        "current_allocated_bytes": 35988793856,
+        "peak_allocated_bytes": 41052137984,
+        "current_reserved_bytes": 49345986560,
+        "peak_reserved_bytes": 49345986560
+      },
+      "encoding_seconds": 1.2376707599905785,
+      "commit_seconds": 0.14027346993680112,
+      "cache_check_seconds": 0.0,
+      "cache_checks": 0,
+      "forwarded_positions": 10293484,
+      "max_parent_state_bytes": 0,
+      "hf32": {
+        "device": "npu",
+        "matmul": false,
+        "conv": false
+      },
+      "evidence": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-rightpad.json"
+    },
+    "3-shared_prefix": {
+      "chips": 1,
+      "resumed": false,
+      "raw_wall_seconds": 1661.6698134200124,
+      "synchronized_score_seconds": 1659.963106100011,
+      "wall_question_conditions_per_s_per_chip": 0.11554642110566468,
+      "score_question_conditions_per_s_per_chip": 0.11566522128982318,
+      "actual_memory_bytes": {
+        "current_allocated_bytes": 35988793856,
+        "peak_allocated_bytes": 37534968320,
+        "current_reserved_bytes": 49345986560,
+        "peak_reserved_bytes": 49345986560
+      },
+      "encoding_seconds": 1.486498069978552,
+      "commit_seconds": 0.1586379700456746,
+      "cache_check_seconds": 19.157002899883082,
+      "cache_checks": 1440,
+      "forwarded_positions": 173965,
+      "max_parent_state_bytes": 120586240,
+      "hf32": {
+        "device": "npu",
+        "matmul": false,
+        "conv": false
+      },
+      "evidence": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-dev-requal-20261108-hostfix/output/3-shared_prefix.json"
+    }
+  },
+  "memory_at_load": {
+    "free_bytes": 28612804608,
+    "total_bytes": 65452113920,
+    "reserved_bytes": 36435918848,
+    "budget_bytes": 8589934592
+  },
+  "timing_totals": {
+    "eight_pass_wall_seconds": 22155.43628100003,
+    "container_lifetime_seconds": 22201.252248048782,
+    "load_and_lifecycle_remainder_seconds": 45.81596704875119
+  },
+  "suspicious_success_audit": {
+    "score_repetition": {
+      "rightpad": {
+        "all_four_score_arrays_identical": true,
+        "distinct_pass_file_sha256_count": 4,
+        "distinct_wall_time_count": 4
+      },
+      "shared_prefix": {
+        "all_four_score_arrays_identical": true,
+        "distinct_pass_file_sha256_count": 4,
+        "distinct_wall_time_count": 4
+      }
+    },
+    "nonzero_candidate_deltas": 43796,
+    "flags_preserved": [
+      "zero_argmax_flips",
+      "zero_numerical_badcases",
+      "zero_duplicate_groups",
+      "zero_exact_top_ties",
+      "identical_per_path_score_arrays_across_repeats"
+    ],
+    "assessment": "Fresh bound files and 48 matching chronological chunks, different raw wall timings and nonzero cross-path differences support deterministic repeats; no new population or edge-case coverage inferred."
+  },
+  "limitations": [
+    "NOT_OF_RECORD DEV-only diagnostic: exactly 64 physical questions x three transforms, 192 unique question-conditions; repetitions are not independent questions or extra population.",
+    "Only Qwen3.5-9B Base, unmerged RC1 seed2 terminal3116 adapter, exact pinned FP32 image/source, physical4/logical0, cap8 and registered memory budget. No TEST, other models, other seeds, cross-device, training speed or production claims.",
+    "All saved ordered candidate IDs, token IDs and gold agree across eight passes. Common upstream identity correctness relies on accepted readiness/tokenizer/asset receipts; this analysis reads and hashes no dataset, model, adapter or tokenizer payload.",
+    "Process-level no-resume provenance uses accepted runner timing_valid and all eight resumed flags, corroborated by retained generation and chronological fresh chunks. The runner resume_note is unconditional explanatory text, not evidence of a resume.",
+    "Runtime records 1440 successful parent-cache checks per shared pass. Sibling isolation relies on the unchanged accepted fork implementation and prior qualification; no independent runtime sibling-mutation counter is saved.",
+    "No duplicate-token candidate groups or exact top ties occur in this DEV population; duplicate expansion and exact-tie edge cases receive no new empirical coverage here.",
+    "Raw end-to-end pass wall time includes encoding, checkpoint commits and cache checks; model loading and final report/lifecycle are outside the timed passes. Warmup timing is diagnostic only; all benefit gates use the three measured raw-wall pairs with nothing subtracted.",
+    "Peak reserved memory is allocator state for sequential paths in one process and can retain baseline allocations. Equal reserved memory cannot establish equal intrinsic memory needs or memory savings; post-model free bytes are a load-time readback.",
+    "Forwarded positions are layout-dependent diagnostics and their ratio is not measured speedup. Near ties remain visible even with zero flips; R0 is strict unique-top gold correctness, never the consistency metric.",
+    "Static scope preparation_only and corrected-stage-review-pending text are immutable preparation metadata; actual authorization and actual-launch review receipts establish their later history. They provide no adoption authority.",
+    "APPROVED denotes this exact analysis candidate for independent review. Main owns publication; scorer adoption/default changes and any launch require separate authority. Rightpad remains fallback."
+  ],
+  "publication_authorized": false,
+  "adoption_authorized": false,
+  "launch_authorized": false,
+  "default_change_authorized": false,
+  "TEST_claims": false,
+  "fallback": "rightpad",
+  "publication_owner": "main",
+  "host_observed_utc": "2026-11-08T13:38:04.968025+00:00",
+  "checks": "CHECKS.json",
+  "sourcepins": "SOURCEPINS.json",
+  "full_reconstruction": "independent-result.json"
+}

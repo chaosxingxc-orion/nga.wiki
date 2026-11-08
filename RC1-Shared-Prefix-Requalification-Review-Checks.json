@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "all_passed": true,
+  "checks_count": 21,
+  "checks": [
+    {
+      "name": "fresh host175 hashes match all 111 evidence copies",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/HOST-REVALIDATION.json",
+      "detail": null
+    },
+    {
+      "name": "analysis input/output pin closure and exact metrics candidate",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/SOURCEPINS.json",
+      "detail": null
+    },
+    {
+      "name": "dispatch pins exact preregistration and review",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/DISPATCH-AUTHORIZATION.json",
+      "detail": null
+    },
+    {
+      "name": "all corrected stage and CPU package preregistration hashes match",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/experiments/RC1-SHARED-PREFIX-DEV.md",
+      "detail": null
+    },
+    {
+      "name": "prepared/finalized/ready closure",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/FINALIZED.json",
+      "detail": null
+    },
+    {
+      "name": "live retained generation fixed image exited0 no OOM/restart",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/HOST-REVALIDATION.json",
+      "detail": null
+    },
+    {
+      "name": "one physical4 mapped to logical0",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/HOST-REVALIDATION.json",
+      "detail": null
+    },
+    {
+      "name": "actual launch argv exact frozen command",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/LAUNCH-INTENT.json",
+      "detail": null
+    },
+    {
+      "name": "terminal marker runner supervisor release agree",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/TERMINAL.json",
+      "detail": null
+    },
+    {
+      "name": "release exact claim generation chip and historical allocation",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/RELEASE.json",
+      "detail": null
+    },
+    {
+      "name": "completion binding and static scope exact actual generation",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/watcher/COMPLETION-BINDING.json",
+      "detail": null
+    },
+    {
+      "name": "CPU watcher success with pinned interpreter and consumer",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/watcher/ATTEMPT.json",
+      "detail": null
+    },
+    {
+      "name": "notification success only wakeup; pointers and receipt hashes revalidated",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/execution/shared-prefix-cpu-completion-notification-20261108/EXIT.json",
+      "detail": null
+    },
+    {
+      "name": "scientific gates and runtime population/resource binding unchanged",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/experiments/RC1-SHARED-PREFIX-DEV.md",
+      "detail": null
+    },
+    {
+      "name": "eight complete ordered finite passes and 48 chunks reconcile",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-dev-requal-20261108-hostfix/output",
+      "detail": {
+        "conditions_per_pass": 192,
+        "candidate_scores_per_pass": 11184,
+        "shared_parent_checks": 5760
+      }
+    },
+    {
+      "name": "independent four-pair reconstruction equals candidate and CPU consumer",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/RESULT.json",
+      "detail": {
+        "paired_decisions_checked": 768,
+        "finite_candidate_deltas_checked": 44736,
+        "nonzero_candidate_deltas": 43796
+      }
+    },
+    {
+      "name": "fresh eight-pass chronology and raw walls fit retained lifetime",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-review-20261108/HOST-REVALIDATION.json",
+      "detail": {
+        "eight_pass_raw_wall_seconds": 22155.43628100003,
+        "container_lifetime_seconds": 22201.252248048782,
+        "remaining_lifecycle_seconds": 45.81596704875119
+      }
+    },
+    {
+      "name": "numerical timing and all-three-raw-wall benefit gates independently satisfied",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/evidence/shared-prefix-cpu-requal-20261108-hostfix/analysis/analysis.json",
+      "detail": null
+    },
+    {
+      "name": "all eight resource component rate memory diagnostics reconcile",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/RESULT.json",
+      "detail": null
+    },
+    {
+      "name": "suspicious success audit preserves zero-flip and repeated-score flags",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/RESULT.json",
+      "detail": null
+    },
+    {
+      "name": "candidate has no launch publication adoption or default authority and retains fallback",
+      "passed": true,
+      "evidence": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/shared-prefix-result-analysis-20261108/RESULT.json",
+      "detail": null
+    }
+  ],
+  "method": "Separate standard-library reconstruction; fresh host175 hashes and docker inspection; no runner/consumer/model execution."
+}

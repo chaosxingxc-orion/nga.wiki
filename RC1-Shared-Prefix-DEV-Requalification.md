@@ -1,6 +1,65 @@
 # RC1 shared-prefix DEV requalification
 
-**Status: RUNNING; numerical and timing results pending.** Started on host175 physical4/logical0 at 2026-11-08 07:12:22 UTC. Main independently observed the retained container running, exact fixedRC1 image/device mapping, supervisor PID2642999/start ticks17198207 and CPU watcher PID2645316/start ticks17200129. Container ID: `1a84024aff241b119ef70a343fd20f46f52c5b566ceea0540156771aeafd83e2`. CPU consumption waits for matching successful completion and release at600s intervals; independent operational review passed at host175 07:17:15 UTC, with a fresh runner heartbeat and rightpad warmup (0/192 complete at that observation). The first CPU watcher interval was verified; later consumption remains pending; no numerical benefit or adoption is claimed. The [prospective protocol](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-SHARED-PREFIX-DEV.md) was published before launch in main commit0850b48, with this prelaunch page in wiki commit9b2f52a.
+**Status: COMPLETED; independent scoped DEV result review APPROVED (2026-11-08).** The retained host175 generation and CPU completion evidence were independently verified; exit status alone was not the acceptance. `numerical_pass=true`, `timing_valid=true`, `all_pairs_benefit=true`. This is a NOT_OF_RECORD DEV feasibility result, not a default or adoption decision. Rightpad remains the fallback. The [prospective protocol](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-SHARED-PREFIX-DEV.md) was published before launch in main commit 0850b48, with this prelaunch page in wiki commit 9b2f52a.
+
+
+## Independently accepted actual result (2026-11-08)
+
+Review verdict `PASS_SCOPED_DEV192_RESULT_REVIEW`; all 21 checks passed. Review independently rehashed the host evidence and separately recomputed the saved outputs. The earlier [scoped DEV experiment](RC1-Shared-Prefix-DEV) is a separate experiment; its numbers are not substituted for this requalification.
+
+The dispatch-authorized preregistration hash is `a716e7ac848758617c2d64fc9dc6dd5e087bf4edaef8685320ba91d0f577d203`. All corrected stage/CPU pins, PREPARED/FINALIZED source closure and runtime configuration match. Frozen gates: full finite ordered vectors; maximum absolute delta ≤0.001 nat; flip at reference gap >0.002 nat fails; missing/extra identities, broken duplicate expansion or cache mutation fails. DEV rows33–96 under clean/question_only/empty_input give 192 unique conditions. Budget8GiB, allowance2GiB, extra16MiB/row and cap8 are unchanged. One warmup/path then AB/BA/AB measured order; all three shared raw walls must be strictly lower with fresh timing.
+
+The separate stdlib-only reviewer recalculation validated all eight passes, 48 chunks, 44,736 paired candidate deltas and all 768 paired decisions, including both margins and exact top-tie sets. It imported or executed no runner, consumer or model. Complete ordered key/gold/candidate/token identities agree with each other and accepted manifest statistics; upstream payload identity remains inherited from accepted receipts.
+
+| Pair | Order | Conditions / scores per path | Max delta nat | Flips | Near ties ≤.001/.01/.1 R=S | R0 correct R/S | Numerical pass |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| warmup | rightpad → shared_prefix | 192 / 11184 | 0.00014615058898925781 | 0 | 1/2/13 | 70/70 | true |
+| 1 | rightpad → shared_prefix | 192 / 11184 | 0.00014615058898925781 | 0 | 1/2/13 | 70/70 | true |
+| 2 | shared_prefix → rightpad | 192 / 11184 | 0.00014615058898925781 | 0 | 1/2/13 | 70/70 | true |
+| 3 | rightpad → shared_prefix | 192 / 11184 | 0.00014615058898925781 | 0 | 1/2/13 | 70/70 | true |
+
+No exact top ties or duplicate-token groups occur in any pair. R0 is unique-top gold correctness, not a consistency metric. No new empirical exact-tie or duplicate-expansion edge-case coverage is claimed. All decisions and both margins are retained in `RECOMPUTED.json`.
+
+| Pair | Rightpad raw wall s | Shared raw wall s | Rightpad/shared | Rightpad conditions/s/chip | Shared conditions/s/chip |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| warmup (diagnostic) | 3867.673990990 | 1661.517030450 | 2.327796779 | 0.049642240 | 0.115557046 |
+| 1 | 3865.840909360 | 1681.342034530 | 2.299259062 | 0.049665779 | 0.114194492 |
+| 2 | 3865.912216240 | 1685.685105640 | 2.293377454 | 0.049664863 | 0.113900277 |
+| 3 | 3865.795180370 | 1661.669813420 | 2.326452072 | 0.049666366 | 0.115546421 |
+
+All rates are for one chip. Warmup is excluded from the benefit decision. No overhead subtraction. Scoring synchronizes before and after each chunk. Raw pass walls include encoding, chunk commits and runtime cache checks; they stop before writing each final full-pass JSON. Model loading, final pass serialization and final report/lifecycle sit outside these pass walls. This refines the candidate’s broad end-to-end wording without changing any metric or gate. Host-only chronology matches warmup/AB/BA/AB; all eight resumed flags are false, and process timing_valid is true. The runner’s resume_note is unconditional explanatory text. The eight raw walls sum to 22,155.436281s within the retained 22,201.252248s lifetime.
+
+| Pass (one chip) | Reserved current/peak bytes | Score s | Encoding s | Chunk commit s | Cache check s/count | Forwarded positions |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| warmup-rightpad | 49318723584/49318723584 | 3866.211119 | 1.261498 | 0.145220 | 0.000000/0 | 10293484 |
+| warmup-shared_prefix | 49345986560/49345986560 | 1660.081892 | 1.221562 | 0.154646 | 19.132577/1440 | 173965 |
+| 1-rightpad | 49345986560/49345986560 | 3864.412669 | 1.230194 | 0.139035 | 0.000000/0 | 10293484 |
+| 1-shared_prefix | 49345986560/49345986560 | 1679.875323 | 1.245743 | 0.143599 | 19.465803/1440 | 173965 |
+| 2-rightpad | 49345986560/49345986560 | 3864.351335 | 1.260455 | 0.239914 | 0.000000/0 | 10293484 |
+| 2-shared_prefix | 49345986560/49345986560 | 1684.144693 | 1.234179 | 0.245251 | 19.485692/1440 | 173965 |
+| 3-rightpad | 49345986560/49345986560 | 3864.358882 | 1.237671 | 0.140273 | 0.000000/0 | 10293484 |
+| 3-shared_prefix | 49345986560/49345986560 | 1659.963106 | 1.486498 | 0.158638 | 19.157003/1440 | 173965 |
+
+Load-time reserved memory is36,435,918,848 bytes, free28,612,804,608 and total65,452,113,920. Largest parent state120,586,240 bytes. All eight HF32 matmul/conv readbacks are false. All four shared passes record1,440 successful parent-cache checks each (5,760 total). No runtime parent mutation exception is observed. Sibling isolation rests on accepted unchanged fork code and previous qualification; no separate runtime sibling-mutation counter exists. Current/peak allocated memory and all component rates are in RESULT.json. Sequential allocator reserved memory cannot establish intrinsic memory equality or savings; forwarded-position ratios are not measured speedup.
+
+Suspicious-success checks remain explicit: zero flips/badcases, zero duplicate groups/exact ties, and identical scores across four repeats per path. All eight pass hashes and timings differ within their paths; chronological fresh chunks reconcile, and 43,796 of 44,736 paired candidate deltas are nonzero. The saved evidence supports deterministic repeats without expanding the 192-condition population.
+
+Limits and disposition:
+- NOT_OF_RECORD DEV-only diagnostic: exactly 64 physical questions x three transforms, 192 unique question-conditions; repetitions are not independent questions or extra population.
+- Only Qwen3.5-9B Base, unmerged RC1 seed2 terminal3116 adapter, exact pinned FP32 image/source, physical4/logical0, cap8 and registered memory budget. No TEST, other models, other seeds, cross-device, training speed or production claims.
+- All saved ordered candidate IDs, token IDs and gold agree across eight passes. Common upstream identity correctness relies on accepted readiness/tokenizer/asset receipts; this analysis reads and hashes no dataset, model, adapter or tokenizer payload.
+- Process-level no-resume provenance uses accepted runner timing_valid and all eight resumed flags, corroborated by retained generation and chronological fresh chunks. The runner resume_note is unconditional explanatory text, not evidence of a resume.
+- Runtime records 1440 successful parent-cache checks per shared pass. Sibling isolation relies on the unchanged accepted fork implementation and prior qualification; no independent runtime sibling-mutation counter is saved.
+- No duplicate-token candidate groups or exact top ties occur in this DEV population; duplicate expansion and exact-tie edge cases receive no new empirical coverage here.
+- Raw end-to-end pass wall time includes encoding, checkpoint commits and cache checks; model loading and final report/lifecycle are outside the timed passes. Warmup timing is diagnostic only; all benefit gates use the three measured raw-wall pairs with nothing subtracted.
+- Peak reserved memory is allocator state for sequential paths in one process and can retain baseline allocations. Equal reserved memory cannot establish equal intrinsic memory needs or memory savings; post-model free bytes are a load-time readback.
+- Forwarded positions are layout-dependent diagnostics and their ratio is not measured speedup. Near ties remain visible even with zero flips; R0 is strict unique-top gold correctness, never the consistency metric.
+- Static scope preparation_only and corrected-stage-review-pending text are immutable preparation metadata; actual authorization and actual-launch review receipts establish their later history. They provide no adoption authority.
+- Pass wall timing stops before serializing the final full-pass JSON; per-chunk commits, encoding and cache checks are included. Loading, final pass serialization and report/lifecycle are outside those pass walls.
+- This review is Codex executing the explicitly assigned review directly; no separate Astra/Fable model or delegated review was used.
+
+
+Exact accepted artifacts: [candidate](RC1-Shared-Prefix-Requalification-Accepted-Candidate.json), [independent verdict](RC1-Shared-Prefix-Requalification-Independent-Verdict.json), [recomputed decisions and chronology](RC1-Shared-Prefix-Requalification-Independent-Recomputed.json), [checks](RC1-Shared-Prefix-Requalification-Review-Checks.json), and [review source pins](RC1-Shared-Prefix-Requalification-Review-Sourcepins.json). Candidate SHA-256 `28bfb65857a4829e9b425445649ec8af0ba805e0fbfb12dc93486e2dc46c369c`; verdict SHA-256 `631344f0666232434a0e4344ba7456081ee09a0d832074c80145e4ea9afe9026`; recomputed SHA-256 `b1d9ecc4e29076898997a8e5095240bcd5cbf30dd9a5605d6ee3b85b6b924b00`. Process logs remain local/Ceph.
 
 ## Purpose and hypothesis
 
@@ -57,7 +116,7 @@ Stage: `/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/shared-prefix-
 
 Review snapshots: [config](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/records/RC1-shared-prefix-hostfix-config.json), [PREPARED](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/records/RC1-shared-prefix-hostfix-PREPARED.json), [FINALIZED](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/records/RC1-shared-prefix-hostfix-FINALIZED.json), [CPU config](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/records/RC1-shared-prefix-hostfix-cpu-config.json), [CPU static scope](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/records/RC1-shared-prefix-hostfix-cpu-static-scope.json). These snapshots must be published with this amendment.
 
-Main must publish the dated amendment, linked receipts on origin/main and this prelaunch page in the GitHub Wiki before dispatch. Bind the published amendment and exact review to a fresh DISPATCH-AUTHORIZATION.json through the existing authorized process, including the exact PREPARED/FINALIZED hashes. At dispatch recheck physical4 predecessor generation/release, existing allocator, ready TEST priority and Docker conflicts. Protect H2 physical2/3 and other-project0/1/6/7. Nothing here reserves a chip or adds authority. Actual future IDs must come from launch records, never from an earlier attempt.
+Historical pre-dispatch requirement: publish the dated amendment, linked receipts and this prelaunch page before dispatch. Bind the published amendment and exact review to a fresh DISPATCH-AUTHORIZATION.json through the existing authorized process, including the exact PREPARED/FINALIZED hashes. At dispatch recheck physical4 predecessor generation/release, existing allocator, ready TEST priority and Docker conflicts. Protect H2 physical2/3 and other-project0/1/6/7. Nothing here reserves a chip or adds authority. Actual future IDs must come from launch records, never from an earlier attempt.
 
 ## Phases and durable execution
 
