@@ -1,12 +1,12 @@
 # H2：4B 候选竞争损失 DEV 探索
 
-当前状态更正（2026-11-08 05:00 UTC）：factor最小导入修复经真实RC1 CPU探针及Astra定点审查后，已实际完成两独立进程各1更新；producer于04:53 UTC exit0、卡5释放，自动CPU exit0。CPU报告仍为INCONCLUSIVE_BASELINE_CEILING_BREACH，新的因素数值尚待Sol/Astra独立分析，不能宣称根因、等价或提速。旧失败终态保留。H2正式训练读数04:52 UTC为1224/3116、1249/3116；DEV生产未arm。详见[最新报告](Research-Status-and-Plan)。
+当前状态更新（2026-11-08）：factor修复重试NPU+CPU完成，Sol复算和Astra结果复核已完成，限定接受负工程与局部代数描述。冻结门限仍超限，不接受优化、训练等价或提速；[完整当前结论](RC1-H2-Public-Factor-Conclusions)及[独立审查](RC1-H2-Public-Factor-Review.json)。H2正式训练05:12 UTC读数1235/3116、1260/3116；DEV接续已独立接受并于05:20 UTC实际启用CPU等待；未领卡，真实DEV推理尚未开始。
 
 更新：2026-11-07 14:33 UTC。
 
 正式训练14:22 UTC脚本读数：卡2 seed2为618/3116，卡3 seed3为603/3116，均无错误标志。新的首差异实际结果已由Astra限定接受为工程负结果：914/2977行超固定门限，第二问题layer9 gate_proj LoRA-B累计梯度首次出现保存差异；并未证明根因。该接受结论取代上文“实际结果待审”的旧状态，[精确审查](RC1-H2-First-Divergence-Actual-Review.json)。
 
-factor最早实际尝试因同目录模块导入故障exit1；2026-11-08经最小修复重试后NPU+CPU均exit0，已生成成对公共接口因素比较，独立结果分析待完成。固定门限和既有负工程结论不变。DEV后台arm有局部真实进程测试，候选采集比较修复及完整链仍待验收，不阻塞独立参考TEST。
+factor最早实际尝试因同目录模块导入故障exit1；最小修复重试后NPU+CPU均exit0，成对因素已独立复算和Astra限定接受。第二问题目标输入一致但传入cotangent不同，来源仍未确定；不得解释为原生内核根因。固定门限不变。DEV后台arm及合成链、资源交付工具已通过定点功能审查并实际部署CPU等待，不阻塞独立参考TEST。
 
 当前状态：2026-11-07 11:52:05 UTC（北京时间19:52）的175专用脚本摘要。两seed各单卡训练仍在运行，尚无完整训练或DEV效果结论。
 

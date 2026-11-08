@@ -1,26 +1,24 @@
 # 当前研究状态与下一阶段计划
 
-更新：2026-11-08 05:00 UTC（北京时间13:00）实际终态及容器快照；H2进度采用04:52 UTC的600秒脚本摘要。当前状态原位替换，既有已接受科学指标不变。
+更新：2026-11-08；公共TEST运行核对05:16 UTC，H2读数05:12 UTC；DEV实际CPU arm核对05:20 UTC（北京时间13:20）。当前状态原位替换，既有已接受科学指标不变。
 
 ## 当前判断
 
-本轮实际完成了factor导入修复、独立审查、175单卡重试和自动CPU消费，两者均exit0且卡5释放。CPU报告仍标记重复基线超原固定门限，正在独立复算，不能据此接受优化或宣布根因已明。
+修复后的0.8B Instruct documents与devtools已经通过独立审查并实际启动。05:16 UTC重新核对，两容器分别在物理4/5运行，runner心跳更新，终态与释放尚未出现。H2正式训练继续在2/3运行，NGA当前四张可用卡均已接上任务；这是占用及存活证据，不是硬件利用率或TEST成功声明。
 
-0.8B documents真实TEST入口的CPU集成与独立审查通过后，已实际尝试启动，但容器exit2、主机终态exit1并释放卡4；没有TEST分数。原因是固定RC1镜像默认entrypoint将推理命令转给训练adapter，CPU预检没有覆盖实际容器入口组合。该具体缺陷已经进入修复，devtools复用代码存在同一风险，暂不启动旧包。
+factor重试的Sol复算与Astra结果审查已完成，接受有限描述性和负工程结论。冻结loss/gradient/moment/parameter距离为0/0.02146762883831491/0.026232716989883827/1.9995000048885379，数值门限仍未通过。下一问题是目标反向cotangent差异从何处进入，不采用优化、不宣称内核根因。详见[接受的诊断结论](RC1-H2-Public-Factor-Conclusions)。
 
-H2正式训练仍在卡2/3推进。当前卡4/5未有运行NPU实验容器，持续供给目标仍未达成。本轮有真实执行进展，但不能把曾启动过或CPU验证通过写成当前NPU运行、TEST完成或基座全面可用。
-
-2026-11-08更正：此前“factor最小修复未应用”更新为“修复后NPU+CPU实际完成，数值结果待独立审查”；“Instruct TEST未启动”更新为“documents实际尝试失败并释放，尚无有效TEST结果”。原失败证据保留，旧运行快照不覆盖终态。
+旧documents尝试因默认镜像入口错误exit2并释放，失败证据保留；新入口保留CANN初始化并明确执行推理CLI，真实无设备镜像探针及逐格独立审查通过后才启动。已有分数不变，本轮尚无新增公共TEST成绩。
 
 ## 175资源与当前设置
 
 | 物理卡 | 任务 | 当前事实 |
 | --- | --- | --- |
 | 0/1/6/7 | 另一项目saea-omni四卡任务 | 仍运行，不计入NGA满载、不抢占 |
-| 2 | nga-h2-4b-k2-s2 | 1224/3116，39.28%，errors=0，无终态 |
-| 3 | nga-h2-4b-k2-s3 | 1249/3116，40.08%，errors=0，无终态 |
-| 4 | documents尝试容器已退出 | 真实释放存在；入口修复前不重复旧命令 |
-| 5 | factor修复重试已完成 | producer/CPU均exit0，真实释放存在 |
+| 2 | nga-h2-4b-k2-s2 | 1235/3116，39.63%，errors=0，无终态 |
+| 3 | nga-h2-4b-k2-s3 | 1260/3116，40.44%，errors=0，无终态 |
+| 4 | 修复后documents0.8B TEST | 运行中，936输入/395对，runner心跳更新，未见终态 |
+| 5 | 修复后devtools0.8B TEST | 运行中，1073输入/454对，runner心跳更新，未见终态 |
 
 服务器175（ssh npu，100.100.135.175）。卡4/5分配仍以实时lease和实际Docker冲突检查为准；旧账本对另一项目卡号的free字段不可靠。快照新增的c-question-mean5-3to2-admit-v1容器没有设备映射，随后已退出，不是NGA NPU实验。占卡情况不代表芯片计算利用率。
 
@@ -36,7 +34,7 @@ H2正式训练仍在卡2/3推进。当前卡4/5未有运行NPU实验容器，持
 | 优化器 | AdamW，配置LR1e-4，weight_decay0.01，clip1.0 |
 | 调度器 | OneCycleLR，total_steps3116，pct_start0.1；LR并非每步恒定 |
 | 显存reserved | seed2约31.26 GiB；seed3约31.30 GiB；均为单卡 |
-| 当前心跳吞吐 | seed2约1104.24、seed3约963.08 tokens/s/chip；每路1卡，只代表该心跳区间 |
+| 当前心跳吞吐 | seed2约1113.60、seed3约933.27 tokens/s/chip；每路1卡，只代表该心跳区间 |
 | 设备映射 | 分别映射物理2/3，容器内均为逻辑ASCEND_RT_VISIBLE_DEVICES=0 |
 
 固定镜像：`sha256:472672563b30226fbc012c3c15d3d35f2c74dac88775d4970c8fea834d10605d`。
@@ -47,36 +45,36 @@ H2正式训练仍在卡2/3推进。当前卡4/5未有运行NPU实验容器，持
 
 | 分支 | 本轮实际交付 | 尚未完成 |
 | --- | --- | --- |
-| factor导入修复 | 只增可信同目录导入路径；旧/新真实RC1无设备探针对照分别exit1/0；Astra定点接受；新目录两次单步NPU诊断+自动CPU完成 | 数值报告仍为INCONCLUSIVE_BASELINE_CEILING_BREACH；Sol复算和Astra结果审查，不宣称根因或训练等价 |
-| documents0.8B | CPU verify、host preflight和独立审查通过，实际领卡并尝试推理；失败后释放 | 固定镜像entrypoint/命令组合不兼容，正在修复并增加真实无设备容器入口探针 |
-| devtools0.8B | 1073输入/454对的CPU验证启动及评分包已生成 | 复用了同一entrypoint问题；一起修复，但按各自任务独立审查与启动 |
-| H2 DEV后台启动 | 实现arm/重启命令，真实分离进程、锁、心跳、重复启动拒绝和异常终态测试通过 | 生产未arm；实际完整控制器→物化→wrapper→评分链及真实服务交付仍待完成 |
-| H2 DEV采集 | 发现并候选修复JSON列表与内存元组比较不一致；部分fixture首次/重复采集通过 | fixture预先物化且wrapper单独调用，不能冒充完整链验收；进一步连通测试已排队执行 |
+| factor导入修复 | 只增可信同目录导入路径；旧/新真实RC1无设备探针对照分别exit1/0；Astra定点接受；新目录两次单步NPU诊断+自动CPU完成 | Sol复算和Astra限定接受负工程发现；仍为INCONCLUSIVE_BASELINE_CEILING_BREACH，无根因或训练等价声明 |
+| documents0.8B | 旧失败后入口已修复，真实镜像探针及新独立审查通过，实际卡4运行 | 等待真实推理终态、释放、自动CPU与独立数值审查 |
+| devtools0.8B | 入口独立修复接受，实际卡5运行，1073输入/454对 | 独立终态与评分；不等待documents |
+| H2 DEV后台启动 | 独立审查接受，39文件部署校验、prepare和实际arm完成；后台进程/心跳核对 | CPU等待真实两路训练终态；尚未生成真实DEV SPEC、未领卡，逐任务资源接受仍须完成 |
+| H2 DEV采集 | 发现并候选修复JSON列表与内存元组比较不一致；部分fixture首次/重复采集通过 | 后续合成链已由控制器调用物化、经fake Docker触发wrapper，首次/重复采集完成；仍非真实NPU/生产证据，服务接入与arm已独立接受限定功能范围 |
 | Instruct四规格数值资格 | 四者均已独立限定接受，继续复用 | 不重复资格推理；不是chat质量、TEST成绩或训练收益 |
 
 factor重试目录：`/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-factor-import-repair-20261108`。实际producer `e7dc696a400b509de4783f45a85b567d28743a569eb69a9137e09972e130d8bb`在04:53 UTC exit0；CPU容器`3c3a79a6a6ccea67d6d2f408acdf234f631b82e882df99e2bde5c801a3a48ea3` exit0，CPU耗时约11.16秒。固定RC1、物理5/逻辑0，两独立进程各1更新，12展开问题/18chunk，冻结损失/梯度/优化器/门限和公共接口采集范围不变。没有改动正式H2。
 
-documents失败目录：`/mnt/cephfs/xingchao/experiments/jev/r3_runs/instruct08_documents_working_20261108`；保留容器`b5855e33aecd8b866cdc3507f4f886ebfea7297fa2d4cbe8b2d1f4f96a5666e2`。默认`/opt/nga/entrypoint.sh`在CANN准备后调用训练adapter，旧Docker Cmd却以`python3 -B -P`开始，导致参数拒绝。下一次必须显式绑定正确的推理入口并保留CANN环境，验证真实image ENTRYPOINT+Cmd，而非仅验证生成命令与预期字符串相等。
+documents失败目录：`/mnt/cephfs/xingchao/experiments/jev/r3_runs/instruct08_documents_working_20261108`；保留容器`b5855e33aecd8b866cdc3507f4f886ebfea7297fa2d4cbe8b2d1f4f96a5666e2`。默认`/opt/nga/entrypoint.sh`在CANN准备后调用训练adapter，旧Docker Cmd却以`python3 -B -P`开始，导致参数拒绝。本轮新包已显式绑定正确推理入口并保留CANN环境，通过真实image ENTRYPOINT+Cmd探针与实际启动；旧失败目录保持不变。
 
 ## 下一阶段任务图
 
 | 优先级 | CPU实际工作／状态 | NPU下一任务 | 完成依据 |
 | --- | --- | --- | --- |
-| P0 | documents/devtools共同entrypoint定点修复进程启动；后接事件触发Astra审查与条件执行 | 每格独立接受、live资源检查后在4/5运行 | 实际开始处理冻结TEST并产生有效终态；不以CPU预检代替 |
+| P0 | documents/devtools入口修复及逐格审查完成，两路实际运行 | 4/5分别执行冻结documents/devtools TEST | 实际开始处理冻结TEST并产生有效终态；不以CPU预检代替 |
 | P0 | 从可运行入口配置化生成2B/4B/9B剩余六格，复用接受的family数值凭据 | 缺失TEST按ready队列持续接续 | NPU释放后即接下一格，CPU评分不成为跨格前置 |
-| CPU并行 | factor终态观察脚本已接Sol复算→Astra独立审查，600秒fallback | 不重复此次已成功执行的诊断 | 根据已保存因素确定下一可证伪问题，保持旧门限 |
-| P1 | DEV剩余物化/wrapper真实调用连通；之后定点审查与真实服务交付 | 各H2 seed完训并发布检查点/释放后独立DEV | 完训前接续可用，两个seed不互相等待 |
+| CPU并行 | factor独立复算和Astra审查完成；下一诊断提案CPU分析中 | 不重复此次已成功执行的诊断 | 根据已保存因素确定下一可证伪问题，保持旧门限 |
+| P1 | DEV合成链/服务交付与arm独立审查接受；实际CPU等待已启用 | 各H2 seed完训并发布检查点/释放后独立DEV | 完训前接续可用，两个seed不互相等待 |
 | 后续 | 基于阶段wall、每卡吞吐与card-hours选择batch/shared-prefix/必要数据并行对照 | 隔离DEV，不中途改现役H2 | 数值及科学解释保持原范围，再决定推广 |
 
-监控仍由脚本读取日志、心跳和终态；主会话读有界摘要及分析交付。依赖等待使用完成事件+600秒fallback，原始日志不交给主会话逐条轮询。当前无新增公共TEST科学分数；原已接受基线保持不变。
+监控仍由脚本读取日志、心跳和终态；主会话读有界摘要及分析交付。依赖等待使用完成事件+600秒fallback，原始日志不交给主会话逐条轮询。两格实际运行各有终态→Sol→Astra后继，剩余六格配置准备已触发；当前无新增公共TEST科学分数，原已接受基线保持不变。
 
 ## 效率判断与时间
 
-本轮从长实现任务改为小范围功能交付，实际跑通了factor修复→NPU→释放→CPU，并交付documents/devtools启动包。但documents真实执行证明，先前CPU集成检查仍漏掉镜像默认入口。这是现已证实的运行功能问题，优先修复；不增加镜像版本、框架或无关加固。
+本轮从长实现任务改为小范围功能交付，实际跑通了factor修复→NPU→释放→CPU，并交付documents/devtools启动包。但documents真实执行证明，先前CPU集成检查仍漏掉镜像默认入口。该具体问题现已修复并通过真实启动；未增加镜像版本、框架或无关加固。
 
 当前瓶颈仍是可运行任务供给及真实入口适配。共享前缀9B DEV192已有2.296–2.356倍限定提速证据，尚未推广到全部端点；不能把单卡慢或多卡快作为未经测量的结论。阶段耗时与NPU队列连续性需要分别衡量。
 
-按00:22至04:52 UTC进度，H2 seed2/3从1046/1054增至1224/1249，每卡约39.55/43.33更新每小时，线性外推剩余约47.8/43.1小时，仍约北京时间11月10日中午/早晨完训。估计不含DEV/评分/审查，输入长度和资源竞争会改变速度。TEST整体工期须以首格成功后的真实吞吐计算，当前不作无证据承诺。
+按00:22至04:52 UTC进度，H2 seed2/3从1046/1054增至1224/1249，每卡约39.55/43.33更新每小时，线性外推剩余约47.8/43.1小时，仍约北京时间11月10日中午/早晨完训。估计不含DEV/评分/审查，输入长度和资源竞争会改变速度。TEST整体工期须以首格成功后的实际进度/吞吐计算；目前心跳只证明运行存活，不编造完成百分比。
 
 ## 用户决策与业务顺序
 
@@ -130,3 +128,7 @@ documents失败目录：`/mnt/cephfs/xingchao/experiments/jev/r3_runs/instruct08
 [当前结论](Current-Conclusions) · [任务队列](Experiment-Queue-and-Dependencies) · [同事接入](Experiment-Onboarding)。固定RC1已有路径可用，released=false；新的推理端点尚在具体适配，不能宣称所有实验已自助可用。
 
 本地实际终态快照`evidence/current-execution/OBSERVATION-20261108-EXECUTION.json`；关键交付`execution/h2-factor-import-repair-20261108`、`science/h2-factor-import-repair-review-20261108`、`execution/instruct08-documents-reviewed-activate-20261108`、`execution/instruct08-devtools-working-endpoint-20261108`。过程材料保留本地/Ceph；远程维护当前结论与状态。总目标未完成。
+
+本轮实际TEST目录：`/mnt/cephfs/xingchao/experiments/jev/r3_runs/instruct08_documents_entrypoint_repair_20261108`（容器6d4c893e6d54…）；`/mnt/cephfs/xingchao/experiments/jev/r3_runs/instruct08_devtools_entrypoint_repair_20261108`（容器4c6b374a4310…）。两者均0.8B Instruct、FP32、HF32关闭、batch1、max8192、不截断、固定原始chat/输入顺序，使用固定RC1。CPU评分按冻结各任务公式执行，科学指标待独立审查。
+
+DEV实际等待根目录：`/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-dev-detached-arm-complete-20261108`，controller PID2135034、supervisor PID2135033，身份含startticks已核对；600秒循环，两个lane真实PENDING，RELAUNCH/日志/心跳留存，无issued lease。这不是已开始DEV推理，也不等于未来逐SPEC接受已经完成。

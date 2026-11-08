@@ -1,0 +1,315 @@
+{
+  "actions": {
+    "container_launch": false,
+    "delegation": false,
+    "git_operations": false,
+    "model_checkpoint_original_train_or_test_payload_read_or_rehash": false,
+    "npu_execution": false,
+    "production_or_analysis_source_edits": false,
+    "raw_logs_read": false,
+    "threshold_changes": false,
+    "writes": "Review artifacts in exact local task directory; temporary CPU output outside producer removed automatically."
+  },
+  "actual_producer_root": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-factor-import-repair-20261108",
+  "artifacts": [
+    "VERDICT.json",
+    "VERDICT.md",
+    "RESULT.json",
+    "HANDOFF.md",
+    "digest.md",
+    "SOURCEPINS.json",
+    "CHECKS.json",
+    "BINDINGS.json",
+    "RECOMPUTED.json",
+    "remote_bindings.py",
+    "remote_numeric.py",
+    "run_remote.py",
+    "finish_review.py"
+  ],
+  "binding": {
+    "chips": [
+      5
+    ],
+    "config_sha256": "718e21f70885407e7080a198ffa38f4e62f3ad06f13d1a5e94f6be2ac15fd685",
+    "container": "nga-h2-4b-k2-s2-target-factor-import-r2",
+    "container_id": "e7dc696a400b509de4783f45a85b567d28743a569eb69a9137e09972e130d8bb",
+    "lease_id": "h2-k2-s2-target-factor-import-r2",
+    "schema": "unified-resource-binding-v1",
+    "task_sha256": "da80d68b93b8a8de581a07f836741fdaaed63dcbb8ac8db80d3fa53abd8e1573"
+  },
+  "blocking_defects": [],
+  "categories": {
+    "gradients": {
+      "ceiling": 0.001,
+      "maximum": {
+        "a_at_max": 0.0023849736899137497,
+        "a_max_abs": 0.005115681793540716,
+        "absolute_max": 0.00010982155799865723,
+        "b_at_max": 0.0022751521319150925,
+        "b_max_abs": 0.005084963049739599,
+        "category": "gradients",
+        "cursor": 0,
+        "denominator": 0.005115681793540716,
+        "elements": 512,
+        "flat_index": 115,
+        "left_file": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-factor-import-repair-20261108/output/repeat-a/TENSORS-step-0000.pt",
+        "normalized": 0.02146762883831491,
+        "pair": "repeat-a_vs_repeat-b",
+        "path": "gradients_preclip/base_model.model.model.layers.0.linear_attn.in_proj_a.lora_B.default.weight",
+        "right_file": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-factor-import-repair-20261108/output/repeat-b/TENSORS-step-0000.pt",
+        "seed": 2
+      },
+      "normalized": 0.02146762883831491,
+      "within_ceiling": false
+    },
+    "loss": {
+      "ceiling": 0.001,
+      "maximum": {
+        "a_at_max": 1.4410859362901647,
+        "a_max_abs": 1.4410859362901647,
+        "absolute_max": 0.0,
+        "b_at_max": 1.4410859362901647,
+        "b_max_abs": 1.4410859362901647,
+        "category": "loss",
+        "denominator": 1.4410859362901647,
+        "elements": 1,
+        "flat_index": 0,
+        "normalized": 0.0,
+        "path": "records/loss"
+      },
+      "normalized": 0.0,
+      "within_ceiling": true
+    },
+    "moments": {
+      "ceiling": 0.001,
+      "maximum": {
+        "a_at_max": 2.7305127048293798e-08,
+        "a_max_abs": 2.7305127048293798e-08,
+        "absolute_max": 7.355840381251255e-10,
+        "b_at_max": 2.8040711086418924e-08,
+        "b_max_abs": 2.8040711086418924e-08,
+        "category": "moments",
+        "cursor": 0,
+        "denominator": 2.8040711086418924e-08,
+        "elements": 147456,
+        "flat_index": 19568,
+        "left_file": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-factor-import-repair-20261108/output/repeat-a/TENSORS-step-0000.pt",
+        "normalized": 0.026232716989883827,
+        "pair": "repeat-a_vs_repeat-b",
+        "path": "adam_moments_after/base_model.model.model.layers.8.mlp.up_proj.lora_B.default.weight/exp_avg_sq",
+        "right_file": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-factor-import-repair-20261108/output/repeat-b/TENSORS-step-0000.pt",
+        "seed": 2
+      },
+      "normalized": 0.026232716989883827,
+      "within_ceiling": false
+    },
+    "parameters": {
+      "ceiling": 0.0001,
+      "maximum": {
+        "a_at_max": -3.999109594587935e-06,
+        "a_max_abs": 3.999996806669515e-06,
+        "absolute_max": 7.99799363448983e-06,
+        "b_at_max": 3.9988840399018954e-06,
+        "b_max_abs": 3.999996806669515e-06,
+        "category": "parameters",
+        "cursor": 0,
+        "denominator": 3.999996806669515e-06,
+        "elements": 16384,
+        "flat_index": 9655,
+        "left_file": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-factor-import-repair-20261108/output/repeat-a/TENSORS-step-0000.pt",
+        "normalized": 1.9995000048885379,
+        "pair": "repeat-a_vs_repeat-b",
+        "path": "params_after/base_model.model.model.layers.3.self_attn.v_proj.lora_B.default.weight",
+        "right_file": "/mnt/cephfs/xingchao/experiments/jev/engineering-base-rc1/h2-factor-import-repair-20261108/output/repeat-b/TENSORS-step-0000.pt",
+        "seed": 2
+      },
+      "normalized": 1.9995000048885379,
+      "within_ceiling": false
+    }
+  },
+  "checks": {
+    "binding": 143,
+    "failed": 0,
+    "local": 147,
+    "numerical": 3023
+  },
+  "consumer_config_sha256": "1a77f9758026d452133b66b5c89a92151867c902cc25f08c06782182d026ceef",
+  "cpu_container_id": "3c3a79a6a6ccea67d6d2f408acdf234f631b82e882df99e2bde5c801a3a48ea3",
+  "decision": "ACCEPT_LIMITED_DESCRIPTIVE_AND_NEGATIVE_FINDINGS",
+  "execution_completed": true,
+  "findings": [
+    {
+      "artifact": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/h2-factor-import-actual-analysis-20261108/HANDOFF.md",
+      "claim": "All 24 source hashes in the prior repair review source_hashes map match",
+      "correction": "The source_hashes map contains 23 entries; all 23 independently match the actual remote sources. This is a reporting count error and does not alter any binding, operand or numerical verdict.",
+      "id": "DOC-COUNT-1",
+      "publication_requirement": "Use 23 if reporting this count; upstream analysis files were not edited.",
+      "severity": "minor_nonblocking"
+    }
+  ],
+  "formal_engineering_release_promotion": false,
+  "frozen_metric": "max(abs(float64(a)-float64(b))) / max(1e-8,max(abs(a)),max(abs(b)))",
+  "host_config_sha256": "54a8fe2554eb68f3092a5c16d0cd7c1bff9b3d86541bcc356cf3fa5f16a2e804",
+  "image": "sha256:472672563b30226fbc012c3c15d3d35f2c74dac88775d4970c8fea834d10605d",
+  "import_repair_observed_to_run": true,
+  "independent_recomputation": {
+    "elapsed_seconds_including_ssh": 18.588945627212524,
+    "frozen_2977_operand_comparisons_exact": true,
+    "frozen_outputs_byte_equal": {
+      "TARGET-FACTOR-COMPARISON.json": "89c66bdd642531bd06f8aaed369fa05638f53b3f7d743b2428fb11f5aebd6f61",
+      "comparisons.jsonl": "a0920dd33faba7061f8f629d87f92579fad1c33bfc498395f07cffac81e1900d"
+    },
+    "frozen_result_exact": true,
+    "q0_residual_counts": [
+      9,
+      9
+    ],
+    "q1_residual_counts": [
+      7,
+      6
+    ],
+    "q1_rounded_fit": {
+      "cosine": 0.9999952229351823,
+      "max_residual": 1.52587890625e-05,
+      "observed_l2": 0.004939732461215095,
+      "predicted_l2": 0.004939707152650157,
+      "residual_coordinates": [
+        {
+          "actual": -1.7583370208740234e-06,
+          "flat_index": 30782,
+          "predicted": -1.759268343448639e-06,
+          "residual": 9.313225746154785e-10
+        },
+        {
+          "actual": -9.823415894061327e-06,
+          "flat_index": 47638,
+          "predicted": -9.82347410172224e-06,
+          "residual": 5.820766091346741e-11
+        },
+        {
+          "actual": 8.106231689453125e-06,
+          "flat_index": 51263,
+          "predicted": 7.867813110351562e-06,
+          "residual": 2.384185791015625e-07
+        },
+        {
+          "actual": 2.5414919946342707e-08,
+          "flat_index": 56262,
+          "predicted": 2.5436747819185257e-08,
+          "residual": -2.1827872842550278e-11
+        },
+        {
+          "actual": -1.52587890625e-05,
+          "flat_index": 58572,
+          "predicted": 0.0,
+          "residual": -1.52587890625e-05
+        },
+        {
+          "actual": -6.123445928096771e-07,
+          "flat_index": 99446,
+          "predicted": -6.128102540969849e-07,
+          "residual": 4.656612873077393e-10
+        },
+        {
+          "actual": -1.3057142496109009e-06,
+          "flat_index": 99714,
+          "predicted": -1.3061799108982086e-06,
+          "residual": 4.656612873077393e-10
+        },
+        {
+          "actual": 9.208917617797852e-06,
+          "flat_index": 100112,
+          "predicted": 9.194016456604004e-06,
+          "residual": 1.4901161193847656e-08
+        },
+        {
+          "actual": 7.100403308868408e-06,
+          "flat_index": 100171,
+          "predicted": 7.107853889465332e-06,
+          "residual": -7.450580596923828e-09
+        },
+        {
+          "actual": -1.7250713426619768e-06,
+          "flat_index": 104960,
+          "predicted": -1.7251004464924335e-06,
+          "residual": 2.9103830456733704e-11
+        },
+        {
+          "actual": 1.4781951904296875e-05,
+          "flat_index": 119808,
+          "predicted": 1.430511474609375e-05,
+          "residual": 4.76837158203125e-07
+        },
+        {
+          "actual": -1.2554926797747612e-05,
+          "flat_index": 128852,
+          "predicted": -1.2554810382425785e-05,
+          "residual": -1.1641532182693481e-10
+        },
+        {
+          "actual": 2.6226043701171875e-06,
+          "flat_index": 145498,
+          "predicted": 2.7418136596679688e-06,
+          "residual": -1.1920928955078125e-07
+        }
+      ],
+      "residual_count": 13,
+      "residual_l2": 1.5268573950371127e-05,
+      "residual_l2_ratio": 0.003090971843162393
+    },
+    "runtime": {
+      "npu_imported": false,
+      "python": "3.12.13 (main, Oct  3 2026, 09:00:30) [GCC 11.4.0]",
+      "threads": 1,
+      "torch": "2.10.0+cpu",
+      "torch_file": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/reviewer_torch_runtime_20261101_v1/python/lib/python3.12/site-packages/torch/__init__.py"
+    }
+  },
+  "main_training_improvement_goal": "ACTIVE",
+  "next_causal_question": "At question 1 chunk 0, where does the first paired discrepancy enter the backward computation that supplies the public output cotangent of layer-9 mlp.gate_proj.lora_B.default, given equal measured module inputs and prior accumulated target gradients? A causal follow-up must discriminate an incoming cotangent discrepancy from a local native operand/cast/reduction contribution, preserving the 13 unexplained cross-repeat residuals and question-0 per-repeat residual controls. This question does not authorize or launch a run.",
+  "numerical_acceptance": false,
+  "numerical_status": "INCONCLUSIVE_BASELINE_CEILING_BREACH",
+  "optimization_adoption": false,
+  "permissible_publication_exact": "The repaired public-interface diagnostic completed two independent baseline processes at seed 2 (derived seed 2000006), cursor 0, one update each. The retained producer terminal, physical-chip-5 release and subsequent CPU consumer are bound to the accepted repair. Under the unchanged normalized max-distance metric, loss distance is 0, gradient distance 0.02146762883831491, Adam-moment distance 0.026232716989883827 and parameter distance 1.9995000048885379. The corresponding ceilings remain 0.001, 0.001, 0.001 and 0.0001, so the numerical disposition is INCONCLUSIVE_BASELINE_CEILING_BREACH. At layer-9 mlp.gate_proj LoRA-B, question 1 chunk 0 has equal measured original/recompute public inputs and equal prior accumulated gradients across repeats, but unequal public output cotangents and subsequent accumulated gradients. The descriptive CPU float64 public product with bf16 rounding and float32 accumulation matches the cross-repeat gradient difference on 147443 of 147456 coordinates; 13 remain unequal, with residual L2 / observed-difference L2 = 0.003090971843162393. Question 0 has nine identical per-repeat surrogate residuals that cancel across repeats. These observations support a limited local algebraic account and a negative baseline-repeatability finding. They do not identify the cotangent discrepancy's origin, native saved operands or kernel cause, and do not establish training equivalence, optimization safety, speedup or release promotion.",
+  "prohibited_claims": [
+    "The baseline met numerical ceilings or CPU exit 0 means scientific success.",
+    "The import repair fixed numerical repeatability, or the import defect caused the earlier numerical discrepancy.",
+    "A native kernel, cast, reduction, checkpointing or dropout mechanism caused the discrepancy.",
+    "Public tensors are exact native saved backward operands, or the surrogate exactly replays either native repeat.",
+    "The fit explains a causal percentage of variance (including converting squared fit to causal attribution).",
+    "All saved forward scores are identical, or the root cause is exclusively backward.",
+    "Question 1 is the first divergence anywhere in the model.",
+    "The two-question layer-9 factors explain every later contribution or the layer-3 maximum parameter discrepancy.",
+    "Equal sampled RNG/dropout records prove exact masks, all random streams, full frozen-model identity or determinism.",
+    "Training equivalence, candidate acceptance, optimization adoption, speedup, NPU noninterference or formal release promotion."
+  ],
+  "review_completed": true,
+  "review_execution_note": "Initial binding script incorrectly compared the host entrypoint registry ID with Docker Path. The review-only check was corrected to verify h2-efficiency-v1 maps to /task/h2-entrypoint.sh with the config argument; final bindings all pass. Initial receipt retained. No producer artifact changed.",
+  "reviewer": "Independent Codex review, direct execution, no delegation; no alternate model or Fable review claimed",
+  "schema": "h2-factor-import-actual-review-verdict-v1",
+  "scientific_acceptance": false,
+  "scope": {
+    "base_questions": 10,
+    "baseline_processes": 2,
+    "candidate_tokens": 82653,
+    "chunks": 18,
+    "comparisons": 2977,
+    "cursor": 0,
+    "derived_seed": 2000006,
+    "expanded_questions": 12,
+    "named_trainable_tensors": 496,
+    "padded_tokens": 82719,
+    "seed": 2,
+    "target": "base_model.model.model.layers.9.mlp.gate_proj.lora_B.default.weight",
+    "target_factor_chunk": 0,
+    "target_factor_questions": [
+      0,
+      1
+    ],
+    "updates_per_repeat": 1
+  },
+  "status": "REVIEW_COMPLETE_WITH_MINOR_REPORTING_CORRECTION",
+  "training_speedup": false,
+  "utc": "2026-11-08T05:17:05.954554+00:00",
+  "worker_exit0_is_not_experiment_acceptance": true
+}
