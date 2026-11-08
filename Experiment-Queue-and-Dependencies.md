@@ -1,26 +1,21 @@
 # 实验队列与依赖
 
-更新：2026-11-07 14:45 UTC。真实容器采于14:28 UTC，H2进度采用14:22 UTC脚本摘要。只有实际完成的CPU准备才进入可运行NPU队列，排队的worker不是正在运行的NPU任务。
+更新：2026-11-08 00:35 UTC（北京时间08:35）。容器快照00:30 UTC，H2摘要00:22 UTC。状态区分实际NPU、CPU执行、依赖等待及尚未实现；历史RUNNING交付不覆盖最新终态。
 
-| 分支 | CPU准备/审查 | NPU状态 | CPU后续 |
-| --- | --- | --- | --- |
-| 基础四规格×两seed | 已完成 | 8次3116步训练已完成 | 十二成员同TEST比较已接受；不重复填卡 |
-| H2 seed2 | 原训练设置固定 | 卡2运行618/3116 | 自身完训后独立DEV；最终双seed比较才等待两边 |
-| H2 seed3 | 原训练设置固定 | 卡3运行603/3116 | 同上 |
-| Instruct RC1 0.8B资格 | 物理4→逻辑0修复已获定点Astra接受；条件retry执行进程运行，实际NPU启动待其回执确认 | 上次完成0项、exit1，12:59:46释放卡4；新尝试未启动 | 成功后释放，再数值资格复核；随后才开展两个公共TEST |
-| H2 factor诊断 | 针对4类实际准备/解释问题的修复进程运行，复核和条件启动排队 | 卡5新诊断未启动；上次12:13:17已释放 | 保存factor/梯度独立复算；不宣称根因已定 |
-| H2 DEV自动接续 | 本轮仍未完成后台arm、实际全链CLI及资源调用；部分修复已交付，Astra审查运行 | 未arm、未启动DEV；不得提前占卡等checkpoint | 各seed释放后独立评分；两边完整才最终collector |
-| Kev Base公共TEST | 六格独立审查完成 | 四规格×两任务已完成8格 | 本轮[发布精确结果](Kev-Documents-Devtools-Public-TEST)，保留原0.8B值 |
-| Instruct 2B/9B/4B资格 | 三个模型的CPU启动包准备已实际运行，复用现有修正执行器；逐模型审查与动态执行已接入依赖队列 | 三个候选NPU任务，CPU-preparing，不是ready/running | 每个模型独立，不等待0.8B结果；producer释放后CPU比较，下一NPU任务独立接续 |
-| Instruct0.8B两个公共TEST | documents936/devtools1073的配置和评分包独立准备进程运行 | 两个候选NPU任务，等待自身真实RC1数值接受及TEST配置复核 | 真实终态→Sol数值分析→Astra数值接受，与TEST源代码准备并行；双条件满足后自动触发执行器 |
-| microbatch/world2等效率优化 | 保留方案，先解释数值资格问题 | 未启动，不修改现役H2 | 准确性与每卡吞吐/card-hours一起比较 |
+| 分支 | 当前事实 | 下一节点 / 真正依赖 |
+| --- | --- | --- |
+| H2 seed2 / seed3 | 卡2/3运行1046/3116、1054/3116，摘要errors=0 | 各自完整checkpoint发布及release后才能DEV |
+| 0.8B Instruct RC1资格 | 实际完成、自动CPU通过，Sol+Astra限定数值接受 | 资格已满足；真实documents/devtools端点仍未实现 |
+| 2B/4B/9B RC1资格 | 三者实际producer和CPU exit0，真实释放 | 本轮Sol保存数据复算运行，Astra逐模型后继排队；不重跑资格 |
+| 0.8B documents936 / devtools1073 TEST | 上一准备只交付资格checker，未有可运行端点，TEST未启动 | 本轮Terra真实端点实现运行→定点审查→条件启动；两格独立准入 |
+| H2 factor诊断 | 11月7日14:52:24 UTC exit1，卡5释放，CPU结果不存在 | 本轮有界失败诊断运行；原因未确定，不盲重试 |
+| H2 DEV接续 | 未arm，旧实现/审查/执行器均已结束 | 后台arm、真实CLI全链、资源服务调用及driver摘要闭合仍须完成；不阻塞独立参考TEST |
+| Base公共参考矩阵 | 4规格×2任务8/8格接受并已发布 | 不重复推理填卡；与Instruct队列分开 |
 
-实际资源：另一项目容器saea-omni-npu175-tp4-lmfe-compat-v1占0/1/6/7，本项目H2占2/3，4/5为候选空闲卡。旧账本free记录不是当前可用凭据，启动时用现有资源锁、实际Docker冲突及真实释放证据判定。不得动另一项目或现役H2。
+卡0/1/6/7由另一项目saea-omni-npu175-tp4-image-7e60208-v1占用。卡4/5当前无运行NPU容器，最近记录释放为11月7日14:56 UTC。旧账本free字段不足以证明可分配，调度按真实lease和Docker冲突检查。
 
-本轮三个CPU实现任务分别为execution/instruct-rc1-visibility-fix-20261107、execution/h2-factor-functional-fix-20261107、execution/h2-dev-functional-repair-20261107。截至14:38 UTC，visibility与DEV实现已结束进入审查，factor实现仍运行；后继定点复核与条件执行通过既有事件+600秒兜底脚本触发。没有配置化执行成功证据前，不把worker exit0写作功能完成。当前没有用户决策阻塞。
+本轮CPU实际运行任务：science/instruct-family-actual-numeric-analysis-20261108（Sol）；execution/instruct08-endpoint-complete-20261108（Terra）；science/h2-factor-failure-triage-20261108（Sol）。其余规格数值复核和0.8B端点审查/启动已接入既有事件+600秒依赖等待脚本。不存在“已持续运行的共享NPU队列”完成证据：此前三规格采用逐任务监督器执行，均已结束；真实端点ready后才可产生后继NPU工作。
 
-CPU准备 → ready → 实时claim → NPU训练/推理 → 终态与release → 下一项ready。释放后CPU计分/分析另行开展，不阻塞无关NPU。只保留真实输入/正确性依赖；不新增一般加固、release门、新镜像或全矩阵验收门。
+CPU准备→ready→实时claim→NPU执行→terminal/release→下一ready。释放后CPU评分独立运行；每个模型/任务独立，不等待完整矩阵、文档或无关H2诊断。普通加固、完整release、新镜像和重复全量校验不作为前置。当前没有用户决策阻塞。
 
-[详细状态、实际设置与时间估计](Research-Status-and-Plan) · [当前结论](Current-Conclusions)
-
-本次补队列具体为四个模型资格任务（含0.8B修复后重试）及0.8B两个TEST任务。新增CPU准备进程已核实存活；实际运行状态必须由容器和回执确认，不按计划数量宣称占卡。普通加固不在这些任务前置条件中。
+[详细报告与时间外推](Research-Status-and-Plan) · [当前结论](Current-Conclusions)
