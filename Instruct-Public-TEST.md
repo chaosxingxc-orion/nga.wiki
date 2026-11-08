@@ -28,8 +28,8 @@ Native Kev使用已训练LoRA/pointer-head、不同分支接口和候选顺序�
 
 | 公共TEST | 0.8B Instruct | 2B Instruct | 4B Instruct | 9B Instruct |
 | --- | --- | --- | --- | --- |
-| documents936／395对 | NPU及CPU完成；独立复算完成，Astra审查中 | CPU配置接入审查接受；实际资源绑定及最终包验证处理中，未启动 | 配置准备待展开，未ready | 配置准备待展开，未ready |
-| devtools1073／454对 | NPU及CPU完成；独立复算完成，Astra审查中 | 配置准备已排后继，未ready | 配置准备已排后继，未ready | 配置准备已排后继，未ready |
+| documents936／395对 | NPU及CPU完成；独立复算完成，Astra审查中 | CPU接入审查接受；实际绑定和最终包CLI验证完成，运行审查中，未启动 | CPU配置准备执行中，未ready | CPU配置准备执行中，未ready |
+| devtools1073／454对 | NPU及CPU完成；独立复算完成，Astra审查中 | CPU配置准备执行中，未ready | CPU配置准备执行中，未ready | CPU配置准备执行中，未ready |
 
 没有新增已接受科学分数。2B源审查结论为PASS_CPU_PREPARATION_LIVE_BINDING_PENDING，不是运行接受：实际CONFIG/PLAN、资源政策、完整评分包和最终请求必须生成并核对，才可由已接受配置领取卡4/5并启动。正式H2卡2/3和另一项目卡0/1/6/7保持。
 
