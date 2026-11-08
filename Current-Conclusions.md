@@ -45,7 +45,7 @@
 
 ## 参考模型 TEST / OOD
 
-[历史参考矩阵](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md)：38 个模型×数据集单元中 36 个有结果；余 2 个 Open-Jev×JEVal 单元数值准入失败，指标为空。不同统计口径单列。
+[历史参考矩阵](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-BASELINE-LATEST.md)：38 个模型×数据集单元中 36 个有结果；余 2 个 Open-Jev×JEVal 单元数值准入失败，指标为空。原因分析已限定验收：chunk8引入数值漂移，超出原始重复误差；完整批次显存方案仍待验证。不同统计口径单列。
 
 | 任务／评测协议 | 模型（Qwen3.5 Base） | 正确数／题数 | 准确率 | score MAE | 当前状态 |
 | --- | --- | --- | --- | --- | --- |
