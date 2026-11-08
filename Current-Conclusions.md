@@ -1,6 +1,6 @@
 # 当前实验结论
 
-当前状态更新：2026-11-08 12:45 UTC（北京时间20:45）。**0.8B hard TEST推理1088/1088和CPU评分已完成，host/runner/CPU终态均exit0，尚未科学验收。** 脚本摘要标出可疑数值及小样本统计，待固定指标复算与独立审查后发布成绩；不将运行成功等同于科学通过。2B释放后绑定与0.8B结果分析分属两个异步等待链，均不占NPU。H2卡2/3与共享前缀卡4继续；后继配置绑定脚本及有限2B→4B→9B调度顺序已独立限定验收。详见[状态与计划](Research-Status-and-Plan)。
+当前状态更新：2026-11-08 12:51 UTC（北京时间20:51）。**0.8B hard TEST推理1088/1088和CPU评分已完成，host/runner/CPU终态均exit0，尚未科学验收。** 脚本摘要标出可疑数值及小样本统计，待固定指标复算与独立审查后发布成绩；不将运行成功等同于科学通过。2B调度裁决已由释放等待器于12:49:45触发；绑定、审查、发布和启动尚待完成。0.8B的Sol结果分析于12:50:36实际启动，走独立CPU链，均不预占NPU。H2卡2/3与共享前缀卡4继续；后继配置绑定脚本及有限2B→4B→9B调度顺序已独立限定验收。详见[状态与计划](Research-Status-and-Plan)。
 
 继续使用固定 `engineering-base-rc1`。八路训练均完成3116步并exit0；当前运行状态与已验收指标分开维护：
 
@@ -15,15 +15,15 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1505/3116（48.30%）、seed3 1523/3116（48.88%），errors=0。尚无完整DEV或TEST收益结论。
+**H2独立探索（12:42脚本摘要）**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1537/3116（49.33%）、seed3 1558/3116（50.00%），errors=0。尚无完整DEV或TEST收益结论。
 
-**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续；[共享前缀DEV192复核](RC1-Shared-Prefix-DEV-Requalification)已于07:12 UTC在卡4启动，CPU消费者异步等待真实终态；独立运行核验已通过，预热已完成，当前rep3 rightpad 0/192（非整轮进度），数值/计时结果待完成；卡5四规格长DEV已全部完成并释放；0.8B hard TEST推理和CPU评分均exit0，1088题完成、科学验收待定，0/1/6/7被另一项目占用。准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。无新提速声明。[详细报告](Research-Status-and-Plan)。
+**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续；[共享前缀DEV192复核](RC1-Shared-Prefix-DEV-Requalification)已于07:12 UTC在卡4启动，CPU消费者异步等待真实终态；独立运行核验已通过，预热已完成，当前rep3 rightpad 128/192（非整轮进度），数值/计时结果待完成；卡5四规格长DEV已全部完成并释放；0.8B hard TEST推理和CPU评分均exit0，1088题完成、科学验收待定，0/1/6/7被另一项目占用。准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。无新提速声明。[详细报告](Research-Status-and-Plan)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
 [小模型DEV结论](RC1-Small-DEV-Conclusions)及同环境自身Base配对收益已独立验收：0.8B固定两seed平均decision/transfer为82.52%/64.41%，相对Base为+24.13/+3.89 pp；2B为84.97%/72.03%，相对Base为+20.89/+8.92 pp。这些是DEV描述性结果，不是本轮TEST成绩。0.8B迁移NLL均值和两个seed的ECE变差，PAWS等子任务退化；NOTA双侧正确仅15–18/36等负面诊断继续保留。[4B同环境配对DEV](RC1-4B-DEV-Conclusions)已独立验收：两seed平均decision 86.9462%、transfer 80.4878%，相对自身Base +8.860759／+10.365854 pp；两seed PAWS均从67/80降到62/80。[9B同环境配对DEV](RC1-9B-DEV-Conclusions)已独立验收：两seed平均decision 87.3813%、transfer 81.7073%，相对自身Base +8.030063／+7.774390 pp；两seed emotion和PAWS退步。四规格DEV均已验收；当前十二成员TEST结果已独立限定验收，详见[完整结果](RC1-Full-Family-Same-TEST)。
 
-历史七成员结果：近期 Qwen 四规格112/112格及大候选20格已验收，Jev-bench88格为子集。0.8B Primary两种子均值：decision-v7 83.333333%，transfer-v4 67.530488%；相对自身Base提高28.500000/4.725610个百分点，冻结90%配对区间均高于零。七成员实际CPU来源/算子重建和发布完成，559项输入绑定复核通过。[完整结果与限制](Qwen35-Final-Same-TEST)。迁移ECE变差，不能宣称所有指标提升；与PT比较区间跨零，本地Kev参考仍领先。1856题原始参考到转换数据的字段映射已独立验收；不同接口、外层空白差异及历史audit终态绑定缺失仍保留。
+历史七成员结果：近期 Qwen 四规格112/112格已验收，其中包含大候选20格，Jev-bench88格为子集。0.8B Primary两种子均值：decision-v7 83.333333%，transfer-v4 67.530488%；相对自身Base提高28.500000/4.725610个百分点，冻结90%配对区间均高于零。七成员实际CPU来源/算子重建和发布完成，559项输入绑定复核通过。[完整结果与限制](Qwen35-Final-Same-TEST)。迁移ECE变差，不能宣称所有指标提升；与PT比较区间跨零，本地Kev参考仍领先。1856题原始参考到转换数据的字段映射已独立验收；不同接口、外层空白差异及历史audit终态绑定缺失仍保留。
 
 
 **本轮十二成员同TEST**：四尺寸×Base/seed2/seed3与两任务共八个自身Base比较已独立限定验收。两seed平均相对自身Base，decision/transfer依次为0.8B +28.583333/+4.801829、2B +21.375000/+10.518293、4B +10.541667/+4.573171、9B +7.708333/+6.097561个百分点；90%条件问题bootstrap区间均大于零。43项来源控制达到或超过clean，0.8B和4B迁移ECE及4B seed3迁移NLL存在退化。准确率不是一致性；不据此宣称门禁、选型或业务就绪。[任务／模型矩阵、全部数值与限制](RC1-Full-Family-Same-TEST)。
