@@ -17,7 +17,7 @@
 
 **H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)在175卡2/3各单卡运行；seed2 1309/3116、seed3 1338/3116，errors=0。尚无完整DEV或TEST收益结论。
 
-**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续，4/5待后继。9B共享前缀DEV192复核CPU包已准备、独立审查中；准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。无新提速声明。[详细报告](Research-Status-and-Plan)。
+**异步执行与效率**：Instruct八格推理、两类CPU评分及8/8科学验收完成。[9B devtools](Instruct-9B-Devtools-Public-TEST-Conclusions)698/1073、双侧正确135/454；仍有code-review/flaky近塌缩及校准负结果。新增[4B devtools](Instruct-4B-Devtools-Public-TEST-Conclusions)667/1073、双侧正确133/454；[9B documents](Instruct-9B-Documents-Public-TEST-Conclusions)782/936、双侧正确294/395，后者NLL/ECE比同规格Base差。H2卡2/3继续；[共享前缀DEV192复核](RC1-Shared-Prefix-DEV-Requalification)已于07:12 UTC在卡4启动，CPU消费者异步等待真实终态；运行身份已核实，数值/计时结果待完成，卡5仍待后继。准备结果复用补丁及生成入口集成均限定通过，尚无实际接续提速测量。无新提速声明。[详细报告](Research-Status-and-Plan)。
 
 [27B首步更新](Qwen38-27B-First-Update)已完成四卡重试并获限定工程验收，四卡已释放；这不代表27B训练收益或公共TEST成绩。监控维持脚本事件／600秒节奏。[实验设置](Functional-Training) · [研究状态与计划](Research-Status-and-Plan)。
 
