@@ -40,7 +40,7 @@
 
 ## 技术路线与未完成项
 
-[27B 技术方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)与[配置依赖图](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/qwen38-27b-plan.json)包含参考推理、四卡 LoRA、DEV 和同 TEST 比较。四卡真实任务评分路径已获得上述有限证据；完整任务评测、可训练 LoRA 分片、实际训练和公共 TEST 仍未完成。两卡容量与更长上下文未由本次实验验证。
+[27B 技术方案](https://github.com/chaosxingxc-orion/nga/blob/main/proposal/31-qwen38-27b-technical-plan.md)与[配置依赖图](https://github.com/chaosxingxc-orion/nga/blob/main/configs/experiments/qwen38-27b-plan.json)包含参考推理、四卡 LoRA、DEV 和同 TEST 比较。四卡真实任务评分路径已获得上述有限证据；另有[首次LoRA更新与checkpoint](Qwen38-27B-First-Update)获得独立有限验收。完整任务评测、完整训练收益及公共TEST仍未完成。两卡容量与更长上下文未由本次实验验证。
 
 该 checkpoint 经过后训练，“基座”表示本项目优化起点；与 Qwen3.5 Base 的比较不能解释为纯参数规模效应。优化收益应与它自身起点比较。保持 engineering-base-rc1，输入和运行变化通过配置接入；CPU 分析与其他模型 NPU 执行独立。
 

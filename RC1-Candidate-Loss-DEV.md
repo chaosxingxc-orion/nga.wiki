@@ -1,6 +1,6 @@
 # H2：4B 候选竞争损失 DEV 探索
 
-截至 **2026-11-08 12:42:34 UTC** 的最新已核实训练摘要，H2 两个 seed 仍在训练，尚无完整 H2 DEV 结果或收益结论。DEV 后台服务已实际启动并在 CPU 等待，不等于 DEV 推理已启动。后续数值诊断运行包尚未完成，不能算作可启动任务。
+截至 **2026-11-08 19:52:43 UTC** 的最新已核实训练摘要，H2 两个 seed 仍在训练，尚无完整 H2 DEV 结果或收益结论。DEV 后台服务已实际启动并在 CPU 等待，不等于 DEV 推理已启动。后续数值诊断运行包尚未完成，不能算作可启动任务。
 
 ## 目标与冻结配置
 
@@ -9,7 +9,7 @@ H2 探索将 K1 的 gold-token CE 改为 K2 候选集合内的 question CE，是
 | 正式训练 | 冻结设置及已知进度 |
 | --- | --- |
 | 模型与数据 | Qwen3.5-4B-Base，decision-v7 TRAIN 15,576 题；seed2 和 seed3 各自从 Base 开始，各占一张卡，非两卡数据并行 |
-| 进度 | seed2 物理卡2：1537/3116，errors=0；seed3 物理卡3：1558/3116，errors=0。以上为 12:42:34 UTC 摘要，非实时保证 |
+| 进度 | seed2 物理卡2：1826/3116，errors=0；seed3 物理卡3：1871/3116，errors=0。以上为 19:52:43 UTC 摘要，非实时保证 |
 | 训练 | 每 seed 3116 optimizer updates；global batch 10，micro_tokens 12000，max_length 4096；LoRA rank 16、alpha 32、dropout 0.05；bf16 基座、fp32 LoRA |
 | 优化器与调度 | AdamW，weight decay 0.01，gradient clip 1.0；配置学习率 **1e-4 为 OneCycleLR 峰值**，不是全程固定学习率，实际学习率随进度变化 |
 
@@ -27,7 +27,7 @@ H2 探索将 K1 的 gold-token CE 改为 K2 候选集合内的 question CE，是
 | 基线重复性 | loss 相同，但 gradients、moments 和 parameters 超固定门限；两独立进程各一次更新的比较只能支持负工程结论。[精确数值与审查](RC1-H2-Repeatability-Review.json) |
 | 首个保存差异 | 914/2977 比较行超限；所选 layer9 gate_proj LoRA-B 在第二个问题的累计梯度处首次保存到差异。这是所测边界的首个差异，非全局首个差异。[实际结果审查](RC1-H2-First-Divergence-Actual-Review.json) · [执行证据](RC1-H2-First-Divergence-Execution.json) |
 | 公开因素诊断 | 目标问题的公开输入和先前累计梯度一致，传入 cotangent 及后续累计梯度不同；局部代数近似及其残差为描述性结果。另有前向分数差异，cotangent 差异来源未知。[结果与精确数值](RC1-H2-Public-Factor-Conclusions) · [独立审查](RC1-H2-Public-Factor-Review.json) |
-| 后续诊断包 | CPU 采集／重放集成已通过，但 RC1 运行包只完成部分部署；实际运行时约束、完整产物封存与控制器接入等组件仍在实现，尚不能启动或列入 ready 队列。 |
+| 后续诊断包 | 运行前元数据及释放后六引用消费者已限定验收，但真实包仍缺正确的执行／完成后消费连接；运行前不能要求未来的重放结果。入口可执行权限丢失已有限修复，待合并审查。其余连接未闭合，不能启动或列入ready。 |
 
 上述结果不证明根因、训练等价、优化安全性或提速。相等的 loss 不能证明梯度相等；RNG／dropout 是待检验假说。门限保持不变，诊断通过执行不代表通过数值验收。
 
