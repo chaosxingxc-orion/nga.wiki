@@ -1,12 +1,12 @@
 # 当前研究状态、实验设置与下一阶段计划
 
-更新时间：2026-11-08 06:13 UTC（北京时间14:13）。H2进度来自05:42脚本摘要；公共TEST终态由05:26脚本确认；运行容器及设备映射于05:30附近核对。本文原位维护当前状态，已接受的历史指标保持原口径。
+更新时间：2026-11-08 06:21 UTC（北京时间14:21）。H2进度来自06:12脚本摘要；公共TEST终态由05:26脚本确认；运行容器及设备映射于05:30附近核对。本文原位维护当前状态，已接受的历史指标保持原口径。
 
 ## 当前判断
 
 项目仍在第一阶段：锁定已有Jev类任务、开源基座、评测方法和可复用工程基线。四规格基础训练、同TEST收益比较及多组公共TEST已经形成有效结果，但全局模型×任务笛卡尔积没有完成，尚不能宣布第一阶段整体结束。
 
-当前NGA仅H2卡2/3运行。4B documents和2B devtools推理及generic CPU完成、卡4/5释放；9B documents和4B devtools已绑定、最终运行审查中。2B documents已获独立限定接受：694/936、both-correct221/395；[完整结果](Instruct-2B-Documents-Public-TEST-Conclusions)。0.8B Instruct的documents和devtools两项公共TEST推理、CPU评分均exit0，并已释放卡4/5；两格结果已获独立限定接受：documents506/936、devtools461/1073；[完整结果与限制](Instruct-08B-Public-TEST-Conclusions)。上一报告“4/5仍运行、NGA四卡均有任务”的状态已经过期。
+当前NGA有H2卡2/3、9B documents卡4、4B devtools卡5实际运行。4B documents和2B devtools推理及generic/Kev CPU均完成，独立分析中。2B documents已获独立限定接受：694/936、both-correct221/395；[完整结果](Instruct-2B-Documents-Public-TEST-Conclusions)。0.8B Instruct的documents和devtools两项公共TEST推理、CPU评分均exit0，并已释放卡4/5；两格结果已获独立限定接受：documents506/936、devtools461/1073；[完整结果与限制](Instruct-08B-Public-TEST-Conclusions)。上一报告“4/5仍运行、NGA四卡均有任务”的状态已经过期。
 
 最直接的效率缺口是后继任务尚未准备好：2B documents已执行完成；剩余五格源包均独立接受，2B devtools卡5、4B documents卡4已实际运行。已有四规格数值资格可以复用，但模型专属资产、tokenizer/人口契约、推理和评分入口的配置接入尚需完成。任务数量不等于可执行任务数量；当前不能宣称NPU持续满载。
 
@@ -54,10 +54,10 @@
 | 物理卡 | 实际任务 | 最新可核对状态 |
 | --- | --- | --- |
 | 0/1/6/7 | 另一项目saea-omni四卡容器 | 有实际设备映射；不属于NGA可用卡 |
-| 2 | nga-h2-4b-k2-s2 | 1257/3116，40.34%；errors=0，未见终态 |
-| 3 | nga-h2-4b-k2-s3 | 1284/3116，41.21%；errors=0，未见终态 |
-| 4 | 4B documents完成；9B documents待接续 | 4B host/runner/generic CPU exit0并释放；9B实际绑定完成、运行审查中 |
-| 5 | 2B devtools完成；4B devtools待接续 | 2B host/runner/generic CPU exit0并释放；4B实际绑定完成、运行审查中 |
+| 2 | nga-h2-4b-k2-s2 | 1274/3116，40.89%；errors=0，未见终态 |
+| 3 | nga-h2-4b-k2-s3 | 1302/3116，41.78%；errors=0，未见终态 |
+| 4 | 9B documents TEST | 容器bb1653749804…运行；物理4/逻辑0，runner心跳存在，无终态 |
+| 5 | 4B devtools TEST | 容器16a196b47a0d…运行；物理5/逻辑0，runner心跳存在，无终态 |
 
 设备分配不等于芯片计算利用率；当前没有足够测量支持“满载”声明。以实际Docker映射与实时租约共同确认资源，不使用旧账本的free字段直接发起抢占。
 
@@ -73,7 +73,7 @@
 | 优化器 | AdamW，配置LR1e-4、weight_decay0.01、clip1.0 |
 | 调度 | OneCycleLR，total_steps3116、pct_start0.1；实际LR随步数变化 |
 | reserved显存 | seed2约31.26 GiB/卡；seed3约31.30 GiB/卡 |
-| 最新区间吞吐 | seed2 852.94、seed3 1098.03 tokens/s/chip，各1卡；单心跳波动很大，不用于整轮ETA |
+| 最新区间吞吐 | seed2 1158.90、seed3 977.61 tokens/s/chip，各1卡；单心跳波动很大，不用于整轮ETA |
 | 容器设备 | 物理2/3分别映射为各容器逻辑0 |
 
 固定镜像：`sha256:472672563b30226fbc012c3c15d3d35f2c74dac88775d4970c8fea834d10605d`。
