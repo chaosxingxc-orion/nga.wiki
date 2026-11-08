@@ -1,0 +1,25 @@
+{
+  "schema": "instruct9b-devtools-adversarial-result-verdict-v1",
+  "verdict": "PASS",
+  "status": "ACCEPTED_WITH_STATED_LIMITATIONS",
+  "scientific_acceptance": true,
+  "scope": "Only this fixed public TEST saved-output result and explicitly bounded comparisons",
+  "actual_plan_sha256": "42fca1bfff1981fedf41b94aa69bde11333b1fbec54bd1fbe75ace98635b1b6e",
+  "actual_final_plan_review_sha256": "c5ef1984ba45cbda4a83409a1c113ec8b97023b75c68c0f4b9e2c7d7d5476459",
+  "approved_publishable": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct9b-devtools-actual-review-20261108/APPROVED-PUBLISHABLE.json",
+    "sha256": "d78c4fc0837ef558b08ee4cc31ec1dd58a7be3db52dc664f59d5340501a4d8bd"
+  },
+  "approved_conclusion": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct9b-devtools-actual-review-20261108/CONCLUSION.md",
+    "sha256": "4b48a66b3783ef7996178a26618cc6da8702b37552595c130bc63100e878b580"
+  },
+  "checks_passed": 2439,
+  "checks_failed": 0,
+  "blocking_findings": [],
+  "publication_performed": false,
+  "new_execution_authorized": false,
+  "gate_acceptance": false,
+  "review_method": "Independent Codex child; no delegation. Custom CPU source mapping and metric calculations, original scorer replays, real remote lifecycle/service/output-pin checks.",
+  "utc": "2026-11-08T07:00:37.823940+00:00"
+}
