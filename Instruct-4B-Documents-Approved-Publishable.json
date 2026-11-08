@@ -1,0 +1,1977 @@
+{
+  "schema": "instruct4b-documents-approved-publication-v1",
+  "reviewed_utc": "2026-11-08T06:32:31.217088+00:00",
+  "scientific_acceptance": true,
+  "acceptance_scope": "saved-data correctness and descriptive fixed public TEST publication only",
+  "lifecycle_status": "COMPLETED_RELEASED_EXIT0",
+  "scientific_status": "ACCEPTED_DESCRIPTIVE_FIXED_TEST",
+  "candidate_selection_allowed": false,
+  "candidate_test_authority": false,
+  "model": "Qwen3.5-4B Instruct fixed checkpoint",
+  "dataset": "documents-v1",
+  "scope": "public_fixed_instruct_test",
+  "actual_pack": "/mnt/cephfs/xingchao/experiments/jev/r3_runs/instruct_family_successor_packs_20261108/packs/instruct4b_documents_successor_20261108",
+  "plan_sha256": "cbafed91ea95571704ab6ffcc3517cef58e20f592117d1460cf6cae90410bee2",
+  "actual_final_review_sha256": "bcc0591877181742a6fed36f03501d989d16f15cfe6302e35d92799efee58a19",
+  "model_manifest_sha256": "7ee8a83c792a710092fcb4a13e62a790f92d45acadb37c6f65bb60e0461014cf",
+  "model_identity_method": "accepted byte manifest + stat continuity, no weight rehash",
+  "metrics": {
+    "n": 936,
+    "correct": 755,
+    "accuracy": 0.8066239316239316,
+    "brier": 0.29915523176871256,
+    "exact_nll": 0.6191905163694845,
+    "public_probability_clipped_nll": 0.6191905163694845,
+    "ece10": 0.07616220245612736,
+    "mean_confidence": 0.8688970576541496,
+    "confidence_bias": 0.06227312603021795,
+    "ties": 0,
+    "missing_invalid": 0,
+    "infinite_nll_count": 0,
+    "confident_error_count": 59,
+    "confident_error_rate": 0.06303418803418803,
+    "top_bins": {
+      "0.9": {
+        "n": 605,
+        "errors": 59,
+        "coverage": 0.6463675213675214,
+        "conditional_error_rate": 0.09752066115702479
+      },
+      "0.95": {
+        "n": 521,
+        "errors": 39,
+        "coverage": 0.5566239316239316,
+        "conditional_error_rate": 0.07485604606525911
+      },
+      "0.99": {
+        "n": 368,
+        "errors": 14,
+        "coverage": 0.39316239316239315,
+        "conditional_error_rate": 0.03804347826086957
+      }
+    }
+  },
+  "pairs": {
+    "n_pairs": 395,
+    "changed": 359,
+    "both_correct": 278,
+    "changed_rate": 0.9088607594936708,
+    "both_correct_rate": 0.7037974683544304
+  },
+  "pair_interpretation": "same-schema different-input different-gold observational discrimination; 790 distinct occurrences; not invariance or causal interventions",
+  "populations": {
+    "original_full": {
+      "n": 936,
+      "ordinal_sha256": "5841cded1a1978f9b9ca4d116a84df96d655f4c472857272cb8c5b9e204ce488"
+    },
+    "alternate_clean_knowable": {
+      "n": 936,
+      "ordinal_sha256": "5841cded1a1978f9b9ca4d116a84df96d655f4c472857272cb8c5b9e204ce488"
+    },
+    "same_members": true
+  },
+  "formula_comparison": {
+    "original": "T=1 candidate softmax; multiclass summed Brier; exact logsumexp NLL; ten equal-width ECE bins; ordinal frozen pair counts",
+    "alternate": "Pinned Kev metrics.py on clean and knowable rows, with exact logit NLL; probability-only NLL floored at 1e-9 labeled separately",
+    "agreement_absolute_tolerance": 1e-12,
+    "alternate_public_metrics": {
+      "n": 936,
+      "nll": 0.6191905163694845,
+      "acc": 0.8066239316239316,
+      "ece": 0.07616220245612738,
+      "brier": 0.29915523176871256,
+      "mean_conf": 0.8688970576541495,
+      "confident_error_rate": 0.06303418803418803,
+      "coverage_at_0_9": 0.6463675213675214,
+      "accuracy_at_0_9": 0.9024793388429752,
+      "coverage_at_5pct_error": 0.45726495726495725,
+      "coverage_at_1pct_error": 0.2297008547008547,
+      "aurc": 0.07071371117065717,
+      "error_rate_at_0_9": 0.09752066115702479,
+      "confidence_bias": 0.06227312603021784,
+      "top_bins": {
+        "0.9": {
+          "n": 605,
+          "errors": 59,
+          "error_rate": 0.09752066115702479
+        },
+        "0.95": {
+          "n": 521,
+          "errors": 39,
+          "error_rate": 0.07485604606525911
+        },
+        "0.99": {
+          "n": 368,
+          "errors": 14,
+          "error_rate": 0.03804347826086957
+        }
+      },
+      "selective": {
+        "0.5": {
+          "coverage": 0.5,
+          "accuracy": 0.9444444444444444,
+          "confidence_cutoff": 0.9713884458399531
+        },
+        "0.8": {
+          "coverage": 0.8002136752136753,
+          "accuracy": 0.8731642189586115,
+          "confidence_cutoff": 0.7092472259957499
+        }
+      }
+    },
+    "retrospective_selective_diagnostics_only": true
+  },
+  "source_records": 574,
+  "input_lengths": {
+    "min": 165,
+    "max": 4003
+  },
+  "protocol": {
+    "interface": "original AnyJev public chat, description-only letter candidates",
+    "readout": "single final-position candidate-logit softmax",
+    "temperature": 1,
+    "dtype": "float32",
+    "hf32": false,
+    "batch_size": 1,
+    "max_length": 8192,
+    "truncation": false,
+    "reasoning_tokens": 0,
+    "full_vocabulary_logits_saved": false
+  },
+  "by_task": {
+    "cfpb_issue_bank_account": {
+      "metrics": {
+        "n": 48,
+        "correct": 14,
+        "accuracy": 0.2916666666666667,
+        "brier": 1.1885478314878928,
+        "exact_nll": 2.5806669940423275,
+        "public_probability_clipped_nll": 2.5806669940423275,
+        "ece10": 0.5795211310885783,
+        "mean_confidence": 0.871187797755245,
+        "confidence_bias": 0.5795211310885784,
+        "ties": 0,
+        "missing_invalid": 0,
+        "infinite_nll_count": 0,
+        "confident_error_count": 22,
+        "confident_error_rate": 0.4583333333333333,
+        "top_bins": {
+          "0.9": {
+            "n": 29,
+            "errors": 22,
+            "coverage": 0.6041666666666666,
+            "conditional_error_rate": 0.7586206896551724
+          },
+          "0.95": {
+            "n": 25,
+            "errors": 18,
+            "coverage": 0.5208333333333334,
+            "conditional_error_rate": 0.72
+          },
+          "0.99": {
+            "n": 10,
+            "errors": 6,
+            "coverage": 0.20833333333333334,
+            "conditional_error_rate": 0.6
+          }
+        }
+      },
+      "pairs": {
+        "n_pairs": 10,
+        "changed": 8,
+        "both_correct": 3,
+        "changed_rate": 0.8,
+        "both_correct_rate": 0.3
+      },
+      "prediction_counts": {
+        "charged_by_another_company": 36,
+        "closing": 9,
+        "managing": 2,
+        "opening": 1
+      },
+      "distinct_logit_vectors": 48,
+      "distinct_prompts": 48,
+      "constant_decision": false
+    },
+    "cfpb_issue_card": {
+      "metrics": {
+        "n": 33,
+        "correct": 33,
+        "accuracy": 1.0,
+        "brier": 0.02439677216168512,
+        "exact_nll": 0.07212485513534675,
+        "public_probability_clipped_nll": 0.07212485513534675,
+        "ece10": 0.06271784647298381,
+        "mean_confidence": 0.9372821535270162,
+        "confidence_bias": -0.06271784647298384,
+        "ties": 0,
+        "missing_invalid": 0,
+        "infinite_nll_count": 0,
+        "confident_error_count": 0,
+        "confident_error_rate": 0.0,
+        "top_bins": {
+          "0.9": {
+            "n": 27,
+            "errors": 0,
+            "coverage": 0.8181818181818182,
+            "conditional_error_rate": 0.0
+          },
+          "0.95": {
+            "n": 25,
+            "errors": 0,
+            "coverage": 0.7575757575757576,
+            "conditional_error_rate": 0.0
+          },
+          "0.99": {
+            "n": 14,
+            "errors": 0,
+            "coverage": 0.42424242424242425,
+            "conditional_error_rate": 0.0
+          }
+        }
+      },
+      "pairs": {
+        "n_pairs": 13,
+        "changed": 13,
+        "both_correct": 13,
+        "changed_rate": 1.0,
+        "both_correct_rate": 1.0
+      },
+      "prediction_counts": {
+        "purchase_on_statement": 15,
+        "making_payments": 8,
+        "getting_a_card": 3,
+        "closing_the_account": 5,
+        "fees_or_interest": 2
+      },
+      "distinct_logit_vectors": 33,
+      "distinct_prompts": 33,
+      "constant_decision": false
+    },
+    "cfpb_issue_credit_reporting": {
+      "metrics": {
+        "n": 43,
+        "correct": 36,
+        "accuracy": 0.8372093023255814,
+        "brier": 0.24116550095452813,
+        "exact_nll": 0.4184931886602435,
+        "public_probability_clipped_nll": 0.4184931886602435,
+        "ece10": 0.10856523085828663,
+        "mean_confidence": 0.8970789465959531,
+        "confidence_bias": 0.05986964427037167,
+        "ties": 0,
+        "missing_invalid": 0,
+        "infinite_nll_count": 0,
+        "confident_error_count": 3,
+        "confident_error_rate": 0.06976744186046512,
+        "top_bins": {
+          "0.9": {
+            "n": 30,
+            "errors": 3,
+            "coverage": 0.6976744186046512,
+            "conditional_error_rate": 0.1
+          },
+          "0.95": {
+            "n": 25,
+            "errors": 1,
+            "coverage": 0.5813953488372093,
+            "conditional_error_rate": 0.04
+          },
+          "0.99": {
+            "n": 15,
+            "errors": 0,
+            "coverage": 0.3488372093023256,
+            "conditional_error_rate": 0.0
+          }
+        }
+      },
+      "pairs": {
+        "n_pairs": 16,
+        "changed": 10,
+        "both_correct": 9,
+        "changed_rate": 0.625,
+        "both_correct_rate": 0.5625
+      },
+      "prediction_counts": {
+        "improper_use": 7,
+        "incorrect_information": 33,
+        "investigation": 2,
+        "fraud_alerts_or_freezes": 1
+      },
+      "distinct_logit_vectors": 43,
+      "distinct_prompts": 43,
+      "constant_decision": false
+    },
+    "cfpb_issue_debt_collection": {
+      "metrics": {
+        "n": 45,
+        "correct": 28,
+        "accuracy": 0.6222222222222222,
+        "brier": 0.5985816568151625,
+        "exact_nll": 1.231537368218746,
+        "public_probability_clipped_nll": 1.231537368218746,
+        "ece10": 0.15644280472195204,
+        "mean_confidence": 0.7311418818553921,
+        "confidence_bias": 0.10891965963316985,
+        "ties": 0,
+        "missing_invalid": 0,
+        "infinite_nll_count": 0,
+        "confident_error_count": 4,
+        "confident_error_rate": 0.08888888888888889,
+        "top_bins": {
+          "0.9": {
+            "n": 11,
+            "errors": 4,
+            "coverage": 0.24444444444444444,
+            "conditional_error_rate": 0.36363636363636365
+          },
+          "0.95": {
+            "n": 4,
+            "errors": 0,
+            "coverage": 0.08888888888888889,
+            "conditional_error_rate": 0.0
+          },
+          "0.99": {
+            "n": 1,
+            "errors": 0,
+            "coverage": 0.022222222222222223,
+            "conditional_error_rate": 0.0
+          }
+        }
+      },
+      "pairs": {
+        "n_pairs": 13,
+        "changed": 9,
+        "both_correct": 3,
+        "changed_rate": 0.6923076923076923,
+        "both_correct_rate": 0.23076923076923078
+      },
+      "prediction_counts": {
+        "debt_not_owed": 29,
+        "false_statements": 11,
+        "negative_or_legal_action": 2,
+        "written_notification": 1,
+        "communication_tactics": 2
+      },
+      "distinct_logit_vectors": 45,
+      "distinct_prompts": 45,
+      "constant_decision": false
+    },
+    "cfpb_issue_money_transfer": {
+      "metrics": {
+        "n": 39,
+        "correct": 30,
+        "accuracy": 0.7692307692307693,
+        "brier": 0.3773519915979195,
+        "exact_nll": 0.7070810556116273,
+        "public_probability_clipped_nll": 0.7070810556116273,
+        "ece10": 0.11011711145843052,
+        "mean_confidence": 0.7922319155161233,
+        "confidence_bias": 0.02300114628535399,
+        "ties": 0,
+        "missing_invalid": 0,
+        "infinite_nll_count": 0,
+        "confident_error_count": 1,
+        "confident_error_rate": 0.02564102564102564,
+        "top_bins": {
+          "0.9": {
+            "n": 15,
+            "errors": 1,
+            "coverage": 0.38461538461538464,
+            "conditional_error_rate": 0.06666666666666667
+          },
+          "0.95": {
+            "n": 13,
+            "errors": 1,
+            "coverage": 0.3333333333333333,
+            "conditional_error_rate": 0.07692307692307693
+          },
+          "0.99": {
+            "n": 9,
+            "errors": 0,
+            "coverage": 0.23076923076923078,
+            "conditional_error_rate": 0.0
+          }
+        }
+      },
+      "pairs": {
+        "n_pairs": 16,
+        "changed": 14,
+        "both_correct": 8,
+        "changed_rate": 0.875,
+        "both_correct_rate": 0.5
+      },
+      "prediction_counts": {
+        "unauthorized_transactions": 13,
+        "fraud_or_scam": 19,
+        "money_not_available": 5,
+        "mobile_wallet_account": 2
+      },
+      "distinct_logit_vectors": 39,
+      "distinct_prompts": 39,
+      "constant_decision": false
+    },
+    "cfpb_issue_mortgage": {
+      "metrics": {
+        "n": 50,
+        "correct": 29,
+        "accuracy": 0.58,
+        "brier": 0.4817012569363115,
+        "exact_nll": 0.8313986156775929,
+        "public_probability_clipped_nll": 0.8313986156775929,
+        "ece10": 0.2427523682038071,
+        "mean_confidence": 0.7257833472329454,
+        "confidence_bias": 0.1457833472329454,
+        "ties": 0,
+        "missing_invalid": 0,
+        "infinite_nll_count": 0,
+        "confident_error_count": 2,
+        "confident_error_rate": 0.04,
+        "top_bins": {
+          "0.9": {
+            "n": 17,
+            "errors": 2,
+            "coverage": 0.34,
+            "conditional_error_rate": 0.11764705882352941
+          },
+          "0.95": {
+            "n": 12,
+            "errors": 0,
+            "coverage": 0.24,
+            "conditional_error_rate": 0.0
+          },
+          "0.99": {
+            "n": 3,
+            "errors": 0,
+            "coverage": 0.06,
+            "conditional_error_rate": 0.0
+          }
+        }
+      },
+      "pairs": {
+        "n_pairs": 17,
+        "changed": 14,
+        "both_correct": 5,
+        "changed_rate": 0.8235294117647058,
+        "both_correct_rate": 0.29411764705882354
+      },
+      "prediction_counts": {
+        "struggling_to_pay": 10,
+        "closing": 2,
+        "payment_process": 20,
+        "applying": 18
+      },
+      "distinct_logit_vectors": 50,
+      "distinct_prompts": 50,
+      "constant_decision": false
+    },
+    "cfpb_issue_personal_loan": {
+      "metrics": {
+        "n": 35,
+        "correct": 27,
+        "accuracy": 0.7714285714285715,
+        "brier": 0.3050390706759004,
+        "exact_nll": 0.5627653999796919,
+        "public_probability_clipped_nll": 0.5627653999796919,
+        "ece10": 0.1252081640552755,
+        "mean_confidence": 0.8147334463054541,
+        "confidence_bias": 0.043304874876882615,
+        "ties": 0,
+        "missing_invalid": 0,
+        "infinite_nll_count": 0,
+        "confident_error_count": 2,
+        "confident_error_rate": 0.05714285714285714,
+        "top_bins": {
+          "0.9": {
+            "n": 20,
+            "errors": 2,
+            "coverage": 0.5714285714285714,
+            "conditional_error_rate": 0.1
+          },
+          "0.95": {
+            "n": 14,
+            "errors": 0,
+            "coverage": 0.4,
+            "conditional_error_rate": 0.0
+          },
+          "0.99": {
+            "n": 10,
+            "errors": 0,
+            "coverage": 0.2857142857142857,
+            "conditional_error_rate": 0.0
+          }
+        }
+      },
+      "pairs": {
+        "n_pairs": 14,
+        "changed": 14,
+        "both_correct": 8,
+        "changed_rate": 1.0,
+        "both_correct_rate": 0.5714285714285714
+      },
+      "prediction_counts": {
+        "unexpected_fees": 9,
+        "payoff": 8,
+        "making_payments": 9,
+        "struggling_to_pay": 5,
+        "getting_the_loan": 4
+      },
+      "distinct_logit_vectors": 35,
+      "distinct_prompts": 35,
+      "constant_decision": false
+    },
+    "cfpb_issue_student_loan": {
+      "metrics": {
+        "n": 56,
+        "correct": 47,
+        "accuracy": 0.8392857142857143,
+        "brier": 0.18771049658562178,
+        "exact_nll": 0.30266025925254036,
+        "public_probability_clipped_nll": 0.30266025925254036,
+        "ece10": 0.13057140035496623,
+        "mean_confidence": 0.8271487264074694,
+        "confidence_bias": -0.01213698787824491,
+        "ties": 0,
+        "missing_invalid": 0,
+        "infinite_nll_count": 0,
+        "confident_error_count": 0,
+        "confident_error_rate": 0.0,
+        "top_bins": {
+          "0.9": {
+            "n": 29,
+            "errors": 0,
+            "coverage": 0.5178571428571429,
+            "conditional_error_rate": 0.0
+          },
+          "0.95": {
+            "n": 19,
+            "errors": 0,
+            "coverage": 0.3392857142857143,
+            "conditional_error_rate": 0.0
+          },
+          "0.99": {
+            "n": 4,
+            "errors": 0,
+            "coverage": 0.07142857142857142,
+            "conditional_error_rate": 0.0
+          }
+        }
+      },
+      "pairs": {
+        "n_pairs": 7,
+        "changed": 7,
+        "both_correct": 6,
+        "changed_rate": 1.0,
+        "both_correct_rate": 0.8571428571428571
+      },
+      "prediction_counts": {
+        "lender_or_servicer": 42,
+        "struggling_to_repay": 13,
+        "getting_a_loan": 1
+      },
+      "distinct_logit_vectors": 56,
+      "distinct_prompts": 56,
+      "constant_decision": false
+    },
+    "cfpb_issue_vehicle_loan": {
+      "metrics": {
+        "n": 43,
+        "correct": 38,
+        "accuracy": 0.8837209302325582,
+        "brier": 0.21807791552129896,
+        "exact_nll": 0.43310479189600853,
+        "public_probability_clipped_nll": 0.43310479189600853,
+        "ece10": 0.12109117154126,
+        "mean_confidence": 0.797640402160177,
+        "confidence_bias": -0.0860805280723812,
+        "ties": 0,
+        "missing_invalid": 0,
+        "infinite_nll_count": 0,
+        "confident_error_count": 1,
+        "confident_error_rate": 0.023255813953488372,
+        "top_bins": {
+          "0.9": {
+            "n": 18,
+            "errors": 1,
+            "coverage": 0.4186046511627907,
+            "conditional_error_rate": 0.05555555555555555
+          },
+          "0.95": {
+            "n": 13,
+            "errors": 1,
+            "coverage": 0.3023255813953488,
+            "conditional_error_rate": 0.07692307692307693
+          },
+          "0.99": {
+            "n": 2,
+            "errors": 0,
+            "coverage": 0.046511627906976744,
+            "conditional_error_rate": 0.0
+          }
+        }
+      },
+      "pairs": {
+        "n_pairs": 20,
+        "changed": 19,
+        "both_correct": 15,
+        "changed_rate": 0.95,
+        "both_correct_rate": 0.75
+      },
+      "prediction_counts": {
+        "end_of_loan": 13,
+        "repossession": 5,
+        "struggling_to_pay": 7,
+        "getting_a_loan": 15,
+        "managing": 3
+      },
+      "distinct_logit_vectors": 43,
+      "distinct_prompts": 43,
+      "constant_decision": false
+    },
+    "cfpb_product": {
+      "metrics": {
+        "n": 544,
+        "correct": 473,
+        "accuracy": 0.8694852941176471,
+        "brier": 0.21228000050741147,
+        "exact_nll": 0.46963315658899335,
+        "public_probability_clipped_nll": 0.46963315658899335,
+        "ece10": 0.06436691389015656,
+        "mean_confidence": 0.9057790304399802,
+        "confidence_bias": 0.036293736322333126,
+        "ties": 0,
+        "missing_invalid": 0,
+        "infinite_nll_count": 0,
+        "confident_error_count": 24,
+        "confident_error_rate": 0.04411764705882353,
+        "top_bins": {
+          "0.9": {
+            "n": 409,
+            "errors": 24,
+            "coverage": 0.7518382352941176,
+            "conditional_error_rate": 0.05867970660146699
+          },
+          "0.95": {
+            "n": 371,
+            "errors": 18,
+            "coverage": 0.6819852941176471,
+            "conditional_error_rate": 0.04851752021563342
+          },
+          "0.99": {
+            "n": 300,
+            "errors": 8,
+            "coverage": 0.5514705882352942,
+            "conditional_error_rate": 0.02666666666666667
+          }
+        }
+      },
+      "pairs": {
+        "n_pairs": 269,
+        "changed": 251,
+        "both_correct": 208,
+        "changed_rate": 0.9330855018587361,
+        "both_correct_rate": 0.7732342007434945
+      },
+      "prediction_counts": {
+        "bank_account": 56,
+        "debt_collection": 52,
+        "personal_loan": 48,
+        "vehicle_loan": 60,
+        "credit_reporting": 83,
+        "mortgage": 70,
+        "card": 70,
+        "money_transfer": 48,
+        "student_loan": 57
+      },
+      "distinct_logit_vectors": 544,
+      "distinct_prompts": 544,
+      "constant_decision": false
+    }
+  },
+  "class_support": [
+    {
+      "task": "cfpb_issue_bank_account",
+      "key": "managing",
+      "n": 30,
+      "correct": 2,
+      "recall": 0.06666666666666667
+    },
+    {
+      "task": "cfpb_issue_bank_account",
+      "key": "closing",
+      "n": 8,
+      "correct": 7,
+      "recall": 0.875
+    },
+    {
+      "task": "cfpb_issue_bank_account",
+      "key": "opening",
+      "n": 2,
+      "correct": 1,
+      "recall": 0.5
+    },
+    {
+      "task": "cfpb_issue_bank_account",
+      "key": "charged_by_another_company",
+      "n": 4,
+      "correct": 4,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_bank_account",
+      "key": "low_funds",
+      "n": 4,
+      "correct": 0,
+      "recall": 0.0
+    },
+    {
+      "task": "cfpb_issue_card",
+      "key": "purchase_on_statement",
+      "n": 15,
+      "correct": 15,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_card",
+      "key": "fees_or_interest",
+      "n": 2,
+      "correct": 2,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_card",
+      "key": "getting_a_card",
+      "n": 3,
+      "correct": 3,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_card",
+      "key": "making_payments",
+      "n": 8,
+      "correct": 8,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_card",
+      "key": "closing_the_account",
+      "n": 5,
+      "correct": 5,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_credit_reporting",
+      "key": "incorrect_information",
+      "n": 27,
+      "correct": 27,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_credit_reporting",
+      "key": "improper_use",
+      "n": 10,
+      "correct": 7,
+      "recall": 0.7
+    },
+    {
+      "task": "cfpb_issue_credit_reporting",
+      "key": "investigation",
+      "n": 6,
+      "correct": 2,
+      "recall": 0.3333333333333333
+    },
+    {
+      "task": "cfpb_issue_credit_reporting",
+      "key": "unable_to_get_report",
+      "n": 0,
+      "correct": 0,
+      "recall": null
+    },
+    {
+      "task": "cfpb_issue_credit_reporting",
+      "key": "fraud_alerts_or_freezes",
+      "n": 0,
+      "correct": 0,
+      "recall": null
+    },
+    {
+      "task": "cfpb_issue_debt_collection",
+      "key": "debt_not_owed",
+      "n": 32,
+      "correct": 25,
+      "recall": 0.78125
+    },
+    {
+      "task": "cfpb_issue_debt_collection",
+      "key": "written_notification",
+      "n": 7,
+      "correct": 1,
+      "recall": 0.14285714285714285
+    },
+    {
+      "task": "cfpb_issue_debt_collection",
+      "key": "false_statements",
+      "n": 1,
+      "correct": 0,
+      "recall": 0.0
+    },
+    {
+      "task": "cfpb_issue_debt_collection",
+      "key": "communication_tactics",
+      "n": 2,
+      "correct": 1,
+      "recall": 0.5
+    },
+    {
+      "task": "cfpb_issue_debt_collection",
+      "key": "negative_or_legal_action",
+      "n": 3,
+      "correct": 1,
+      "recall": 0.3333333333333333
+    },
+    {
+      "task": "cfpb_issue_money_transfer",
+      "key": "fraud_or_scam",
+      "n": 16,
+      "correct": 16,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_money_transfer",
+      "key": "money_not_available",
+      "n": 7,
+      "correct": 4,
+      "recall": 0.5714285714285714
+    },
+    {
+      "task": "cfpb_issue_money_transfer",
+      "key": "mobile_wallet_account",
+      "n": 7,
+      "correct": 2,
+      "recall": 0.2857142857142857
+    },
+    {
+      "task": "cfpb_issue_money_transfer",
+      "key": "unauthorized_transactions",
+      "n": 9,
+      "correct": 8,
+      "recall": 0.8888888888888888
+    },
+    {
+      "task": "cfpb_issue_mortgage",
+      "key": "payment_process",
+      "n": 30,
+      "correct": 18,
+      "recall": 0.6
+    },
+    {
+      "task": "cfpb_issue_mortgage",
+      "key": "struggling_to_pay",
+      "n": 12,
+      "correct": 6,
+      "recall": 0.5
+    },
+    {
+      "task": "cfpb_issue_mortgage",
+      "key": "applying",
+      "n": 5,
+      "correct": 4,
+      "recall": 0.8
+    },
+    {
+      "task": "cfpb_issue_mortgage",
+      "key": "closing",
+      "n": 3,
+      "correct": 1,
+      "recall": 0.3333333333333333
+    },
+    {
+      "task": "cfpb_issue_personal_loan",
+      "key": "unexpected_fees",
+      "n": 8,
+      "correct": 7,
+      "recall": 0.875
+    },
+    {
+      "task": "cfpb_issue_personal_loan",
+      "key": "struggling_to_pay",
+      "n": 7,
+      "correct": 5,
+      "recall": 0.7142857142857143
+    },
+    {
+      "task": "cfpb_issue_personal_loan",
+      "key": "making_payments",
+      "n": 6,
+      "correct": 6,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_personal_loan",
+      "key": "payoff",
+      "n": 7,
+      "correct": 5,
+      "recall": 0.7142857142857143
+    },
+    {
+      "task": "cfpb_issue_personal_loan",
+      "key": "getting_the_loan",
+      "n": 7,
+      "correct": 4,
+      "recall": 0.5714285714285714
+    },
+    {
+      "task": "cfpb_issue_student_loan",
+      "key": "lender_or_servicer",
+      "n": 49,
+      "correct": 41,
+      "recall": 0.8367346938775511
+    },
+    {
+      "task": "cfpb_issue_student_loan",
+      "key": "struggling_to_repay",
+      "n": 7,
+      "correct": 6,
+      "recall": 0.8571428571428571
+    },
+    {
+      "task": "cfpb_issue_student_loan",
+      "key": "getting_a_loan",
+      "n": 0,
+      "correct": 0,
+      "recall": null
+    },
+    {
+      "task": "cfpb_issue_vehicle_loan",
+      "key": "managing",
+      "n": 7,
+      "correct": 3,
+      "recall": 0.42857142857142855
+    },
+    {
+      "task": "cfpb_issue_vehicle_loan",
+      "key": "end_of_loan",
+      "n": 13,
+      "correct": 12,
+      "recall": 0.9230769230769231
+    },
+    {
+      "task": "cfpb_issue_vehicle_loan",
+      "key": "struggling_to_pay",
+      "n": 5,
+      "correct": 5,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_vehicle_loan",
+      "key": "getting_a_loan",
+      "n": 13,
+      "correct": 13,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_issue_vehicle_loan",
+      "key": "repossession",
+      "n": 5,
+      "correct": 5,
+      "recall": 1.0
+    },
+    {
+      "task": "cfpb_product",
+      "key": "credit_reporting",
+      "n": 82,
+      "correct": 67,
+      "recall": 0.8170731707317073
+    },
+    {
+      "task": "cfpb_product",
+      "key": "debt_collection",
+      "n": 55,
+      "correct": 39,
+      "recall": 0.7090909090909091
+    },
+    {
+      "task": "cfpb_product",
+      "key": "mortgage",
+      "n": 67,
+      "correct": 65,
+      "recall": 0.9701492537313433
+    },
+    {
+      "task": "cfpb_product",
+      "key": "bank_account",
+      "n": 60,
+      "correct": 50,
+      "recall": 0.8333333333333334
+    },
+    {
+      "task": "cfpb_product",
+      "key": "card",
+      "n": 62,
+      "correct": 56,
+      "recall": 0.9032258064516129
+    },
+    {
+      "task": "cfpb_product",
+      "key": "student_loan",
+      "n": 60,
+      "correct": 54,
+      "recall": 0.9
+    },
+    {
+      "task": "cfpb_product",
+      "key": "money_transfer",
+      "n": 52,
+      "correct": 46,
+      "recall": 0.8846153846153846
+    },
+    {
+      "task": "cfpb_product",
+      "key": "vehicle_loan",
+      "n": 62,
+      "correct": 56,
+      "recall": 0.9032258064516129
+    },
+    {
+      "task": "cfpb_product",
+      "key": "personal_loan",
+      "n": 44,
+      "correct": 40,
+      "recall": 0.9090909090909091
+    }
+  ],
+  "base_comparisons": [
+    {
+      "model": "Qwen3.5-0.8B-Base",
+      "base_metrics": {
+        "n": 936,
+        "correct": 606,
+        "accuracy": 0.6474358974358975,
+        "brier": 0.5523004123476688,
+        "exact_nll": 1.2025893622906914,
+        "infinite_nll_count": 0,
+        "public_probability_clipped_nll": 1.2025893622906914,
+        "ece10": 0.16238988145931485,
+        "mean_confidence": 0.493912333368887,
+        "ties": 0,
+        "missing_invalid": 0
+      },
+      "base_pairs": {
+        "n_pairs": 395,
+        "changed": 301,
+        "both_correct": 152
+      },
+      "Instruct4B_minus_Base": {
+        "correct": 149,
+        "accuracy": 0.15918803418803418,
+        "brier": -0.25314518057895624,
+        "exact_nll": -0.5833988459212068,
+        "ece10": -0.0862276790031875,
+        "changed": 58,
+        "both_correct": 126
+      },
+      "scope": "descriptive fixed endpoints; no causal training gain or matched native interface"
+    },
+    {
+      "model": "Qwen3.5-2B-Base",
+      "base_metrics": {
+        "n": 936,
+        "correct": 694,
+        "accuracy": 0.7414529914529915,
+        "brier": 0.3646749654819944,
+        "exact_nll": 0.7394050531250804,
+        "infinite_nll_count": 0,
+        "public_probability_clipped_nll": 0.7394050531250804,
+        "ece10": 0.08747255201890727,
+        "ties": 0,
+        "mean_confidence": 0.8289255434718987,
+        "confidence_bias": 0.08747255201890727,
+        "confident_error_count": 48,
+        "confident_error_rate": 0.05128205128205128,
+        "top_bins": {
+          "0.9": {
+            "n": 498,
+            "errors": 48,
+            "conditional_error_rate": 0.0963855421686747,
+            "coverage": 0.532051282051282,
+            "undefined": false
+          },
+          "0.95": {
+            "n": 416,
+            "errors": 26,
+            "conditional_error_rate": 0.0625,
+            "coverage": 0.4444444444444444,
+            "undefined": false
+          },
+          "0.99": {
+            "n": 213,
+            "errors": 7,
+            "conditional_error_rate": 0.03286384976525822,
+            "coverage": 0.22756410256410256,
+            "undefined": false
+          }
+        },
+        "ece_bins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "correct": 0,
+            "mean_confidence": null
+          },
+          {
+            "bin": 1,
+            "n": 0,
+            "correct": 0,
+            "mean_confidence": null
+          },
+          {
+            "bin": 2,
+            "n": 4,
+            "correct": 1,
+            "mean_confidence": 0.2725787111153498
+          },
+          {
+            "bin": 3,
+            "n": 21,
+            "correct": 4,
+            "mean_confidence": 0.3658207063776035
+          },
+          {
+            "bin": 4,
+            "n": 41,
+            "correct": 15,
+            "mean_confidence": 0.45294948295909243
+          },
+          {
+            "bin": 5,
+            "n": 88,
+            "correct": 43,
+            "mean_confidence": 0.5449467061700327
+          },
+          {
+            "bin": 6,
+            "n": 95,
+            "correct": 54,
+            "mean_confidence": 0.6523221981315621
+          },
+          {
+            "bin": 7,
+            "n": 90,
+            "correct": 57,
+            "mean_confidence": 0.7538940095929536
+          },
+          {
+            "bin": 8,
+            "n": 99,
+            "correct": 70,
+            "mean_confidence": 0.8537389000972893
+          },
+          {
+            "bin": 9,
+            "n": 498,
+            "correct": 450,
+            "mean_confidence": 0.9763740949227402
+          }
+        ]
+      },
+      "base_pairs": {
+        "n_pairs": 395,
+        "changed": 327,
+        "both_correct": 230,
+        "changed_rate": 0.8278481012658228,
+        "both_correct_rate": 0.5822784810126582,
+        "undefined": false
+      },
+      "Instruct4B_minus_Base": {
+        "correct": 61,
+        "accuracy": 0.06517094017094016,
+        "brier": -0.06551973371328185,
+        "exact_nll": -0.1202145367555959,
+        "ece10": -0.011310349562779917,
+        "changed": 32,
+        "both_correct": 48
+      },
+      "scope": "descriptive fixed endpoints; no causal training gain or matched native interface"
+    },
+    {
+      "model": "Qwen3.5-4B-Base",
+      "base_metrics": {
+        "n": 936,
+        "correct": 751,
+        "accuracy": 0.8023504273504274,
+        "brier": 0.3185198794374972,
+        "exact_nll": 0.6971775930915054,
+        "infinite_nll_count": 0,
+        "public_probability_clipped_nll": 0.6971775930915054,
+        "ece10": 0.1063809605424314,
+        "ties": 0,
+        "mean_confidence": 0.8985169042802628,
+        "confidence_bias": 0.09616647692983536,
+        "confident_error_count": 71,
+        "confident_error_rate": 0.07585470085470085,
+        "top_bins": {
+          "0.9": {
+            "n": 654,
+            "errors": 71,
+            "conditional_error_rate": 0.10856269113149847,
+            "coverage": 0.6987179487179487,
+            "undefined": false
+          },
+          "0.95": {
+            "n": 583,
+            "errors": 51,
+            "conditional_error_rate": 0.08747855917667238,
+            "coverage": 0.6228632478632479,
+            "undefined": false
+          },
+          "0.99": {
+            "n": 401,
+            "errors": 23,
+            "conditional_error_rate": 0.057356608478802994,
+            "coverage": 0.4284188034188034,
+            "undefined": false
+          }
+        },
+        "ece_bins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "correct": 0,
+            "mean_confidence": null
+          },
+          {
+            "bin": 1,
+            "n": 0,
+            "correct": 0,
+            "mean_confidence": null
+          },
+          {
+            "bin": 2,
+            "n": 2,
+            "correct": 0,
+            "mean_confidence": 0.28920209905229866
+          },
+          {
+            "bin": 3,
+            "n": 5,
+            "correct": 4,
+            "mean_confidence": 0.3550797294451956
+          },
+          {
+            "bin": 4,
+            "n": 17,
+            "correct": 5,
+            "mean_confidence": 0.45368450986110664
+          },
+          {
+            "bin": 5,
+            "n": 51,
+            "correct": 24,
+            "mean_confidence": 0.5442251526347419
+          },
+          {
+            "bin": 6,
+            "n": 51,
+            "correct": 36,
+            "mean_confidence": 0.6557690788642955
+          },
+          {
+            "bin": 7,
+            "n": 60,
+            "correct": 40,
+            "mean_confidence": 0.7458495007418405
+          },
+          {
+            "bin": 8,
+            "n": 96,
+            "correct": 59,
+            "mean_confidence": 0.8558199121814717
+          },
+          {
+            "bin": 9,
+            "n": 654,
+            "correct": 583,
+            "mean_confidence": 0.9829296566865044
+          }
+        ]
+      },
+      "base_pairs": {
+        "n_pairs": 395,
+        "changed": 345,
+        "both_correct": 271,
+        "changed_rate": 0.8734177215189873,
+        "both_correct_rate": 0.6860759493670886,
+        "undefined": false
+      },
+      "Instruct4B_minus_Base": {
+        "correct": 4,
+        "accuracy": 0.004273504273504258,
+        "brier": -0.01936464766878465,
+        "exact_nll": -0.07798707672202088,
+        "ece10": -0.030218758086304046,
+        "changed": 14,
+        "both_correct": 7
+      },
+      "scope": "descriptive fixed endpoints; no causal training gain or matched native interface"
+    },
+    {
+      "model": "Qwen3.5-9B-Base",
+      "base_metrics": {
+        "n": 936,
+        "correct": 775,
+        "accuracy": 0.8279914529914529,
+        "brier": 0.27380981148452505,
+        "exact_nll": 0.586922901603745,
+        "infinite_nll_count": 0,
+        "public_probability_clipped_nll": 0.586922901603745,
+        "ece10": 0.08235398512082037,
+        "ties": 0,
+        "mean_confidence": 0.9097586323987625,
+        "confidence_bias": 0.08176717940730953,
+        "confident_error_count": 66,
+        "confident_error_rate": 0.07051282051282051,
+        "top_bins": {
+          "0.9": {
+            "n": 702,
+            "errors": 66,
+            "conditional_error_rate": 0.09401709401709402,
+            "coverage": 0.75,
+            "undefined": false
+          },
+          "0.95": {
+            "n": 616,
+            "errors": 43,
+            "conditional_error_rate": 0.0698051948051948,
+            "coverage": 0.6581196581196581,
+            "undefined": false
+          },
+          "0.99": {
+            "n": 459,
+            "errors": 12,
+            "conditional_error_rate": 0.026143790849673203,
+            "coverage": 0.49038461538461536,
+            "undefined": false
+          }
+        },
+        "ece_bins": [
+          {
+            "bin": 0,
+            "n": 0,
+            "correct": 0,
+            "mean_confidence": null
+          },
+          {
+            "bin": 1,
+            "n": 0,
+            "correct": 0,
+            "mean_confidence": null
+          },
+          {
+            "bin": 2,
+            "n": 0,
+            "correct": 0,
+            "mean_confidence": null
+          },
+          {
+            "bin": 3,
+            "n": 4,
+            "correct": 0,
+            "mean_confidence": 0.35698485572524036
+          },
+          {
+            "bin": 4,
+            "n": 19,
+            "correct": 8,
+            "mean_confidence": 0.45840537230896755
+          },
+          {
+            "bin": 5,
+            "n": 49,
+            "correct": 27,
+            "mean_confidence": 0.5454158148178959
+          },
+          {
+            "bin": 6,
+            "n": 46,
+            "correct": 26,
+            "mean_confidence": 0.6467027224624234
+          },
+          {
+            "bin": 7,
+            "n": 43,
+            "correct": 31,
+            "mean_confidence": 0.7455255382184801
+          },
+          {
+            "bin": 8,
+            "n": 73,
+            "correct": 47,
+            "mean_confidence": 0.8581679806081214
+          },
+          {
+            "bin": 9,
+            "n": 702,
+            "correct": 636,
+            "mean_confidence": 0.9832177742754052
+          }
+        ]
+      },
+      "base_pairs": {
+        "n_pairs": 395,
+        "changed": 364,
+        "both_correct": 288,
+        "changed_rate": 0.9215189873417722,
+        "both_correct_rate": 0.7291139240506329,
+        "undefined": false
+      },
+      "Instruct4B_minus_Base": {
+        "correct": -20,
+        "accuracy": -0.02136752136752129,
+        "brier": 0.025345420284187514,
+        "exact_nll": 0.03226761476573947,
+        "ece10": -0.006191782664693016,
+        "changed": -5,
+        "both_correct": -10
+      },
+      "scope": "descriptive fixed endpoints; no causal training gain or matched native interface"
+    }
+  ],
+  "native_reference": {
+    "published": {
+      "n": 936,
+      "acc": 0.8514957264957265,
+      "brier": 0.24396285379541005,
+      "ece": 0.07104812104520286,
+      "confident_error_rate": 0.009615384615384616,
+      "coverage_at_5pct_error": 0.6164529914529915
+    },
+    "temperature": 2.3510958125672174,
+    "nll": null,
+    "matched_vectors_available": false
+  },
+  "native_reference_limitations": "Kev-0.8B trained LoRA/pointer head, native branches, key-plus-description options, shipped T=2.3510958125672174, documents training exposure; no matched vectors or published TEST NLL.",
+  "negative_findings": [
+    {
+      "finding": "bank_account_weak",
+      "correct": 14,
+      "n": 48,
+      "pairs_both_correct": 3,
+      "pairs": 10,
+      "dominant_prediction": "charged_by_another_company",
+      "dominant_prediction_count": 36,
+      "dominant_gold_count": 4,
+      "confident_errors_at_0_9": 22,
+      "confident_count_at_0_9": 29
+    },
+    {
+      "finding": "supported_zero_recall",
+      "classes": [
+        {
+          "task": "cfpb_issue_bank_account",
+          "key": "low_funds",
+          "n": 4,
+          "correct": 0,
+          "recall": 0.0
+        },
+        {
+          "task": "cfpb_issue_debt_collection",
+          "key": "false_statements",
+          "n": 1,
+          "correct": 0,
+          "recall": 0.0
+        }
+      ]
+    },
+    {
+      "finding": "zero_gold_support_undefined",
+      "classes": [
+        {
+          "task": "cfpb_issue_credit_reporting",
+          "key": "unable_to_get_report",
+          "n": 0,
+          "correct": 0,
+          "recall": null
+        },
+        {
+          "task": "cfpb_issue_credit_reporting",
+          "key": "fraud_alerts_or_freezes",
+          "n": 0,
+          "correct": 0,
+          "recall": null
+        },
+        {
+          "task": "cfpb_issue_student_loan",
+          "key": "getting_a_loan",
+          "n": 0,
+          "correct": 0,
+          "recall": null
+        }
+      ]
+    },
+    {
+      "finding": "high_confidence_errors",
+      "top_bins": {
+        "0.9": {
+          "n": 605,
+          "errors": 59,
+          "coverage": 0.6463675213675214,
+          "conditional_error_rate": 0.09752066115702479
+        },
+        "0.95": {
+          "n": 521,
+          "errors": 39,
+          "coverage": 0.5566239316239316,
+          "conditional_error_rate": 0.07485604606525911
+        },
+        "0.99": {
+          "n": 368,
+          "errors": 14,
+          "coverage": 0.39316239316239315,
+          "conditional_error_rate": 0.03804347826086957
+        }
+      }
+    },
+    {
+      "finding": "fixed9b_base_higher_observed_accuracy_and_pair_counts",
+      "instruct_correct_minus_base": -20,
+      "instruct_changed_minus_base": -5,
+      "instruct_both_correct_minus_base": -10,
+      "causal_interpretation": false
+    }
+  ],
+  "suspicious_successes": {
+    "constant_tasks": [],
+    "all_task_logits_distinct": true,
+    "perfect_card": {
+      "n": 33,
+      "correct": 33,
+      "pairs": 13,
+      "changed": 13,
+      "both_correct": 13,
+      "distinct_prompts": 33,
+      "distinct_logit_vectors": 33,
+      "prediction_counts": {
+        "purchase_on_statement": 15,
+        "making_payments": 8,
+        "getting_a_card": 3,
+        "closing_the_account": 5,
+        "fees_or_interest": 2
+      },
+      "interpretation": "Verified saved-data observation with five gold classes, not a mechanism or population guarantee"
+    },
+    "personal_loan_change": {
+      "changed": 14,
+      "n_pairs": 14
+    },
+    "student_loan_change": {
+      "changed": 7,
+      "n_pairs": 7
+    },
+    "all_flags": [
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_bank_account",
+        "key": "charged_by_another_company",
+        "n": 4,
+        "correct": 4,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_bank_account",
+        "key": "closing",
+        "n": 8,
+        "correct": 7,
+        "recall": 0.875,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_bank_account",
+        "key": "low_funds",
+        "n": 4,
+        "correct": 0,
+        "recall": 0.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_bank_account",
+        "key": "opening",
+        "n": 2,
+        "correct": 1,
+        "recall": 0.5,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_card",
+        "key": "closing_the_account",
+        "n": 5,
+        "correct": 5,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_card",
+        "key": "fees_or_interest",
+        "n": 2,
+        "correct": 2,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_card",
+        "key": "getting_a_card",
+        "n": 3,
+        "correct": 3,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_card",
+        "key": "making_payments",
+        "n": 8,
+        "correct": 8,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_card",
+        "key": "purchase_on_statement",
+        "n": 15,
+        "correct": 15,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "pair_extreme",
+        "task": "cfpb_issue_card",
+        "metric": "changed_rate",
+        "operands": {
+          "n_pairs": 13,
+          "changed": 13,
+          "both_correct": 13,
+          "changed_rate": 1.0,
+          "both_correct_rate": 1.0
+        }
+      },
+      {
+        "kind": "pair_extreme",
+        "task": "cfpb_issue_card",
+        "metric": "both_correct_rate",
+        "operands": {
+          "n_pairs": 13,
+          "changed": 13,
+          "both_correct": 13,
+          "changed_rate": 1.0,
+          "both_correct_rate": 1.0
+        }
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_credit_reporting",
+        "key": "fraud_alerts_or_freezes",
+        "n": 0,
+        "correct": 0,
+        "recall": null,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_credit_reporting",
+        "key": "improper_use",
+        "n": 10,
+        "correct": 7,
+        "recall": 0.7,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_credit_reporting",
+        "key": "incorrect_information",
+        "n": 27,
+        "correct": 27,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_credit_reporting",
+        "key": "investigation",
+        "n": 6,
+        "correct": 2,
+        "recall": 0.3333333333333333,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_credit_reporting",
+        "key": "unable_to_get_report",
+        "n": 0,
+        "correct": 0,
+        "recall": null,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_debt_collection",
+        "key": "communication_tactics",
+        "n": 2,
+        "correct": 1,
+        "recall": 0.5,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_debt_collection",
+        "key": "false_statements",
+        "n": 1,
+        "correct": 0,
+        "recall": 0.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_debt_collection",
+        "key": "negative_or_legal_action",
+        "n": 3,
+        "correct": 1,
+        "recall": 0.3333333333333333,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_debt_collection",
+        "key": "written_notification",
+        "n": 7,
+        "correct": 1,
+        "recall": 0.14285714285714285,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_money_transfer",
+        "key": "fraud_or_scam",
+        "n": 16,
+        "correct": 16,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_money_transfer",
+        "key": "mobile_wallet_account",
+        "n": 7,
+        "correct": 2,
+        "recall": 0.2857142857142857,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_money_transfer",
+        "key": "money_not_available",
+        "n": 7,
+        "correct": 4,
+        "recall": 0.5714285714285714,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_money_transfer",
+        "key": "unauthorized_transactions",
+        "n": 9,
+        "correct": 8,
+        "recall": 0.8888888888888888,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_mortgage",
+        "key": "applying",
+        "n": 5,
+        "correct": 4,
+        "recall": 0.8,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_mortgage",
+        "key": "closing",
+        "n": 3,
+        "correct": 1,
+        "recall": 0.3333333333333333,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_mortgage",
+        "key": "struggling_to_pay",
+        "n": 12,
+        "correct": 6,
+        "recall": 0.5,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_personal_loan",
+        "key": "getting_the_loan",
+        "n": 7,
+        "correct": 4,
+        "recall": 0.5714285714285714,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_personal_loan",
+        "key": "making_payments",
+        "n": 6,
+        "correct": 6,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_personal_loan",
+        "key": "payoff",
+        "n": 7,
+        "correct": 5,
+        "recall": 0.7142857142857143,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_personal_loan",
+        "key": "struggling_to_pay",
+        "n": 7,
+        "correct": 5,
+        "recall": 0.7142857142857143,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_personal_loan",
+        "key": "unexpected_fees",
+        "n": 8,
+        "correct": 7,
+        "recall": 0.875,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "pair_extreme",
+        "task": "cfpb_issue_personal_loan",
+        "metric": "changed_rate",
+        "operands": {
+          "n_pairs": 14,
+          "changed": 14,
+          "both_correct": 8,
+          "changed_rate": 1.0,
+          "both_correct_rate": 0.5714285714285714
+        }
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_student_loan",
+        "key": "getting_a_loan",
+        "n": 0,
+        "correct": 0,
+        "recall": null,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_student_loan",
+        "key": "struggling_to_repay",
+        "n": 7,
+        "correct": 6,
+        "recall": 0.8571428571428571,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "pair_extreme",
+        "task": "cfpb_issue_student_loan",
+        "metric": "changed_rate",
+        "operands": {
+          "n_pairs": 7,
+          "changed": 7,
+          "both_correct": 6,
+          "changed_rate": 1.0,
+          "both_correct_rate": 0.8571428571428571
+        }
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_vehicle_loan",
+        "key": "end_of_loan",
+        "n": 13,
+        "correct": 12,
+        "recall": 0.9230769230769231,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_vehicle_loan",
+        "key": "getting_a_loan",
+        "n": 13,
+        "correct": 13,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_vehicle_loan",
+        "key": "managing",
+        "n": 7,
+        "correct": 3,
+        "recall": 0.42857142857142855,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_vehicle_loan",
+        "key": "repossession",
+        "n": 5,
+        "correct": 5,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      },
+      {
+        "kind": "class_support",
+        "task": "cfpb_issue_vehicle_loan",
+        "key": "struggling_to_pay",
+        "n": 5,
+        "correct": 5,
+        "recall": 1.0,
+        "small_n_descriptive_only": true
+      }
+    ],
+    "zero_supported_and_undefined_preserved": true,
+    "small_n_cutoff_for_descriptive_flag": 30,
+    "thresholds_changed": false
+  },
+  "limitations": [
+    "One fixed public TEST cell: Qwen3.5-4B Instruct, documents-v1, 936 question occurrences from 574 distinct source records. No generalization, scaling law, future performance, or contamination exclusion is established.",
+    "All 395 frozen pairs are same-schema, different-input, different-gold observational discrimination pairs (790 distinct question occurrences), not minimal interventions or equivalence classes. Changed and both-correct are separate counts; neither aggregate accuracy nor high change proves consistency or understanding.",
+    "Original full936 and official clean/knowable populations were evaluated separately and happen to have identical ordered members. Native published docs1_test also reports n936; matching count does not prove identical native row vectors, labels, rendering, or readout.",
+    "Local Instruct uses original AnyJev chat rendering, description-only letter options, one final-position candidate-logit softmax at T=1, FP32, HF32 off, batch1, max8192, no truncation or adaptive reasoning. Base rows are the existing fixed Base adapted-label T=1 endpoints. This is descriptive comparison of different fixed checkpoints; no causal instruction-training gain, superiority claim or paired significance.",
+    "Native Kev-0.8B uses trained LoRA/pointer-head, a native branch interface, key-plus-description options and shipped T=2.3510958125672174; training includes documents-v1 training data. Its published accuracy/Brier/ECE are context only. Native TEST NLL is absent and no matched native vectors were supplied for paired analysis.",
+    "Only candidate logits and saved requests persist. Full-vocabulary logits and historical tensors cannot be independently replayed. Saved arithmetic and byte/receipt bindings do not prove historical hardware arithmetic or source-label correctness.",
+    "Neither this review nor its analysis performed weight rehash, model loading, NPU claim, inference, training, TEST fitting/tuning, source edits, original receipt rewrites, or delegation. Model identity uses accepted byte manifest and per-file stat continuity; tokenizer/metadata and accessed nonweight sources were checked.",
+    "Task and class breakdowns, n<30 flags and confidence/selective diagnostics are descriptive supplements, not amendments to preregistered metrics or new pass thresholds. TEST-derived selective coverage/error budgets are retrospective diagnostics, not a selected deployment threshold.",
+    "Perfect card-issue accuracy33/33 and both-correct13/13 have varying prompts and 33 distinct logits, but small counts do not establish mechanism or reliable population performance. Personal-loan change14/14 and student-loan change7/7 are also flagged, not promoted as success.",
+    "Weak bank-account result14/48 includes 36 predictions of charged_by_another_company despite only4 gold instances; low_funds0/4 and debt false_statements0/1 have supported zero recall. Three classes have zero gold support and undefined/null recall; they are never scored as zero.",
+    "First analysis attempt exited1 at an environment assertion before scoring; retained receipts identify it. The successful detached attempt2 set the configured environment immediately before Python. A supplemental verifier initially confused final-review SOURCEPINS with bind-finalize SOURCEPINS; correcting that input made its26 checks pass without changing producer data.",
+    "Scientific acceptance is limited to the saved-data correctness and descriptive publication of this fixed 4B Instruct documents-v1 TEST cell. It grants no candidate selection, candidate TEST access, TestTicket, training, deployment or further inference authority.",
+    "The review independently verifies the current source/record bytes and receipt chain, with all 936 literal public-chat prompts and token sequences reconstructed. It does not recreate historical full-vocabulary tensors, prove causal model mechanisms, or audit the correctness of human/source labels.",
+    "Existing Base results are checked against exact previously published JSON bytes and their deltas recomputed. Their inference and raw row arithmetic are not rerun by this review. Native Kev published values are context only; equal n=936 does not establish matched native vectors.",
+    "Review attempt1 failed because the new checker incorrectly expected 574 parquet records. The frozen parquet is expanded to 936 question records, preserving JSONL question order and dropping src from question payloads. Attempt2 verifies this exact mapping; no producer data, protocol, metric or threshold changed. Both audit terminals are retained.",
+    "There are no invariance pairs in this cell; the 395 observational different-gold pairs measure discrimination. Aggregate accuracy is not a consistency metric. No paired significance, causal instruction-training gain or general superiority is established.",
+    "Candidate-normalized probabilities omit all noncandidate vocabulary mass; candidate confidence is not free-form chat answer reliability. Public chat and native Kev branch/pointer interfaces, option texts and temperatures differ."
+  ],
+  "conclusion": "Accepted for descriptive publication: fixed Qwen3.5-4B Instruct on documents-v1 has 755/936 correct, Brier 0.299155231769, exact NLL 0.619190516369 nats and ECE10 0.076162202456. Frozen discrimination pairs give 359/395 changed and 278/395 both correct. Compared with fixed 4B Base, this is +4 correct questions and +7 both-correct pairs; compared with fixed 9B Base it is -20 and -10. These are endpoint observations, not causal training gains or consistency evidence. Weak bank-account performance, supported zero recalls and high-confidence errors remain reportable."
+}

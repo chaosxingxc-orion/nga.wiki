@@ -1,0 +1,27 @@
+{
+  "schema": "instruct4b-documents-adversarial-result-review-v1",
+  "utc": "2026-11-08T06:32:31.217088+00:00",
+  "verdict": "ACCEPT",
+  "lifecycle_status": "COMPLETED_RELEASED_EXIT0",
+  "lifecycle_acceptance": true,
+  "scientific_status": "ACCEPTED_DESCRIPTIVE_FIXED_TEST",
+  "scientific_acceptance": true,
+  "acceptance_scope": "saved-data correctness and descriptive fixed public TEST publication only",
+  "candidate_selection_allowed": false,
+  "candidate_test_authority": false,
+  "plan_sha256": "cbafed91ea95571704ab6ffcc3517cef58e20f592117d1460cf6cae90410bee2",
+  "final_plan_review_sha256": "bcc0591877181742a6fed36f03501d989d16f15cfe6302e35d92799efee58a19",
+  "container_id": "d5813fe0bd733602470f3f4fe68aae11b4fed1f5dc767474a8270403d8c8a8f1",
+  "approved_artifacts": [
+    {
+      "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct4b-documents-actual-review-20261108/APPROVED-PUBLISHABLE.json",
+      "sha256": "e1375cd08056bb759f0eeccec8f5ddad48d1483cc588a27ea364b5d174af7c2f"
+    }
+  ],
+  "conclusion": "Accepted for descriptive publication: fixed Qwen3.5-4B Instruct on documents-v1 has 755/936 correct, Brier 0.299155231769, exact NLL 0.619190516369 nats and ECE10 0.076162202456. Frozen discrimination pairs give 359/395 changed and 278/395 both correct. Compared with fixed 4B Base, this is +4 correct questions and +7 both-correct pairs; compared with fixed 9B Base it is -20 and -10. These are endpoint observations, not causal training gains or consistency evidence. Weak bank-account performance, supported zero recalls and high-confidence errors remain reportable.",
+  "unresolved_correctness_failures": [],
+  "limitations": "APPROVED-PUBLISHABLE.json: limitations; retain all negative_findings and suspicious_successes",
+  "review_identity": "Independent Codex review child; no delegation",
+  "checks": "CHECKS.json",
+  "sourcepins": "SOURCEPINS.json"
+}

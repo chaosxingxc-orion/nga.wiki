@@ -1,0 +1,35 @@
+{
+  "schema": "instruct2b-devtools-actual-resultreview-v1",
+  "verdict": "ACCEPT_SCOPED_DESCRIPTIVE_PUBLICATION",
+  "status": "PASS",
+  "scientific_acceptance": true,
+  "approved_plan_sha256": "7febde80eab01fbf19ff4e87d775417c50ebdf239a55f4627fd68e094d64c240",
+  "approved_publishable": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct2b-devtools-actual-review-20261108/APPROVED-PUBLISHABLE.json",
+    "sha256": "c2d8da4df5ee7b7038015a663fce144be3cfa74e027610f2e2d2255ed680de11"
+  },
+  "approved_conclusion": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct2b-devtools-actual-review-20261108/APPROVED-CONCLUSION.md",
+    "sha256": "ec8401f308571325be949810934b9a5e55a7d37503362240630630572111d4f6"
+  },
+  "checks": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct2b-devtools-actual-review-20261108/CHECKS.json",
+    "sha256": "3754caa0733e8c0fd64c89086a9a31d91ddc1b05c4b22cfdbb5021c0ac2009e9",
+    "passed": 9886,
+    "failed": 0
+  },
+  "sourcepins": {
+    "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/instruct2b-devtools-actual-review-20261108/SOURCEPINS.json",
+    "sha256": "4e716bf11c41f8ff052f5d0a89bd94c83cbed4d9cbf8a08caaed87013a36ade7"
+  },
+  "reviewer": "Codex sole direct child; requested adversarial Astra role",
+  "blocking_findings": [],
+  "limitations_required": true,
+  "publication_performed": false,
+  "source_edited": false,
+  "NPU_used": false,
+  "delegated": false,
+  "gate_pass": false,
+  "candidate_selection_allowed": false,
+  "training_gain_claim": false
+}
