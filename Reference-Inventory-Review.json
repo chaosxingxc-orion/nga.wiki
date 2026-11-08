@@ -1,0 +1,153 @@
+{
+  "schema": "focused-inventory-corrections-review-verdict-v1",
+  "created_utc": "2026-11-08T11:37:31.329366+00:00",
+  "task_directory": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-inventory-corrections-20261108-review",
+  "reviewer": "Direct Codex child executing the requested Astra focused independent review; no delegation or alternate-model claim",
+  "task_complete": true,
+  "verdict": "ACCEPTED_FOR_SCOPED_DESCRIPTIVE_PUBLICATION",
+  "inventory_correctness_accepted": true,
+  "publication_authorized": true,
+  "publication_authority_scope": "Publication acceptance for the exact pinned corrected dated inventory and mandatory caveats only; no publication operation performed.",
+  "publication_performed": false,
+  "scientific_acceptance": false,
+  "new_scientific_forward_evidence": false,
+  "gate_acceptance": false,
+  "new_execution_authorized": false,
+  "blocks_NPU_or_H2_or_hard_preparation": false,
+  "producer_modified": false,
+  "findings": [],
+  "previous_findings": [
+    {
+      "id": "F1",
+      "status": "CLOSED",
+      "evidence": "All 58 historical rows retain source audit_terminal_binding, source limitations and separate review_flags. All 28 absent labels retained: 12 Kev-0.8B, eight Kev-4B, eight Kev-9B. E39 remains a dated saved-evidence re-audit with historical_terminal_binding_repaired=false and source limits. The eight finisher-bound 4B/9B decision/transfer attachment panels remain a distinct narrower context; publisher aggregate and TEST-exposure limitations remain."
+    },
+    {
+      "id": "F2",
+      "status": "CLOSED",
+      "evidence": "Four BEV model-manifest and seven Nimble dataset-byte SHA256 identities match exact source pointers and retain explicit kinds. No fresh weight or upstream revision verification claimed. All 251 canonical IDs and old/new mappings validate; exactly 11 IDs change, 240 do not. Collections, numerical joins and gap references are consistent."
+    },
+    {
+      "id": "F3",
+      "status": "CLOSED",
+      "evidence": "All L01-L17 definitions, original scopes, interpretation constraints and applicable cell limitations match pinned source values and attach to 16 Base/Instruct full cells plus eight release masks. L11 false collapse, both-correct decline, worse-than-uniform Brier/exact NLL, and bank-account counts are displayed beside Base headlines and in the short status."
+    }
+  ],
+  "checks": {
+    "focused_checks": 77,
+    "passed": 77,
+    "failed": 0,
+    "unchanged_metric_objects": 251,
+    "unchanged_previously_verified_arithmetic_records": 311,
+    "source_snapshots_verified": 49,
+    "historical_missing_finisher_labels": 28,
+    "typed_identities": 11,
+    "mandatory_limitations": 17,
+    "acceptance_attachment_rows": 24
+  },
+  "numerical_acceptance_method": "Continuity of prior independent arithmetic review: unchanged canonical metric objects, other operands, source snapshots, matrix tables and all 311 check records modulo validated row-ID mapping. No scientific arithmetic or raw-data rerun in this review.",
+  "collection_counts": {
+    "public112": 112,
+    "largecandidate20": 20,
+    "reference38-panels": 58,
+    "reference38-increment": 8,
+    "Base8": 8,
+    "Instruct8": 8,
+    "public-release1071-masks": 8,
+    "RC1-12member": 24,
+    "historical-7member": 14,
+    "same-TEST-local-reference-context": 12,
+    "same-TEST-publisher-context": 6,
+    "publisher-devtools-source-context": 1,
+    "hard-synthetic-DEV-numerical": 4
+  },
+  "gap_entries": 20,
+  "publication_acceptance": {
+    "approved_artifacts": {
+      "INVENTORY.json": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-inventory-corrections-20261108/INVENTORY.json",
+        "sha256": "740c97948519fe56aa399619453f5ee5a720733bac0ea2ac39b956218920df1e",
+        "bytes": 5089048
+      },
+      "CURRENT-MATRIX.md": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-inventory-corrections-20261108/CURRENT-MATRIX.md",
+        "sha256": "48fc481939e84da78e4a6fff4fccf3eeaf52a38381917fc6661cc4f1f68cf590",
+        "bytes": 17615
+      },
+      "GAPS.json": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-inventory-corrections-20261108/GAPS.json",
+        "sha256": "fded841d076111a8243554519e73bfd2d86216f869724cefd6d84460a6d6d3ee",
+        "bytes": 198584
+      },
+      "PUBLISHABLE-STATUS.md": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-inventory-corrections-20261108/PUBLISHABLE-STATUS.md",
+        "sha256": "2c1cbdcdf2be1ed8bf4f53daffa934e86337d5677708a1bf8ee30e08ea7302bc",
+        "bytes": 3401
+      },
+      "ROW-ID-MAP.json": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-inventory-corrections-20261108/ROW-ID-MAP.json",
+        "sha256": "945be15c94285fd82b1d1c82ab375076e675442066c7c17ef5b9d9372bc5f6ec",
+        "bytes": 43100
+      },
+      "UNCHANGED-METRICS.json": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-inventory-corrections-20261108/UNCHANGED-METRICS.json",
+        "sha256": "b59db70d67ef66efebac7f63b5c9212f93199eb24daa57a282e05028968d7f71",
+        "bytes": 102793
+      },
+      "HANDOFF.md": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-inventory-corrections-20261108/HANDOFF.md",
+        "sha256": "68717950cecf632c787f4a61a92164c74f2a88bda88c9cde040499ed98cf25dc",
+        "bytes": 3450
+      },
+      "CHECKS.json": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-inventory-corrections-20261108/CHECKS.json",
+        "sha256": "2a092922d7eab64215254d852769b66e253bf6dd9f187b0676c404b3950ab58e",
+        "bytes": 78602
+      },
+      "SOURCEPINS.json": {
+        "path": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-inventory-corrections-20261108/SOURCEPINS.json",
+        "sha256": "0596344407b2b2e5f329537e9eaa89b5a3b870d43cde99119285a93c6d269e60",
+        "bytes": 32595
+      }
+    },
+    "approved_use": "Publish CURRENT-MATRIX.md and/or PUBLISHABLE-STATUS.md as a dated descriptive inventory, accompanied by INVENTORY.json and GAPS.json with the mandatory limitations and ROW-ID-MAP.json identity migration available.",
+    "review_pending_language": "This verdict supersedes independent-review-pending language only for the exact pinned corrected artifacts and this F1-F3 inventory review; any publication wrapper may cite this verdict without implying new scientific acceptance.",
+    "mandatory_retention": [
+      "All F1 historical limitations and nonretrospective E39 scope; preserve the full 28-panel scope and narrower eight-panel context.",
+      "Typed identity kinds and verification limits; never describe manifest hashes as freshly verified weights or byte hashes as upstream revisions.",
+      "Exact L01-L17 contract and cell limitations; L11 adverse findings stay alongside Base headlines.",
+      "Overlapping collection units and denominators; public112 includes largecandidate20. Twenty gap entries are mixed granularity, not twenty independent studies. No global completion percentage.",
+      "Status snapshot remains dated 2026-11-08 including the recorded 11:17 update; no live readiness, liveness or dispatch claim."
+    ],
+    "excluded_claims": [
+      "New scientific forward evidence",
+      "New H2 result",
+      "Causal training gain or reference superiority",
+      "Native endpoint equivalence",
+      "Gate or deployment acceptance",
+      "New TEST/inference/training/dispatch authority"
+    ]
+  },
+  "status_snapshot": {
+    "source": {
+      "path": "/home/xingchao/workspace/nga/.local/wiki-publish/Research-Status-and-Plan.md",
+      "sha256": "b4a1f42c5bf254aea57605e7183ce93e4538cc9c6a516d797b360bba65fea6bd",
+      "section_or_document": ""
+    },
+    "snapshot": "/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/reference-cartesian-remaining-inventory-20261108/scratch/inputs/b4a1f42c5bf254aea57605e7183ce93e4538cc9c6a516d797b360bba65fea6bd.md",
+    "source_date": "2026-11-08",
+    "included_update": "11:17 as described by producer/reviewer; no new timezone inferred",
+    "live_runtime_authority": false,
+    "note": "Dated retained status snapshot only; readiness, blockers and running states below are historical claims, never current dispatch authority."
+  },
+  "boundaries": [
+    "No raw data or log reads",
+    "No arithmetic rerun",
+    "No NPU, Torch or remote commands",
+    "No Git or Wiki operations",
+    "No delegation",
+    "No producer edits",
+    "Review outputs confined to the assigned task directory",
+    "Independent experiments remain nonblocking"
+  ]
+}

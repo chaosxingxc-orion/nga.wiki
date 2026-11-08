@@ -304,3 +304,6 @@ Means are question-weighted within type; no pooled cross-type headline. Source t
 0.8B predicts No on650/659 soft Noul questions and index0 on226/280 soft choice questions. All reconstructed probability vectors are distinct within each type/model; constant-index strata are retained and diagnosed, without assigning a semantic cause. Original74 duplicate full-panel requests remain. No training gain, significance, decision consistency or publisher-native probability endpoint claim follows.
 
 [Exact results, formulas, strata and diagnostics](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/REFERENCE-SKILLS-SOFT-SUPPLEMENT-2026-11-04.json).
+
+
+已发布[去重后的模型×任务结果清单](Reference-Inventory)：指标读数保持不变，保留历史验收缺口与Base负面结果；其进度是11:17快照，当前调度状态以本页为准。
