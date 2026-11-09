@@ -1,67 +1,77 @@
-# K1 hard-v1：2B seed3 独立结果
+# K1 hard-v1：2B双seed同TEST结果
 
-以下为独立审查接受的原文。其其他成员状态是审查输入快照；当前跨成员状态以 [结果总览](RC1-K1-Hard-Transfer-TEST) 和 [Current Conclusions](Current-Conclusions) 为准。
+更新：2026-11-09。两seed独立描述性验收通过；不代表模型质量门禁通过。发布范围澄清确认本页获审原文可在既有用户授权下同步；原审查的publication_authorized=false指子进程操作范围，未遗留科学阻塞。
 
-q2b-s3 terminal3116 enabled, unmerged LoRA improves hard-v1 accuracy relative to accepted own-size Base2B, while probability losses and calibration worsen. Semantic pair both-correct improves and changed decreases. This scoped descriptive analysis on already exposed public TEST has passed independent saved-output review. It remains exploratory.
+q2b-s2 terminal3116 enabled, unmerged LoRA versus accepted own-size Base2B passes independent saved-output review for scoped descriptive reporting. Accuracy and both-correct discrimination improve, while aggregate NLL, categorical Brier and ECE worsen. This is exploratory transfer on known public TEST; acceptance is not a model-quality gate or business-readiness decision.
 
-| Measure | Accepted Base2B | K1 q2b-s3 | K1 minus Base |
+Objective and method: authenticate the exact completed CPU attempt2 and its accepted metadata-path correction, preserve the predecessor correction and failed attempt1 evidence, then replay the unchanged scorer and independently compute float64 saved-logit metrics on host175 in PLAN.cpu_python/environment with four threads. No model forward, NPU, DEV replay, data rebuild, source payload rehash, production edit or nested agent was used.
+
+| Measure | Accepted Base2B | K1 seed2 | Seed2 minus Base | Accepted K1 seed3 | Fixed two-seed mean | Mean minus Base |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Correct /1088 | 408 | 453 | 45 | 452 | 452.500000000000 | 44.500000000000 |
+| Accuracy | 0.375000000000 | 0.416360294118 | 0.041360294118 | 0.415441176471 | 0.415900735294 | 0.040900735294 |
+| Semantic changed /134 | 63 | 61 | -2 | 62 | 61.500000000000 | -1.500000000000 |
+| Both correct /134 | 29 | 33 | 4 | 35 | 34.000000000000 | 5.000000000000 |
+| NLL (nats) | 1.572674504489 | 1.585530418118 | 0.012855913628 | 1.653654996744 | 1.619592707431 | 0.046918202941 |
+| Categorical Brier | 0.761535353567 | 0.772224534789 | 0.010689181221 | 0.787267261031 | 0.779745897910 | 0.018210544342 |
+| ECE10 | 0.192781665452 | 0.239753957624 | 0.046972292172 | 0.271501745070 | 0.255627851347 | 0.062846185896 |
+| Noul scalar Brier /226 | 0.227900401863 | 0.223265292568 | -0.004635109295 | 0.217168073940 | 0.220216683254 | -0.007683718609 |
+| Score first-mode index MAE /36 | 1.750000000000 | 1.111111111111 | -0.638888888889 | 1.222222222222 | 1.166666666667 | -0.583333333333 |
+| Score local-native mode index MAE /36 | 1.750000000000 | 1.111111111111 | -0.638888888889 | 1.222222222222 | 1.166666666667 | -0.583333333333 |
+| Score expected-index MAE /36 | 1.001313947966 | 0.921160959013 | -0.080152988953 | 1.082096999009 | 1.001628979011 | 0.000315031045 |
+| Score normalized RPS /36 | 0.144538312046 | 0.124869741290 | -0.019668570756 | 0.149169668068 | 0.137019704679 | -0.007518607367 |
+
+Seed2 gains45/1088 correct (+4.136029 percentage points); the fixed two-seed mean gain is44.5/1088 (+4.090074 percentage points). Fractional counts are arithmetic seed means, not additional questions. Both fixed seeds2/3 and checkpoint3116 are supported by exact independent acceptance. No best-seed selection occurs. TWO-SEED-DESCRIPTIVE.json retains scalar means/deltas overall and across all66 frozen strata; ECE is the mean of two seed ECE functionals, not pooled predictions. These are two training seeds on the same known TEST, not independent TEST replications. No uncertainty or significance inference is made.
+
+The population is unchanged:1088 ordered questions,700 source records,826 choice/226 Noul/36 score questions,134 different-input/different-gold pairs with268 distinct endpoints, and43 candidate-order changes. Pair type denominators are51 choice/72 Noul/11 score. All questions and all losses remain. Consistency is NOT_MEASURED with no denominator: these discrimination pairs are not equivalent-input invariance pairs, controlled permutations or minimal counterfactuals. Accuracy is not consistency.
+
+| Type | Base → seed2 correct / n | Base → seed2 semantic changed / pairs | Base → seed2 both correct / pairs |
 | --- | ---: | ---: | ---: |
-| Correct /1088 | 408 | 452 | +44; +4.044118 pp |
-| Semantic changed /134 | 63 | 62 | -1 |
-| Both correct /134 | 29 | 35 | +6 |
-| NLL (nats) | 1.572674504489 | 1.653654996744 | +0.080980492254 |
-| Categorical Brier | 0.761535353567 | 0.787267261031 | +0.025731907463 |
-| ECE10 | 0.192781665452 | 0.271501745070 | +0.078720079619 |
-| Noul scalar Brier /226 | 0.227900401863 | 0.217168073940 | -0.010732327923 |
-| Score mode-index MAE /36 | 1.750000000000 | 1.222222222222 | -0.527777777778 |
-| Score expected-index MAE /36 | 1.001313947966 | 1.082096999009 | +0.080783051043 |
-| Score normalized RPS /36 | 0.144538312046 | 0.149169668068 | +0.004631356022 |
+| choice | 253 → 285 / 826 | 26 → 25 / 51 | 5 → 8 / 51 |
+| noul | 143 → 153 / 226 | 34 → 33 / 72 | 24 → 25 / 72 |
+| score | 12 → 15 / 36 | 3 → 3 / 11 | 0 → 0 / 11 |
 
-Lower NLL/Brier/ECE and ordinal errors are better. The local NumPy decision rule and first-maximum decisions agree for all1088 saved vectors; both decision reports are retained in REPLAYED-METRICS.json. Here “native” denotes the established local full-label protocol only. No publisher-native interface or runtime equivalence is established; every prediction records native_runtime_equivalence=false. No temperature, threshold, prompt, seed or checkpoint was retuned.
+On the43 order-changing pairs, semantic changed is24→25 and both-correct4→8. Across134 pairs, raw-position changed is64→65 while semantic changed is63→61;28 seed2 pairs disagree between raw and semantic change. Candidate semantic mapping is required. Seed2 has28 changed pairs without both endpoints correct; score both-correct remains0/11. Pair both-correct gains16 and loses12. NEGATIVE-EVIDENCE.json and the original PAIR-NEGATIVE-CASES.json retain every lost pair; no example affects eligibility.
 
-| Type | Base → K1 correct / n | Base → K1 semantic changed / pairs | Base → K1 both correct / pairs |
-| --- | ---: | ---: | ---: |
-| choice | 253 → 283 / 826 | 26 → 24 / 51 | 5 → 8 / 51 |
-| noul | 143 → 157 / 226 | 34 → 34 / 72 | 24 → 27 / 72 |
-| score | 12 → 12 / 36 | 3 → 4 / 11 | 0 → 0 / 11 |
+Decision transitions are151 Base-wrong→K1-correct,106 Base-correct→K1-wrong,302 both-correct and529 both-wrong. The following frozen families retain unfavorable results:
 
-The exact original1088 ordered questions,700 source records,134 different-input/different-gold pairs,268 distinct endpoints and43 order-changing pairs remain. On the43 order-changing pairs, semantic changed is24→24/43 and both-correct4→8/43. Across all pairs raw-position changes are64→69/134; semantic changes are63→62/134. Raw versus semantic judgments disagree on 23 K1 pairs. The existing semantic map handles candidate order; raw positions are not semantic decisions. Consistency is NOT_MEASURED: no registered equivalent-input/invariance pairs or consistency denominator exist. Accuracy and discrimination do not measure consistency.
+| Family | Base correct | Seed2 correct | n | Seed2 NLL minus Base |
+| --- | ---: | ---: | ---: | ---: |
+| ambiguous | 30 | 41 | 100 | -0.004884382602 |
+| judge | 103 | 101 | 188 | -0.063209025126 |
+| long_policy | 38 | 33 | 200 | +0.441446888925 |
+| multi_hop | 27 | 41 | 125 | -0.200919732606 |
+| probability | 68 | 70 | 158 | -0.078451984927 |
+| temporal_numeric | 30 | 29 | 117 | +0.004263721348 |
+| tradeoff | 112 | 138 | 200 | -0.124594419883 |
 
-Decision transitions are 149 Base-wrong→K1-correct, 105 Base-correct→K1-wrong, 303 both correct and 531 both wrong. Pair both-correct is gained on 16 pairs and lost on 10; the complete lost-pair list is retained. Changing alone is insufficient: 27 changed pairs do not have both endpoints correct. Score both-correct remains0/11 despite four semantic changes. Empty pair strata retain n=0, not evidence of perfect discrimination.
+Long-policy drops38→33/200 with NLL worsening+0.441446888925; judge drops103→101/188 and temporal_numeric30→29/117. Seed3 also retains adverse results: long-policy38→27/200 and temporal_numeric30→27/117; its score expected-index MAE and RPS worsen even though its mode-index MAE improves. Averaging must not hide either seed's losses. Seed3's accepted publication and negative-evidence package remain pinned in APPROVED-ARTIFACTS.json.
 
-All66 frozen strata, every ECE bin and signed per-item and per-pair deltas are retained. Family accuracy is:
+Seed2 NLL worsens on489 questions and improves on599, with0 equal; signed sums are+405.244011361551 and-391.256777333816. Its highest confidence bin is145/210 correct at mean confidence0.954797771789, versus Base29/40 at0.949074269802. Aggregate NLL/Brier/ECE all worsen despite accuracy improvement. Seed2 ordinal metrics improve, but score pair both-correct remains zero. These are descriptive outcomes, not evidence for a causal training mechanism.
 
-| Frozen family | Base correct | K1 correct | n |
-| --- | ---: | ---: | ---: |
-| ambiguous | 30 | 40 | 100 |
-| judge | 103 | 104 | 188 |
-| long_policy | 38 | 27 | 200 |
-| multi_hop | 27 | 43 | 125 |
-| probability | 68 | 68 | 158 |
-| temporal_numeric | 30 | 27 | 117 |
-| tradeoff | 112 | 143 | 200 |
+All66 frozen strata and all ECE bins remain in the pinned source and recomputed metrics, including41 flagged stratum cells,30 strata below30 questions,256 empty and348 nonempty ECE bins below30 across overlapping strata. Zero ties, zero local-native/first disagreements and zero infinite NLL were checked;1088 saved logit vectors are distinct. Exact zeros are integrity/anomaly observations, not proof of task success. No flags, small cells or negative results were removed.
 
-Long-policy NLL worsens by 0.861948110530 nats/question alongside the38→27/200 hard-decision regression. Temporal_numeric falls30→27/117. Score exact hits stay12/36 and mode-index MAE improves, but expected-index MAE and RPS worsen. These descriptive differences support uneven transfer and do not establish a training mechanism or a significance result.
+Frozen controls remain: uniform and first-option each299/1088 correct,34/134 changed and2/134 both-correct; per-schema TEST-majority oracle931/1088 correct,0/134 changed and0/134 both-correct. The oracle uses TEST labels and is descriptive. Record-to-label lookup is the unconstrained optimum for accuracy, proper losses, ordinal errors and both-correct pairs; arbitrary disagreement can optimize changed alone, and calibrated constant confidence can minimize ECE. Discrimination and controls do not exclude memorization, generator grammar or contamination. Defect mappings remain the report's own survey§2.2.4 constructs, as registered in PROSPECTIVE-PROTOCOL.md: accuracy1/17, contextual3/4/10/5, discrimination1/17/6 with defect12 interpretation boundary, probabilities16/1/17, and ordinal8/17. No new invariance target or mechanism is asserted.
 
-NLL worsens on 497 items and improves on 591, with 0 exact equalities; signed regression/improvement sums are 506.762241177337 and -418.655465604737. In confidence bin9, K1 is correct on 181/270 at mean confidence 0.957269770926. Frozen controls are retained: uniform and first-option each299/1088 correct,34/134 changed and2/134 both-correct; TEST schema-majority oracle931/1088 correct,0/134 changed and0/134 both-correct. The oracle uses TEST labels; it is descriptive context. Lookup remains an unconstrained optimum (perfect accuracy/pair correctness and zero proper loss), and these pairs cannot exclude memorization or generator heuristics. ECE alone permits calibrated constant predictors. The original measure-to-defect mappings and methodological limits remain in PROSPECTIVE-PROTOCOL.md.
+The local protocol computes binary64 log-softmax at fixed T=1 over full candidate-label logits. NLL is unclipped; categorical Brier sums squared errors over candidates before averaging questions; Noul scalar Brier is only the true-event squared error (and is distinct from categorical Brier). ECE10 uses floor(10×maximum probability), capped at bin9, question weighting, and zero contribution for empty bins. Score indices0–5 use separately reported mode MAE, expected-index MAE and RPS normalized byK−1. No temperature or threshold was fitted. “Native” here is the retained local NumPy decision; every saved prediction has native_runtime_equivalence=false. Publisher-native interface, probability temperature and Brier conventions are separate; these results establish no publisher-native equivalence and do not normalize or silently compare publisher numbers.
 
-The unchanged original scorer exactly reproduces all rows,66 strata and report fields. Host175 runs the exact plan-pinned CPU interpreter/environment with four numerical threads and Torch2.10.0+cpu. Independent float64 saved-vector arithmetic differs by at most 3.553e-15 in NLL/Brier. The producer’s 35 identity/arithmetic checks pass; independent review additionally reproduces the material metrics and all 66 strata from saved logits, with the same maximum per-item loss difference of 3.553e-15. Runtime/host/CPU EXIT0 bind plan7fb3143ba2b2057ce70ad5ac1e0df04916731f8f641acc459a619d9a6655b3ef; claim-linked physical release is2026-11-09T06:30:35.405561Z. CPU summary SHA256 isbdc1a7127f7ebb45bbfcba851f5318ca862d1a748c32ab1a133f82922a216323. All1088 output commitments bind the exported predictions, model identity and ordered requests. The scorer's Base model-name field selects the frozen rendering map; the authenticated MEMBER-SIDECAR binds actual trained seed3 LoRA without merging.
+Bounded badcases include i6/i22 Boolean regressions and i23 long-policy deny_unauthorised_repair→pay_sublimit; the source gold and saved decisions are retained. The largest NLL regressions include i155/i656/i824 ambiguous cases. Prompt excerpts may truncate policy clauses, so no full-clause causal diagnosis is claimed. Independent arithmetic verifies the retained fixed source calculations, including failure probability0.1789435,60 order-to-request days,793 eligibility days and3388/(171+137)=11 hours rather than22. BOUNDED-BADCASES and BADCASE-FINDINGS remain exact, with source pointers.
 
-Actual DEV numerical authority is science/k1-mode-corrected-actual-dev-20261109-review q2b-s3; TEST binding is science/k1-test-stage-identity-fix-20261109-review q2b-s3. Exact plan outputs override stale mutable executor STATUS. Zero ties, native/first disagreements and infinite NLL survive all-row checks; all1088 saved logit vectors differ. These checks establish saved-output integrity, not general runtime equivalence or semantic success. The frozen anomaly record retains 41 flagged stratum cells, 30 strata below30, 249 empty and 350 nonempty first-decision ECE bins below30 across overlapping strata. No rows were filtered. Bounds are descriptive, not new exclusion/significance thresholds.
+Evidence:312 initial authentication checks bind accepted pathfix science/k1-hard-cpu-metadata-path-fix-20261109-review to execution/k1-hard-cpu-metadata-path-fix-20261109 and preserve science/k1-hard-cpu-correction-accept-20261109. Original q0/q2 CPU attempt1 exit1 markers remain historical failures. Actual q2 CPU attempt2 completed four stages with exit0 in30.733611 seconds, exact source/snapshot/intent and28 deliverable pins. NPU TEST attempt remains1. Original runtime, host and scorer EXIT0, exact member binding, adapter identity, claim-linked physical release, plan and retained exited0 container were independently verified. Neither old scorer success nor any terminal alone constitutes this result acceptance. SOURCEPINS records immutable member/source evidence, not a mutable aggregate hash. The private unchanged replay and independent Torch arithmetic pass, including1088 commitments, all66 strata and134 signed pair deltas. Max independent per-item NLL/Brier difference is3.11e-15; numerical tolerance1e-11 is arithmetic verification only, not a scientific threshold.
 
-The task preserves860 null definitions across213 questions. No model or dataset payload was rehashed; current_payload_byte_identity_proven=false and weights_rehashed=false remain inherited storage limits. Training/pretraining overlap remains unknown. Known public TEST makes this exploratory training transfer from continuation training into the frozen final-position LM-label interface. It does not support pristine confirmatory, causal-input-use, production, consistency or significance claims.
+A private reviewer attempt initially assumed an absent Base predictions.jsonl. Its failure is retained; the corrected reader verifies Base committed per-item predictions and completed exit0. This is separate from the producer's preserved failed attempt1 and successful attempt2. No producer file was changed. Model weights and source dataset payloads were not rehashed; current_payload_byte_identity_proven=false remains inherited. Training-split overlap/pretraining contamination is unknown. Prior Base/DEV/TEST exposure and task/recipe selection history prevent pristine confirmatory claims; fixed roster reporting avoids selecting results after seeing this run but cannot undo known TEST exposure.
 
-| All8 registered member | Status in this increment |
+| Registered member | Evidence consumed in this review |
 | --- | --- |
-| q0p8b-s2 | TEST_UNAVAILABLE_DEV_CONSUMER_REVIEW_REJECTED; consumer independent review rejected, correction required |
-| q0p8b-s3 | EXTERNAL_ANALYSIS_PENDING_INDEPENDENT_REVIEW; Preserve prior-first-member/VERDICT.json authority pointer; no metrics reaccepted or copied in this increment |
-| q2b-s2 | TEST_UNAVAILABLE_DEV_CONSUMER_REVIEW_REJECTED; consumer independent review rejected, correction required |
-| q2b-s3 | ACCEPTED_SCOPED_DESCRIPTIVE_ANALYSIS; 1088 scored questions;134 scored pairs; independently reviewed in this increment |
-| q4b-s2 | TEST_UNAVAILABLE_DEV_CONSUMER_REVIEW_REJECTED; consumer independent review rejected, correction required |
-| q4b-s3 | TEST_PENDING_NO_COMPLETE_RESULT_IN_SNAPSHOT; Bound TEST queued in captured STATUS; no completed result consumed |
-| q9b-s2 | TEST_UNAVAILABLE_DEV_CONSUMER_REVIEW_REJECTED; consumer independent review rejected, correction required |
-| q9b-s3 | TEST_PENDING_NO_COMPLETE_RESULT_IN_SNAPSHOT; Bound TEST queued in captured STATUS; no completed result consumed |
+| q0p8b-s2 | NUMERIC_RESULT_NOT_CONSUMED_IN_THIS_REVIEW |
+| q0p8b-s3 | EXTERNAL_ACCEPTED_DESCRIPTIVE_AUTHORITY_ONLY |
+| q2b-s2 | ACCEPTED_SCOPED_DESCRIPTIVE_RESULTS |
+| q2b-s3 | PRIOR_ACCEPTED_DESCRIPTIVE_RESULTS_CONSUMED_FOR_TWO_SEED_MEAN |
+| q4b-s2 | NUMERIC_RESULT_NOT_CONSUMED_IN_THIS_REVIEW |
+| q4b-s3 | EXTERNAL_ACCEPTED_DESCRIPTIVE_AUTHORITY_ONLY |
+| q9b-s2 | NUMERIC_RESULT_NOT_CONSUMED_IN_THIS_REVIEW |
+| q9b-s3 | EXTERNAL_ACCEPTED_DESCRIPTIVE_AUTHORITY_ONLY |
 
-The first0.8B member remains at `/home/xingchao/workspace/nga/.local/releases/engineering-base-rc1/tasks/science/k1-mode-corrected-hard-test-analysis-20261109/VERDICT.json` (SHA256 382758a6f93e698080d6e171cb5f8b4b62c5f52b747ce742ea010d7d7b433bf7), status `SCOPED_FIRST_MEMBER_ACTUAL_ANALYSIS_COMPLETE_INDEPENDENT_REVIEW_PENDING`. Its metrics are not copied or accepted here. Six other members have no authenticated numeric result consumed in this scope; pending states derive from the captured06:26:26 executor snapshot and are not live scheduling claims. This increment contains one numeric member and seven absent numeric cells, including that external0.8B pointer. All four fixed two-seed means and deltas are null; no survivor mean is computed. Overall goal remains incomplete. This CPU analysis neither waits for nor gates NPU work. No shared main/wiki edit, publication or delegation occurred in the analysis or review. Review acceptance applies only to this exact q2b-s3 descriptive package; it is neither a model-quality gate nor authorization to infer missing members or general runtime equivalence.
+Remaining work: q0p8b-s2, q4b-s2 and q9b-s2 numeric results are not consumed or accepted here; their absence from this package is not a claim about live scheduling. q0p8b-s3/q4b-s3/q9b-s3 remain exact external descriptive acceptances only, without metric republication in this increment. Other-size two-seed means remain null here. Complete all8 result consumption and separate full-roster synthesis remain outstanding. The 2B mean does not establish scaling, significance, production fitness, business readiness, consistency, causal input use or generalization. Full goal remains incomplete. This exact scientific review introduces no new framework, performance gate or dependency for unrelated NPU work. No main/wiki edit or publication occurred; the text is accepted for downstream reporting, not itself a publication action.
 
-Independent review evidence is in CHECKS.json, RECOMPUTED-METRICS.json, NEGATIVE-EVIDENCE.json, SOURCEPINS.json and CONTAINER-STATE.json in the review package. Support artifacts from the producer are bound through APPROVED-ARTIFACTS.json. A fresh read-only inspection confirmed the exact retained container exited0, with the same finish timestamp as the physical release record. Inherited model/data storage authority was reused; no NPU computation or broad payload rehash was performed.
+修订说明：以获审双seed完整结果替换原seed3单成员页面；seed3既有指标不变，新增seed2和固定均值。发布范围凭据：science/k1-q2-result-publication-scope-20261109/PUBLICATION-SCOPE.json。

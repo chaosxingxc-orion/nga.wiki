@@ -1,13 +1,15 @@
 # K1 hard-v1：训练迁移 TEST
 
-更新：2026-11-09。DEV数值资格7/8，TEST推理7/8，描述性结果独立验收5/8。新增0.8B seed2验收；0.8B双seed均值可报告，其他规格双seed均值仍待完整验收。状态原位维护，历史版本见Git。
+更新：2026-11-09。DEV数值资格7/8，TEST推理7/8，描述性结果独立验收6/8。0.8B和2B双seed均值可报告，4B/9B双seed均值仍待完整验收。状态原位维护，历史版本见Git。
 
 | 模型 | Base正确/1088 | seed2正确/1088 | seed3正确/1088 | Base→seed2／seed3判别对双侧正确/134 | 状态 |
 | --- | ---: | ---: | ---: | --- | --- |
 | [0.8B](RC1-K1-Hard-Transfer-08B-TEST) | 355 | 379 | 396 | 4→26／24 | 两seed均已独立验收 |
-| [2B](RC1-K1-Hard-Transfer-2B-TEST) | 408 | — | 452 | 29→待验收／35 | seed2推理、CPU分析完成，独立审查中 |
-| [4B](RC1-K1-Hard-Transfer-4B-TEST) | 571 | — | 536 | 47→待验收／33 | seed2推理与释放完成，CPU接续中 |
+| [2B](RC1-K1-Hard-Transfer-2B-TEST) | 408 | 453 | 452 | 29→33／35 | 两seed均已独立验收 |
+| [4B](RC1-K1-Hard-Transfer-4B-TEST) | 571 | — | 536 | 47→待验收／33 | seed2推理、CPU分析完成，独立审查中 |
 | [9B](RC1-K1-Hard-Transfer-9B-TEST) | 588 | — | 593 | 46→待验收／44 | seed2尚缺DEV资格及TEST |
+
+2B固定两seed平均准确率41.59007353%，相对Base37.5%提高4.09007353个百分点；平均判别对双侧正确34/134，对照29/134。两seed总体NLL/Brier/ECE均退化，score双侧正确均为0/11。平均score expected-index MAE略差于Base，不能只报告mode MAE改善。
 
 “—”表示本页尚无已验收结果，不等于没有执行。四个seed3的NLL/Brier/ECE均退化；4B准确率也下降。接受这些负面描述性结果不代表整体质量门禁通过。
 
