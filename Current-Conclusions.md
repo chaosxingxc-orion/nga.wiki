@@ -1,6 +1,6 @@
 # 当前实验结论
 
-运行状态快照：175服务器北京时间2026年11月9日12:06。H2卡2/3为2189/3116、2204/3116（70.25%／70.73%），训练继续；K1三个DEV容器实际启动后均exit1并释放对应卡4/5，无有效DEV数值结果；已定位DEV-REUSE.json容器挂载仍指向旧目录。0/1/6/7属于另一项目。**持续占用可用NPU目标尚未达到。** 容器映射不等于硬件利用率。[当前进度、设置与计划](Research-Status-and-Plan)。
+运行状态快照：175服务器北京时间2026年11月9日12:06。H2卡2/3为2189/3116、2204/3116（70.25%／70.73%），训练继续；K1三个DEV容器实际启动后均exit1并释放对应卡4/5，无有效DEV数值结果；已定位DEV-REUSE.json容器挂载仍指向旧目录。0/1/6/7属于另一项目。**持续占用可用NPU目标尚未达到。** K1卡4/5的两次修正后启动均为配置失败，不计有效模型计算。 容器映射不等于硬件利用率。[当前进度、设置与计划](Research-Status-and-Plan)。
 
 继续使用固定 `engineering-base-rc1`。前一轮K1四规格八路训练均完成3116步并exit0；不包括当前H2；当前运行状态与已验收指标分开维护：
 
@@ -17,7 +17,7 @@
 
 **H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)各单卡训练，尚无完整DEV/TEST收益。诊断producer/native已exit0并释放；66文件真实输入清单和元数据已接受，早期CPU启动因挂载检查上下文错误失败；修复经独立接受后，真实CPU容器与事件均exit0（约40.43秒）。独立复算2977行确认梯度374、moments339、参数234行超限，结论INCONCLUSIVE；没有candidate-arm比较。保存目标因素分析已独立接受，决定结束本条效率资格诊断，原H2不变，不新增诊断或采用提速。同TEST静态预置和单seed独立绑定已限定接受；事件延迟源校验修复已独立接受，CPU事件服务已实际启动并验证进程身份；最终汇总凭据循环修复已独立接受，静态部署已独立接受，均不改变成员或指标。 新增事件→审查→TEST启动桥接原候选未通过审查且未上线；六项定点修复经独立审查接受，修正版已实际启动：两个按seed独立的CPU调度进程存活，当前等待各自真实产物，事件触发加600秒兜底。配置了后续审查/绑定/启动任务，但实际H2 TEST仍未开始。
 
-**新增K1 hard-v1评测**：0.8B/2B/4B/9B×两seed共8成员，复用4个Base；[协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-K1-EXISTING-HARD-TEST-2026-11-09.md)已发布。历史资源兼容修复已独立接受并实际部署，8/8 DEV配置与启动绑定完成。0.8B两seed和2B seed2已实际领卡启动，但容器均exit1退出且释放成功；无模型运行心跳，0/8新增合格DEV，0/8新增TEST结果，其他5成员在最新快照中未启动。已定位新版DEV-REUSE.json未挂载、旧目录仍挂载造成的FileNotFoundError，最小配置修复已交付，同镜像无NPU容器验证通过，独立Astra审查与操作绑定正在推进，尚无新增NPU重启；不将配置接受或启动命令返回当作数值验收。详见[状态与计划](Research-Status-and-Plan)。
+**新增K1 hard-v1评测**：固定8成员（0.8B/2B/4B/9B×两seed），复用4个Base。[协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-K1-EXISTING-HARD-TEST-2026-11-09.md)。挂载修复已独立接受并部署；此前3个成员因DEV-REUSE.json缺失失败。修正后q4b-s2、q2b-s3实际启动又在模型加载前因CONFIG的output/out契约不一致退出，两卡均已释放。累计5次失败启动，0/8合格DEV、0/8新增TEST。当前并行修复运行配置契约及历史大CLAIM记录读取，剩余成员暂停，避免重复同一失败。[状态与计划](Research-Status-and-Plan)。
 
 **Ordinal DEV完整结论**：每格128条DEV，正确数如下；八格argmax控制严格排序均0/8，未超过常量grade2的MAE0.4453125。12组条件配对全部未通过低翻转诊断。完整分数及限制见[Ordinal DEV](Ordinal-DEV-Driver-Protocol)。
 
