@@ -15,7 +15,7 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)各单卡训练，尚无完整DEV/TEST收益。诊断producer/native已exit0并释放；66文件真实输入清单和元数据已接受，但CPU启动因宿主机/容器挂载检查上下文错误在创建容器前失败，零数值比较，定点修复中。同TEST静态预置和单seed独立绑定已限定接受；事件延迟源校验修复已独立接受，CPU服务部署执行中；最终汇总凭据循环另行修复，均不改变成员或指标。
+**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)各单卡训练，尚无完整DEV/TEST收益。诊断producer/native已exit0并释放；66文件真实输入清单和元数据已接受，但CPU启动因宿主机/容器挂载检查上下文错误在创建容器前失败，零数值比较，定点修复中。同TEST静态预置和单seed独立绑定已限定接受；事件延迟源校验修复已独立接受，CPU事件服务已实际启动并验证进程身份；最终汇总凭据循环另行修复，均不改变成员或指标。
 
 **Ordinal DEV完整结论**：每格128条DEV，正确数如下；八格argmax控制严格排序均0/8，未超过常量grade2的MAE0.4453125。12组条件配对全部未通过低翻转诊断。完整分数及限制见[Ordinal DEV](Ordinal-DEV-Driver-Protocol)。
 
