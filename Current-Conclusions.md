@@ -17,7 +17,7 @@
 
 **H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)各单卡训练，尚无完整DEV/TEST收益。诊断producer/native已exit0并释放；66文件真实输入清单和元数据已接受，早期CPU启动因挂载检查上下文错误失败；修复经独立接受后，真实CPU容器与事件均exit0（约40.43秒）。独立复算2977行确认梯度374、moments339、参数234行超限，结论INCONCLUSIVE；没有candidate-arm比较。保存目标因素分析已独立接受，决定结束本条效率资格诊断，原H2不变，不新增诊断或采用提速。同TEST静态预置和单seed独立绑定已限定接受；事件延迟源校验修复已独立接受，CPU事件服务已实际启动并验证进程身份；最终汇总凭据循环修复已独立接受，静态部署已独立接受，均不改变成员或指标。 新增事件→审查→TEST启动桥接原候选未通过审查且未上线；六项定点修复经独立审查接受，修正版已实际启动：两个按seed独立的CPU调度进程存活，当前等待各自真实产物，事件触发加600秒兜底。配置了后续审查/绑定/启动任务，但实际H2 TEST仍未开始。
 
-**新增K1 hard-v1评测**：固定0.8B/2B/4B/9B×两seed的8成员，复用4个Base；[协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-K1-EXISTING-HARD-TEST-2026-11-09.md)已发布。当前DEV/TEST均未启动，无新数值结果。实际资源检查被历史pending记录阻塞；保留记录的有限修复完成定点测试，生成器旧包输入绑定的修正候选也已交付，尚待独立接受及175完整部署。后续真实绑定→DEV→TEST链已排队；独立成员分别接续。详见[状态与计划](Research-Status-and-Plan)。
+**新增K1 hard-v1评测**：固定0.8B/2B/4B/9B×两seed的8成员，复用4个Base；[协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-K1-EXISTING-HARD-TEST-2026-11-09.md)已发布。当前DEV/TEST均未启动，无新数值结果。历史pending优先级和旧包输入绑定的有限修复已获独立接受，卡4/5优先级已审核；175端166项固定文件部署成功。首个成员CPU准备及实际去重记录已成功生成，DEV启动审核与绑定仍在进行。后续DEV→TEST链已排队；独立成员分别接续。详见[状态与计划](Research-Status-and-Plan)。
 
 **Ordinal DEV完整结论**：每格128条DEV，正确数如下；八格argmax控制严格排序均0/8，未超过常量grade2的MAE0.4453125。12组条件配对全部未通过低翻转诊断。完整分数及限制见[Ordinal DEV](Ordinal-DEV-Driver-Protocol)。
 
