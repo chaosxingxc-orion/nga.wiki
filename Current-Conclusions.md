@@ -15,9 +15,9 @@
 
 **共享前缀效率诊断**：[共享前缀DEV实验](RC1-Shared-Prefix-DEV)独立数值复算与Astra最终审查通过（限定发布）。9B seed2 的 DEV192 上，shared-prefix 相对 right-padding 三组 paired raw wall 均更低，速度比为 2.296–2.356×，wall 降低 56.45–57.55%；最大数值差异 0.000146 nat，无 argmax flip。该结论只适用于 DEV192 的单卡 scoped feasibility，不替换 TEST 评分口径，不代表生产或多卡收益。
 
-**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)各单卡训练，尚无完整DEV/TEST收益。诊断producer/native已exit0并释放；66文件真实输入清单和元数据已接受，早期CPU启动因挂载检查上下文错误失败；修复经独立接受后，真实CPU容器与事件均exit0（约40.43秒）。独立复算2977行确认梯度374、moments339、参数234行超限，结论INCONCLUSIVE；没有candidate-arm比较。保存目标因素分析已独立接受，决定结束本条效率资格诊断，原H2不变，不新增诊断或采用提速。同TEST静态预置和单seed独立绑定已限定接受；事件延迟源校验修复已独立接受，CPU事件服务已实际启动并验证进程身份；最终汇总凭据循环修复已独立接受，静态部署已独立接受，均不改变成员或指标。 新增事件→审查→TEST启动桥接独立审查未通过，原候选未上线；定点修复进行中，修正后审查与接受后部署已排队。当前事件服务上线不等于端到端自动TEST已就绪。
+**H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)各单卡训练，尚无完整DEV/TEST收益。诊断producer/native已exit0并释放；66文件真实输入清单和元数据已接受，早期CPU启动因挂载检查上下文错误失败；修复经独立接受后，真实CPU容器与事件均exit0（约40.43秒）。独立复算2977行确认梯度374、moments339、参数234行超限，结论INCONCLUSIVE；没有candidate-arm比较。保存目标因素分析已独立接受，决定结束本条效率资格诊断，原H2不变，不新增诊断或采用提速。同TEST静态预置和单seed独立绑定已限定接受；事件延迟源校验修复已独立接受，CPU事件服务已实际启动并验证进程身份；最终汇总凭据循环修复已独立接受，静态部署已独立接受，均不改变成员或指标。 新增事件→审查→TEST启动桥接原候选未通过审查且未上线；六项定点修复已交付（24项针对性自测通过），修正版Astra独立审查已启动，接受后部署任务已排队。当前事件服务上线不等于端到端自动TEST已就绪。
 
-**新增K1 hard-v1评测**：[固定八成员前瞻协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-K1-EXISTING-HARD-TEST-2026-11-09.md)已独立接受并发布（ad92f30）；复用四个Base对照，配置包制作中，尚无新运行或结果。
+**新增K1 hard-v1评测**：[固定八成员前瞻协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-K1-EXISTING-HARD-TEST-2026-11-09.md)已独立接受并发布（ad92f30）；复用四个Base对照，八成员运行包已交付，主会话复跑14项CPU测试通过；Astra独立审查已启动，真实DEV数值资格和TEST仍待执行，尚无新运行或结果。
 
 **Ordinal DEV完整结论**：每格128条DEV，正确数如下；八格argmax控制严格排序均0/8，未超过常量grade2的MAE0.4453125。12组条件配对全部未通过低翻转诊断。完整分数及限制见[Ordinal DEV](Ordinal-DEV-Driver-Protocol)。
 
