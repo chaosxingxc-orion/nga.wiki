@@ -1,6 +1,6 @@
 # 当前实验结论
 
-运行状态快照：175服务器北京时间2026年11月9日12:44。H2卡2/3为2221/3116、2235/3116（71.28%／71.73%），训练继续；K1累计五次DEV启动均在模型加载前失败并释放卡4/5，0/8新增合格DEV、0/8新增TEST。此次没有卡4/5的运行容器映射；0/1/6/7属于另一项目。**持续利用可用NPU目标尚未达到。** 未采样AI Core利用率，容器映射不等于满载。[当前进度、设置与计划](Research-Status-and-Plan)。
+运行状态快照：175服务器北京时间2026年11月9日12:44。H2卡2/3为2221/3116、2235/3116（71.28%／71.73%），训练继续；K1此前五次DEV启动失败已释放；此后4B seed3新容器于175时间04:56:59退出1，仍0/8新增合格DEV、0/8新增TEST。H2快照时没有卡4/5运行容器映射，后续K1状态见下文；0/1/6/7属于另一项目。**持续利用可用NPU目标尚未达到。** 未采样AI Core利用率，容器映射不等于满载。[当前进度、设置与计划](Research-Status-and-Plan)。
 
 继续使用固定 `engineering-base-rc1`。前一轮K1四规格八路训练均完成3116步并exit0；不包括当前H2；当前运行状态与已验收指标分开维护：
 
@@ -17,7 +17,7 @@
 
 **H2独立探索**：[4B候选竞争损失双seed](RC1-Candidate-Loss-DEV)各单卡训练，尚无完整DEV/TEST收益。诊断producer/native已exit0并释放；66文件真实输入清单和元数据已接受，早期CPU启动因挂载检查上下文错误失败；修复经独立接受后，真实CPU容器与事件均exit0（约40.43秒）。独立复算2977行确认梯度374、moments339、参数234行超限，结论INCONCLUSIVE；没有candidate-arm比较。保存目标因素分析已独立接受，决定结束本条效率资格诊断，原H2不变，不新增诊断或采用提速。同TEST静态预置和单seed独立绑定已限定接受；事件延迟源校验修复已独立接受，CPU事件服务已实际启动并验证进程身份；最终汇总凭据循环修复已独立接受，静态部署已独立接受，均不改变成员或指标。 新增事件→审查→TEST启动桥接原候选未通过审查且未上线；六项定点修复经独立审查接受，修正版已实际启动：两个按seed独立的CPU调度进程存活，当前等待各自真实产物，事件触发加600秒兜底。配置了后续审查/绑定/启动任务，但实际H2 TEST仍未开始。
 
-**新增K1 hard-v1评测**：0.8B/2B/4B/9B×两seed，复用四个Base；各1088题，当前0/8新增TEST。挂载修复已部署；output/out配置修复已完成固定RC1无设备验证，待独立接受和实际绑定。历史大CLAIM读取修复已独立接受部署；CPU诊断容器误归属问题已有精确分类依据，最终observer整合尚未完成。上述均非模型数值PASS。[协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-K1-EXISTING-HARD-TEST-2026-11-09.md) · [状态与计划](Research-Status-and-Plan)。
+**新增K1 hard-v1评测**：0.8B/2B/4B/9B×两seed，复用四个Base；各1088题，当前0/8合格DEV、0/8新增TEST。配置兼容修复和状态识别补充已独立接受、实际部署，八成员DEV启动包均已绑定。新启动4B seed3在约34秒后exit1，脚本报告“adapter merged or disabled”；当前调查适配器状态检查是否混淆方法与布尔属性，尚无数值PASS。已启动限定修复及独立审查，不重复启动同一失败配置。此前五次启动失败保留。[协议](https://github.com/chaosxingxc-orion/nga/blob/main/experiments/RC1-K1-EXISTING-HARD-TEST-2026-11-09.md) · [状态与计划](Research-Status-and-Plan)。
 
 **Ordinal DEV完整结论**：每格128条DEV，正确数如下；八格argmax控制严格排序均0/8，未超过常量grade2的MAE0.4453125。12组条件配对全部未通过低翻转诊断。完整分数及限制见[Ordinal DEV](Ordinal-DEV-Driver-Protocol)。
 
