@@ -1,6 +1,17 @@
 # K1 hard-v1：训练迁移 TEST
 
-独立审查接受一个成员的描述性结果；不代表整体性能门禁、双 seed 均值或全模型家族通过。以下清单状态是分析快照，实时执行状态见 [Current Conclusions](Current-Conclusions)。
+已独立接受0.8B和2B seed3的描述性结果（2/8），均为同一1088题TEST与自身Base比较。两个规格均提高准确率与判别对双侧正确，但NLL、Brier、ECE均退化；没有整体性能门禁PASS，也没有双seed均值。其他成员继续执行。
+
+| 指标 | 0.8B Base | 0.8B K1 seed3 | 2B Base | 2B K1 seed3 |
+| --- | ---: | ---: | ---: | ---: |
+| 正确数 /1088 | 355 | 396 | 408 | 452 |
+| 判别对双侧正确 /134 | 4 | 24 | 29 | 35 |
+| 语义变化 /134 | 32 | 51 | 63 | 62 |
+| NLL | 1.6377367151 | 1.6836856933 | 1.572674504489 | 1.653654996744 |
+| Categorical Brier | 0.8300747543 | 0.8314766428 | 0.761535353567 | 0.787267261031 |
+| ECE10 | 0.2386477784 | 0.2643857216 | 0.192781665452 | 0.271501745070 |
+
+[2B完整独立结果、负结果与限制](RC1-K1-Hard-Transfer-2B-TEST)。以下保留0.8B获审原文，其其他成员清单是当时的分析快照；当前执行状态见 [Current Conclusions](Current-Conclusions)。
 
 The q0p8b-s3 actual hard-v1 TEST and saved-output analysis are independently accepted as descriptive results for this member only. No scientific performance gate or family-level acceptance is inferred. Relative to accepted own-size Base, hard decisions and pair discrimination improve while overall probability losses and calibration worsen. This is one registered seed on exposed public TEST; no fixed two-seed mean or full-family result is available.
 
