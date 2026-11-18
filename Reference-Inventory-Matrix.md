@@ -25,11 +25,14 @@ Identity evidence: four BEV model-manifest SHA256 hashes and seven Nimble datase
 |bev_hard / full_label_fp32|5677/14479 [A]|7688/14479 [A]|8748/14479 [A]|9701/14479 [A]|
 |bev_skills / full_label_hard_targets_with_post_inference_descriptive_soft_supplement|4960/10316 [A]|6224/10316 [A]|7221/10316 [A]|7358/10316 [A]|
 |typed_decisions / single_question_v2_not_original_five_question_endpoint|acc=0.384 [A]|acc=0.46 [A]|acc=0.557 [A]|acc=0.585 [A]|
-|banking77 / nga-full-candidate-codebook-panel-v1|22/1000 [A]|12/1000 [A]|440/1000 [A]|424/1000 [A]|
-|clinc150 / nga-full-candidate-codebook-panel-v1|7/1000 [A]|8/1000 [A]|423/1000 [A]|387/1000 [A]|
-|massive / nga-full-candidate-codebook-panel-v1|3/1000 [A]|3/1000 [A]|459/1000 [A]|405/1000 [A]|
-|ledgar / nga-full-candidate-codebook-panel-v1|46/1000 [A]|68/1000 [A]|600/1000 [A]|587/1000 [A]|
-|go_emotions / nga-full-candidate-codebook-panel-v1|21/1000 [A]|35/1000 [A]|161/1000 [A]|191/1000 [A]|
+|banking77 / nga-full-candidate-codebook-panel-v1|25/1000 [A]|272/1000 [A]|636/1000 [A]|693/1000 [A]|
+|clinc150 / nga-full-candidate-codebook-panel-v1|61/1000 [A]|170/1000 [A]|632/1000 [A]|702/1000 [A]|
+|massive / nga-full-candidate-codebook-panel-v1|28/1000 [A]|254/1000 [A]|562/1000 [A]|623/1000 [A]|
+|ledgar / nga-full-candidate-codebook-panel-v1|109/1000 [A]|261/1000 [A]|649/1000 [A]|658/1000 [A]|
+|go_emotions / nga-full-candidate-codebook-panel-v1|178/1000 [A]|200/1000 [A]|225/1000 [A]|244/1000 [A]|
+
+> **largecandidate20 cells 数值更新（2026-11-18）：** 评测方式从 eval_r3 position scoring 切换为 chat-template scoring（`<|im_start|>` 格式），所有模型尺寸使用相同的转换后数据。旧 eval_r3 数值已被本版替换。
+
 |mmlu / local_full_label_or_ordinal_not_proven_native_endpoint|374/1000 [A]|527/1000 [A]|707/1000 [A]|749/1000 [A]|
 |arc_challenge / local_full_label_or_ordinal_not_proven_native_endpoint|571/1000 [A]|775/1000 [A]|911/1000 [A]|935/1000 [A]|
 |mnli / local_full_label_or_ordinal_not_proven_native_endpoint|359/1000 [A]|642/1000 [A]|785/1000 [A]|812/1000 [A]|
