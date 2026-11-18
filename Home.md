@@ -1,5 +1,7 @@
 # NGA experiment collaboration
 
+[ NGA Jev类模型训练路线验证：对标 Kev，走向业务专精](NGA-SFT-Strategy-Validation)：K1专项SFT与0.8B combine的准确率结果，以及业务专精的后续验证方向。
+
 [同事实验接入与经过验证的启动指南](Experiment-Onboarding)：175资源位置、镜像自检、任务配置、运行与评分交接、协作分工及当前可用边界。
 
 [当前实验结论](Current-Conclusions)按任务／评测协议 × 模型展示指标、结论和当前状态，原位替换更新；[研究状态与下一阶段计划](Research-Status-and-Plan)解释阶段进度、待决策事项和执行顺序。工作顺序为 **工程基座 → System1 业务任务与数据评测 → 基于稳定系统轨迹的学习方法**；当前处于第一阶段。
